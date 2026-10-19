@@ -43,6 +43,7 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
+          {/* Sol Kolon */}
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
               <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
@@ -66,6 +67,7 @@ export default function Home() {
             </article>
           </div>
 
+          {/* Orta Kolon */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
             <article className="space-y-3 cursor-pointer group">
               <div className="overflow-hidden rounded-xs bg-gray-100">
@@ -102,6 +104,7 @@ export default function Home() {
             </article>
           </div>
 
+          {/* Sağ Kolon */}
           <div className="lg:col-span-3 space-y-5 border-l border-gray-200 pl-0 lg:pl-6">
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
@@ -138,6 +141,7 @@ export default function Home() {
 
         </div>
 
+        {/* Alt 4'lü Izgara */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
@@ -208,6 +212,7 @@ export default function Home() {
           </div>
         </section>
 
+        {/* The Atlantic Games */}
         <section className="pt-12 pb-8 border-t-2 border-black">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold tracking-tight uppercase">THE ATLANTIC GAMES</h2>
@@ -258,4 +263,23 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="bg-[#b3b4f5] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10
+            <div className="bg-[#b3b4f5] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
+              <div className="text-center space-y-4">
+                <div className="flex justify-center">
+                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🔍</div>
+                </div>
+                <h3 className="text-2xl font-bold font-serif">Lemony Snickets Suspicious Incident in Dubious Park</h3>
+                <p className="text-sm leading-relaxed">Step into the role of detective and unravel an interactive murder mystery.</p>
+              </div>
+              <div className="mt-6">
+                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">Start Solving</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
