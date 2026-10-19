@@ -1,124 +1,51 @@
-import Link from 'next/link'
-import Image from 'next/image'
+<header className="w-full bg-white pt-4 pb-6 border-b border-gray-100">
+  <div className="max-w-7xl mx-auto px-4">
+    {/* Üst Çizgi ve Logo Düzeni */}
+    <div className="relative flex items-center justify-between h-24">
+      
+      {/* Sol Menü / Navigasyon */}
+      <div className="flex items-center space-x-6 z-10 bg-white pr-4">
+        <button className="text-gray-800 hover:text-black">
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <button className="text-gray-800 hover:text-black">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+        <span className="text-xs font-bold uppercase tracking-wider text-gray-800 cursor-pointer hidden md:inline">Popular</span>
+        <span className="text-xs font-bold uppercase tracking-wider text-gray-800 cursor-pointer hidden md:inline">Latest</span>
+        <span className="text-xs font-bold uppercase tracking-wider text-gray-800 cursor-pointer hidden md:inline">Newsletters</span>
+      </div>
 
-// Örnek dinamik veri yapısı (İleride AI veya CMS burayı besleyecek)
-const mainStory = {
-  slug: 'america-is-now-an-ally-of-russia',
-  category: 'IDEAS',
-  title: 'America Is Now an Ally of Russia',
-  subtitle: 'Donald Trump has abandoned the Western order.',
-  author: 'TOM NICHOLS',
-  imageUrl: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1200', // Temsili yüksek çözünürlüklü görsel
-  caption: 'Andrew Caballero-Reynolds / AFP / Getty'
-}
+      {/* Arka Plandaki İnce Kesik Çizgi (The Atlantic Stili) */}
+      <div className="absolute inset-0 flex items-center" aria-hidden="true">
+        <div className="w-full border-t border-gray-300"></div>
+      </div>
 
-const sideStoriesLeft = [
-  {
-    slug: 'siding-with-putin-is-a-huge-mistake',
-    title: 'Siding With Putin Is a Huge Mistake',
-    author: 'DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR',
-    imageUrl: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=600'
-  },
-  {
-    slug: 'mamdani-is-the-centrist-we-have-been-waiting-for',
-    title: 'Mamdani Is the Centrist We’ve Been Waiting For',
-    author: 'JONATHAN CHAIT',
-    imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600'
-  }
-]
+      {/* ORTADAKİ ORİJİNAL LOGO (Çizginin Tam Ortasına Oturur) */}
+      <div className="absolute left-1/2 transform -translate-x-1/2 z-10 bg-white px-4">
+        <a href="/" className="block">
+          <img 
+            src="/logo.png" 
+            alt="The Vexia Logo" 
+            className="h-20 md:h-24 w-auto object-contain"
+          />
+        </a>
+      </div>
 
-const sideStoriesRight = [
-  {
-    slug: 'like-yesteryear-but-better',
-    title: 'Like Yesteryear, but Better',
-    author: 'STEPHANIE HAYES',
-    imageUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200'
-  },
-  {
-    slug: 'decoupling-from-the-us-is-awkward',
-    title: 'Decoupling From the U.S. Is Awkward',
-    author: 'PHILIPPE LAGASSÉ',
-    imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200'
-  },
-  {
-    slug: 'maine-has-changed-susan-collins-hasnt',
-    title: 'Maine Has Changed. Susan Collins Hasn’t.',
-    author: 'RUSSELL BERMAN',
-    imageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200'
-  }
-]
+      {/* Sağ Butonlar */}
+      <div className="flex items-center space-x-4 z-10 bg-white pl-4">
+        <a href="#" className="text-sm font-semibold text-gray-800 hover:text-black hidden sm:inline">
+          Sign In
+        </a>
+        <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-sm">
+          Subscribe
+        </a>
+      </div>
 
-export default function HomePage() {
-  return (
-    <div className="min-h-screen bg-[#faf9f6] text-gray-900 font-serif">
-      {/* Top Header / Logo Bar */}
-      <header className="border-b border-gray-200 py-6 text-center relative">
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between font-sans text-xs tracking-widest uppercase">
-          <div className="flex gap-4 text-gray-600">
-            <button className="hover:text-black">Menu</button>
-            <button className="hover:text-black">Search</button>
-            <span className="hidden md:inline border-l pl-4 border-gray-300">Popular</span>
-            <span className="hidden md:inline">Latest</span>
-            <span className="hidden md:inline">Newsletters</span>
-          </div>
-          <div className="absolute left-1/2 -translate-x-1/2 top-2">
-            <h1 className="text-4xl md:text-5xl font-bold font-serif tracking-tight text-red-700">TheVexia</h1>
-            <p className="text-[10px] tracking-[0.3em] font-sans italic text-gray-500 uppercase -mt-1 text-center">Autonomous Media</p>
-          </div>
-          <div className="flex gap-3 items-center">
-            <button className="text-gray-600 hover:text-black hidden sm:inline">Sign In</button>
-            <button className="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-sm text-xs">Subscribe</button>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Grid Section */}
-      <main className="max-w-7xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* LEFT COLUMN (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col gap-8 border-b lg:border-b-0 lg:border-r border-gray-200 pr-0 lg:pr-6">
-            {sideStoriesLeft.map((story) => (
-              <Link key={story.slug} href={`/posts/${story.slug}`} className="group block">
-                <div className="relative aspect-[4/3] w-full mb-3 bg-gray-100 overflow-hidden">
-                  <img src={story.imageUrl} alt={story.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300" />
-                </div>
-                <h3 className="text-xl font-bold leading-tight group-hover:underline mb-2">{story.title}</h3>
-                <p className="font-sans text-[11px] font-bold tracking-wider text-gray-600 uppercase">{story.author}</p>
-              </Link>
-            ))}
-          </div>
-
-          {/* CENTER COLUMN - MAIN HERO (6 cols) */}
-          <div className="lg:col-span-6 flex flex-col items-center border-b lg:border-b-0 lg:border-r border-gray-200 px-0 lg:px-4 text-center">
-            <Link href={`/posts/${mainStory.slug}`} className="group block w-full">
-              <div className="relative aspect-[16/10] w-full mb-4 bg-gray-100 overflow-hidden">
-                <img src={mainStory.imageUrl} alt={mainStory.title} className="object-cover w-full h-full group-hover:scale-102 transition-transform duration-500" />
-              </div>
-              <p className="font-sans text-[10px] text-gray-500 mb-2">{mainStory.caption}</p>
-              <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-3 group-hover:underline">{mainStory.title}</h2>
-              <p className="text-lg md:text-xl text-gray-700 italic mb-4">{mainStory.subtitle}</p>
-              <p className="font-sans text-xs font-bold tracking-widest text-gray-800 uppercase">{mainStory.author}</p>
-            </Link>
-          </div>
-
-          {/* RIGHT COLUMN (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col gap-6 pl-0 lg:pl-2">
-            {sideStoriesRight.map((story) => (
-              <Link key={story.slug} href={`/posts/${story.slug}`} className="group flex gap-4 border-b border-gray-200 pb-4 last:border-0">
-                <div className="flex-1">
-                  <h4 className="text-base font-bold leading-snug group-hover:underline mb-2">{story.title}</h4>
-                  <p className="font-sans text-[10px] font-bold tracking-wider text-gray-500 uppercase">{story.author}</p>
-                </div>
-                <div className="w-20 h-20 bg-gray-100 flex-shrink-0 overflow-hidden">
-                  <img src={story.imageUrl} alt={story.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300" />
-                </div>
-              </Link>
-            ))}
-          </div>
-
-        </div>
-      </main>
     </div>
-  )
-}
+  </div>
+</header>
