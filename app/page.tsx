@@ -3,7 +3,7 @@ import React from 'react';
 export default function Home() {
   return (
     <>
-      {/* Google Fonts - Playfair Display (The Atlantic Editoryal Fontu) ve Inter */}
+      {/* Google Fonts - Playfair Display & Inter */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link
@@ -14,11 +14,11 @@ export default function Home() {
       <div className="min-h-screen bg-white text-gray-900 selection:bg-red-100 selection:text-red-900">
         
         {/* ----------------- HEADER / NAVİGASYON ----------------- */}
-        <header className="w-full bg-white pt-6 pb-8 border-b border-gray-200">
+        <header className="w-full bg-white pt-10 pb-12 border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4">
             
             {/* Üst Çizgi ve Logo Düzeni */}
-            <div className="relative flex items-center justify-between min-h-[160px]">
+            <div className="relative flex items-center justify-between min-h-[140px]">
               
               {/* Sol Menü / Navigasyon */}
               <div className="flex items-center space-x-6 z-10 bg-white pr-6 font-sans">
@@ -37,13 +37,13 @@ export default function Home() {
                 <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-gray-800 cursor-pointer hover:text-red-600 transition-colors hidden md:inline">Newsletters</span>
               </div>
 
-              {/* Arka Plandaki İnce Kesik Çizgi */}
+              {/* Arka Plandaki İnce Çizgi */}
               <div className="absolute inset-0 flex items-center" aria-hidden="true">
                 <div className="w-full border-t border-gray-300"></div>
               </div>
 
-              {/* ORTADAKİ LOGO (Dikey Boşlukları Artırılmış Geniş Alan) */}
-              <div className="absolute left-1/2 transform -translate-x-1/2 z-10 bg-white px-8 py-4">
+              {/* ORTADAKİ LOGO (Genişletilmiş Beyaz Arka Plan ile Nefes Alan Yapı) */}
+              <div className="absolute left-1/2 transform -translate-x-1/2 z-10 bg-white px-8 py-2">
                 <a href="/" className="block">
                   <img 
                     src="/logo.png" 
@@ -67,7 +67,7 @@ export default function Home() {
           </div>
         </header>
 
-        {/* ----------------- İÇERİK DÜZENİ (ATLANTIC DÜZENİ & TİPOGRAFİSİ) ----------------- */}
+        {/* ----------------- İÇERİK DÜZENİ (ATLANTIC EDITORIAL GRID & TYPOGRAPHY) ----------------- */}
         <main className="max-w-7xl mx-auto px-4 pt-12 pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
