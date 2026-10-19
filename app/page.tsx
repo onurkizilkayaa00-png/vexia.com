@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif' }}>
       
-      {/* Google Fonts (EB Garamond) Entegrasyonu */}
+      {/* Google Fonts Entegrasyonu */}
       <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
@@ -81,22 +81,26 @@ export default function Home() {
               </div>
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
               
-              <h2 className="text-[21px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+              {/* Sol taraf başlık: 24px */}
+              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
                 Siding With Putin Is a Huge Mistake
               </h2>
               
               <div className="pt-2 border-t border-gray-200">
-                <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-gray-900 font-sans">
+                {/* Sol yazar kısmı: Logic Monospace, 13px */}
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">
                   DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR
                 </p>
               </div>
             </article>
 
             <article className="space-y-2 bg-[#f9f9f8] p-4 rounded-xs border border-gray-200 cursor-pointer group">
-              <h2 className="text-[18px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+              {/* Sol taraf ikinci başlık: 24px */}
+              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
                 Mamdani Is the Centrist We&apos;ve Been Waiting For
               </h2>
-              <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-gray-900 font-sans pt-1">
+              {/* Sol yazar kısmı: Logic Monospace, 13px */}
+              <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-1">
                 JONATHAN CHAIT
               </p>
             </article>
@@ -116,15 +120,17 @@ export default function Home() {
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Caballero-Reynolds / AFP / Getty</p>
 
               <div className="text-center space-y-3 pt-2 px-2">
-                {/* ORTA MANŞET BAŞLIĞI 30PX OLARAK SABİTLENDİ */}
-                <h1 className="text-[30px] font-normal text-gray-900 leading-[1.15] group-hover:underline decoration-1 underline-offset-4">
+                {/* Orta manşet başlık: 38px */}
+                <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
                   America Is Now an Ally of Russia
                 </h1>
-                <p className="text-lg md:text-xl text-gray-700 font-normal italic leading-snug">
+                {/* Altındaki açıklama (spot): 20px */}
+                <p className="text-[20px] text-gray-700 font-normal italic leading-snug">
                   Donald Trump has abandoned the Western order.
                 </p>
                 <div className="pt-2">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-900 font-sans">
+                  {/* Tom Nichols yazar alanı: Logic Monospace, 13px */}
+                  <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-widest text-gray-900">
                     TOM NICHOLS
                   </p>
                 </div>
@@ -137,72 +143,5 @@ export default function Home() {
             
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 className="text-[15px] font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  Like <span className="italic">Yesteryear</span>, but Better
-                </h3>
-                <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-900 font-sans pt-0.5">
-                  STEPHANIE HAYES
-                </p>
-              </div>
-              <img 
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" 
-                alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
-              />
-            </article>
-
-            <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
-              <div className="flex-1 space-y-1">
-                <h3 className="text-[15px] font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  Decoupling From the U.S. Is Awkward
-                </h3>
-                <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-900 font-sans pt-0.5">
-                  PHILIPPE LAGASSÉ
-                </p>
-              </div>
-              <img 
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
-                alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
-              />
-            </article>
-
-            <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
-              <div className="flex-1 space-y-1">
-                <h3 className="text-[15px] font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  Maine Has Changed. Susan Collins Hasn&apos;t.
-                </h3>
-                <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-900 font-sans pt-0.5">
-                  RUSSELL BERMAN
-                </p>
-              </div>
-              <img 
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" 
-                alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
-              />
-            </article>
-
-            <article className="flex gap-4 items-start pb-2 cursor-pointer group">
-              <div className="flex-1 space-y-1">
-                <h3 className="text-[15px] font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  Democrats&apos; Sudden Revulsion Toward Big Tech
-                </h3>
-                <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-gray-900 font-sans pt-0.5">
-                  MICHAEL SCHERER
-                </p>
-              </div>
-              <img 
-                src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80" 
-                alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
-              />
-            </article>
-
-          </div>
-
-        </div>
-      </main>
-    </div>
-  );
-}
+                {/* Sağ taraf başlıklar: Ortadakiyle aynı yazı tipi (Garamond), 18px */}
+                <h3 className="text-[18px] font-normal text-gray-900 leading-sn
