@@ -2,7 +2,11 @@ import React from 'react';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-serif">
+    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif' }}>
+      
+      {/* Google Fonts (EB Garamond) Entegrasyonu */}
+      <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
       <header className="w-full bg-white pt-6 pb-12">
         <div className="w-full px-4 sm:px-8 relative">
@@ -112,8 +116,8 @@ export default function Home() {
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Caballero-Reynolds / AFP / Getty</p>
 
               <div className="text-center space-y-3 pt-2 px-2">
-                {/* ORTA MANŞET BAŞLIĞI 30PX OLARAK AYARLANDI */}
-                <h1 className="text-[30px] md:text-[34px] font-normal text-gray-900 leading-[1.15] group-hover:underline decoration-1 underline-offset-4">
+                {/* ORTA MANŞET BAŞLIĞI 30PX OLARAK SABİTLENDİ */}
+                <h1 className="text-[30px] font-normal text-gray-900 leading-[1.15] group-hover:underline decoration-1 underline-offset-4">
                   America Is Now an Ally of Russia
                 </h1>
                 <p className="text-lg md:text-xl text-gray-700 font-normal italic leading-snug">
