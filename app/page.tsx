@@ -32,23 +32,15 @@ export default function Home() {
             <div className="flex justify-center">
               <div className="bg-white px-8 py-2">
                 <a href="/" className="block">
-                  <img 
-                    src="/logo.png" 
-                    alt="The Vexia Logo" 
-                    className="h-28 md:h-36 w-auto object-contain"
-                  />
+                  <img src="/logo.png" alt="The Vexia Logo" className="h-28 md:h-36 w-auto object-contain" />
                 </a>
               </div>
             </div>
 
             <div className="flex items-center justify-end">
               <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans -translate-y-12">
-                <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">
-                  Sign In
-                </a>
-                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">
-                  Subscribe
-                </a>
+                <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
+                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
               </div>
             </div>
           </div>
@@ -63,11 +55,7 @@ export default function Home() {
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
               <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img 
-                  src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" 
-                  alt="Parliament" 
-                  className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity"
-                />
+                <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
               </div>
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
               
@@ -96,11 +84,7 @@ export default function Home() {
           <div className="lg:col-span-6 space-y-6 lg:px-4">
             <article className="space-y-3 cursor-pointer group">
               <div className="overflow-hidden rounded-xs bg-gray-100">
-                <img 
-                  src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" 
-                  alt="Obama and leaders" 
-                  className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity"
-                />
+                <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" alt="Obama and leaders" className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" />
               </div>
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Caballero-Reynolds / AFP / Getty</p>
 
@@ -109,10 +93,9 @@ export default function Home() {
                   America Is Now an Ally of Russia
                 </h1>
                 
-                {/* İlettiğin CSS kurallarına göre güncellenen orta spot alanı (24px font, 32px line-height) */}
                 <p 
                   style={{ 
-                    fontFamily: 'AGaramondPro, "Adobe GaramondPro", "Adobe Garamond Pro", garamond, Times, serif',
+                    fontFamily: 'AGaramondPro, "Adobe Garamond Pro", garamond, Times, serif',
                     fontSize: '24px',
                     lineHeight: '32px',
                     boxSizing: 'border-box',
@@ -147,37 +130,9 @@ export default function Home() {
                   STEPHANIE HAYES
                 </p>
               </div>
-              <img 
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" 
-                alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
-              />
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
             </article>
 
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  Decoupling From the U.S. Is Awkward
-                </h3>
-                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">
-                  PHILIPPE LAGASSÉ
-                </p>
-              </div>
-              <img 
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
-                alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
-              />
-            </article>
-
-            <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
-              <div className="flex-1 space-y-1">
-                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  Maine Has Changed. Susan Collins Hasn&apos;t.
-                </h3>
-                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">
-                  RUSSELL BERMAN
-                </p>
-              </div>
-              <img 
-                src="
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-
