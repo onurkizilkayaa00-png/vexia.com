@@ -75,7 +75,8 @@ export default function Home() {
               <div className="text-center space-y-3 pt-2 px-2">
                 <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">America Is Now an Ally of Russia</h1>
                 
-                <p style={{ fontFamily: 'AGaramondPro, "Adobe Garamond Pro", garamond, Times, serif', fontSize: '24px', lineHeight: '32px', boxSizing: 'border-box', color: 'rgb(0, 0, 0)', display: 'block', width: '100%', maxWidth: '665px', margin: '0 auto' }} className="font-normal italic text-center">
+                {/* Gönderdiğin CSS kurallarına birebir uyarlandı */}
+                <p style={{ fontFamily: 'AGaramondPro, "Adobe Garamond Pro", garamond, Times, serif', fontSize: '24px', lineHeight: '32px', boxSizing: 'border-box', color: 'rgb(0, 0, 0)', display: 'block', flexBasis: '100%', margin: '0 auto', maxWidth: '665px', WebkitFontSmoothing: 'antialiased', textWrap: 'pretty' }} className="font-normal italic text-center">
                   Donald Trump has abandoned the Western order.
                 </p>
 
