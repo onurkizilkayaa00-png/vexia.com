@@ -4,13 +4,13 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
-      <header className="w-full bg-white pt-8 pb-10 border-b border-gray-200">
+      <header className="w-full bg-white pt-8 pb-12">
         <div className="max-w-7xl mx-auto px-4">
           
-          <div className="relative flex items-center justify-between min-h-[120px]">
+          <div className="relative flex items-center justify-between min-h-[140px]">
             
-            {/* SOL MENÜ (Arka planı BEYAZ, çizgiyi tamamen örter) */}
-            <div className="flex items-center space-x-6 z-20 bg-white pr-8 py-2 font-sans">
+            {/* SOL MENÜ (Tek çizginin hemen üzerinde yer alır, arka planı beyazdır) */}
+            <div className="flex items-center space-x-6 z-20 bg-white pr-6 py-2 font-sans">
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -26,24 +26,24 @@ export default function Home() {
               <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer">Newsletters</span>
             </div>
 
-            {/* ARKA PLANDAKİ İNCE ÇİZGİ */}
-            <div className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
+            {/* TEK VE ANA YATAY ÇİZGİ (The Atlantic tarzı baştan sona uzanan çizgi) */}
+            <div className="absolute inset-0 flex items-center z-0 pointer-events-none">
               <div className="w-full border-t border-gray-300"></div>
             </div>
 
-            {/* ORTADAKİ LOGO */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 z-20 bg-white px-8 py-2">
+            {/* ORTADAKİ LOGO (Tek çizgiyi ortadan keser, arkası beyazdır) */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 z-20 bg-white px-8 py-3">
               <a href="/" className="block">
                 <img 
                   src="/logo.png" 
                   alt="The Vexia Logo" 
-                  className="h-24 md:h-32 w-auto object-contain"
+                  className="h-28 md:h-36 w-auto object-contain"
                 />
               </a>
             </div>
 
-            {/* SAĞ BUTONLAR */}
-            <div className="flex items-center space-x-5 z-20 bg-white pl-8 py-2 font-sans">
+            {/* SAĞ BUTONLAR (Tek çizginin hemen üzerinde yer alır, arka planı beyazdır) */}
+            <div className="flex items-center space-x-5 z-20 bg-white pl-6 py-2 font-sans">
               <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hidden sm:inline">
                 Sign In
               </a>
