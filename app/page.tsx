@@ -106,4 +106,61 @@ export default function Home() {
 
           {/* SAĞ KOLON */}
           <div className="lg:col-span-3 space-y-5 border-l border-gray-200 pl-0 lg:pl-6">
-            <article className="flex gap-4 items-start pb-5 border-b border-gray-
+            <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
+              <div className="flex-1 space-y-1">
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Like <span className="italic font-normal">Yesteryear</span>, but Better</h3>
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">STEPHANIE HAYES</p>
+              </div>
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
+            </article>
+
+            <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
+              <div className="flex-1 space-y-1">
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Decoupling From the US Is Awkward</h3>
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">PHILIPPE LAGASSE</p>
+              </div>
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
+            </article>
+
+            <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
+              <div className="flex-1 space-y-1">
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Maine Has Changed. Susan Collins Has Not.</h3>
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">RUSSELL BERMAN</p>
+              </div>
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
+            </article>
+
+            <article className="flex gap-4 items-start pb-2 cursor-pointer group">
+              <div className="flex-1 space-y-1">
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Democrats Sudden Revulsion Toward Big Tech</h3>
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">MICHAEL SCHERER</p>
+              </div>
+              <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
+            </article>
+          </div>
+
+        </div>
+
+        {/* ALT 4LÜ İZGARA */}
+        <section className="pt-8 border-t border-gray-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <article className="space-y-3 cursor-pointer group pb-6 sm:border-r border-gray-200 sm:pr-4">
+              <div className="bg-gray-100 overflow-hidden rounded-xs">
+                <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80" alt="Rabbit" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <p className="text-[10px] text-gray-500 font-sans tracking-wide">Illustration by Adam Maida / The Atlantic</p>
+              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                How the Rabbit Revolution Went Too Far
+              </h3>
+              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">
+                The golden age of vibrators is not what it seems.
+              </p>
+              <div className="pt-1">
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">SARAH NEPOLA</p>
+              </div>
+            </article>
+
+            <article className="space-y-3 cursor-pointer group pb-6 lg:border-r border-gray-200 lg:pr-4">
+              <div className="bg-gray-100 overflow-hidden rounded-xs">
+                <img src="
