@@ -4,13 +4,13 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
-      <header className="w-full bg-white pt-8 pb-12">
+      <header className="w-full bg-white pt-4 pb-8">
         <div className="max-w-7xl mx-auto px-4">
           
-          <div className="relative flex items-center justify-between min-h-[140px]">
-            
-            {/* SOL MENÜ (Tek çizginin hemen üzerinde yer alır, arka planı beyazdır) */}
-            <div className="flex items-center space-x-6 z-20 bg-white pr-6 py-2 font-sans">
+          {/* 1. ÜST KATMAN: Menü Öğeleri & Sağ Butonlar (Çizginin ÜSTÜNDE durur) */}
+          <div className="flex items-center justify-between pb-2 font-sans">
+            {/* Sol Menü */}
+            <div className="flex items-center space-x-6">
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -21,18 +21,32 @@ export default function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer">Popular</span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer">Latest</span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer">Newsletters</span>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Popular</span>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Latest</span>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Newsletters</span>
             </div>
 
-            {/* TEK VE ANA YATAY ÇİZGİ (The Atlantic tarzı baştan sona uzanan çizgi) */}
-            <div className="absolute inset-0 flex items-center z-0 pointer-events-none">
+            {/* Sağ Butonlar */}
+            <div className="flex items-center space-x-5">
+              <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
+                Sign In
+              </a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold uppercase tracking-[0.12em] px-4 py-2 rounded-xs">
+                Subscribe
+              </a>
+            </div>
+          </div>
+
+          {/* 2. ALT KATMAN: Baştan Sona Uzanan Yatay Çizgi ve Çizgiyi Kesen Logo */}
+          <div className="relative flex items-center justify-center min-h-[120px] mt-2">
+            
+            {/* Baştan Sona Yatay Çizgi */}
+            <div className="absolute inset-x-0 flex items-center z-0 pointer-events-none">
               <div className="w-full border-t border-gray-300"></div>
             </div>
 
-            {/* ORTADAKİ LOGO (Tek çizgiyi ortadan keser, arkası beyazdır) */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 z-20 bg-white px-8 py-3">
+            {/* Ortadaki Logo (Çizginin tam üzerine kurulur, arkası beyaz kutudur) */}
+            <div className="relative z-10 bg-white px-8 py-2">
               <a href="/" className="block">
                 <img 
                   src="/logo.png" 
@@ -42,22 +56,13 @@ export default function Home() {
               </a>
             </div>
 
-            {/* SAĞ BUTONLAR (Tek çizginin hemen üzerinde yer alır, arka planı beyazdır) */}
-            <div className="flex items-center space-x-5 z-20 bg-white pl-6 py-2 font-sans">
-              <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hidden sm:inline">
-                Sign In
-              </a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold uppercase tracking-[0.12em] px-4 py-2 rounded-xs">
-                Subscribe
-              </a>
-            </div>
-
           </div>
+
         </div>
       </header>
 
       {/* ----------------- İÇERİK DÜZENİ ----------------- */}
-      <main className="max-w-7xl mx-auto px-4 pt-10 pb-16">
+      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* SOL KOLON */}
