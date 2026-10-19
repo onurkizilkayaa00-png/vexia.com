@@ -5,6 +5,7 @@ export default function Home() {
     <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif' }}>
       <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 
+      {/* ----------------- HEADER / NAVİGASYON ----------------- */}
       <header className="w-full bg-white pt-6 pb-12">
         <div className="w-full px-4 sm:px-8 relative">
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
@@ -54,9 +55,11 @@ export default function Home() {
         </div>
       </header>
 
+      {/* ----------------- İÇERİK DÜZENİ ----------------- */}
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
+          {/* SOL KOLON */}
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
               <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
@@ -89,6 +92,7 @@ export default function Home() {
             </article>
           </div>
 
+          {/* ORTA MANŞET ALANI */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
             <article className="space-y-3 cursor-pointer group">
               <div className="overflow-hidden rounded-xs bg-gray-100">
@@ -105,10 +109,10 @@ export default function Home() {
                   America Is Now an Ally of Russia
                 </h1>
                 
-                {/* Orta haberin altındaki açıklama (Spot): 20px ve AGaramondPro ailesi */}
+                {/* The Atlantic tarzı zarif, hafif ince/italic spot stili (20px) */}
                 <p 
-                  style={{ fontFamily: 'AGaramondPro, "Adobe Garamond Pro", garamond, Times, serif' }} 
-                  className="text-[20px] text-gray-700 font-normal italic leading-snug"
+                  style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif' }} 
+                  className="text-[20px] text-gray-700 font-normal italic tracking-normal leading-[1.3]"
                 >
                   Donald Trump has abandoned the Western order.
                 </p>
@@ -122,10 +126,11 @@ export default function Home() {
             </article>
           </div>
 
+          {/* SAĞ KOLON */}
           <div className="lg:col-span-3 space-y-5 border-l border-gray-200 pl-0 lg:pl-6">
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                {/* Sağ taraf başlıklar: 18px ve Bold */}
+                {/* Sağ taraf başlıklar: 18px Bold ve Yesteryear kelimesi doğru şekilde italic */}
                 <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h3>
