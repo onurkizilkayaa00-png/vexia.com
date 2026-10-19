@@ -14,7 +14,7 @@ export default function Home() {
       <div className="min-h-screen bg-white text-gray-900 selection:bg-red-100 selection:text-red-900">
         
         {/* ----------------- HEADER / NAVİGASYON ----------------- */}
-        <header className="w-full bg-white pt-8 pb-12 border-b border-gray-200">
+        <header className="w-full bg-white pt-6 pb-8 border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4">
             
             {/* Üst Çizgi ve Logo Düzeni */}
