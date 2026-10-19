@@ -5,17 +5,17 @@ export default function Home() {
     <div className="min-h-screen bg-white text-gray-900 font-serif">
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
       <header className="w-full bg-white pt-6 pb-12">
-        {/* Çizginin ekran genişliğinde uzanmasını sağlayan tam genişlik container */}
+        {/* Çizginin ekran genişliğinde kesintisiz uzanması için tam genişlik container */}
         <div className="w-full px-4 sm:px-8 relative">
           
           {/* Tam Genişlikte Kesintisiz Arka Plan Çizgisi */}
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
 
-          {/* İçerik Alanı (Maksimum genişlik sınırlandırması ile dengelenmiş yapı) */}
+          {/* İçerik Alanı */}
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[140px]">
             
-            {/* Sol Menü (Popular, Latest, Newsletters - Çizginin tam üzerinde, beyaz arka planlı) */}
-            <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans">
+            {/* Sol Menü (Popular, Latest, Newsletters - Dikeyde yukarı çekilerek tam çizginin üzerine oturtuldu) */}
+            <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans -translate-y-2">
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -42,8 +42,8 @@ export default function Home() {
               </a>
             </div>
 
-            {/* Sağ Butonlar (Sign In & Subscribe - Çizginin tam üzerinde, beyaz arka planlı) */}
-            <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans">
+            {/* Sağ Butonlar (Sign In & Subscribe - Dikeyde yukarı çekilerek tam çizginin üzerine oturtuldu) */}
+            <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans -translate-y-2">
               <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
                 Sign In
               </a>
