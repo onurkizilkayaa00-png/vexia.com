@@ -112,7 +112,7 @@ export default function Home() {
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Caballero-Reynolds / AFP / Getty</p>
 
               <div className="text-center space-y-3 pt-2 px-2">
-                <h1 className="text-4xl md:text-5xl lg:text-[50px] font-normal text-gray-900 leading-[1.08] group-hover:underline decoration-1 underline-offset-4">
+                <h1 className="text-4xl md:text-5xl lg:text-[30px] font-normal text-gray-900 leading-[1.08] group-hover:underline decoration-1 underline-offset-4">
                   America Is Now an Ally of Russia
                 </h1>
                 <p className="text-xl md:text-[22px] text-gray-700 font-normal italic leading-snug">
