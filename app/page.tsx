@@ -66,7 +66,7 @@ export default function Home() {
             </article>
           </div>
 
-          {/* ORTA MANŞET - Gradient Overlay Eklenmiş 3 Kutu (Hatasız Yapı) */}
+          {/* ORTA MANŞET - Gradient Overlay Eklenmiş 3 Kutu */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
             
             <article className="relative overflow-hidden rounded-xs cursor-pointer group p-8 min-h-[420px] flex flex-col justify-end text-white">
@@ -75,6 +75,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#3d1531]/95 via-[#5e1f4b]/80 to-[#2b0d23]/60 mix-blend-multiply"></div>
                 <div className="absolute inset-0 bg-black/20"></div>
               </div>
+
               <div className="relative z-10 space-y-3">
                 <p className="text-[10px] text-gray-300 font-sans tracking-wide">Andrew Caballero-Reynolds / AFP / Getty</p>
                 <h1 className="text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4">America Is Now an Ally of Russia</h1>
@@ -93,6 +94,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#143828]/95 via-[#1e4d38]/80 to-[#0e261c]/60 mix-blend-multiply"></div>
                 <div className="absolute inset-0 bg-black/20"></div>
               </div>
+
               <div className="relative z-10 space-y-3">
                 <p className="text-[10px] text-gray-300 font-sans tracking-wide">Bloomberg / Getty</p>
                 <h2 className="text-[32px] font-normal leading-[1.15] group-hover:underline decoration-1 underline-offset-4">America Has a Police Shortage</h2>
@@ -111,6 +113,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#4d3b0e]/95 via-[#735815]/80 to-[#362906]/60 mix-blend-multiply"></div>
                 <div className="absolute inset-0 bg-black/20"></div>
               </div>
+
               <div className="relative z-10 space-y-3">
                 <p className="text-[10px] text-gray-300 font-sans tracking-wide">The Atlantic</p>
                 <h2 className="text-[32px] font-normal leading-[1.15] group-hover:underline decoration-1 underline-offset-4">Are We Too Political?</h2>
