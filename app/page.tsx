@@ -4,20 +4,19 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
-      <header className="w-full bg-white pt-6 pb-10">
-        {/* Tüm genişliği kaplayan ana kapsayıcı */}
+      <header className="w-full bg-white pt-6 pb-12">
         <div className="max-w-7xl mx-auto px-4 relative">
           
-          {/* TEK VE KESİNTİSİZ ANA YATAY ÇİZGİ (Sayfa genişliği boyunca, dikeyde tam ortada) */}
-          <div className="absolute inset-x-4 top-[55%] transform -translate-y-1/2 z-0 pointer-events-none flex items-center">
+          {/* TEK VE KESİNTİSİZ ANA ÇİZGİ (Sayfanın başından sonuna kadar uzanır) */}
+          <div className="absolute inset-x-4 top-1/2 transform -translate-y-1/2 z-0 pointer-events-none">
             <div className="w-full border-t border-gray-300"></div>
           </div>
 
           {/* HEADER İÇERİK KATMANI (Sol Menü, Ortada Logo, Sağda Butonlar) */}
-          <div className="relative z-10 flex items-center justify-between min-h-[150px]">
+          <div className="relative z-10 flex items-center justify-between min-h-[140px]">
             
-            {/* Sol Menü Öğeleri (Dikeyde aşağı çekildi, çizginin tam üzerine oturur, arkası beyazdır) */}
-            <div className="flex items-center space-x-6 bg-white pr-4 py-2 font-sans mt-4">
+            {/* Sol Menü Öğeleri (Çizginin tam üzerine oturur, arkası beyaz olduğu için arkasındaki çizgiyi keser) */}
+            <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans">
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -33,7 +32,7 @@ export default function Home() {
               <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Newsletters</span>
             </div>
 
-            {/* Ortadaki Büyük Logo (Çizginin tam ortasını keser, arkası beyaz kutudur) */}
+            {/* Ortadaki Büyük Logo (Çizgiyi tam ortadan keser, arkası beyaz kutudur) */}
             <div className="bg-white px-8 py-2">
               <a href="/" className="block">
                 <img 
@@ -44,8 +43,8 @@ export default function Home() {
               </a>
             </div>
 
-            {/* Sağ Butonlar (Sign In & Subscribe - Dikeyde aşağı çekildi, çizginin tam üzerine oturur) */}
-            <div className="flex items-center space-x-5 bg-white pl-4 py-2 font-sans mt-4">
+            {/* Sağ Butonlar (Sign In & Subscribe - Çizginin tam üzerine oturur, arkası beyazdır) */}
+            <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans">
               <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
                 Sign In
               </a>
