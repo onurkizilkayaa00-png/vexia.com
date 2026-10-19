@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: 'AGaramondPro, "Adobe Garamond Pro", garamond, Times, serif', WebkitFontSmoothing: 'antialiased' }}>
+    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', WebkitFontSmoothing: 'antialiased' }}>
       <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 
       {/* HEADER */}
@@ -75,8 +75,8 @@ export default function Home() {
               <div className="text-center space-y-3 pt-2 px-2">
                 <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">America Is Now an Ally of Russia</h1>
                 
-                {/* Gönderdiğin CSS kurallarına birebir uyarlandı */}
-                <p style={{ fontFamily: 'AGaramondPro, "Adobe Garamond Pro", garamond, Times, serif', fontSize: '24px', lineHeight: '32px', boxSizing: 'border-box', color: 'rgb(0, 0, 0)', display: 'block', flexBasis: '100%', margin: '0 auto', maxWidth: '665px', WebkitFontSmoothing: 'antialiased', textWrap: 'pretty' }} className="font-normal italic text-center">
+                {/* İlettiğin değerlere birebir uyan, İTALİK OLMAYAN (düz) spot alanı */}
+                <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '24px', lineHeight: '32px', boxSizing: 'border-box', color: 'rgb(0, 0, 0)', display: 'block', flexBasis: '100%', margin: '0 auto', maxWidth: '665px', WebkitFontSmoothing: 'antialiased' }} className="font-normal text-center">
                   Donald Trump has abandoned the Western order.
                 </p>
 
