@@ -5,54 +5,53 @@ export default function Home() {
     <div className="min-h-screen bg-white text-gray-900">
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
       <header className="w-full bg-white pt-6 pb-10">
-        <div className="max-w-7xl mx-auto px-4 relative">
+        <div className="max-w-7xl mx-auto px-4">
           
-          {/* Kesintisiz Arka Plan Çizgisi (SVG ile tamamen tek parça ve garanti) */}
-          <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 z-0 pointer-events-none">
-            <svg className="w-full h-[1px]" preserveAspectRatio="none" viewBox="0 0 1200 1">
-              <line x1="0" y1="0" x2="1200" y2="0" stroke="#d1d5db" strokeWidth="1" />
-            </svg>
-          </div>
-
-          {/* Header İçerik Alanı */}
-          <div className="relative z-10 flex items-center justify-between min-h-[140px]">
+          {/* The Atlantic Tarzı Kusursuz Grid Header */}
+          <div className="relative grid grid-cols-3 items-center min-h-[140px] before:content-[''] before:absolute before:inset-x-0 before:top-1/2 before:-translate-y-1/2 before:border-t before:border-gray-300 before:z-0">
             
-            {/* Sol Menü (Arka planı beyaz, çizgiyi otomatik örter) */}
-            <div className="flex items-center space-x-6 bg-white pr-4 py-2 font-sans">
-              <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-              <button type="button" aria-label="Search" className="text-gray-800 hover:text-black">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Popular</span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Latest</span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Newsletters</span>
+            {/* Sol Menü (Çizginin tam üzerinde yer alır, beyaz arka planı çizgiyi ortadan keser) */}
+            <div className="relative z-10 flex items-center justify-start">
+              <div className="bg-white pr-6 py-2 flex items-center space-x-6 font-sans">
+                <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
+                <button type="button" aria-label="Search" className="text-gray-800 hover:text-black focus:outline-none">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Popular</span>
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Latest</span>
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Newsletters</span>
+              </div>
             </div>
 
-            {/* Ortadaki Logo (Çizgiyi ortadan keser) */}
-            <div className="bg-white px-8 py-2">
-              <a href="/" className="block">
-                <img 
-                  src="/logo.png" 
-                  alt="The Vexia Logo" 
-                  className="h-28 md:h-36 w-auto object-contain"
-                />
-              </a>
+            {/* Ortadaki Logo (Çizgiyi tam ortadan keser) */}
+            <div className="relative z-10 flex justify-center">
+              <div className="bg-white px-8 py-2">
+                <a href="/" className="block">
+                  <img 
+                    src="/logo.png" 
+                    alt="The Vexia Logo" 
+                    className="h-28 md:h-36 w-auto object-contain"
+                  />
+                </a>
+              </div>
             </div>
 
-            {/* Sağ Butonlar (Arka planı beyaz, çizgiyi otomatik örter) */}
-            <div className="flex items-center space-x-5 bg-white pl-4 py-2 font-sans">
-              <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
-                Sign In
-              </a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold uppercase tracking-[0.12em] px-4 py-2 rounded-xs">
-                Subscribe
-              </a>
+            {/* Sağ Butonlar (Çizginin tam üzerinde yer alır, beyaz arka planı çizgiyi keser) */}
+            <div className="relative z-10 flex items-center justify-end">
+              <div className="bg-white pl-6 py-2 flex items-center space-x-5 font-sans">
+                <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
+                  Sign In
+                </a>
+                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold uppercase tracking-[0.12em] px-4 py-2 rounded-xs">
+                  Subscribe
+                </a>
+              </div>
             </div>
 
           </div>
