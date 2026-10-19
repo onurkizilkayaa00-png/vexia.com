@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif' }}>
+    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: 'AGaramondPro, "Adobe Garamond Pro", garamond, Times, serif', WebkitFontSmoothing: 'antialiased' }}>
       <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
@@ -109,10 +109,20 @@ export default function Home() {
                   America Is Now an Ally of Russia
                 </h1>
                 
-                {/* The Atlantic tarzı zarif, hafif ince/italic spot stili (20px) */}
+                {/* İlettiğin CSS kurallarına göre güncellenen orta spot alanı (24px font, 32px line-height) */}
                 <p 
-                  style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif' }} 
-                  className="text-[20px] text-gray-700 font-normal italic tracking-normal leading-[1.3]"
+                  style={{ 
+                    fontFamily: 'AGaramondPro, "Adobe GaramondPro", "Adobe Garamond Pro", garamond, Times, serif',
+                    fontSize: '24px',
+                    lineHeight: '32px',
+                    boxSizing: 'border-box',
+                    color: 'rgb(0, 0, 0)',
+                    display: 'block',
+                    width: '100%',
+                    maxWidth: '665px',
+                    margin: '0 auto'
+                  }} 
+                  className="font-normal italic text-center"
                 >
                   Donald Trump has abandoned the Western order.
                 </p>
@@ -130,7 +140,6 @@ export default function Home() {
           <div className="lg:col-span-3 space-y-5 border-l border-gray-200 pl-0 lg:pl-6">
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                {/* Sağ taraf başlıklar: 18px Bold ve Yesteryear kelimesi doğru şekilde italic */}
                 <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h3>
@@ -171,31 +180,4 @@ export default function Home() {
                 </p>
               </div>
               <img 
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" 
-                alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
-              />
-            </article>
-
-            <article className="flex gap-4 items-start pb-2 cursor-pointer group">
-              <div className="flex-1 space-y-1">
-                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  Democrats&apos; Sudden Revulsion Toward Big Tech
-                </h3>
-                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">
-                  MICHAEL SCHERER
-                </p>
-              </div>
-              <img 
-                src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80" 
-                alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
-              />
-            </article>
-          </div>
-
-        </div>
-      </main>
-    </div>
-  );
-}
+                src="
