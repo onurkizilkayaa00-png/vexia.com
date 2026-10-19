@@ -4,20 +4,20 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
-      <header className="w-full bg-white pt-5 pb-8">
-        {/* Baştan sona kesintisiz uzanan ana container */}
+      <header className="w-full bg-white pt-6 pb-10">
+        {/* Tüm genişliği kaplayan ana kapsayıcı */}
         <div className="max-w-7xl mx-auto px-4 relative">
           
-          {/* 1. TEK VE BAŞTAN SONA UZANAN YATAY ÇİZGİ (Sayfa genişliği boyunca) */}
-          <div className="absolute inset-x-4 top-1/2 transform -translate-y-1/2 z-0 pointer-events-none flex items-center">
+          {/* TEK VE KESİNTİSİZ ANA YATAY ÇİZGİ (Sayfa genişliği boyunca, dikeyde tam ortada) */}
+          <div className="absolute inset-x-4 top-[55%] transform -translate-y-1/2 z-0 pointer-events-none flex items-center">
             <div className="w-full border-t border-gray-300"></div>
           </div>
 
-          {/* 2. HEADER İÇERİK KATMANI (Sol Menü, Ortada Logo, Sağda Butonlar) */}
-          <div className="relative z-10 flex items-center justify-between min-h-[140px]">
+          {/* HEADER İÇERİK KATMANI (Sol Menü, Ortada Logo, Sağda Butonlar) */}
+          <div className="relative z-10 flex items-center justify-between min-h-[150px]">
             
-            {/* Sol Menü Öğeleri (Arka planı beyaz olduğu için arkasındaki çizgiyi ortadan keser/örter) */}
-            <div className="flex items-center space-x-6 bg-white pr-4 py-2 font-sans">
+            {/* Sol Menü Öğeleri (Dikeyde aşağı çekildi, çizginin tam üzerine oturur, arkası beyazdır) */}
+            <div className="flex items-center space-x-6 bg-white pr-4 py-2 font-sans mt-4">
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -33,7 +33,7 @@ export default function Home() {
               <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Newsletters</span>
             </div>
 
-            {/* Ortadaki Büyük Logo (Çizginin tam ortasını keser, arkası beyazdır) */}
+            {/* Ortadaki Büyük Logo (Çizginin tam ortasını keser, arkası beyaz kutudur) */}
             <div className="bg-white px-8 py-2">
               <a href="/" className="block">
                 <img 
@@ -44,8 +44,8 @@ export default function Home() {
               </a>
             </div>
 
-            {/* Sağ Butonlar (Sign In & Subscribe - Çizginin tam üstünde, simetrik hizada) */}
-            <div className="flex items-center space-x-5 bg-white pl-4 py-2 font-sans">
+            {/* Sağ Butonlar (Sign In & Subscribe - Dikeyde aşağı çekildi, çizginin tam üzerine oturur) */}
+            <div className="flex items-center space-x-5 bg-white pl-4 py-2 font-sans mt-4">
               <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
                 Sign In
               </a>
@@ -168,4 +168,33 @@ export default function Home() {
               <img 
                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
                 alt="Profile" 
-                className="w-16 h-16 object-cover rounded-xs flex
+                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
+              />
+            </article>
+
+            <article className="flex gap-4 items-start pb-6 border-b border-gray-200 cursor-pointer group">
+              <div className="flex-1 space-y-1">
+                <h3 
+                  className="text-base md:text-lg font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2"
+                  style={{ fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif" }}
+                >
+                  Maine Has Changed. Susan Collins Hasn&apos;t.
+                </h3>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 font-sans">
+                  RUSSELL BERMAN
+                </p>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" 
+                alt="Profile" 
+                className="w-16 h-16 object-cover rounded-xs flex-shrink-0"
+              />
+            </article>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+  );
+}
