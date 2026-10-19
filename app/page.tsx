@@ -43,7 +43,7 @@ export default function Home() {
             </div>
 
             {/* Sağ Butonlar (Sign In & Subscribe - Dikeyde yukarı çekilerek tam çizginin üzerine oturtuldu) */}
-            <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans -translate-y-2">
+            <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans -translate-y-10">
               <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
                 Sign In
               </a>
