@@ -1,14 +1,65 @@
+
 import React from 'react';
 
 export default function Home() {
+  const overlayStyles = {
+    orange: 'after:bg-[linear-gradient(135deg,rgba(255,105,55,0.58),rgba(239,90,120,0.35),rgba(255,190,100,0.30))]',
+    blue: 'after:bg-[linear-gradient(135deg,rgba(40,160,230,0.58),rgba(85,90,210,0.38),rgba(100,220,210,0.30))]',
+    pink: 'after:bg-[linear-gradient(135deg,rgba(255,80,145,0.55),rgba(160,70,210,0.40),rgba(255,170,100,0.30))]',
+    neon: 'after:bg-[linear-gradient(135deg,rgba(0,220,190,0.50),rgba(55,100,255,0.42),rgba(255,35,160,0.48))]',
+  };
+
   return (
     <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', WebkitFontSmoothing: 'antialiased' }}>
       <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 
+      <style>{`
+        .vexia-color-image {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          background: #eee;
+        }
+        .vexia-color-image img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform .45s ease;
+        }
+        .vexia-color-image::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          pointer-events: none;
+          mix-blend-mode: color;
+          opacity: .9;
+          transition: opacity .4s ease;
+        }
+        .vexia-color-image.orange::after {
+          background: linear-gradient(135deg, rgba(255,105,55,.78), rgba(239,90,120,.48), rgba(255,190,100,.50));
+        }
+        .vexia-color-image.blue::after {
+          background: linear-gradient(135deg, rgba(40,160,230,.78), rgba(85,90,210,.58), rgba(100,220,210,.50));
+        }
+        .vexia-color-image.pink::after {
+          background: linear-gradient(135deg, rgba(255,80,145,.75), rgba(160,70,210,.58), rgba(255,170,100,.48));
+        }
+        .vexia-color-image.neon::after {
+          background: linear-gradient(135deg, rgba(0,220,190,.72), rgba(55,100,255,.58), rgba(255,35,160,.68));
+        }
+        .vexia-color-image:hover::after {
+          opacity: 1;
+        }
+        .vexia-color-image:hover img {
+          transform: scale(1.035);
+        }
+      `}</style>
+
       <header className="w-full bg-white pt-6 pb-12">
         <div className="w-full px-4 sm:px-8 relative">
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
-
           <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[140px]">
             <div className="flex items-center justify-start">
               <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans -translate-y-12">
@@ -23,13 +74,11 @@ export default function Home() {
                 <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Newsletters</span>
               </div>
             </div>
-
             <div className="flex justify-center">
               <div className="bg-white px-8 py-2">
                 <a href="/" className="block"><img src="/logo.png" alt="The Vexia Logo" className="h-28 md:h-36 w-auto object-contain" /></a>
               </div>
             </div>
-
             <div className="flex items-center justify-end">
               <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans -translate-y-12">
                 <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
@@ -42,8 +91,6 @@ export default function Home() {
 
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Sol Kolon */}
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
               <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
@@ -55,7 +102,6 @@ export default function Home() {
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR</p>
               </div>
             </article>
-
             <article className="space-y-2 cursor-pointer group pb-6">
               <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
                 <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
@@ -67,36 +113,17 @@ export default function Home() {
             </article>
           </div>
 
-          {/* Orta Kolon */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
             <article className="space-y-3 cursor-pointer group">
               <div className="overflow-hidden rounded-xs bg-gray-100">
                 <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" alt="Obama and leaders" className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" />
               </div>
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Caballero-Reynolds / AFP / Getty</p>
-
               <div className="text-center space-y-3 pt-2 px-2">
                 <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">America Is Now an Ally of Russia</h1>
-                
-                <p 
-                  style={{ 
-                    fontFamily: '"EB Garamond", Garamond, Georgia, serif', 
-                    fontSize: '24px', 
-                    lineHeight: '32px', 
-                    boxSizing: 'border-box', 
-                    color: 'rgb(0, 0, 0)', 
-                    display: 'block', 
-                    flexBasis: '100%', 
-                    margin: '0 auto', 
-                    maxWidth: '665px', 
-                    WebkitFontSmoothing: 'antialiased',
-                    fontStyle: 'normal' 
-                  }} 
-                  className="font-normal not-italic text-center"
-                >
+                <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '24px', lineHeight: '32px', boxSizing: 'border-box', color: 'rgb(0, 0, 0)', display: 'block', flexBasis: '100%', margin: '0 auto', maxWidth: '665px', WebkitFontSmoothing: 'antialiased', fontStyle: 'normal' }} className="font-normal not-italic text-center">
                   Donald Trump has abandoned the Western order.
                 </p>
-
                 <div className="pt-2">
                   <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-widest text-gray-900">TOM NICHOLS</p>
                 </div>
@@ -104,7 +131,6 @@ export default function Home() {
             </article>
           </div>
 
-          {/* Sağ Kolon */}
           <div className="lg:col-span-3 space-y-5 border-l border-gray-200 pl-0 lg:pl-6">
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
@@ -113,7 +139,6 @@ export default function Home() {
               </div>
               <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
             </article>
-
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
                 <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Decoupling From the US Is Awkward</h3>
@@ -121,7 +146,6 @@ export default function Home() {
               </div>
               <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
             </article>
-
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
                 <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Maine Has Changed. Susan Collins Has Not.</h3>
@@ -129,7 +153,6 @@ export default function Home() {
               </div>
               <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
             </article>
-
             <article className="flex gap-4 items-start pb-2 cursor-pointer group">
               <div className="flex-1 space-y-1">
                 <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Democrats Sudden Revulsion Toward Big Tech</h3>
@@ -138,77 +161,58 @@ export default function Home() {
               <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80" alt="Profile" className="w-16 h-16 object-cover rounded-xs flex-shrink-0" />
             </article>
           </div>
-
         </div>
 
-        {/* Alt 4'lü Izgara */}
+        {/* Alt 4'lü Izgara — yalnızca görsellere renkli overlay eklendi */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
             <article className="space-y-3 cursor-pointer group pb-6 sm:border-r border-gray-200 sm:pr-4">
-              <div className="bg-gray-100 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80" alt="Rabbit" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              <div className="vexia-color-image orange h-40 rounded-xs">
+                <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80" alt="Rabbit" />
               </div>
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Illustration by Adam Maida / The Atlantic</p>
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                How the Rabbit Revolution Went Too Far
-              </h3>
-              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">
-                The golden age of vibrators is not what it seems.
-              </p>
+              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">How the Rabbit Revolution Went Too Far</h3>
+              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">The golden age of vibrators is not what it seems.</p>
               <div className="pt-1">
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">SARAH NEPOLA</p>
               </div>
             </article>
 
             <article className="space-y-3 cursor-pointer group pb-6 lg:border-r border-gray-200 lg:pr-4">
-              <div className="bg-gray-100 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="Police Shortage" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              <div className="vexia-color-image blue h-40 rounded-xs">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="Police Shortage" />
               </div>
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Bloomberg / Getty</p>
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                America Has a Police Shortage
-              </h3>
-              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">
-                Many Americans have decided that their country has too many police officers. In fact, it has too few.
-              </p>
+              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">America Has a Police Shortage</h3>
+              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">Many Americans have decided that their country has too many police officers. In fact, it has too few.</p>
               <div className="pt-1">
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">MALCOLM GLADWELL</p>
               </div>
             </article>
 
             <article className="space-y-3 cursor-pointer group pb-6 sm:border-r border-gray-200 sm:pr-4">
-              <div className="bg-gray-100 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Discussion" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              <div className="vexia-color-image pink h-40 rounded-xs">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Discussion" />
               </div>
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic</p>
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                Are We Too Political?
-              </h3>
-              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">
-                Long careers spent covering politicians have taught David Brooks and Jeffrey Goldberg the importance of putting politics in its place.
-              </p>
+              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Are We Too Political?</h3>
+              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">Long careers spent covering politicians have taught David Brooks and Jeffrey Goldberg the importance of putting politics in its place.</p>
               <div className="pt-1">
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">DAVID BROOKS</p>
               </div>
             </article>
 
             <article className="space-y-3 cursor-pointer group pb-6">
-              <div className="bg-gray-100 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Fraud" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              <div className="vexia-color-image neon h-40 rounded-xs">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Fraud" />
               </div>
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Illustration by Adam Maida</p>
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                Theranos-Style Fraud Has Become the Norm
-              </h3>
-              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">
-                Elizabeth Holmes was ahead of her time.
-              </p>
+              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">Theranos-Style Fraud Has Become the Norm</h3>
+              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">Elizabeth Holmes was ahead of her time.</p>
               <div className="pt-1">
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">IDREES KAHLOON</p>
               </div>
             </article>
-
           </div>
         </section>
 
@@ -218,14 +222,10 @@ export default function Home() {
             <h2 className="text-2xl font-bold tracking-tight uppercase">THE ATLANTIC GAMES</h2>
             <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline">View All Games</a>
           </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
             <div className="bg-[#f2703f] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
               <div className="text-center space-y-4">
-                <div className="flex justify-center">
-                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🏛️</div>
-                </div>
+                <div className="flex justify-center"><div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🏛️</div></div>
                 <h3 className="text-2xl font-bold font-serif">Bracket City</h3>
                 <p className="text-sm leading-relaxed">Solve nested clues to reveal a fun fact about this day in history.</p>
               </div>
@@ -234,12 +234,9 @@ export default function Home() {
                 <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">Explore the Archive</button>
               </div>
             </div>
-
             <div className="bg-[#fcd138] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
               <div className="text-center space-y-4">
-                <div className="flex justify-center">
-                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">♟️</div>
-                </div>
+                <div className="flex justify-center"><div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">♟️</div></div>
                 <h3 className="text-2xl font-bold font-serif">Crossword</h3>
                 <p className="text-sm leading-relaxed">This mini puzzle gets a little more challenging every weekday.</p>
               </div>
@@ -248,12 +245,9 @@ export default function Home() {
                 <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">Explore the Archive</button>
               </div>
             </div>
-
             <div className="bg-[#f0a6be] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
               <div className="text-center space-y-4">
-                <div className="flex justify-center">
-                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🐰</div>
-                </div>
+                <div className="flex justify-center"><div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🐰</div></div>
                 <h3 className="text-2xl font-bold font-serif">Rabbithole</h3>
                 <p className="text-sm leading-relaxed">Go down a tunnel of trivia where each answer turns into the next question.</p>
               </div>
@@ -262,12 +256,9 @@ export default function Home() {
                 <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">Explore the Archive</button>
               </div>
             </div>
-
             <div className="bg-[#b3b4f5] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
               <div className="text-center space-y-4">
-                <div className="flex justify-center">
-                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🔍</div>
-                </div>
+                <div className="flex justify-center"><div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🔍</div></div>
                 <h3 className="text-2xl font-bold font-serif">Lemony Snickets Suspicious Incident in Dubious Park</h3>
                 <p className="text-sm leading-relaxed">Step into the role of detective and unravel an interactive murder mystery.</p>
               </div>
@@ -275,10 +266,8 @@ export default function Home() {
                 <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">Start Solving</button>
               </div>
             </div>
-
           </div>
         </section>
-
       </main>
     </div>
   );
