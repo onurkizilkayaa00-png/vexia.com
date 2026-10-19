@@ -5,7 +5,6 @@ export default function Home() {
     <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', WebkitFontSmoothing: 'antialiased' }}>
       <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 
-      {/* HEADER */}
       <header className="w-full bg-white pt-6 pb-12">
         <div className="w-full px-4 sm:px-8 relative">
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
@@ -41,11 +40,9 @@ export default function Home() {
         </div>
       </header>
 
-      {/* MAIN CONTENT */}
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* SOL KOLON */}
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
               <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
@@ -67,7 +64,6 @@ export default function Home() {
             </article>
           </div>
 
-          {/* ORTA MANŞET */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
             <article className="space-y-3 cursor-pointer group">
               <div className="overflow-hidden rounded-xs bg-gray-100">
@@ -104,7 +100,6 @@ export default function Home() {
             </article>
           </div>
 
-          {/* SAĞ KOLON */}
           <div className="lg:col-span-3 space-y-5 border-l border-gray-200 pl-0 lg:pl-6">
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
@@ -141,7 +136,6 @@ export default function Home() {
 
         </div>
 
-        {/* ALT 4LÜ İZGARA */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
@@ -163,4 +157,70 @@ export default function Home() {
 
             <article className="space-y-3 cursor-pointer group pb-6 lg:border-r border-gray-200 lg:pr-4">
               <div className="bg-gray-100 overflow-hidden rounded-xs">
-                <img src="
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="Police Shortage" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <p className="text-[10px] text-gray-500 font-sans tracking-wide">Bloomberg / Getty</p>
+              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                America Has a Police Shortage
+              </h3>
+              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">
+                Many Americans have decided that their country has too many police officers. In fact, it has too few.
+              </p>
+              <div className="pt-1">
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">MALCOLM GLADWELL</p>
+              </div>
+            </article>
+
+            <article className="space-y-3 cursor-pointer group pb-6 sm:border-r border-gray-200 sm:pr-4">
+              <div className="bg-gray-100 overflow-hidden rounded-xs">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Discussion" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic</p>
+              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                Are We Too Political?
+              </h3>
+              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">
+                Long careers spent covering politicians have taught David Brooks and Jeffrey Goldberg the importance of putting politics in its place.
+              </p>
+              <div className="pt-1">
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">DAVID BROOKS</p>
+              </div>
+            </article>
+
+            <article className="space-y-3 cursor-pointer group pb-6">
+              <div className="bg-gray-100 overflow-hidden rounded-xs">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Fraud" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <p className="text-[10px] text-gray-500 font-sans tracking-wide">Illustration by Adam Maida</p>
+              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                Theranos-Style Fraud Has Become the Norm
+              </h3>
+              <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px', fontStyle: 'normal' }} className="font-normal not-italic text-gray-800">
+                Elizabeth Holmes was ahead of her time.
+              </p>
+              <div className="pt-1">
+                <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">IDREES KAHLOON</p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <section className="pt-12 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold tracking-tight uppercase">THE ATLANTIC GAMES</h2>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline">View All Games</a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div className="bg-[#f2703f] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
+              <div className="text-center space-y-4">
+                <div className="flex justify-center">
+                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🏛️</div>
+                </div>
+                <h3 className="text-2xl font-bold font-serif">Bracket City</h3>
+                <p className="text-sm leading-relaxed">Solve nested clues to reveal a fun fact about this day in history.</p>
+              </div>
+              <div className="mt-6 space-y-2">
+                <button className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
