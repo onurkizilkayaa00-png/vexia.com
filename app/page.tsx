@@ -104,9 +104,15 @@ export default function Home() {
                 <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
                   America Is Now an Ally of Russia
                 </h1>
-                <p className="text-[20px] text-gray-700 font-normal italic leading-snug">
+                
+                {/* Orta haberin altındaki açıklama (Spot): 20px ve AGaramondPro ailesi */}
+                <p 
+                  style={{ fontFamily: 'AGaramondPro, "Adobe Garamond Pro", garamond, Times, serif' }} 
+                  className="text-[20px] text-gray-700 font-normal italic leading-snug"
+                >
                   Donald Trump has abandoned the Western order.
                 </p>
+
                 <div className="pt-2">
                   <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-widest text-gray-900">
                     TOM NICHOLS
@@ -119,8 +125,9 @@ export default function Home() {
           <div className="lg:col-span-3 space-y-5 border-l border-gray-200 pl-0 lg:pl-6">
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 className="text-[18px] font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  Like <span className="italic">Yesteryear</span>, but Better
+                {/* Sağ taraf başlıklar: 18px ve Bold */}
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                  Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h3>
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">
                   STEPHANIE HAYES
@@ -135,7 +142,7 @@ export default function Home() {
 
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 className="text-[18px] font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
                   Decoupling From the U.S. Is Awkward
                 </h3>
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">
@@ -151,7 +158,7 @@ export default function Home() {
 
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 className="text-[18px] font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
                   Maine Has Changed. Susan Collins Hasn&apos;t.
                 </h3>
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">
@@ -167,7 +174,7 @@ export default function Home() {
 
             <article className="flex gap-4 items-start pb-2 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 className="text-[18px] font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                <h3 className="text-[18px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
                   Democrats&apos; Sudden Revulsion Toward Big Tech
                 </h3>
                 <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900 pt-0.5">
