@@ -43,6 +43,7 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
+          {/* Sol Kolon */}
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
               <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
@@ -66,68 +67,44 @@ export default function Home() {
             </article>
           </div>
 
-          {/* ORTA MANŞET - Gradient Overlay Eklenmiş 3 Kutu */}
+          {/* Orta Kolon */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
-            
-            <article className="relative overflow-hidden rounded-xs cursor-pointer group p-8 min-h-[420px] flex flex-col justify-end text-white">
-              <div className="absolute inset-0 z-0">
-                <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" alt="Obama and leaders" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#3d1531]/95 via-[#5e1f4b]/80 to-[#2b0d23]/60 mix-blend-multiply"></div>
-                <div className="absolute inset-0 bg-black/20"></div>
+            <article className="space-y-3 cursor-pointer group">
+              <div className="overflow-hidden rounded-xs bg-gray-100">
+                <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" alt="Obama and leaders" className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" />
               </div>
+              <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Caballero-Reynolds / AFP / Getty</p>
 
-              <div className="relative z-10 space-y-3">
-                <p className="text-[10px] text-gray-300 font-sans tracking-wide">Andrew Caballero-Reynolds / AFP / Getty</p>
-                <h1 className="text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4">America Is Now an Ally of Russia</h1>
-                <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '24px', lineHeight: '32px' }} className="font-normal not-italic text-gray-200">
+              <div className="text-center space-y-3 pt-2 px-2">
+                <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">America Is Now an Ally of Russia</h1>
+                
+                <p 
+                  style={{ 
+                    fontFamily: '"EB Garamond", Garamond, Georgia, serif', 
+                    fontSize: '24px', 
+                    lineHeight: '32px', 
+                    boxSizing: 'border-box', 
+                    color: 'rgb(0, 0, 0)', 
+                    display: 'block', 
+                    flexBasis: '100%', 
+                    margin: '0 auto', 
+                    maxWidth: '665px', 
+                    WebkitFontSmoothing: 'antialiased',
+                    fontStyle: 'normal' 
+                  }} 
+                  className="font-normal not-italic text-center"
+                >
                   Donald Trump has abandoned the Western order.
                 </p>
+
                 <div className="pt-2">
-                  <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-widest text-white">TOM NICHOLS</p>
+                  <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-widest text-gray-900">TOM NICHOLS</p>
                 </div>
               </div>
             </article>
-
-            <article className="relative overflow-hidden rounded-xs cursor-pointer group p-8 min-h-[360px] flex flex-col justify-end text-white">
-              <div className="absolute inset-0 z-0">
-                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80" alt="Police" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#143828]/95 via-[#1e4d38]/80 to-[#0e261c]/60 mix-blend-multiply"></div>
-                <div className="absolute inset-0 bg-black/20"></div>
-              </div>
-
-              <div className="relative z-10 space-y-3">
-                <p className="text-[10px] text-gray-300 font-sans tracking-wide">Bloomberg / Getty</p>
-                <h2 className="text-[32px] font-normal leading-[1.15] group-hover:underline decoration-1 underline-offset-4">America Has a Police Shortage</h2>
-                <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px' }} className="font-normal not-italic text-gray-200">
-                  Many Americans have decided that their country has too many police officers. In fact, it has too few.
-                </p>
-                <div className="pt-2">
-                  <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-widest text-white">MALCOLM GLADWELL</p>
-                </div>
-              </div>
-            </article>
-
-            <article className="relative overflow-hidden rounded-xs cursor-pointer group p-8 min-h-[360px] flex flex-col justify-end text-white">
-              <div className="absolute inset-0 z-0">
-                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" alt="Discussion" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#4d3b0e]/95 via-[#735815]/80 to-[#362906]/60 mix-blend-multiply"></div>
-                <div className="absolute inset-0 bg-black/20"></div>
-              </div>
-
-              <div className="relative z-10 space-y-3">
-                <p className="text-[10px] text-gray-300 font-sans tracking-wide">The Atlantic</p>
-                <h2 className="text-[32px] font-normal leading-[1.15] group-hover:underline decoration-1 underline-offset-4">Are We Too Political?</h2>
-                <p style={{ fontFamily: '"EB Garamond", Garamond, Georgia, serif', fontSize: '20px', lineHeight: '28px' }} className="font-normal not-italic text-gray-200">
-                  Long careers spent covering politicians have taught David Brooks and Jeffrey Goldberg the importance of putting politics in its place.
-                </p>
-                <div className="pt-2">
-                  <p style={{ fontFamily: '"Logic Monospace", monospace' }} className="text-[13px] font-bold uppercase tracking-widest text-white">DAVID BROOKS</p>
-                </div>
-              </div>
-            </article>
-
           </div>
 
+          {/* Sağ Kolon */}
           <div className="lg:col-span-3 space-y-5 border-l border-gray-200 pl-0 lg:pl-6">
             <article className="flex gap-4 items-start pb-5 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
@@ -164,6 +141,7 @@ export default function Home() {
 
         </div>
 
+        {/* Alt 4'lü Izgara */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
@@ -234,6 +212,7 @@ export default function Home() {
           </div>
         </section>
 
+        {/* The Atlantic Games */}
         <section className="pt-12 pb-8 border-t-2 border-black">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold tracking-tight uppercase">THE ATLANTIC GAMES</h2>
