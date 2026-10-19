@@ -3,13 +3,12 @@ import React from 'react';
 export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900 font-sans">
-      {/* ----------------- HEADER / NAVİGASYON ----------------- */}
+      {/* HEADER */}
       <header className="w-full bg-white pt-4 pb-6 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4">
-          {/* Üst Çizgi ve Logo Düzeni */}
           <div className="relative flex items-center justify-between h-24">
             
-            {/* Sol Menü / Navigasyon */}
+            {/* Sol Menü */}
             <div className="flex items-center space-x-6 z-10 bg-white pr-4">
               <button className="text-gray-800 hover:text-black focus:outline-none">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -26,12 +25,12 @@ export default function Home() {
               <span className="text-xs font-bold uppercase tracking-wider text-gray-800 cursor-pointer hidden md:inline">Newsletters</span>
             </div>
 
-            {/* Arka Plandaki İnce Kesik Çizgi (The Atlantic Stili) */}
+            {/* Arka Planda Kesikli Çizgi */}
             <div className="absolute inset-0 flex items-center" aria-hidden="true">
               <div className="w-full border-t border-gray-300"></div>
             </div>
 
-            {/* ORTADAKİ ORİJİNAL LOGO (Çizginin Tam Ortasına Oturur) */}
+            {/* Ortadaki Logo */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-10 bg-white px-4">
               <a href="/" className="block">
                 <img 
@@ -56,14 +55,14 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ----------------- İÇERİK DÜZENİ (THE ATLANTIC GRID) ----------------- */}
+      {/* ANA İÇERİK GRID */}
       <main className="max-w-7xl mx-auto px-4 pt-8 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* SOL KOLON (3 Kolon Genişlik) */}
+          {/* Sol Kolon */}
           <div className="lg:col-span-3 space-y-8 border-r border-gray-200 pr-0 lg:pr-6">
             <article className="space-y-3">
-              <div className="aspect-w-16 aspect-h-10 bg-gray-100 mb-3 overflow-hidden rounded-sm">
+              <div className="bg-gray-100 mb-3 overflow-hidden rounded-sm">
                 <img 
                   src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" 
                   alt="Parliament" 
@@ -90,7 +89,7 @@ export default function Home() {
             </article>
           </div>
 
-          {/* ORTA MANŞET ALANI (6 Kolon Genişlik) */}
+          {/* Orta Manşet */}
           <div className="lg:col-span-6 space-y-6">
             <article className="space-y-4">
               <div className="overflow-hidden rounded-sm bg-gray-100">
@@ -116,4 +115,59 @@ export default function Home() {
             </article>
           </div>
 
-          {
+          {/* Sağ Kolon */}
+          <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
+            <article className="flex gap-4 items-start pb-6 border-b border-gray-200">
+              <div className="flex-1 space-y-1">
+                <h3 className="text-sm font-serif font-bold text-gray-900 leading-snug hover:underline cursor-pointer">
+                  Like <span className="italic">Yesteryear</span>, but Better
+                </h3>
+                <p className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">
+                  STEPHANIE HAYES
+                </p>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" 
+                alt="Profile" 
+                className="w-16 h-16 object-cover rounded-sm flex-shrink-0"
+              />
+            </article>
+
+            <article className="flex gap-4 items-start pb-6 border-b border-gray-200">
+              <div className="flex-1 space-y-1">
+                <h3 className="text-sm font-serif font-bold text-gray-900 leading-snug hover:underline cursor-pointer">
+                  Decoupling From the U.S. Is Awkward
+                </h3>
+                <p className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">
+                  PHILIPPE LAGASSÉ
+                </p>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
+                alt="Profile" 
+                className="w-16 h-16 object-cover rounded-sm flex-shrink-0"
+              />
+            </article>
+
+            <article className="flex gap-4 items-start pb-6 border-b border-gray-200">
+              <div className="flex-1 space-y-1">
+                <h3 className="text-sm font-serif font-bold text-gray-900 leading-snug hover:underline cursor-pointer">
+                  Maine Has Changed. Susan Collins Hasn’t.
+                </h3>
+                <p className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">
+                  RUSSELL BERMAN
+                </p>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" 
+                alt="Profile" 
+                className="w-16 h-16 object-cover rounded-sm flex-shrink-0"
+              />
+            </article>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  );
+}
