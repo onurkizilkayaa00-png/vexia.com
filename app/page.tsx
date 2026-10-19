@@ -2,56 +2,54 @@ import React from 'react';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-gray-900">
+    <div className="min-h-screen bg-white text-gray-900 font-serif">
       {/* ----------------- HEADER / NAVİGASYON ----------------- */}
-      <header className="w-full bg-white pt-6 pb-10">
-        <div className="max-w-7xl mx-auto px-4">
+      <header className="w-full bg-white pt-6 pb-12">
+        {/* Çizginin ekran genişliğinde uzanmasını sağlayan tam genişlik container */}
+        <div className="w-full px-4 sm:px-8 relative">
           
-          {/* The Atlantic Tarzı Kusursuz Grid Header */}
-          <div className="relative grid grid-cols-3 items-center min-h-[140px] before:content-[''] before:absolute before:inset-x-0 before:top-1/2 before:-translate-y-1/2 before:border-t before:border-gray-300 before:z-0">
+          {/* Tam Genişlikte Kesintisiz Arka Plan Çizgisi */}
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
+
+          {/* İçerik Alanı (Maksimum genişlik sınırlandırması ile dengelenmiş yapı) */}
+          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[140px]">
             
-            {/* Sol Menü (Çizginin tam üzerinde yer alır, beyaz arka planı çizgiyi ortadan keser) */}
-            <div className="relative z-10 flex items-center justify-start">
-              <div className="bg-white pr-6 py-2 flex items-center space-x-6 font-sans">
-                <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                </button>
-                <button type="button" aria-label="Search" className="text-gray-800 hover:text-black focus:outline-none">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                </button>
-                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Popular</span>
-                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Latest</span>
-                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Newsletters</span>
-              </div>
+            {/* Sol Menü (Popular, Latest, Newsletters - Çizginin tam üzerinde, beyaz arka planlı) */}
+            <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans">
+              <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+              <button type="button" aria-label="Search" className="text-gray-800 hover:text-black focus:outline-none">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Popular</span>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Latest</span>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-700 cursor-pointer hover:text-black">Newsletters</span>
             </div>
 
             {/* Ortadaki Logo (Çizgiyi tam ortadan keser) */}
-            <div className="relative z-10 flex justify-center">
-              <div className="bg-white px-8 py-2">
-                <a href="/" className="block">
-                  <img 
-                    src="/logo.png" 
-                    alt="The Vexia Logo" 
-                    className="h-28 md:h-36 w-auto object-contain"
-                  />
-                </a>
-              </div>
+            <div className="bg-white px-8 py-2">
+              <a href="/" className="block">
+                <img 
+                  src="/logo.png" 
+                  alt="The Vexia Logo" 
+                  className="h-28 md:h-36 w-auto object-contain"
+                />
+              </a>
             </div>
 
-            {/* Sağ Butonlar (Çizginin tam üzerinde yer alır, beyaz arka planı çizgiyi keser) */}
-            <div className="relative z-10 flex items-center justify-end">
-              <div className="bg-white pl-6 py-2 flex items-center space-x-5 font-sans">
-                <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
-                  Sign In
-                </a>
-                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold uppercase tracking-[0.12em] px-4 py-2 rounded-xs">
-                  Subscribe
-                </a>
-              </div>
+            {/* Sağ Butonlar (Sign In & Subscribe - Çizginin tam üzerinde, beyaz arka planlı) */}
+            <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans">
+              <a href="#" className="text-xs font-semibold uppercase tracking-wider text-gray-700 hover:text-black hidden sm:inline">
+                Sign In
+              </a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold uppercase tracking-[0.12em] px-4 py-2 rounded-xs">
+                Subscribe
+              </a>
             </div>
 
           </div>
@@ -73,10 +71,7 @@ export default function Home() {
                   className="w-full h-48 object-cover group-hover:opacity-90 transition-opacity"
                 />
               </div>
-              <h2 
-                className="text-xl md:text-2xl font-normal text-gray-900 leading-[1.25] group-hover:underline decoration-1 underline-offset-3"
-                style={{ fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif" }}
-              >
+              <h2 className="text-xl md:text-2xl font-normal text-gray-900 leading-[1.25] group-hover:underline decoration-1 underline-offset-3">
                 Siding With Putin Is a Huge Mistake
               </h2>
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 font-sans">
@@ -87,10 +82,7 @@ export default function Home() {
             <hr className="border-gray-200" />
 
             <article className="space-y-3 bg-gray-50 p-4 rounded-xs border border-gray-100 cursor-pointer group">
-              <h2 
-                className="text-lg md:text-xl font-normal text-gray-900 leading-[1.25] group-hover:underline decoration-1 underline-offset-3"
-                style={{ fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif" }}
-              >
+              <h2 className="text-lg md:text-xl font-normal text-gray-900 leading-[1.25] group-hover:underline decoration-1 underline-offset-3">
                 Mamdani Is the Centrist We&apos;ve Been Waiting For
               </h2>
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 font-sans">
@@ -112,16 +104,10 @@ export default function Home() {
               </div>
 
               <div className="text-center space-y-3 px-2">
-                <h1 
-                  className="text-4xl md:text-5xl lg:text-[52px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4"
-                  style={{ fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif" }}
-                >
+                <h1 className="text-4xl md:text-5xl lg:text-[52px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
                   America Is Now an Ally of Russia
                 </h1>
-                <p 
-                  className="text-xl md:text-2xl text-gray-700 font-normal italic leading-relaxed"
-                  style={{ fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif" }}
-                >
+                <p className="text-xl md:text-2xl text-gray-700 font-normal italic leading-relaxed">
                   Donald Trump has abandoned the Western order.
                 </p>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gray-500 pt-1 font-sans">
@@ -136,10 +122,7 @@ export default function Home() {
             
             <article className="flex gap-4 items-start pb-6 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 
-                  className="text-base md:text-lg font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2"
-                  style={{ fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif" }}
-                >
+                <h3 className="text-base md:text-lg font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h3>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 font-sans">
@@ -155,10 +138,7 @@ export default function Home() {
 
             <article className="flex gap-4 items-start pb-6 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 
-                  className="text-base md:text-lg font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2"
-                  style={{ fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif" }}
-                >
+                <h3 className="text-base md:text-lg font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
                   Decoupling From the U.S. Is Awkward
                 </h3>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 font-sans">
@@ -174,10 +154,7 @@ export default function Home() {
 
             <article className="flex gap-4 items-start pb-6 border-b border-gray-200 cursor-pointer group">
               <div className="flex-1 space-y-1">
-                <h3 
-                  className="text-base md:text-lg font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2"
-                  style={{ fontFamily: "Georgia, Cambria, 'Times New Roman', Times, serif" }}
-                >
+                <h3 className="text-base md:text-lg font-normal text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
                   Maine Has Changed. Susan Collins Hasn&apos;t.
                 </h3>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 font-sans">
