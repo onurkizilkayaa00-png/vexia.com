@@ -1,4 +1,4 @@
-'use client';
+use client';
 
 import React, { useState, useEffect } from 'react';
 
@@ -129,7 +129,7 @@ export default function Home() {
             <div className="flex items-center justify-start space-x-4">
               {isScrolled && (
                 <a href="/" className="flex items-center">
-                  <span className="text-red-600 font-serif font-bold text-2xl ml-1">V</span>
+                  <img src="/logo.png" alt="V" className="h-6 w-auto object-contain filter grayscale contrast-200 brightness-0 sepia hue-rotate-[320deg] saturate-[100%]" />
                 </a>
               )}
 
@@ -159,12 +159,7 @@ export default function Home() {
                   {isScrolled ? (
                     <span className="font-serif italic font-normal text-2xl sm:text-3xl tracking-tight text-gray-900">The Vexia</span>
                   ) : (
-                    <div className="flex flex-col items-center">
-                      <svg className="w-8 h-8 text-red-600 mb-1" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2L2 22h20L12 2zm0 4l7.5 15h-15L12 6z"/>
-                      </svg>
-                      <span className="font-sans font-black text-4xl sm:text-5xl tracking-tighter text-gray-900">THE VEXIA</span>
-                    </div>
+                    <img src="/logo.png" alt="The Vexia Logo" className="h-28 md:h-36 w-auto object-contain mx-auto" />
                   )}
                 </a>
               </div>
