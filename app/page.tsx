@@ -3,7 +3,8 @@ import React from 'react';
 const bottomArticles = [
   {
     id: 1,
-    bg: "bg-gradient-to-b from-purple-900/70 via-pink-700/60 to-rose-700/70 hover:from-purple-900/80 hover:to-rose-700/80",
+    // 1 - Koyu Mor
+    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
@@ -14,7 +15,8 @@ const bottomArticles = [
   },
   {
     id: 2,
-   bg: "bg-gradient-to-b from-blue-900/70 via-indigo-700/60 to-slate-700/70 hover:from-blue-900/80 hover:to-slate-700/80",
+    // 2 - Koyu Kırmızı
+    bg: "bg-gradient-to-b from-red-800/80 via-rose-900/70 to-red-950/85 hover:from-red-900/90 hover:to-rose-950/90",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
@@ -25,7 +27,8 @@ const bottomArticles = [
   },
   {
     id: 3,
-    bg: "bg-gradient-to-b from-indigo-700/70 via-purple-600/60 to-pink-600/70 hover:from-indigo-800/80 hover:to-pink-700/80",
+    // 3 - Turuncu
+    bg: "bg-gradient-to-b from-orange-500/80 via-orange-600/70 to-red-600/80 hover:from-orange-600/90 hover:to-red-700/90",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
@@ -36,7 +39,8 @@ const bottomArticles = [
   },
   {
     id: 4,
-    bg: "bg-gradient-to-b from-amber-500/70 via-amber-600/60 to-orange-600/70 hover:from-amber-600/80 hover:to-orange-700/80",
+    // 4 - Sarı
+    bg: "bg-gradient-to-b from-amber-400/80 via-yellow-500/70 to-amber-600/80 hover:from-amber-500/90 hover:to-yellow-600/90",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
     source: "Illustration by Adam Maida",
@@ -47,7 +51,8 @@ const bottomArticles = [
   },
   {
     id: 5,
-    bg: "bg-gradient-to-b from-orange-500/70 via-rose-500/60 to-red-600/70 hover:from-orange-600/80 hover:to-red-700/80",
+    // 5 - Mavi
+    bg: "bg-gradient-to-b from-blue-600/80 via-indigo-700/70 to-slate-800/80 hover:from-blue-700/90 hover:to-indigo-900/90",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
     source: "Getty Images / Editorial",
@@ -58,7 +63,8 @@ const bottomArticles = [
   },
   {
     id: 6,
-    bg: "bg-gradient-to-b from-blue-600/70 via-indigo-600/60 to-slate-700/70 hover:from-blue-700/80 hover:to-slate-800/80",
+    // 6 - Açık Mor
+    bg: "bg-gradient-to-b from-fuchsia-500/80 via-purple-500/70 to-pink-600/80 hover:from-fuchsia-600/90 hover:to-purple-600/90",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
     source: "Science Photo Library",
@@ -69,7 +75,8 @@ const bottomArticles = [
   },
   {
     id: 7,
-    bg: "bg-gradient-to-b from-fuchsia-700/70 via-purple-600/60 to-rose-700/70 hover:from-fuchsia-800/80 hover:to-rose-800/80",
+    // 7 - Sarının Başka Tonu (Sıcak/Hardal Sarı)
+    bg: "bg-gradient-to-b from-yellow-500/80 via-amber-500/70 to-orange-500/80 hover:from-yellow-600/90 hover:to-orange-600/90",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
     source: "Tech Insider / Graphic",
@@ -80,7 +87,8 @@ const bottomArticles = [
   },
   {
     id: 8,
-    bg: "bg-gradient-to-b from-teal-600/70 via-cyan-600/60 to-blue-700/70 hover:from-teal-700/80 hover:to-blue-800/80",
+    // 8 - Yeşil
+    bg: "bg-gradient-to-b from-emerald-600/80 via-teal-600/70 to-green-700/80 hover:from-emerald-700/90 hover:to-green-800/90",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
