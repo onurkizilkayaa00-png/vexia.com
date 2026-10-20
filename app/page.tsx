@@ -16,7 +16,7 @@ const bottomArticles = [
   {
     id: 2,
     // 2 - Koyu Kırmızı
-    bg: "bg-gradient-to-b from-red-700/80 via-rose-800/70 to-red-950/85 hover:from-red-800/90 hover:to-rose-850/90",
+    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
@@ -28,7 +28,7 @@ const bottomArticles = [
   {
     id: 3,
     // 3 - Turuncu
-    bg: "bg-gradient-to-b from-orange-300/80 via-orange-400/70 to-red-500/80 hover:from-orange-400/90 hover:to-red-500/90",
+    bg: "bg-gradient-to-b from-orange-300/60 via-orange-400/60 to-red-500/60 hover:from-orange-400/60 hover:to-red-500/60",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
