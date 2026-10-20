@@ -1,9 +1,10 @@
-import React from 'react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
 
 const bottomArticles = [
   {
     id: 1,
-    // 1 - Koyu Mor
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
@@ -15,7 +16,6 @@ const bottomArticles = [
   },
   {
     id: 2,
-    // 2 - Koyu Kırmızı
     bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
@@ -27,7 +27,6 @@ const bottomArticles = [
   },
   {
     id: 3,
-    // 3 - Turuncu
     bg: "bg-gradient-to-b from-amber-400/50 via-yellow-500/50 to-amber-600/50 hover:from-amber-500/50 hover:to-yellow-600/50",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
@@ -39,7 +38,6 @@ const bottomArticles = [
   },
   {
     id: 4,
-    // 4 - Sarı
     bg: "bg-gradient-to-b from-orange-300/50 via-orange-400/50 to-red-500/50 hover:from-orange-400/50 hover:to-red-500/50",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
@@ -51,7 +49,6 @@ const bottomArticles = [
   },
   {
     id: 5,
-    // 5 - Mavi
     bg: "bg-gradient-to-b from-emerald-600/50 via-teal-600/50 to-green-700/50 hover:from-emerald-700/50 hover:to-green-800/50",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
@@ -63,7 +60,6 @@ const bottomArticles = [
   },
   {
     id: 6,
-    // 6 - Açık Mor
     bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
@@ -75,7 +71,6 @@ const bottomArticles = [
   },
   {
     id: 7,
-    // 7 - Sarının Başka Tonu (Sıcak/Hardal Sarı)
     bg: "bg-gradient-to-b from-yellow-500/50 via-amber-500/50 to-orange-500/50 hover:from-yellow-600/50 hover:to-orange-600/50",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
@@ -87,7 +82,6 @@ const bottomArticles = [
   },
   {
     id: 8,
-    // 8 - Yeşil
     bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
@@ -100,6 +94,21 @@ const bottomArticles = [
 ];
 
 export default function Home() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 80) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <div className="min-h-screen bg-white text-gray-900 font-serif antialiased">
       <link
@@ -107,14 +116,24 @@ export default function Home() {
         rel="stylesheet"
       />
 
-      {/* HEADER */}
-      <header className="w-full bg-white pt-6 pb-12">
+      {/* STICKY HEADER */}
+      <header className={`w-full bg-white transition-all duration-300 z-50 ${isScrolled ? 'fixed top-0 left-0 shadow-sm py-3 border-b border-gray-200' : 'pt-6 pb-12'}`}>
         <div className="w-full px-4 sm:px-8 relative">
-          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
+          {!isScrolled && (
+            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
+          )}
 
-          <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[140px]">
-            <div className="flex items-center justify-start">
-              <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans -translate-y-12">
+          <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[60px] sm:min-h-[80px]">
+            
+            {/* SOL KISIM */}
+            <div className="flex items-center justify-start space-x-4">
+              {isScrolled && (
+                <a href="/" className="flex items-center">
+                  <span className="text-red-600 font-serif font-bold text-2xl ml-1">V</span>
+                </a>
+              )}
+
+              <div className={`flex items-center space-x-6 bg-white pr-6 py-2 font-sans ${isScrolled ? '' : '-translate-y-12'}`}>
                 <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -127,33 +146,47 @@ export default function Home() {
                   </svg>
                 </button>
 
-                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Popular</span>
-                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Latest</span>
-                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Newsletters</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Popular</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Latest</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden lg:inline">Newsletters</span>
               </div>
             </div>
 
+            {/* ORTA KISIM */}
             <div className="flex justify-center">
-              <div className="bg-white px-8 py-2">
+              <div className="bg-white px-4 py-1 text-center">
                 <a href="/" className="block">
-                  <img src="/logo.png" alt="The Vexia Logo" className="h-28 md:h-36 w-auto object-contain" />
+                  {isScrolled ? (
+                    <span className="font-serif italic font-normal text-2xl sm:text-3xl tracking-tight text-gray-900">The Vexia</span>
+                  ) : (
+                    <div className="flex flex-col items-center">
+                      <svg className="w-8 h-8 text-red-600 mb-1" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 22h20L12 2zm0 4l7.5 15h-15L12 6z"/>
+                      </svg>
+                      <span className="font-sans font-black text-4xl sm:text-5xl tracking-tighter text-gray-900">THE VEXIA</span>
+                    </div>
+                  )}
                 </a>
               </div>
             </div>
 
+            {/* SAĞ KISIM */}
             <div className="flex items-center justify-end">
-              <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans -translate-y-12">
+              <div className={`flex items-center space-x-5 bg-white pl-6 py-2 font-sans ${isScrolled ? '' : '-translate-y-12'}`}>
                 <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
                 <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
               </div>
             </div>
+
           </div>
         </div>
       </header>
 
+      {isScrolled && <div className="h-24"></div>}
+
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
 
-        {/* TOP NEWS GRID (5 ARTICLES TOTAL) */}
+        {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
@@ -193,7 +226,7 @@ export default function Home() {
             </article>
           </div>
 
-          {/* CENTER MAIN ARTICLE - TRUMP & PUTIN WORKING IMAGE */}
+          {/* CENTER MAIN ARTICLE */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
             <article className="space-y-3 cursor-pointer group">
               <div className="overflow-hidden rounded-xs bg-gray-100 relative">
@@ -266,7 +299,7 @@ export default function Home() {
 
         </div>
 
-        {/* BOTTOM EIGHT-CARD GRID (THE VERGE STYLE BRIGHT DUOTONE) */}
+        {/* BOTTOM EIGHT-CARD GRID */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {bottomArticles.map((item) => (
@@ -299,101 +332,6 @@ export default function Home() {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
-
-        {/* THE ATLANTIC GAMES */}
-        <section className="pt-12 pb-8 border-t-2 border-black">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold tracking-tight uppercase">
-              THE ATLANTIC GAMES
-            </h2>
-            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline">
-              View All Games
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-            <div className="bg-[#f2703f] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
-              <div className="text-center space-y-4">
-                <div className="flex justify-center">
-                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🏛️</div>
-                </div>
-                <h3 className="text-2xl font-bold font-serif">Bracket City</h3>
-                <p className="text-sm leading-relaxed">
-                  Solve nested clues to reveal a fun fact about history.
-                </p>
-              </div>
-              <div className="mt-6 space-y-2">
-                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
-                  Play Game
-                </button>
-                <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">
-                  Archive
-                </button>
-              </div>
-            </div>
-
-            <div className="bg-[#fcd138] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
-              <div className="text-center space-y-4">
-                <div className="flex justify-center">
-                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">♟️</div>
-                </div>
-                <h3 className="text-2xl font-bold font-serif">Crossword</h3>
-                <p className="text-sm leading-relaxed">
-                  This mini puzzle gets more challenging every weekday.
-                </p>
-              </div>
-              <div className="mt-6 space-y-2">
-                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
-                  Play Game
-                </button>
-                <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">
-                  Archive
-                </button>
-              </div>
-            </div>
-
-            <div className="bg-[#f0a6be] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
-              <div className="text-center space-y-4">
-                <div className="flex justify-center">
-                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🐰</div>
-                </div>
-                <h3 className="text-2xl font-bold font-serif">Rabbithole</h3>
-                <p className="text-sm leading-relaxed">
-                  Go down a tunnel of trivia where each answer turns into the next question.
-                </p>
-              </div>
-              <div className="mt-6 space-y-2">
-                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
-                  Play Game
-                </button>
-                <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">
-                  Archive
-                </button>
-              </div>
-            </div>
-
-            <div className="bg-[#b3b4f5] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
-              <div className="text-center space-y-4">
-                <div className="flex justify-center">
-                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🔍</div>
-                </div>
-                <h3 className="text-2xl font-bold font-serif">
-                  Mystery Detective
-                </h3>
-                <p className="text-sm leading-relaxed">
-                  Step into the role of detective and unravel an interactive murder mystery.
-                </p>
-              </div>
-              <div className="mt-6">
-                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
-                  Start Solving
-                </button>
-              </div>
-            </div>
-
           </div>
         </section>
 
