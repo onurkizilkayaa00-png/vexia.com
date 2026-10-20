@@ -3,7 +3,7 @@ import React from 'react';
 const bottomArticles = [
   {
     id: 1,
-    bg: "bg-blue-300/40",
+    bg: "bg-blue-300/60",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
@@ -14,7 +14,7 @@ const bottomArticles = [
   },
   {
     id: 2,
-    bg: "bg-purple-300/40",
+    bg: "bg-purple-300/60",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
@@ -25,7 +25,7 @@ const bottomArticles = [
   },
   {
     id: 3,
-    bg: "bg-pink-300/40",
+    bg: "bg-pink-300/60",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
@@ -36,7 +36,7 @@ const bottomArticles = [
   },
   {
     id: 4,
-    bg: "bg-red-300/40",
+    bg: "bg-red-300/60",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
     source: "Illustration by Adam Maida",
@@ -47,7 +47,7 @@ const bottomArticles = [
   },
   {
     id: 5,
-    bg: "bg-orange-300/40",
+    bg: "bg-orange-300/60",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
     source: "Getty Images / Editorial",
@@ -58,7 +58,7 @@ const bottomArticles = [
   },
   {
     id: 6,
-    bg: "bg-amber-300/40",
+    bg: "bg-amber-300/60",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
     source: "Science Photo Library",
@@ -69,7 +69,7 @@ const bottomArticles = [
   },
   {
     id: 7,
-    bg: "bg-yellow-300/40",
+    bg: "bg-yellow-300/60",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
     source: "Tech Insider / Graphic",
@@ -80,7 +80,7 @@ const bottomArticles = [
   },
   {
     id: 8,
-    bg: "bg-emerald-300/40",
+    bg: "bg-emerald-300/60",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
