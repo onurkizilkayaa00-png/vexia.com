@@ -28,7 +28,7 @@ const bottomArticles = [
   {
     id: 3,
     // 3 - Turuncu
-    bg: "bg-gradient-to-b from-orange-500/80 via-orange-600/70 to-red-600/80 hover:from-orange-600/90 hover:to-red-700/90",
+    bg: "bg-gradient-to-b from-orange-300/80 via-orange-400/70 to-red-500/80 hover:from-orange-400/90 hover:to-red-500/90",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
