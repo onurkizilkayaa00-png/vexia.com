@@ -3,7 +3,7 @@ import React from 'react';
 const bottomArticles = [
   {
     id: 1,
-    bg: "bg-blue-300/60",
+    bg: "bg-blue-900/60",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
