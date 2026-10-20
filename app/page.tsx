@@ -3,7 +3,7 @@ import React from 'react';
 const bottomArticles = [
   {
     id: 1,
-    gradient: "bg-gradient-to-b from-purple-700/80 via-pink-600/70 to-rose-600/80 hover:from-purple-800/90 hover:to-rose-700/90",
+    gradient: "bg-gradient-to-b from-purple-700/50 via-pink-600/40 to-rose-600/50 hover:from-purple-800/40 hover:to-rose-700/50",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
