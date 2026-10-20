@@ -99,7 +99,7 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScroll = window.scrollY;
-      if (currentScroll > 180) {
+      if (currentScroll > 150) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
@@ -118,18 +118,26 @@ export default function Home() {
       />
 
       {/* STICKY HEADER */}
-      <header className="w-full bg-white z-50 sticky top-0 shadow-sm border-b border-gray-200">
+      <header className={`w-full bg-white transition-all duration-300 z-50 ${isScrolled ? 'fixed top-0 left-0 shadow-sm py-3 border-b border-gray-200' : 'pt-6 pb-12'}`}>
         <div className="w-full px-4 sm:px-8 relative">
-          <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[60px] sm:min-h-[70px] py-2">
+          
+          {/* Çizgi sadece en üstte, büyük logonun arkasından geçer */}
+          {!isScrolled && (
+            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
+          )}
+
+          <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[60px] sm:min-h-[80px]">
             
             {/* SOL KISIM */}
             <div className="flex items-center justify-start space-x-4">
-              <div className="flex items-center">
+              {/* Scroll olunca sol tarafta logo-v.png görünür */}
+              {isScrolled && (
                 <a href="/" className="flex items-center">
                   <img src="/logo-v.png" alt="V Logo" className="h-7 w-auto object-contain" />
                 </a>
-              </div>
+              )}
 
+              {/* Menü, arama ve Newsletters */}
               <div className="flex items-center space-x-6 bg-white px-2 py-1 font-sans relative z-20">
                 <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -153,7 +161,11 @@ export default function Home() {
             <div className="flex justify-center">
               <div className="bg-white px-4 py-1 text-center relative z-20">
                 <a href="/" className="block">
-                  <img src="/logo-text.png" alt="The Vexia Text Logo" className="h-5 md:h-6 w-auto object-contain mx-auto" />
+                  {isScrolled ? (
+                    <img src="/logo-text.png" alt="The Vexia Text Logo" className="h-5 md:h-6 w-auto object-contain mx-auto" />
+                  ) : (
+                    <img src="/logo.png" alt="The Vexia Logo" className="h-28 md:h-36 w-auto object-contain mx-auto" />
+                  )}
                 </a>
               </div>
             </div>
@@ -170,7 +182,10 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-12">
+      {/* Header sticky olduğunda içeriğin kaymasını önleyen dinamik boşluk */}
+      {isScrolled && <div className="h-24"></div>}
+
+      <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
 
         {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -294,7 +309,7 @@ export default function Home() {
                     alt={item.alt}
                     className="z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
                   />
-                  <div className="absolute inset-0 bg-header-line/10 pointer-events-none"></div>
+                  <div className="absolute inset-0 bg-white/10 pointer-events-none"></div>
                 </div>
 
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">
