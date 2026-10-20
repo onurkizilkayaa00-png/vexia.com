@@ -13,80 +13,73 @@ const bottomArticles = [
   },
   {
     id: 2,
-    bg: "bg-purple-400/80",
+    gradient: "bg-gradient-to-b from-teal-800/80 via-emerald-700/70 to-green-700/80 hover:from-teal-900/90 hover:to-green-800/90",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
     title: "America Has a Police Shortage",
     desc: "Many Americans have decided that their country has too many police officers.",
-    author: "MALCOLM GLADWELL",
-    borderClass: "lg:border-r border-gray-200 lg:pr-4"
+    author: "MALCOLM GLADWELL"
   },
   {
     id: 3,
-    bg: "bg-pink-400/80",
+    gradient: "bg-gradient-to-b from-indigo-800/80 via-purple-700/70 to-pink-700/80 hover:from-indigo-900/90 hover:to-pink-800/90",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
     title: "Are We Too Political?",
     desc: "Long careers spent covering politicians have taught David Brooks the importance.",
-    author: "DAVID BROOKS",
-    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+    author: "DAVID BROOKS"
   },
   {
     id: 4,
-    bg: "bg-red-500/80",
+    gradient: "bg-gradient-to-b from-amber-500/80 via-amber-600/70 to-orange-600/80 hover:from-amber-600/90 hover:to-orange-700/90",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
     source: "Illustration by Adam Maida",
     title: "Theranos-Style Fraud Has Become the Norm",
     desc: "Elizabeth Holmes was ahead of her time.",
-    author: "IDREES KAHLOON",
-    borderClass: ""
+    author: "IDREES KAHLOON"
   },
   {
     id: 5,
-    bg: "bg-orange-400/80",
+    gradient: "bg-gradient-to-b from-orange-600/80 via-rose-600/70 to-red-700/80 hover:from-orange-700/90 hover:to-red-800/90",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
     source: "Getty Images / Editorial",
     title: "The New Urban Architecture Wave",
     desc: "How modern skyscrapers are reshaping cityscapes around the globe.",
-    author: "ELENA ROSTOVA",
-    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+    author: "ELENA ROSTOVA"
   },
   {
     id: 6,
-    bg: "bg-amber-400/80",
+    gradient: "bg-gradient-to-b from-blue-700/80 via-indigo-700/70 to-slate-800/80 hover:from-blue-800/90 hover:to-slate-900/90",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
     source: "Science Photo Library",
     title: "Quantum Computing Shifts Ahead",
     desc: "Researchers achieve unexpected breakthroughs in qubit stability.",
-    author: "ARTHUR PENDLETON",
-    borderClass: "lg:border-r border-gray-200 lg:pr-4"
+    author: "ARTHUR PENDLETON"
   },
   {
     id: 7,
-    bg: "bg-yellow-400/80",
+    gradient: "bg-gradient-to-b from-fuchsia-800/80 via-purple-700/70 to-rose-800/80 hover:from-fuchsia-900/90 hover:to-rose-900/90",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
     source: "Tech Insider / Graphic",
     title: "The Quiet Rise of Open Source AI",
     desc: "Community-driven models are challenging tech monopolies.",
-    author: "MARCUS VANCE",
-    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+    author: "MARCUS VANCE"
   },
   {
     id: 8,
-    bg: "bg-emerald-500/80",
+    gradient: "bg-gradient-to-b from-teal-700/80 via-cyan-700/70 to-blue-800/80 hover:from-teal-800/90 hover:to-blue-900/90",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
     title: "Rethinking Corporate Leadership",
     desc: "Why empathy is becoming the most valued trait in modern boardrooms.",
-    author: "CLARA MONTGOMERY",
-    borderClass: ""
+    author: "CLARA MONTGOMERY"
   }
 ];
 
