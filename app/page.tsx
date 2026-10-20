@@ -464,4 +464,47 @@ export default function Home() {
 
             <div className="bg-[#f0a6be] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
               <div className="text-center space-y-4">
-                <div className="flex
+                <div className="flex justify-center">
+                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🐰</div>
+                </div>
+                <h3 className="text-2xl font-bold font-serif">Rabbithole</h3>
+                <p className="text-sm leading-relaxed">
+                  Go down a tunnel of trivia where each answer turns into the next question.
+                </p>
+              </div>
+              <div className="mt-6 space-y-2">
+                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
+                  Play Todays Game
+                </button>
+                <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">
+                  Explore the Archive
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-[#b3b4f5] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
+              <div className="text-center space-y-4">
+                <div className="flex justify-center">
+                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🔍</div>
+                </div>
+                <h3 className="text-2xl font-bold font-serif">
+                  Lemony Snickets Suspicious Incident in Dubious Park
+                </h3>
+                <p className="text-sm leading-relaxed">
+                  Step into the role of detective and unravel an interactive murder mystery.
+                </p>
+              </div>
+              <div className="mt-6">
+                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
+                  Start Solving
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
