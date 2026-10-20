@@ -4,7 +4,7 @@ const bottomArticles = [
   {
     id: 1,
     // 1 - Koyu Mor
-    gradient: "bg-gradient-to-b from-purple-600/70 via-pink-500/60 to-rose-500/70 hover:from-purple-700/80 hover:to-rose-600/80",
+    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
@@ -16,7 +16,7 @@ const bottomArticles = [
   {
     id: 2,
     // 2 - Koyu Kırmızı
-    gradient: "bg-gradient-to-b from-teal-700/70 via-emerald-600/60 to-green-600/70 hover:from-teal-800/80 hover:to-green-700/80",
+    bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
@@ -28,7 +28,7 @@ const bottomArticles = [
   {
     id: 3,
     // 3 - Turuncu
-    gradient: "bg-gradient-to-b from-indigo-700/70 via-purple-600/60 to-pink-600/70 hover:from-indigo-800/80 hover:to-pink-700/80",
+    bg: "bg-gradient-to-b from-amber-400/50 via-yellow-500/50 to-amber-600/50 hover:from-amber-500/50 hover:to-yellow-600/50",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
@@ -40,7 +40,7 @@ const bottomArticles = [
   {
     id: 4,
     // 4 - Sarı
-    gradient: "bg-gradient-to-b from-amber-500/70 via-amber-600/60 to-orange-600/70 hover:from-amber-600/80 hover:to-orange-700/80",
+    bg: "bg-gradient-to-b from-orange-300/50 via-orange-400/50 to-red-500/50 hover:from-orange-400/50 hover:to-red-500/50",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
     source: "Illustration by Adam Maida",
@@ -52,7 +52,7 @@ const bottomArticles = [
   {
     id: 5,
     // 5 - Mavi
-    gradient: "bg-gradient-to-b from-orange-500/70 via-rose-500/60 to-red-600/70 hover:from-orange-600/80 hover:to-red-700/80",
+    bg: "bg-gradient-to-b from-emerald-600/50 via-teal-600/50 to-green-700/50 hover:from-emerald-700/50 hover:to-green-800/50",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
     source: "Getty Images / Editorial",
@@ -64,7 +64,7 @@ const bottomArticles = [
   {
     id: 6,
     // 6 - Açık Mor
-    gradient: "bg-gradient-to-b from-blue-600/70 via-indigo-600/60 to-slate-700/70 hover:from-blue-700/80 hover:to-slate-800/80",
+    bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
     source: "Science Photo Library",
@@ -76,7 +76,7 @@ const bottomArticles = [
   {
     id: 7,
     // 7 - Sarının Başka Tonu (Sıcak/Hardal Sarı)
-    gradient: "bg-gradient-to-b from-fuchsia-700/70 via-purple-600/60 to-rose-700/70 hover:from-fuchsia-800/80 hover:to-rose-800/80",
+    bg: "bg-gradient-to-b from-yellow-500/50 via-amber-500/50 to-orange-500/50 hover:from-yellow-600/50 hover:to-orange-600/50",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
     source: "Tech Insider / Graphic",
@@ -88,7 +88,7 @@ const bottomArticles = [
   {
     id: 8,
     // 8 - Yeşil
-    gradient: "bg-gradient-to-b from-teal-600/70 via-cyan-600/60 to-blue-700/70 hover:from-teal-700/80 hover:to-blue-800/80",
+    bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
