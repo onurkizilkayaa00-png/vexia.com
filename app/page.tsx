@@ -7,6 +7,7 @@ const bottomArticles = [
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
+    category: "LIFESTYLE",
     title: "How the Rabbit Revolution Went Too Far",
     desc: "The golden age of vibrators is not what it seems.",
     borderClass: ""
@@ -17,6 +18,7 @@ const bottomArticles = [
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
+    category: "ECONOMY",
     title: "America Has a Police Shortage",
     desc: "Many Americans have decided that their country has too many police officers.",
     borderClass: ""
@@ -27,6 +29,7 @@ const bottomArticles = [
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
+    category: "CRYPTO",
     title: "Are We Too Political?",
     desc: "Long careers spent covering politicians have taught David Brooks the importance.",
     borderClass: ""
@@ -37,6 +40,7 @@ const bottomArticles = [
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
     source: "Illustration by Adam Maida",
+    category: "GAMING",
     title: "Theranos-Style Fraud Has Become the Norm",
     desc: "Elizabeth Holmes was ahead of her time.",
     borderClass: ""
@@ -47,6 +51,7 @@ const bottomArticles = [
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
     source: "Getty Images / Editorial",
+    category: "SPORT",
     title: "The New Urban Architecture Wave",
     desc: "How modern skyscrapers are reshaping cityscapes around the globe.",
     borderClass: ""
@@ -57,6 +62,7 @@ const bottomArticles = [
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
     source: "Science Photo Library",
+    category: "CRYPTO",
     title: "Quantum Computing Shifts Ahead",
     desc: "Researchers achieve unexpected breakthroughs in qubit stability.",
     borderClass: ""
@@ -67,6 +73,7 @@ const bottomArticles = [
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
     source: "Tech Insider / Graphic",
+    category: "GAMING",
     title: "The Quiet Rise of Open Source AI",
     desc: "Community-driven models are challenging tech monopolies.",
     borderClass: ""
@@ -77,6 +84,7 @@ const bottomArticles = [
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
+    category: "ECONOMY",
     title: "Rethinking Corporate Leadership",
     desc: "Why empathy is becoming the most valued trait in modern boardrooms.",
     borderClass: ""
@@ -98,25 +106,35 @@ export default function Home() {
           </div>
 
           <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[140px]">
+            {/* Sol Kısım: Sadece Kategoriler */}
             <div className="flex items-center justify-start">
               <nav className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans -translate-y-12">
-                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors">Crypto</a>
-                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors">Economy</a>
-                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors">Sport</a>
+                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors uppercase">Crypto</a>
+                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors uppercase">Economy</a>
+                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors uppercase">Sport</a>
+                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors uppercase">Gaming</a>
+                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors uppercase">Lifestyle</a>
               </nav>
             </div>
+            {/* Orta Kısım: Logomuz */}
             <div className="flex justify-center">
               <div className="bg-white px-8 py-2">
-                <a href="/" className="block">
+                <a href="/" className="block text-center">
+                  <div className="flex justify-center mb-1">
+                    <svg className="w-8 h-8 text-red-600" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2L2 22h20L12 2zm0 4l7.5 15h-15L12 6z"/>
+                    </svg>
+                  </div>
                   <span className="font-sans font-black text-4xl sm:text-5xl tracking-tighter text-gray-900">THE VEXIA</span>
                 </a>
               </div>
             </div>
-            <div className="flex items-center justify-end">
-              <nav className="flex items-center space-x-6 bg-white pl-6 py-2 font-sans -translate-y-12">
-                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors">Gaming</a>
-                <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors">Lifestyle</a>
-              </nav>
+            {/* Sağ Kısım: Subscribe ve Giriş Butonları (Eski haline getirildi) */}
+            <div className="flex items-center justify-end space-x-4">
+              <span className="text-xs font-sans uppercase font-semibold text-gray-700 cursor-pointer hover:underline -translate-y-12">Sign In</span>
+              <a href="#" className="bg-red-600 text-white text-xs font-sans font-bold px-4 py-2 uppercase tracking-wider -translate-y-12">
+                Subscribe
+              </a>
             </div>
           </div>
         </div>
@@ -125,16 +143,24 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
         {/* Üst Üçlü Bölüm */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Sol Kolon - İstendiği Gibi Boş Bırakıldı */}
-          <div className="lg:col-span-3 space-y-4 border-r border-gray-200 pr-0 lg:pr-6 min-h-[1px]">
+          {/* Sol Kolon - Simgeli Haberler geri eklendi */}
+          <div className="lg:col-span-3 space-y-4 border-r border-gray-200 pr-0 lg:pr-6">
+            <article className="space-y-2">
+              <div className="h-48 overflow-hidden bg-gray-100">
+                <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-full object-cover" />
+              </div>
+              <p className="text-[11px] font-sans text-gray-500 uppercase tracking-wide">Reuters / Getty Images</p>
+              <h2 className="text-[20px] font-bold text-gray-900 leading-snug">Siding With Putin Is a Huge Mistake</h2>
+              <p className="text-[11px] font-sans font-bold text-red-600 uppercase tracking-wider pt-1">POLITICS</p>
+            </article>
           </div>
 
-          {/* Orta Ana Görsel ve Manşet (Yüksekliği ayarlandı, Trump/Putin görseli eklendi) */}
+          {/* Orta Ana Görsel ve Manşet (Trump & Putin görseli sabitlendi) */}
           <div className="lg:col-span-6 space-y-6">
             <article className="space-y-4">
               <div className="relative w-full h-[280px] overflow-hidden bg-gray-900 rounded-sm">
                 <img 
-                  src="https://images.unsplash.com/photo-1580130715292-97535b410424?auto=format&fit=crop&w=1200&q=80" 
+                  src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" 
                   alt="Trump and Putin" 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" 
                 />
@@ -147,9 +173,11 @@ export default function Home() {
               <p className="text-gray-600 text-sm font-sans">
                 Donald Trump has abandoned the Western order.
               </p>
+              <p className="text-[11px] font-sans font-bold text-red-600 uppercase tracking-wider pt-1">DIPLOMACY</p>
             </article>
 
-            {/* Orta Haber ile Alt Yatay Haber Arasındaki Çizgi ve Logo Kaldırıldı */}
+            {/* Orta Haber ile Alt Yatay Haber Arasındaki Gri Çizgi */}
+            <div className="border-t border-gray-200 my-6"></div>
 
             {/* Orta Görselin Altına Eklenen Yatay Haber */}
             <article className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-white border border-gray-100 p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
@@ -173,7 +201,7 @@ export default function Home() {
             </article>
           </div>
 
-          {/* Sağ Kolon (2 kutu ile eşit yükseklikte bitmesi sağlandı) */}
+          {/* Sağ Kolon */}
           <div className="lg:col-span-3 space-y-8 border-l border-gray-200 pl-0 lg:pl-6">
             <article className="space-y-2 pb-6 border-b border-gray-200">
               <div className="h-44 overflow-hidden bg-gray-100">
@@ -181,6 +209,7 @@ export default function Home() {
               </div>
               <p className="text-[11px] font-sans text-gray-500 uppercase tracking-wide">The Atlantic Staff</p>
               <h2 className="text-[20px] font-bold text-gray-900 leading-snug">Like Yesteryear, but Better</h2>
+              <p className="text-[11px] font-sans font-bold text-red-600 uppercase tracking-wider pt-1">TECH</p>
             </article>
 
             <article className="space-y-2">
@@ -189,11 +218,12 @@ export default function Home() {
               </div>
               <p className="text-[11px] font-sans text-gray-500 uppercase tracking-wide">Reuters / Associated Press</p>
               <h2 className="text-[20px] font-bold text-gray-900 leading-snug">Decoupling From the US Is Awkward</h2>
+              <p className="text-[11px] font-sans font-bold text-red-600 uppercase tracking-wider pt-1">POLITICS</p>
             </article>
           </div>
         </div>
 
-        {/* Alttaki 8'li Kart Grid Bölümü (İstediğin renk dizilimiyle) */}
+        {/* Alttaki 8'li Kart Grid Bölümü */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {bottomArticles.map((item) => (
@@ -209,6 +239,7 @@ export default function Home() {
                 <p className="text-[11px] font-sans text-gray-500 uppercase tracking-wide">{item.source}</p>
                 <h3 className="text-[18px] font-bold text-gray-900 group-hover:underline leading-snug">{item.title}</h3>
                 <p className="text-[14px] text-gray-600 leading-normal">{item.desc}</p>
+                <p className="text-[11px] font-sans font-bold text-red-600 uppercase tracking-wider pt-1">{item.category}</p>
               </article>
             ))}
           </div>
