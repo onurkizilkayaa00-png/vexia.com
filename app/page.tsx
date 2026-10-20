@@ -3,7 +3,7 @@ import React from 'react';
 const bottomArticles = [
   {
     id: 1,
-    bg: "bg-purple-200 text-purple-950",
+    bg: "bg-blue-600",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
@@ -14,7 +14,7 @@ const bottomArticles = [
   },
   {
     id: 2,
-    bg: "bg-blue-200 text-blue-950",
+    bg: "bg-purple-600",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
@@ -25,7 +25,7 @@ const bottomArticles = [
   },
   {
     id: 3,
-    bg: "bg-rose-200 text-rose-950",
+    bg: "bg-pink-600",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
@@ -36,7 +36,7 @@ const bottomArticles = [
   },
   {
     id: 4,
-    bg: "bg-amber-200 text-amber-950",
+    bg: "bg-red-600",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
     source: "Illustration by Adam Maida",
@@ -47,7 +47,7 @@ const bottomArticles = [
   },
   {
     id: 5,
-    bg: "bg-emerald-200 text-emerald-950",
+    bg: "bg-orange-500",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
     source: "Getty Images / Editorial",
@@ -58,7 +58,7 @@ const bottomArticles = [
   },
   {
     id: 6,
-    bg: "bg-orange-200 text-orange-950",
+    bg: "bg-amber-500",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
     source: "Science Photo Library",
@@ -69,7 +69,7 @@ const bottomArticles = [
   },
   {
     id: 7,
-    bg: "bg-fuchsia-200 text-fuchsia-950",
+    bg: "bg-yellow-500",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
     source: "Tech Insider / Graphic",
@@ -80,7 +80,7 @@ const bottomArticles = [
   },
   {
     id: 8,
-    bg: "bg-teal-200 text-teal-950",
+    bg: "bg-emerald-600",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
@@ -185,13 +185,13 @@ export default function Home() {
             </article>
           </div>
 
-          {/* CENTER MAIN ARTICLE - TRUMP & PUTIN THEME */}
+          {/* CENTER MAIN ARTICLE - TRUMP & PUTIN WORKING IMAGE */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
             <article className="space-y-3 cursor-pointer group">
               <div className="overflow-hidden rounded-xs bg-gray-100 relative">
                 <img 
-                  src="https://images.unsplash.com/photo-1580130715292-23963e6f9889?auto=format&fit=crop&w=1200&q=80" 
-                  alt="Trump and geopolitical summit leaders meeting" 
+                  src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
+                  alt="Donald Trump and Vladimir Putin summit" 
                   className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
                 />
                 <div className="absolute inset-0 bg-black/10"></div>
@@ -258,18 +258,18 @@ export default function Home() {
 
         </div>
 
-        {/* BOTTOM EIGHT-CARD GRID (LIGHTER PASTEL BACKGROUNDS) */}
+        {/* BOTTOM EIGHT-CARD GRID (THE VERGE STYLE DUOTONE FILTER) */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {bottomArticles.map((item) => (
               <article key={item.id} className={`space-y-3 cursor-pointer group pb-6 ${item.borderClass}`}>
-                <div className={`relative h-44 rounded-xs overflow-hidden ${item.bg} flex items-center justify-center`}>
+                <div className={`relative h-44 rounded-xs overflow-hidden ${item.bg}`}>
                   <img
                     src={item.img}
                     alt={item.alt}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 mix-blend-multiply"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-75 mix-blend-multiply"
                   />
-                  <div className="absolute inset-0 bg-white/10"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
                 </div>
 
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">
