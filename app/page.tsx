@@ -16,7 +16,7 @@ const bottomArticles = [
   {
     id: 2,
     // 2 - Koyu Kırmızı
-    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
+    bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
@@ -28,7 +28,7 @@ const bottomArticles = [
   {
     id: 3,
     // 3 - Turuncu
-    bg: "bg-gradient-to-b from-orange-300/60 via-orange-400/60 to-red-500/60 hover:from-orange-400/60 hover:to-red-500/60",
+    bg: "bg-gradient-to-b from-orange-300/50 via-orange-400/50 to-red-500/50 hover:from-orange-400/50 hover:to-red-500/50",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
@@ -40,7 +40,7 @@ const bottomArticles = [
   {
     id: 4,
     // 4 - Sarı
-    bg: "bg-gradient-to-b from-amber-400/80 via-yellow-500/70 to-amber-600/80 hover:from-amber-500/90 hover:to-yellow-600/90",
+    bg: "bg-gradient-to-b from-amber-400/50 via-yellow-500/50 to-amber-600/50 hover:from-amber-500/50 hover:to-yellow-600/50",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
     source: "Illustration by Adam Maida",
