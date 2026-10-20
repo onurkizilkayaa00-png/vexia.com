@@ -165,7 +165,7 @@ export default function Home() {
 
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
 
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+              <h2 className="text-[24px] font-normal text-gray-900 leading-[32px] group-hover:underline decoration-1 underline-offset-3">
                 Siding With Putin Is a Huge Mistake
               </h2>
 
@@ -181,7 +181,7 @@ export default function Home() {
                 <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
               </div>
 
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+              <h2 className="text-[24px] font-normal text-gray-900 leading-[32px] group-hover:underline decoration-1 underline-offset-3">
                 Mamdani Is the Centrist We Have Been Waiting For
               </h2>
 
@@ -210,11 +210,11 @@ export default function Home() {
               </p>
 
               <div className="text-center space-y-3 pt-2 px-2">
-                <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
+                <h1 className="text-[38px] font-normal text-gray-900 leading-[44px] text-center group-hover:underline decoration-1 underline-offset-4">
                   America Is Now an Ally of Russia
                 </h1>
 
-                <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
+                <p className="text-[20px] leading-[28px] text-black mx-auto max-w-[511px] font-normal not-italic text-center mb-[12px]">
                   Donald Trump has abandoned the Western order.
                 </p>
 
@@ -236,7 +236,7 @@ export default function Home() {
 
               <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic Staff</p>
 
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+              <h2 className="text-[24px] font-normal text-gray-900 leading-[32px] group-hover:underline decoration-1 underline-offset-3">
                 Like <span className="italic font-normal">Yesteryear</span>, but Better
               </h2>
 
@@ -252,7 +252,7 @@ export default function Home() {
                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
               </div>
 
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+              <h2 className="text-[24px] font-normal text-gray-900 leading-[32px] group-hover:underline decoration-1 underline-offset-3">
                 Decoupling From the US Is Awkward
               </h2>
 
@@ -284,7 +284,7 @@ export default function Home() {
                   {item.source}
                 </p>
 
-                <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                <h3 className="text-[24px] font-normal text-gray-900 leading-[32px] group-hover:underline decoration-1 underline-offset-3">
                   {item.title}
                 </h3>
 
