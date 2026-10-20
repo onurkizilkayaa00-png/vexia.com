@@ -125,11 +125,11 @@ export default function Home() {
 
           <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[60px] sm:min-h-[80px]">
             
-            {/* LEFT SECTION */}
+            {/* SOL KISIM */}
             <div className="flex items-center justify-start space-x-4">
               {isScrolled && (
                 <a href="/" className="flex items-center">
-                  <img src="/logo.png" alt="V" className="h-6 w-auto object-contain filter grayscale contrast-200 brightness-0 sepia hue-rotate-[320deg] saturate-[100%]" />
+                  <img src="/logo-v.png" alt="V Logo" className="h-7 w-auto object-contain" />
                 </a>
               )}
 
@@ -152,12 +152,12 @@ export default function Home() {
               </div>
             </div>
 
-            {/* CENTER SECTION */}
+            {/* ORTA KISIM */}
             <div className="flex justify-center">
               <div className="bg-white px-4 py-1 text-center">
                 <a href="/" className="block">
                   {isScrolled ? (
-                    <span className="font-serif italic font-normal text-2xl sm:text-3xl tracking-tight text-gray-900">The Vexia</span>
+                    <img src="/logo-text.png" alt="The Vexia Text Logo" className="h-8 md:h-10 w-auto object-contain mx-auto" />
                   ) : (
                     <img src="/logo.png" alt="The Vexia Logo" className="h-28 md:h-36 w-auto object-contain mx-auto" />
                   )}
@@ -165,7 +165,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* RIGHT SECTION */}
+            {/* SAĞ KISIM */}
             <div className="flex items-center justify-end">
               <div className={`flex items-center space-x-5 bg-white pl-6 py-2 font-sans ${isScrolled ? '' : '-translate-y-12'}`}>
                 <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
