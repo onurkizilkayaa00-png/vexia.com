@@ -16,7 +16,7 @@ const bottomArticles = [
   {
     id: 2,
     // 2 - Koyu Kırmızı
-    bg: "bg-gradient-to-b from-red-800/80 via-rose-900/70 to-red-950/85 hover:from-red-900/90 hover:to-rose-950/90",
+    bg: "bg-gradient-to-b from-red-700/80 via-rose-800/70 to-red-950/85 hover:from-red-800/90 hover:to-rose-850/90",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
