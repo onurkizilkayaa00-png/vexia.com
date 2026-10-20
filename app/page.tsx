@@ -1,5 +1,96 @@
 import React from 'react';
 
+const bottomArticles = [
+  {
+    id: 1,
+    bg: "bg-purple-900",
+    img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
+    alt: "Rabbit",
+    source: "Illustration by Adam Maida / The Atlantic",
+    title: "How the Rabbit Revolution Went Too Far",
+    desc: "The golden age of vibrators is not what it seems.",
+    author: "SARAH NEPOLA",
+    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+  },
+  {
+    id: 2,
+    bg: "bg-blue-900",
+    img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
+    alt: "People working",
+    source: "Bloomberg / Getty",
+    title: "America Has a Police Shortage",
+    desc: "Many Americans have decided that their country has too many police officers.",
+    author: "MALCOLM GLADWELL",
+    borderClass: "lg:border-r border-gray-200 lg:pr-4"
+  },
+  {
+    id: 3,
+    bg: "bg-rose-900",
+    img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
+    alt: "Discussion",
+    source: "The Atlantic",
+    title: "Are We Too Political?",
+    desc: "Long careers spent covering politicians have taught David Brooks the importance.",
+    author: "DAVID BROOKS",
+    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+  },
+  {
+    id: 4,
+    bg: "bg-amber-500",
+    img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
+    alt: "Retro computer",
+    source: "Illustration by Adam Maida",
+    title: "Theranos-Style Fraud Has Become the Norm",
+    desc: "Elizabeth Holmes was ahead of her time.",
+    author: "IDREES KAHLOON",
+    borderClass: ""
+  },
+  {
+    id: 5,
+    bg: "bg-emerald-900",
+    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
+    alt: "Architecture",
+    source: "Getty Images / Editorial",
+    title: "The New Urban Architecture Wave",
+    desc: "How modern skyscrapers are reshaping cityscapes around the globe.",
+    author: "ELENA ROSTOVA",
+    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+  },
+  {
+    id: 6,
+    bg: "bg-orange-900",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    alt: "Global network",
+    source: "Science Photo Library",
+    title: "Quantum Computing Shifts Ahead",
+    desc: "Researchers achieve unexpected breakthroughs in qubit stability.",
+    author: "ARTHUR PENDLETON",
+    borderClass: "lg:border-r border-gray-200 lg:pr-4"
+  },
+  {
+    id: 7,
+    bg: "bg-fuchsia-900",
+    img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
+    alt: "Developer working",
+    source: "Tech Insider / Graphic",
+    title: "The Quiet Rise of Open Source AI",
+    desc: "Community-driven models are challenging tech monopolies.",
+    author: "MARCUS VANCE",
+    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+  },
+  {
+    id: 8,
+    bg: "bg-teal-900",
+    img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+    alt: "Corporate executive",
+    source: "Financial Times / Reuters",
+    title: "Rethinking Corporate Leadership",
+    desc: "Why empathy is becoming the most valued trait in modern boardrooms.",
+    author: "CLARA MONTGOMERY",
+    borderClass: ""
+  }
+];
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900 font-serif antialiased">
@@ -52,362 +143,4 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
-
-        {/* TOP NEWS GRID (5 ARTICLES TOTAL) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-          {/* LEFT COLUMN */}
-          <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
-            <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
-
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
-                Siding With Putin Is a Huge Mistake
-              </h2>
-
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR
-                </p>
-              </div>
-            </article>
-
-            <article className="space-y-2 cursor-pointer group pb-6">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
-                Mamdani Is the Centrist We Have Been Waiting For
-              </h2>
-
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  JONATHAN CHAIT
-                </p>
-              </div>
-            </article>
-          </div>
-
-          {/* CENTER MAIN ARTICLE */}
-          <div className="lg:col-span-6 space-y-6 lg:px-4">
-            <article className="space-y-3 cursor-pointer group">
-              <div className="overflow-hidden rounded-xs bg-gray-100">
-                <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" alt="Obama and leaders" className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" />
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Andrew Caballero-Reynolds / AFP / Getty
-              </p>
-
-              <div className="text-center space-y-3 pt-2 px-2">
-                <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
-                  America Is Now an Ally of Russia
-                </h1>
-
-                <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
-                  Donald Trump has abandoned the Western order.
-                </p>
-
-                <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
-                    TOM NICHOLS
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
-            <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic Staff</p>
-
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
-                Like <span className="italic font-normal">Yesteryear</span>, but Better
-              </h2>
-
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  STEPHANIE HAYES
-                </p>
-              </div>
-            </article>
-
-            <article className="space-y-2 cursor-pointer group pb-6">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
-                Decoupling From the US Is Awkward
-              </h2>
-
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  PHILIPPE LAGASSE
-                </p>
-              </div>
-            </article>
-          </div>
-
-        </div>
-
-        {/* BOTTOM EIGHT-CARD GRID (ONLY IMAGES COLORED - THE VERGE STYLE) */}
-        <section className="pt-8 border-t border-gray-300">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-            {/* CARD 1 — PURPLE */}
-            <article className="space-y-3 cursor-pointer group pb-6 sm:border-r border-gray-200 sm:pr-4">
-              <div className="relative h-44 rounded-xs overflow-hidden bg-purple-900">
-                <img
-                  src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80"
-                  alt="Rabbit"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-purple-950/80 via-purple-700/40 to-transparent"></div>
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Illustration by Adam Maida / The Atlantic
-              </p>
-
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                How the Rabbit Revolution Went Too Far
-              </h3>
-
-              <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                The golden age of vibrators is not what it seems.
-              </p>
-
-              <div className="pt-1">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  SARAH NEPOLA
-                </p>
-              </div>
-            </article>
-
-            {/* CARD 2 — BLUE */}
-            <article className="space-y-3 cursor-pointer group pb-6 lg:border-r border-gray-200 lg:pr-4">
-              <div className="relative h-44 rounded-xs overflow-hidden bg-blue-900">
-                <img
-                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80"
-                  alt="People working"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 via-blue-700/40 to-transparent"></div>
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Bloomberg / Getty
-              </p>
-
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                America Has a Police Shortage
-              </h3>
-
-              <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                Many Americans have decided that their country has too many police officers.
-              </p>
-
-              <div className="pt-1">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  MALCOLM GLADWELL
-                </p>
-              </div>
-            </article>
-
-            {/* CARD 3 — RED */}
-            <article className="space-y-3 cursor-pointer group pb-6 sm:border-r border-gray-200 sm:pr-4">
-              <div className="relative h-44 rounded-xs overflow-hidden bg-rose-900">
-                <img
-                  src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
-                  alt="Discussion"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-rose-950/80 via-rose-700/40 to-transparent"></div>
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                The Atlantic
-              </p>
-
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                Are We Too Political?
-              </h3>
-
-              <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                Long careers spent covering politicians have taught David Brooks the importance.
-              </p>
-
-              <div className="pt-1">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  DAVID BROOKS
-                </p>
-              </div>
-            </article>
-
-            {/* CARD 4 — AMBER */}
-            <article className="space-y-3 cursor-pointer group pb-6">
-              <div className="relative h-44 rounded-xs overflow-hidden bg-amber-500">
-                <img
-                  src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80"
-                  alt="Retro computer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-multiply"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-amber-900/60 via-amber-500/30 to-transparent"></div>
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Illustration by Adam Maida
-              </p>
-
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                Theranos-Style Fraud Has Become the Norm
-              </h3>
-
-              <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                Elizabeth Holmes was ahead of her time.
-              </p>
-
-              <div className="pt-1">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  IDREES KAHLOON
-                </p>
-              </div>
-            </article>
-
-            {/* CARD 5 — EMERALD GREEN */}
-            <article className="space-y-3 cursor-pointer group pb-6 sm:border-r border-gray-200 sm:pr-4">
-              <div className="relative h-44 rounded-xs overflow-hidden bg-emerald-900">
-                <img
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
-                  alt="Architecture"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-700/40 to-transparent"></div>
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Getty Images / Editorial
-              </p>
-
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                The New Urban Architecture Wave
-              </h3>
-
-              <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                How modern skyscrapers are reshaping cityscapes around the globe.
-              </p>
-
-              <div className="pt-1">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  ELENA ROSTOVA
-                </p>
-              </div>
-            </article>
-
-            {/* CARD 6 — ORANGE */}
-            <article className="space-y-3 cursor-pointer group pb-6 lg:border-r border-gray-200 lg:pr-4">
-              <div className="relative h-44 rounded-xs overflow-hidden bg-orange-900">
-                <img
-                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
-                  alt="Global network"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-orange-950/80 via-orange-700/40 to-transparent"></div>
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Science Photo Library
-              </p>
-
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                Quantum Computing Shifts Ahead
-              </h3>
-
-              <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                Researchers achieve unexpected breakthroughs in qubit stability.
-              </p>
-
-              <div className="pt-1">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  ARTHUR PENDLETON
-                </p>
-              </div>
-            </article>
-
-            {/* CARD 7 — MAGENTA */}
-            <article className="space-y-3 cursor-pointer group pb-6 sm:border-r border-gray-200 sm:pr-4">
-              <div className="relative h-44 rounded-xs overflow-hidden bg-fuchsia-900">
-                <img
-                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
-                  alt="Developer working"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-fuchsia-950/80 via-fuchsia-700/40 to-transparent"></div>
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Tech Insider / Graphic
-              </p>
-
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                The Quiet Rise of Open Source AI
-              </h3>
-
-              <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                Community-driven models are challenging tech monopolies.
-              </p>
-
-              <div className="pt-1">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  MARCUS VANCE
-                </p>
-              </div>
-            </article>
-
-            {/* CARD 8 — TEAL */}
-            <article className="space-y-3 cursor-pointer group pb-6">
-              <div className="relative h-44 rounded-xs overflow-hidden bg-teal-900">
-                <img
-                  src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
-                  alt="Corporate executive"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-teal-950/80 via-teal-700/40 to-transparent"></div>
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Financial Times / Reuters
-              </p>
-
-              <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                Rethinking Corporate Leadership
-              </h3>
-
-              <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                Why empathy is becoming the most valued trait in modern boardrooms.
-              </p>
-
-              <div className="pt-1">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  CLARA MONTGOMERY
-                </p>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        {/* THE ATLANTIC GAMES */}
-        <section className="pt-12 pb-8 border-t-2 border-black">
+      <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y
