@@ -52,7 +52,7 @@ const bottomArticles = [
   {
     id: 5,
     // 5 - Mavi
-    bg: "bg-gradient-to-b from-blue-600/80 via-indigo-700/70 to-slate-800/80 hover:from-blue-700/90 hover:to-indigo-900/90",
+    bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
     source: "Getty Images / Editorial",
@@ -64,7 +64,7 @@ const bottomArticles = [
   {
     id: 6,
     // 6 - Açık Mor
-    bg: "bg-gradient-to-b from-fuchsia-500/80 via-purple-500/70 to-pink-600/80 hover:from-fuchsia-600/90 hover:to-purple-600/90",
+    bg: "bg-gradient-to-b from-fuchsia-500/50 via-purple-500/50 to-pink-600/50 hover:from-fuchsia-600/50 hover:to-purple-600/50",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
     source: "Science Photo Library",
@@ -76,7 +76,7 @@ const bottomArticles = [
   {
     id: 7,
     // 7 - Sarının Başka Tonu (Sıcak/Hardal Sarı)
-    bg: "bg-gradient-to-b from-yellow-500/80 via-amber-500/70 to-orange-500/80 hover:from-yellow-600/90 hover:to-orange-600/90",
+    bg: "bg-gradient-to-b from-yellow-500/50 via-amber-500/50 to-orange-500/50 hover:from-yellow-600/50 hover:to-orange-600/50",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
     source: "Tech Insider / Graphic",
@@ -88,7 +88,7 @@ const bottomArticles = [
   {
     id: 8,
     // 8 - Yeşil
-    bg: "bg-gradient-to-b from-emerald-600/80 via-teal-600/70 to-green-700/80 hover:from-emerald-700/90 hover:to-green-800/90",
+    bg: "bg-gradient-to-b from-emerald-600/50 via-teal-600/50 to-green-700/50 hover:from-emerald-700/50 hover:to-green-800/50",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
