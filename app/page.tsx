@@ -14,7 +14,7 @@ const bottomArticles = [
   },
   {
     id: 2,
-    bg: "bg-gradient-to-b from-teal-700/70 via-emerald-600/60 to-green-600/70 hover:from-teal-800/80 hover:to-green-700/80",
+   bg: "bg-gradient-to-b from-blue-900/70 via-indigo-700/60 to-slate-700/70 hover:from-blue-900/80 hover:to-slate-700/80",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
