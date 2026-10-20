@@ -54,7 +54,7 @@ export default function Home() {
 
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
 
-        {/* TOP NEWS GRID (5 ARTICLES TOTAL - MANŞET ALANI) */}
+        {/* TOP NEWS GRID (5 ARTICLES TOTAL) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
@@ -78,53 +78,4 @@ export default function Home() {
             </article>
 
             <article className="space-y-2 cursor-pointer group pb-6">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
-                Mamdani Is the Centrist We Have Been Waiting For
-              </h2>
-
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  JONATHAN CHAIT
-                </p>
-              </div>
-            </article>
-          </div>
-
-          {/* CENTER MAIN ARTICLE */}
-          <div className="lg:col-span-6 space-y-6 lg:px-4">
-            <article className="space-y-3 cursor-pointer group">
-              <div className="overflow-hidden rounded-xs bg-gray-100">
-                <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" alt="Obama and leaders" className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" />
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Andrew Caballero-Reynolds / AFP / Getty
-              </p>
-
-              <div className="text-center space-y-3 pt-2 px-2">
-                <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
-                  America Is Now an Ally of Russia
-                </h1>
-
-                <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
-                  Donald Trump has abandoned the Western order.
-                </p>
-
-                <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
-                    TOM NICHOLS
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
-            <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="
+              <div
