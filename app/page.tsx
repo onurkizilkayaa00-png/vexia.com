@@ -125,7 +125,7 @@ export default function Home() {
 
           <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[60px] sm:min-h-[80px]">
             
-            {/* SOL KISIM */}
+            {/* LEFT SECTION */}
             <div className="flex items-center justify-start space-x-4">
               {isScrolled && (
                 <a href="/" className="flex items-center">
@@ -152,7 +152,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* ORTA KISIM */}
+            {/* CENTER SECTION */}
             <div className="flex justify-center">
               <div className="bg-white px-4 py-1 text-center">
                 <a href="/" className="block">
@@ -165,7 +165,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* SAĞ KISIM */}
+            {/* RIGHT SECTION */}
             <div className="flex items-center justify-end">
               <div className={`flex items-center space-x-5 bg-white pl-6 py-2 font-sans ${isScrolled ? '' : '-translate-y-12'}`}>
                 <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
@@ -227,4 +227,110 @@ export default function Home() {
               <div className="overflow-hidden rounded-xs bg-gray-100 relative">
                 <img 
                   src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
-                  alt="Donald Trump
+                  alt="Donald Trump and Vladimir Putin summit" 
+                  className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
+                />
+                <div className="absolute inset-0 bg-black/10"></div>
+              </div>
+
+              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                Mikhail Metzel / Sputnik / Kremlin via Reuters
+              </p>
+
+              <div className="text-center space-y-3 pt-2 px-2">
+                <h1 className="text-[38px] font-normal text-gray-900 leading-[44px] text-center group-hover:underline decoration-1 underline-offset-4">
+                  America Is Now an Ally of Russia
+                </h1>
+
+                <p className="text-[20px] leading-[28px] text-black mx-auto max-w-[511px] font-normal not-italic text-center mb-[12px]">
+                  Donald Trump has abandoned the Western order.
+                </p>
+
+                <div className="pt-2">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                    TOM NICHOLS
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          {/* RIGHT COLUMN */}
+          <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
+            <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
+              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+
+              <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic Staff</p>
+
+              <h2 className="text-[24px] font-normal text-gray-900 leading-[32px] group-hover:underline decoration-1 underline-offset-3">
+                Like <span className="italic font-normal">Yesteryear</span>, but Better
+              </h2>
+
+              <div className="pt-2 border-t border-gray-200">
+                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  STEPHANIE HAYES
+                </p>
+              </div>
+            </article>
+
+            <article className="space-y-2 cursor-pointer group pb-6">
+              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+
+              <h2 className="text-[24px] font-normal text-gray-900 leading-[32px] group-hover:underline decoration-1 underline-offset-3">
+                Decoupling From the US Is Awkward
+              </h2>
+
+              <div className="pt-2 border-t border-gray-200">
+                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  PHILIPPE LAGASSE
+                </p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        {/* BOTTOM EIGHT-CARD GRID */}
+        <section className="pt-8 border-t border-gray-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {bottomArticles.map((item) => (
+              <article key={item.id} className={`space-y-3 cursor-pointer group pb-6 ${item.borderClass}`}>
+                <div className={`relative h-44 rounded-xs overflow-hidden ${item.bg}`}>
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                  />
+                  <div className="absolute inset-0 bg-white/10 pointer-events-none"></div>
+                </div>
+
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                  {item.source}
+                </p>
+
+                <h3 className="text-[24px] font-normal text-gray-900 leading-[32px] group-hover:underline decoration-1 underline-offset-3">
+                  {item.title}
+                </h3>
+
+                <p className="text-[20px] leading-[28px] font-normal text-gray-800">
+                  {item.desc}
+                </p>
+
+                <div className="pt-1">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    {item.author}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
