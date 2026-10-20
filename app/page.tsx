@@ -4,7 +4,7 @@ const bottomArticles = [
   {
     id: 1,
     // 1 - Koyu Mor
-      gradient: "bg-gradient-to-b from-purple-600/70 via-pink-500/60 to-rose-500/70 hover:from-purple-700/80 hover:to-rose-600/80",
+    gradient: "bg-gradient-to-b from-purple-600/70 via-pink-500/60 to-rose-500/70 hover:from-purple-700/80 hover:to-rose-600/80",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
