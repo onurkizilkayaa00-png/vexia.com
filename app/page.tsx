@@ -52,7 +52,7 @@ const bottomArticles = [
   {
     id: 5,
     // 5 - Mavi
-    bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
+    bg: "bg-gradient-to-b from-emerald-600/50 via-teal-600/50 to-green-700/50 hover:from-emerald-700/50 hover:to-green-800/50",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
     source: "Getty Images / Editorial",
@@ -88,7 +88,7 @@ const bottomArticles = [
   {
     id: 8,
     // 8 - Yeşil
-    bg: "bg-gradient-to-b from-emerald-600/50 via-teal-600/50 to-green-700/50 hover:from-emerald-700/50 hover:to-green-800/50",
+    bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
