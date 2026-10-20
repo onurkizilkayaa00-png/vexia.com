@@ -2,7 +2,7 @@ import React from 'react';
 
 const bottomArticles = [
   {
-    id: 1,
+    id: 1,d
     // 1 - Koyu Mor
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
