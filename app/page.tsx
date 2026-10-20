@@ -17,7 +17,7 @@ export default function Home() {
       {/* HEADER */}
       <header className="w-full bg-white pt-6 pb-12">
         <div className="w-full px-4 sm:px-8 relative">
-          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300" />
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
 
           <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[140px]">
             <div className="flex items-center justify-start">
@@ -77,59 +77,4 @@ export default function Home() {
               </h2>
 
               <div className="pt-2 border-t border-gray-200">
-                <p style={{ fontFamily: 'Logic Monospace, monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR
-                </p>
-              </div>
-            </article>
-
-            <article className="space-y-2 cursor-pointer group pb-6">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
-                Mamdani Is the Centrist We Have Been Waiting For
-              </h2>
-
-              <div className="pt-2 border-t border-gray-200">
-                <p style={{ fontFamily: 'Logic Monospace, monospace' }} className="text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  JONATHAN CHAIT
-                </p>
-              </div>
-            </article>
-          </div>
-
-          {/* CENTER MAIN ARTICLE */}
-          <div className="lg:col-span-6 space-y-6 lg:px-4">
-            <article className="space-y-3 cursor-pointer group">
-              <div className="overflow-hidden rounded-xs bg-gray-100">
-                <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" alt="Obama and leaders" className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" />
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Andrew Caballero-Reynolds / AFP / Getty
-              </p>
-
-              <div className="text-center space-y-3 pt-2 px-2">
-                <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
-                  America Is Now an Ally of Russia
-                </h1>
-
-                <p
-                  style={{
-                    fontFamily: 'EB Garamond, Garamond, Georgia, serif',
-                    fontSize: '24px',
-                    lineHeight: '32px',
-                    color: 'rgb(0, 0, 0)',
-                    margin: '0 auto',
-                    maxWidth: '665px',
-                    WebkitFontSmoothing: 'antialiased'
-                  }}
-                  className="font-normal not-italic text-center"
-                >
-                  Donald Trump has abandoned the Western order.
-                </p>
-
-                <div className="pt-2">
-                  <p style={{ fontFamily: 'Logic Monospace, monospace' }} className="text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                <p style={{ fontFamily: 'monospace' }} className="text-[13px] font
