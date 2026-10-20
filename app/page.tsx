@@ -121,10 +121,7 @@ export default function Home() {
       <header className={`w-full bg-white transition-all duration-300 z-50 ${isScrolled ? 'fixed top-0 left-0 shadow-sm py-3 border-b border-gray-200' : 'pt-6 pb-12'}`}>
         <div className="w-full px-4 sm:px-8 relative">
           
-          {/* Çizgi sadece sayfa üstteken ve header içinde arka planda durur */}
-          {!isScrolled && (
-            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
-          )}
+          {/* Çizgi tamamen kaldırıldı (fazladan çizgi hatasını kökten bitirdik) */}
 
           <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[60px] sm:min-h-[80px]">
             
@@ -137,7 +134,7 @@ export default function Home() {
                 </a>
               )}
 
-              {/* Menü, arama ve Newsletters: Sabit, çizginin üstünde */}
+              {/* Menü, arama ve Newsletters: Sabit, temiz */}
               <div className="flex items-center space-x-6 bg-white px-2 py-1 font-sans relative z-20">
                 <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,7 +158,7 @@ export default function Home() {
             <div className="flex justify-center">
               <div className="bg-white px-4 py-1 text-center">
                 <a href="/" className="block">
-                  {/* Orijinal büyük logo kaybolur kaybolmaz logo-text.png belirir (boyutu küçültüldü: h-5 md:h-6) */}
+                  {/* Orijinal büyük logo kaybolur kaybolmaz logo-text.png belirir (küçültülmüş boyut) */}
                   {isScrolled ? (
                     <img src="/logo-text.png" alt="The Vexia Text Logo" className="h-5 md:h-6 w-auto object-contain mx-auto" />
                   ) : (
@@ -173,7 +170,7 @@ export default function Home() {
 
             {/* SAĞ KISIM */}
             <div className="flex items-center justify-end">
-              {/* Sign In ve Subscribe: Sabit, çizginin üstünde */}
+              {/* Sign In ve Subscribe: Sabit, temiz */}
               <div className="flex items-center space-x-5 bg-white px-2 py-1 font-sans relative z-20">
                 <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
                 <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
