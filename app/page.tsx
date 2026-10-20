@@ -100,11 +100,11 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScroll = window.scrollY;
-      // 0 ile 120 piksel arasında yumuşak geçiş skoru hesaplıyoruz
-      const progress = Math.min(currentScroll / 120, 1);
+      // Scroll mesafesini daha da uzattık (0-350px arası pürüzsüz geçiş -> yaklaşık 2-3 scroll hareketi)
+      const progress = Math.min(currentScroll / 350, 1);
       setScrollProgress(progress);
       
-      if (currentScroll > 110) {
+      if (currentScroll > 320) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
@@ -137,6 +137,8 @@ export default function Home() {
         }}
       >
         <div className="w-full px-4 sm:px-8 relative">
+          
+          {/* Yatay çizgi sadece üst kısımda (logo kaybolmadan önce) arkada durur, nav öğeleri ise bunun Z-index üzerinde konumlanır */}
           {!isScrolled && (
             <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
           )}
@@ -159,11 +161,8 @@ export default function Home() {
                 </a>
               </div>
 
-              <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans"
-                style={{
-                  transform: `translateY(-${scrollProgress * 48}px)`
-                }}
-              >
+              {/* Menü butonları ve linkler yatay çizginin üzerinde (bulaşmıyor, translateY yok) */}
+              <div className="flex items-center space-x-6 bg-white px-2 py-1 font-sans relative z-20">
                 <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -215,11 +214,8 @@ export default function Home() {
 
             {/* SAĞ KISIM */}
             <div className="flex items-center justify-end">
-              <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans"
-                style={{
-                  transform: `translateY(-${scrollProgress * 48}px)`
-                }}
-              >
+              {/* Sağ butonlar da yatay çizginin üzerinde kalacak şekilde, translateY olmadan konumlandırıldı */}
+              <div className="flex items-center space-x-5 bg-white px-2 py-1 font-sans relative z-20">
                 <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
                 <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
               </div>
@@ -356,12 +352,12 @@ export default function Home() {
                   <img
                     src={item.img}
                     alt={item.alt}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                    className="z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
                   />
                   <div className="absolute inset-0 bg-white/10 pointer-events-none"></div>
                 </div>
 
-                <p className="tdext-[10px] text-gray-500 font-sans tracking-wide">
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">
                   {item.source}
                 </p>
 
