@@ -96,11 +96,13 @@ export default function Home() {
     <div className="min-h-screen bg-white text-gray-900 font-serif antialiased">
       <header className="w-full bg-white pt-6 pb-8">
         <div className="w-full px-4 sm:px-8 relative">
-          {/* Header soluk kırmızı/bordo ince çizgiler ve ortada minik V logosu */}
+          {/* Header soluk kırmızı/bordo ince çizgiler ve ortada minik kırmızı V logosu */}
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none flex items-center">
             <div className="flex-1 h-[2px] bg-gradient-to-r from-transparent via-red-600/80 to-red-600"></div>
             <div className="px-3 flex items-center justify-center bg-white">
-              <span className="text-red-600 font-bold text-xs">V</span>
+              <svg className="w-4 h-4 text-red-600" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 22h20L12 2zm0 4l7.5 15h-15L12 6z"/>
+              </svg>
             </div>
             <div className="flex-1 h-[2px] bg-gradient-to-l from-transparent via-red-600/80 to-red-600"></div>
           </div>
@@ -116,20 +118,20 @@ export default function Home() {
                 <a href="#" className="text-[13px] font-normal tracking-wide text-gray-900 hover:text-red-600 transition-colors uppercase">Lifestyle</a>
               </nav>
             </div>
-            {/* Orta Kısım: Logomuz */}
+            {/* Orta Kısım: Logomuz (SVG Kırmızı V + THE VEXIA Yazısı) */}
             <div className="flex justify-center">
-              <div className="bg-white px-8 py-2">
-                <a href="/" className="block text-center">
+              <div className="bg-white px-8 py-2 text-center">
+                <a href="/" className="inline-block">
                   <div className="flex justify-center mb-1">
                     <svg className="w-8 h-8 text-red-600" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2L2 22h20L12 2zm0 4l7.5 15h-15L12 6z"/>
                     </svg>
                   </div>
-                  <span className="font-sans font-black text-4xl sm:text-5xl tracking-tighter text-gray-900">THE VEXIA</span>
+                  <span className="font-sans font-black text-4xl sm:text-5xl tracking-tighter text-gray-900 block">THE VEXIA</span>
                 </a>
               </div>
             </div>
-            {/* Sağ Kısım: Subscribe ve Giriş Butonları (Eski haline getirildi) */}
+            {/* Sağ Kısım: Sign In ve Subscribe Butonları */}
             <div className="flex items-center justify-end space-x-4">
               <span className="text-xs font-sans uppercase font-semibold text-gray-700 cursor-pointer hover:underline -translate-y-12">Sign In</span>
               <a href="#" className="bg-red-600 text-white text-xs font-sans font-bold px-4 py-2 uppercase tracking-wider -translate-y-12">
@@ -143,9 +145,9 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
         {/* Üst Üçlü Bölüm */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Sol Kolon - Simgeli Haberler geri eklendi */}
-          <div className="lg:col-span-3 space-y-4 border-r border-gray-200 pr-0 lg:pr-6">
-            <article className="space-y-2">
+          {/* Sol Kolon - İki Görsel/Haber Tam Olarak Yerleştirildi */}
+          <div className="lg:col-span-3 space-y-8 border-r border-gray-200 pr-0 lg:pr-6">
+            <article className="space-y-2 pb-6 border-b border-gray-200">
               <div className="h-48 overflow-hidden bg-gray-100">
                 <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-full object-cover" />
               </div>
@@ -153,14 +155,23 @@ export default function Home() {
               <h2 className="text-[20px] font-bold text-gray-900 leading-snug">Siding With Putin Is a Huge Mistake</h2>
               <p className="text-[11px] font-sans font-bold text-red-600 uppercase tracking-wider pt-1">POLITICS</p>
             </article>
+
+            <article className="space-y-2">
+              <div className="h-48 overflow-hidden bg-gray-100">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Tech" className="w-full h-full object-cover" />
+              </div>
+              <p className="text-[11px] font-sans text-gray-500 uppercase tracking-wide">Bloomberg Technology</p>
+              <h2 className="text-[20px] font-bold text-gray-900 leading-snug">The Silicon Valley Shift That Changed Everything</h2>
+              <p className="text-[11px] font-sans font-bold text-red-600 uppercase tracking-wider pt-1">TECH</p>
+            </article>
           </div>
 
-          {/* Orta Ana Görsel ve Manşet (Trump & Putin görseli sabitlendi) */}
+          {/* Orta Ana Görsel ve Manşet (Trump & Putin Görseli) */}
           <div className="lg:col-span-6 space-y-6">
             <article className="space-y-4">
               <div className="relative w-full h-[280px] overflow-hidden bg-gray-900 rounded-sm">
                 <img 
-                  src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80" 
+                  src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
                   alt="Trump and Putin" 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" 
                 />
@@ -179,8 +190,8 @@ export default function Home() {
             {/* Orta Haber ile Alt Yatay Haber Arasındaki Gri Çizgi */}
             <div className="border-t border-gray-200 my-6"></div>
 
-            {/* Orta Görselin Altına Eklenen Yatay Haber */}
-            <article className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-white border border-gray-100 p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+            {/* Orta Görselin Altına Eklenen Yatay Haber (Çerçevesiz, sade stil) */}
+            <article className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center cursor-pointer group">
               <div className="sm:col-span-5 h-40 overflow-hidden relative bg-gray-100">
                 <img 
                   src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=600&q=80" 
@@ -223,7 +234,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Alttaki 8'li Kart Grid Bölümü */}
+        {/* Alttaki 8'li Kart Grid Bölümü (Geri Eklendi) */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {bottomArticles.map((item) => (
