@@ -64,7 +64,7 @@ const bottomArticles = [
   {
     id: 6,
     // 6 - Açık Mor
-    bg: "bg-gradient-to-b from-fuchsia-500/50 via-purple-500/50 to-pink-600/50 hover:from-fuchsia-600/50 hover:to-purple-600/50",
+    bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
     source: "Science Photo Library",
@@ -88,7 +88,7 @@ const bottomArticles = [
   {
     id: 8,
     // 8 - Yeşil
-    bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
+    bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
     source: "Financial Times / Reuters",
