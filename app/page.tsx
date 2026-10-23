@@ -1,9 +1,9 @@
 import React from 'react';
+import Link from 'next/link';
 
 const bottomArticles = [
   {
     id: 1,
-    // 1 - Koyu Mor
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
@@ -15,7 +15,6 @@ const bottomArticles = [
   },
   {
     id: 2,
-    // 2 - Koyu Kırmızı
     bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
@@ -27,7 +26,6 @@ const bottomArticles = [
   },
   {
     id: 3,
-    // 3 - Turuncu
     bg: "bg-gradient-to-b from-amber-400/50 via-yellow-500/50 to-amber-600/50 hover:from-amber-500/50 hover:to-yellow-600/50",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
@@ -39,7 +37,6 @@ const bottomArticles = [
   },
   {
     id: 4,
-    // 4 - Sarı
     bg: "bg-gradient-to-b from-orange-300/50 via-orange-400/50 to-red-500/50 hover:from-orange-400/50 hover:to-red-500/50",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
@@ -51,7 +48,6 @@ const bottomArticles = [
   },
   {
     id: 5,
-    // 5 - Mavi
     bg: "bg-gradient-to-b from-emerald-600/50 via-teal-600/50 to-green-700/50 hover:from-emerald-700/50 hover:to-green-800/50",
     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     alt: "Architecture",
@@ -63,7 +59,6 @@ const bottomArticles = [
   },
   {
     id: 6,
-    // 6 - Açık Mor
     bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     alt: "Global network",
@@ -75,7 +70,6 @@ const bottomArticles = [
   },
   {
     id: 7,
-    // 7 - Sarının Başka Tonu (Sıcak/Hardal Sarı)
     bg: "bg-gradient-to-b from-yellow-500/50 via-amber-500/50 to-orange-500/50 hover:from-yellow-600/50 hover:to-orange-600/50",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     alt: "Developer working",
@@ -87,7 +81,6 @@ const bottomArticles = [
   },
   {
     id: 8,
-    // 8 - Yeşil
     bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     alt: "Corporate executive",
@@ -158,146 +151,158 @@ export default function Home() {
 
           {/* LEFT COLUMN */}
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
-            <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
+            <Link href="/article/3" className="block group">
+              <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
+                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                </div>
 
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
 
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
-                Siding With Putin Is a Huge Mistake
-              </h2>
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                  Siding With Putin Is a Huge Mistake
+                </h2>
 
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR
-                </p>
-              </div>
-            </article>
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR
+                  </p>
+                </div>
+              </article>
+            </Link>
 
-            <article className="space-y-2 cursor-pointer group pb-6">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
+            <Link href="/article/4" className="block group">
+              <article className="space-y-2 cursor-pointer pb-6">
+                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                </div>
 
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
-                Mamdani Is the Centrist We Have Been Waiting For
-              </h2>
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                  Mamdani Is the Centrist We Have Been Waiting For
+                </h2>
 
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  JONATHAN CHAIT
-                </p>
-              </div>
-            </article>
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    JONATHAN CHAIT
+                  </p>
+                </div>
+              </article>
+            </Link>
           </div>
 
           {/* CENTER MAIN ARTICLE - TRUMP & PUTIN WORKING IMAGE */}
           <div className="lg:col-span-6 space-y-6 lg:px-4">
-            <article className="space-y-3 cursor-pointer group">
-              <div className="overflow-hidden rounded-xs bg-gray-100 relative">
-                <img 
-                  src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
-                  alt="Donald Trump and Vladimir Putin summit" 
-                  className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
-                />
-                <div className="absolute inset-0 bg-black/10"></div>
-              </div>
+            <Link href="/article/main" className="block group">
+              <article className="space-y-3 cursor-pointer">
+                <div className="overflow-hidden rounded-xs bg-gray-100 relative">
+                  <img 
+                    src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
+                    alt="Donald Trump and Vladimir Putin summit" 
+                    className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
+                  />
+                  <div className="absolute inset-0 bg-black/10"></div>
+                </div>
 
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                Mikhail Metzel / Sputnik / Kremlin via Reuters
-              </p>
-
-              <div className="text-center space-y-3 pt-2 px-2">
-                <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
-                  America Is Now an Ally of Russia
-                </h1>
-
-                <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
-                  Donald Trump has abandoned the Western order.
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                  Mikhail Metzel / Sputnik / Kremlin via Reuters
                 </p>
 
-                <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
-                    TOM NICHOLS
+                <div className="text-center space-y-3 pt-2 px-2">
+                  <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
+                    America Is Now an Ally of Russia
+                  </h1>
+
+                  <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
+                    Donald Trump has abandoned the Western order.
                   </p>
+
+                  <div className="pt-2">
+                    <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                      TOM NICHOLS
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </Link>
           </div>
 
           {/* RIGHT COLUMN */}
           <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
-            <article className="space-y-2 cursor-pointer group pb-6 border-b border-gray-200">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
+            <Link href="/article/5" className="block group">
+              <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
+                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                </div>
 
-              <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic Staff</p>
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic Staff</p>
 
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
-                Like <span className="italic font-normal">Yesteryear</span>, but Better
-              </h2>
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                  Like <span className="italic font-normal">Yesteryear</span>, but Better
+                </h2>
 
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  STEPHANIE HAYES
-                </p>
-              </div>
-            </article>
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    STEPHANIE HAYES
+                  </p>
+                </div>
+              </article>
+            </Link>
 
-            <article className="space-y-2 cursor-pointer group pb-6">
-              <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
+            <Link href="/article/6" className="block group">
+              <article className="space-y-2 cursor-pointer pb-6">
+                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                </div>
 
-              <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
-                Decoupling From the US Is Awkward
-              </h2>
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                  Decoupling From the US Is Awkward
+                </h2>
 
-              <div className="pt-2 border-t border-gray-200">
-                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                  PHILIPPE LAGASSE
-                </p>
-              </div>
-            </article>
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    PHILIPPE LAGASSE
+                  </p>
+                </div>
+              </article>
+            </Link>
           </div>
 
         </div>
 
-        {/* BOTTOM EIGHT-CARD GRID (THE VERGE STYLE BRIGHT DUOTONE) */}
+        {/* BOTTOM EIGHT-CARD GRID */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {bottomArticles.map((item) => (
-              <article key={item.id} className={`space-y-3 cursor-pointer group pb-6 ${item.borderClass}`}>
-                <div className={`relative h-44 rounded-xs overflow-hidden ${item.bg}`}>
-                  <img
-                    src={item.img}
-                    alt={item.alt}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                  />
-                  <div className="absolute inset-0 bg-white/10 pointer-events-none"></div>
-                </div>
+              <Link key={item.id} href={`/article/${item.id}`} className="block group">
+                <article className={`space-y-3 cursor-pointer pb-6 ${item.borderClass}`}>
+                  <div className={`relative h-44 rounded-xs overflow-hidden ${item.bg}`}>
+                    <img
+                      src={item.img}
+                      alt={item.alt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                    />
+                    <div className="absolute inset-0 bg-white/10 pointer-events-none"></div>
+                  </div>
 
-                <p className="text-[10px] text-gray-500 font-sans tracking-wide">
-                  {item.source}
-                </p>
-
-                <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
-                  {item.title}
-                </h3>
-
-                <p className="text-[20px] leading-[28px] font-normal text-gray-800">
-                  {item.desc}
-                </p>
-
-                <div className="pt-1">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                    {item.author}
+                  <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                    {item.source}
                   </p>
-                </div>
-              </article>
+
+                  <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-[20px] leading-[28px] font-normal text-gray-800">
+                    {item.desc}
+                  </p>
+
+                  <div className="pt-1">
+                    <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                      {item.author}
+                    </p>
+                  </div>
+                </article>
+              </Link>
             ))}
           </div>
         </section>
