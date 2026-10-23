@@ -18,7 +18,7 @@ const videoExplainers = [
     id: 2,
     title: "The EU agrees on new Return Order, longer detention and return hubs",
     duration: "02:42",
-    img: "https://images.unsplash.com/photo-1580894732413-a75151b32d0c?auto=format&fit=crop&w=600&q=80",
+    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
     embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
