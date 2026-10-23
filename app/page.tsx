@@ -1,5 +1,50 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
+
+const videoExplainers = [
+  {
+    id: 1,
+    title: "European Security Council: New idea or a repackaged hybrid toolbox?",
+    duration: "02:29",
+    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL"
+  },
+  {
+    id: 2,
+    title: "The EU agrees on new Return Order, longer detention and return hubs",
+    duration: "02:42",
+    img: "https://images.unsplash.com/photo-1580894732413-a75151b32d0c?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL"
+  },
+  {
+    id: 3,
+    title: "What does it mean to be an ‘associate member’ of the EU?",
+    duration: "02:36",
+    img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL"
+  },
+  {
+    id: 4,
+    title: "The 'EU Kids Act' targets addictive apps to protect children online",
+    duration: "02:14",
+    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL"
+  },
+  {
+    id: 5,
+    title: "EU digital wallet: 24 members will miss deadline",
+    duration: "02:43",
+    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL"
+  },
+  {
+    id: 6,
+    title: "Quantum computing breakthrough in European research centers",
+    duration: "03:10",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    badge: "TECH"
+  }
+];
 
 const bottomArticles = [
   {
@@ -45,54 +90,23 @@ const bottomArticles = [
     desc: "Elizabeth Holmes was ahead of her time.",
     author: "IDREES KAHLOON",
     borderClass: ""
-  },
-  {
-    id: 5,
-    bg: "bg-gradient-to-b from-emerald-600/50 via-teal-600/50 to-green-700/50 hover:from-emerald-700/50 hover:to-green-800/50",
-    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
-    alt: "Architecture",
-    source: "Getty Images / Editorial",
-    title: "The New Urban Architecture Wave",
-    desc: "How modern skyscrapers are reshaping cityscapes around the globe.",
-    author: "ELENA ROSTOVA",
-    borderClass: "sm:border-r border-gray-200 sm:pr-4"
-  },
-  {
-    id: 6,
-    bg: "bg-gradient-to-b from-blue-600/50 via-indigo-700/50 to-slate-800/50 hover:from-blue-700/50 hover:to-indigo-900/50",
-    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    alt: "Global network",
-    source: "Science Photo Library",
-    title: "Quantum Computing Shifts Ahead",
-    desc: "Researchers achieve unexpected breakthroughs in qubit stability.",
-    author: "ARTHUR PENDLETON",
-    borderClass: "lg:border-r border-gray-200 lg:pr-4"
-  },
-  {
-    id: 7,
-    bg: "bg-gradient-to-b from-yellow-500/50 via-amber-500/50 to-orange-500/50 hover:from-yellow-600/50 hover:to-orange-600/50",
-    img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
-    alt: "Developer working",
-    source: "Tech Insider / Graphic",
-    title: "The Quiet Rise of Open Source AI",
-    desc: "Community-driven models are challenging tech monopolies.",
-    author: "MARCUS VANCE",
-    borderClass: "sm:border-r border-gray-200 sm:pr-4"
-  },
-  {
-    id: 8,
-    bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
-    img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
-    alt: "Corporate executive",
-    source: "Financial Times / Reuters",
-    title: "Rethinking Corporate Leadership",
-    desc: "Why empathy is becoming the most valued trait in modern boardrooms.",
-    author: "CLARA MONTGOMERY",
-    borderClass: ""
   }
 ];
 
 export default function Home() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const { scrollLeft, clientWidth } = scrollRef.current;
+      const scrollAmount = clientWidth * 0.75;
+      scrollRef.current.scrollTo({
+        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white text-gray-900 font-serif antialiased">
       <link
@@ -268,6 +282,80 @@ export default function Home() {
           </div>
 
         </div>
+
+        {/* EURONEWS-STYLE SHORT VIDEO EXPLAINERS SECTION */}
+        <section className="pt-8 border-t border-gray-300 space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
+              Watch our video explainers
+            </h2>
+          </div>
+
+          <div className="relative group">
+            {/* Left Scroll Arrow */}
+            <button
+              type="button"
+              onClick={() => scroll('left')}
+              className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            {/* Scrollable Video Cards Row */}
+            <div 
+              ref={scrollRef}
+              className="flex space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {videoExplainers.map((video) => (
+                <div 
+                  key={video.id} 
+                  className="flex-none w-[220px] sm:w-[240px] h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200"
+                >
+                  <img 
+                    src={video.img} 
+                    alt={video.title} 
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10"></div>
+
+                  {/* Badge & Logo */}
+                  <div className="absolute top-3 left-3 flex items-center space-x-2">
+                    <span className="bg-yellow-400 text-black text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                      {video.badge}
+                    </span>
+                  </div>
+
+                  {/* Title & Play Duration */}
+                  <div className="absolute bottom-4 left-4 right-4 space-y-2 text-white font-sans">
+                    <p className="text-sm font-semibold leading-snug line-clamp-3">
+                      {video.title}
+                    </p>
+                    <div className="flex items-center space-x-2 text-xs font-medium text-gray-300">
+                      <svg className="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                      <span>{video.duration}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Right Scroll Arrow */}
+            <button
+              type="button"
+              onClick={() => scroll('right')}
+              className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </section>
 
         {/* BOTTOM EIGHT-CARD GRID */}
         <section className="pt-8 border-t border-gray-300">
