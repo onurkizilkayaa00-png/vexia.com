@@ -1,57 +1,70 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 
+// Video veritabanı (Duotone / Gradyan renk renk verilmiş + Unsplash fotoğrafları)
 const videoExplainers = [
   {
     id: 1,
     title: "European Security Council: New idea or a repackaged hybrid toolbox?",
     duration: "02:29",
     img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL"
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
     id: 2,
     title: "The EU agrees on new Return Order, longer detention and return hubs",
     duration: "02:42",
     img: "https://images.unsplash.com/photo-1580894732413-a75151b32d0c?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL"
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
     id: 3,
     title: "What does it mean to be an ‘associate member’ of the EU?",
     duration: "02:36",
     img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL"
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
     id: 4,
     title: "The 'EU Kids Act' targets addictive apps to protect children online",
     duration: "02:14",
     img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL"
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
     id: 5,
     title: "EU digital wallet: 24 members will miss deadline",
     duration: "02:43",
     img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL"
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
     id: 6,
     title: "Quantum computing breakthrough in European research centers",
     duration: "03:10",
     img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    badge: "TECH"
+    badge: "TECH",
+    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   }
 ];
 
+// Temiz Görselli Normal Kartlar (Efektsiz)
 const bottomArticles = [
   {
     id: 1,
-    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
     alt: "Rabbit",
     source: "Illustration by Adam Maida / The Atlantic",
@@ -62,7 +75,6 @@ const bottomArticles = [
   },
   {
     id: 2,
-    bg: "bg-gradient-to-b from-red-700/50 via-rose-800/50 to-red-950/55 hover:from-red-800/50 hover:to-rose-850/50",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
     alt: "People working",
     source: "Bloomberg / Getty",
@@ -73,7 +85,6 @@ const bottomArticles = [
   },
   {
     id: 3,
-    bg: "bg-gradient-to-b from-amber-400/50 via-yellow-500/50 to-amber-600/50 hover:from-amber-500/50 hover:to-yellow-600/50",
     img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     alt: "Discussion",
     source: "The Atlantic",
@@ -84,7 +95,6 @@ const bottomArticles = [
   },
   {
     id: 4,
-    bg: "bg-gradient-to-b from-orange-300/50 via-orange-400/50 to-red-500/50 hover:from-orange-400/50 hover:to-red-500/50",
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     alt: "Retro computer",
     source: "Illustration by Adam Maida",
@@ -97,6 +107,7 @@ const bottomArticles = [
 
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -110,7 +121,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased">
+    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative">
       <link
         href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap"
         rel="stylesheet"
@@ -285,7 +296,7 @@ export default function Home() {
 
         </div>
 
-        {/* EURONEWS-STYLE SHORT VIDEO EXPLAINERS SECTION */}
+        {/* EURONEWS-STYLE SHORT VIDEO EXPLAINERS SECTION (WITH DUOTONE COLORS) */}
         <section className="pt-8 border-t border-gray-300 space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
@@ -314,16 +325,17 @@ export default function Home() {
               {videoExplainers.map((video) => (
                 <div 
                   key={video.id} 
-                  className="flex-none w-[220px] sm:w-[240px] h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200"
+                  onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
+                  className={`flex-none w-[220px] sm:w-[240px] h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
                 >
                   <img 
                     src={video.img} 
                     alt={video.title} 
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" 
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10"></div>
+                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
-                  {/* Badge & Logo */}
+                  {/* Badge */}
                   <div className="absolute top-3 left-3 flex items-center space-x-2">
                     <span className="bg-yellow-400 text-black text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
                       {video.badge}
@@ -335,10 +347,12 @@ export default function Home() {
                     <p className="text-sm font-semibold leading-snug line-clamp-3">
                       {video.title}
                     </p>
-                    <div className="flex items-center space-x-2 text-xs font-medium text-gray-300">
-                      <svg className="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
+                    <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
+                      <div className="w-6 h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                        <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
                       <span>{video.duration}</span>
                     </div>
                   </div>
@@ -359,19 +373,18 @@ export default function Home() {
           </div>
         </section>
 
-        {/* BOTTOM EIGHT-CARD GRID */}
+        {/* BOTTOM EIGHT-CARD GRID (CLEAN/NATURAL COLORS, NO DUOTONE) */}
         <section className="pt-8 border-t border-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {bottomArticles.map((item) => (
               <Link key={item.id} href={`/article/${item.id}`} className="block group">
                 <article className={`space-y-3 cursor-pointer pb-6 ${item.borderClass}`}>
-                  <div className={`relative h-44 rounded-xs overflow-hidden ${item.bg}`}>
+                  <div className="relative h-44 rounded-xs overflow-hidden bg-gray-100">
                     <img
                       src={item.img}
                       alt={item.alt}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-white/10 pointer-events-none"></div>
                   </div>
 
                   <p className="text-[10px] text-gray-500 font-sans tracking-wide">
@@ -493,6 +506,39 @@ export default function Home() {
         </section>
 
       </main>
+
+      {/* YOUTUBE SHORTS STYLE MODAL PLAYER */}
+      {activeVideo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
+            {/* Close Button */}
+            <button 
+              type="button" 
+              onClick={() => setActiveVideo(null)}
+              className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors"
+            >
+              ✕
+            </button>
+
+            {/* Video Header */}
+            <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
+              {activeVideo.title}
+            </div>
+
+            {/* Embed / Video Player Placeholder */}
+            <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
+              <iframe
+                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
+                title={activeVideo.title}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
