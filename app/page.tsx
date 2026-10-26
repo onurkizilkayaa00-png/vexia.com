@@ -1,6 +1,4 @@
-# Build the updated page.tsx with all 6 categories added below The Atlantic Games section.
-
-updated_page_tsx = ''''use client';
+'use client';
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
@@ -994,9 +992,3 @@ export default function Home() {
     </div>
   );
 }
-'''
-
-with open('updated_page.tsx', 'w', encoding='utf-8') as f:
-    f.write(updated_page_tsx)
-
-print("UPDATED_PAGE_CREATED_SUCCESSFULLY")
