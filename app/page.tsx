@@ -592,44 +592,44 @@ export default function Home() {
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[10px] text-gray-900 leading-none">Arsenal</span>
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Arsenal</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 self-center my-auto">
                         2 - 1
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[10px] text-gray-900 leading-none">Liverpool</span>
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Liverpool</span>
                       </div>
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">78&apos;</p>
                   </div>
 
-                  {/* Inter vs Milan */}
-<div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
-  <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
-  <div className="flex items-center justify-center space-x-2">
-    
-    {/* Inter */}
-    <div className="flex flex-col items-center space-y-1">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter" className="w-6 h-6 object-contain" />
-      <span className="font-bold text-[10px] text-gray-900 leading-none">Inter</span>
-    </div>
+                  {/* Inter vs Juventus */}
+                  <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
+                    <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
+                    <div className="flex items-center justify-center space-x-2">
+                      
+                      {/* Inter */}
+                      <div className="flex flex-col items-center space-y-1">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter" className="w-6 h-6 object-contain" />
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Inter</span>
+                      </div>
 
-    {/* Skor */}
-    <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
-      1 - 0
-    </span>
+                      {/* Skor */}
+                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
+                        1 - 0
+                      </span>
 
-    {/* Milan */}
-    <div className="flex flex-col items-center space-y-1">
-      <img src="/milan.png" alt="Milan" className="w-15 h-15 object-contain" />
-      <span className="font-bold text-[10px] text-gray-900 leading-none">Milan</span>
-    </div>
+                      {/* Juventus */}
+                      <div className="flex flex-col items-center space-y-1">
+                        <img src="/juventus.png" alt="Juventus" className="w-6 h-6 object-contain" />
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Juventus</span>
+                      </div>
 
-  </div>
-  <p className="font-mono text-[10px] text-red-600 font-bold">56&apos;</p>
-</div>
+                    </div>
+                    <p className="font-mono text-[10px] text-red-600 font-bold">56&apos;</p>
+                  </div>
 
                   {/* Barcelona vs Real Madrid */}
                   <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
@@ -637,14 +637,14 @@ export default function Home() {
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Barcelona" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[10px] text-gray-900 leading-none">Barcelona</span>
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Barcelona</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
                         3 - 2
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[10px] text-gray-900 leading-none">R. Madrid</span>
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">R. Madrid</span>
                       </div>
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">67&apos;</p>
@@ -656,14 +656,14 @@ export default function Home() {
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" alt="Bayern" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[10px] text-gray-900 leading-none">Bayern</span>
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Bayern</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
                         4 - 1
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg" alt="Dortmund" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[10px] text-gray-900 leading-none">Dortmund</span>
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Dortmund</span>
                       </div>
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">72&apos;</p>
@@ -791,10 +791,10 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-  src="/haaland.png" 
-  alt="Erling Haaland" 
-  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-/>
+                      src="/haaland.png" 
+                      alt="Erling Haaland" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MANCHESTER CITY</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
@@ -809,10 +809,10 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-  src="/yamal.png" 
-  alt="Lamine Yamal" 
-  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-/>
+                      src="/yamal.png" 
+                      alt="Lamine Yamal" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">FC BARCELONA</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
@@ -827,10 +827,10 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-  src="/messi.png" 
-  alt="Lionel Messi" 
-  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-/>
+                      src="/messi.png" 
+                      alt="Lionel Messi" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">ARGENTINA NATIONAL TEAM</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
@@ -845,10 +845,10 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-  src="/osimhen.png" 
-  alt="Michael Olise" 
-  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-/>
+                      src="/osimhen.png" 
+                      alt="Michael Olise" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BAYERN MÜNICH</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
