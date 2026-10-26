@@ -614,7 +614,7 @@ export default function Home() {
     <div className="flex flex-col items-center space-y-1">
       <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
         <img 
-          src="https://upload.wikimedia.org/wikipedia/commons/3/36/Galatasaray_SK_Logo_%282020%29.svg" 
+          src="https://a.espncdn.com/i/teamlogos/soccer/500/3973.png" 
           alt="Galatasaray" 
           className="w-full h-full object-contain" 
         />
@@ -631,7 +631,7 @@ export default function Home() {
     <div className="flex flex-col items-center space-y-1">
       <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
         <img 
-          src="https://upload.wikimedia.org/wikipedia/en/2/2d/Fenerbah%C3%A7e_SK.svg" 
+          src="https://a.espncdn.com/i/teamlogos/soccer/500/554.png" 
           alt="Fenerbahçe" 
           className="w-full h-full object-contain" 
         />
