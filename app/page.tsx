@@ -3,7 +3,7 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 
-// Video veritabanı (Euroneews / Shorts style)
+// Video veritabanı (Duotone / Gradyan renkler + Unsplash fotoğrafları)
 const videoExplainers = [
   {
     id: 1,
@@ -61,9 +61,53 @@ const videoExplainers = [
   }
 ];
 
-// Premier League Match Data (Sitenin Temasına Uyumlu Canlı Skor Widget'ı)
+// Temiz Görselli Normal Kartlar (Efektsiz)
+const bottomArticles = [
+  {
+    id: 1,
+    img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
+    alt: "Rabbit",
+    source: "Illustration by Adam Maida / The Atlantic",
+    title: "How the Rabbit Revolution Went Too Far",
+    desc: "The golden age of vibrators is not what it seems.",
+    author: "SARAH NEPOLA",
+    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+  },
+  {
+    id: 2,
+    img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
+    alt: "People working",
+    source: "Bloomberg / Getty",
+    title: "America Has a Police Shortage",
+    desc: "Many Americans have decided that their country has too many police officers.",
+    author: "MALCOLM GLADWELL",
+    borderClass: "lg:border-r border-gray-200 lg:pr-4"
+  },
+  {
+    id: 3,
+    img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
+    alt: "Discussion",
+    source: "The Atlantic",
+    title: "Are We Too Political?",
+    desc: "Long careers spent covering politicians have taught David Brooks the importance.",
+    author: "DAVID BROOKS",
+    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+  },
+  {
+    id: 4,
+    img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
+    alt: "Retro computer",
+    source: "Illustration by Adam Maida",
+    title: "Theranos-Style Fraud Has Become the Norm",
+    desc: "Elizabeth Holmes was ahead of her time.",
+    author: "IDREES KAHLOON",
+    borderClass: ""
+  }
+];
+
+// Premier League Match Data (Dinamik Canlı Sonuçlar)
 const premierLeagueMatches = [
-  { id: 1, home: "Arsenal", homeScore: 2, away: "Chelsea", awayScore: 1, status: "FT", minute: "90'", highlight: "Sakho 78'" },
+  { id: 1, home: "Arsenal", homeScore: 2, away: "Chelsea", awayScore: 1, status: "FT", minute: "90'", highlight: "Saka 78'" },
   { id: 2, home: "Man City", homeScore: 3, away: "Liverpool", awayScore: 2, status: "LIVE", minute: "74'", highlight: "Haaland 62'" },
   { id: 3, home: "Aston Villa", homeScore: 0, away: "Tottenham", awayScore: 0, status: "LIVE", minute: "38'", highlight: "HT Approaching" },
   { id: 4, home: "Newcastle", homeScore: 1, away: "Man United", awayScore: 1, status: "FT", minute: "90'", highlight: "Isak 44'" },
@@ -81,8 +125,6 @@ const premierLeagueStandings = [
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -95,14 +137,6 @@ export default function Home() {
     }
   };
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail) {
-      setSubscribed(true);
-      setNewsletterEmail('');
-    }
-  };
-
   return (
     <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative">
       <link
@@ -111,11 +145,13 @@ export default function Home() {
       />
 
       {/* HEADER */}
-      <header className="w-full bg-white pt-6 pb-8 border-b border-gray-300">
+      <header className="w-full bg-white pt-6 pb-12">
         <div className="w-full px-4 sm:px-8 relative">
-          <div className="max-w-7xl mx-auto grid grid-cols-3 items-center min-h-[110px]">
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
+
+          <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[140px]">
             <div className="flex items-center justify-start">
-              <div className="flex items-center space-x-6 bg-white font-sans">
+              <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans -translate-y-12">
                 <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -128,137 +164,165 @@ export default function Home() {
                   </svg>
                 </button>
 
-                <span className="text-[13px] font-medium text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Popular</span>
-                <span className="text-[13px] font-medium text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Latest</span>
-                <span className="text-[13px] font-medium text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Podcasts</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Popular</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Latest</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Newsletters</span>
               </div>
             </div>
 
             <div className="flex justify-center">
-              <a href="/" className="block">
-                <img src="/logo.png" alt="The Vexia Logo" className="h-24 md:h-32 w-auto object-contain" />
-              </a>
+              <div className="bg-white px-8 py-2">
+                <a href="/" className="block">
+                  <img src="/logo.png" alt="The Vexia Logo" className="h-28 md:h-36 w-auto object-contain" />
+                </a>
+              </div>
             </div>
 
             <div className="flex items-center justify-end">
-              <div className="flex items-center space-x-4 bg-white font-sans">
-                <a href="#" className="text-xs font-medium text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
-                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-xs uppercase tracking-wider">Subscribe</a>
+              <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans -translate-y-12">
+                <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
+                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
               </div>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
 
-        {/* 1. TOP MANŞET BÖLÜMÜ (3 SÜTUN) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b border-gray-300 pb-10">
+        {/* TOP NEWS GRID (NEWS CATEGORY MANŞETI - EN YUKARIDA) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-          {/* SOL SÜTUN */}
+          {/* LEFT COLUMN */}
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <Link href="/article/3" className="block group">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
+
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
-                <h2 className="text-[22px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
                   Siding With Putin Is a Huge Mistake
                 </h2>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-gray-900 pt-1">
-                  DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR
-                </p>
+
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR
+                  </p>
+                </div>
               </article>
             </Link>
 
             <Link href="/article/4" className="block group">
-              <article className="space-y-2 cursor-pointer">
+              <article className="space-y-2 cursor-pointer pb-6">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-                <h2 className="text-[22px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
                   Mamdani Is the Centrist We Have Been Waiting For
                 </h2>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-gray-900 pt-1">
-                  JONATHAN CHAIT
-                </p>
+
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    JONATHAN CHAIT
+                  </p>
+                </div>
               </article>
             </Link>
           </div>
 
-          {/* ORTA ANA MANŞET */}
-          <div className="lg:col-span-6 space-y-4 lg:px-2">
+          {/* CENTER MAIN ARTICLE - TRUMP & PUTIN WORKING IMAGE */}
+          <div className="lg:col-span-6 space-y-6 lg:px-4">
             <Link href="/article/main" className="block group">
               <article className="space-y-3 cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 relative">
                   <img 
                     src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
                     alt="Donald Trump and Vladimir Putin summit" 
-                    className="w-full h-[380px] object-cover group-hover:opacity-95 transition-opacity" 
+                    className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
                   />
+                  <div className="absolute inset-0 bg-black/10"></div>
                 </div>
+
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">
                   Mikhail Metzel / Sputnik / Kremlin via Reuters
                 </p>
-                <div className="text-center space-y-3 pt-2">
-                  <h1 className="text-[36px] sm:text-[42px] font-normal text-gray-900 leading-[1.1] group-hover:underline decoration-1 underline-offset-4">
+
+                <div className="text-center space-y-3 pt-2 px-2">
+                  <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
                     America Is Now an Ally of Russia
                   </h1>
-                  <p className="text-[20px] leading-[28px] text-gray-800 max-w-[620px] mx-auto font-normal">
-                    Donald Trump has abandoned the Western security order.
+
+                  <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
+                    Donald Trump has abandoned the Western order.
                   </p>
-                  <p className="font-mono text-[12px] font-bold uppercase tracking-widest text-gray-900 pt-1">
-                    TOM NICHOLS
-                  </p>
+
+                  <div className="pt-2">
+                    <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                      TOM NICHOLS
+                    </p>
+                  </div>
                 </div>
               </article>
             </Link>
           </div>
 
-          {/* SAĞ SÜTUN */}
+          {/* RIGHT COLUMN */}
           <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
             <Link href="/article/5" className="block group">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
+
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic Staff</p>
-                <h2 className="text-[22px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h2>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-gray-900 pt-1">
-                  STEPHANIE HAYES
-                </p>
+
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    STEPHANIE HAYES
+                  </p>
+                </div>
               </article>
             </Link>
 
             <Link href="/article/6" className="block group">
-              <article className="space-y-2 cursor-pointer">
+              <article className="space-y-2 cursor-pointer pb-6">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-                <h2 className="text-[22px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
                   Decoupling From the US Is Awkward
                 </h2>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-gray-900 pt-1">
-                  PHILIPPE LAGASSE
-                </p>
+
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    PHILIPPE LAGASSE
+                  </p>
+                </div>
               </article>
             </Link>
           </div>
 
         </div>
 
-        {/* 2. MANŞET ALTI KORUNAN SHORT VİDEOLAR (EURONEWS-STYLE SHORT VIDEO EXPLAINERS) */}
-        <section className="pt-2 border-b border-gray-300 pb-10 space-y-4">
+        {/* EURONEWS-STYLE SHORT VIDEO EXPLAINERS SECTION (ORİJİNAL YERİNDE) */}
+        <section className="pt-8 border-t border-gray-300 space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-extrabold font-sans text-gray-900 tracking-tight uppercase">
-              WATCH OUR VIDEO EXPLAINERS
+            <h2 className="text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
+              Watch our video explainers
             </h2>
           </div>
 
           <div className="relative group">
+            {/* Left Scroll Arrow */}
             <button
               type="button"
               onClick={() => scroll('left')}
@@ -269,6 +333,7 @@ export default function Home() {
               </svg>
             </button>
 
+            {/* Scrollable Video Cards Row */}
             <div 
               ref={scrollRef}
               className="flex space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
@@ -278,7 +343,7 @@ export default function Home() {
                 <div 
                   key={video.id} 
                   onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[220px] sm:w-[240px] h-[360px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+                  className={`flex-none w-[220px] sm:w-[240px] h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
                 >
                   <img 
                     src={video.img} 
@@ -287,12 +352,14 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
+                  {/* Badge */}
                   <div className="absolute top-3 left-3 flex items-center space-x-2">
                     <span className="bg-yellow-400 text-black text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
                       {video.badge}
                     </span>
                   </div>
 
+                  {/* Title & Play Duration */}
                   <div className="absolute bottom-4 left-4 right-4 space-y-2 text-white font-sans">
                     <p className="text-sm font-semibold leading-snug line-clamp-3">
                       {video.title}
@@ -310,6 +377,7 @@ export default function Home() {
               ))}
             </div>
 
+            {/* Right Scroll Arrow */}
             <button
               type="button"
               onClick={() => scroll('right')}
@@ -322,572 +390,624 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. KORUNAN 4'LÜ MAKALELER GRID BÖLÜMÜ */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-b border-gray-300 pb-10">
+        {/* BOTTOM EIGHT-CARD GRID (ORİJİNAL YERİNDE) */}
+        <section className="pt-8 border-t border-gray-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {bottomArticles.map((item) => (
+              <Link key={item.id} href={`/article/${item.id}`} className="block group">
+                <article className={`space-y-3 cursor-pointer pb-6 ${item.borderClass}`}>
+                  <div className="relative h-44 rounded-xs overflow-hidden bg-gray-100">
+                    <img
+                      src={item.img}
+                      alt={item.alt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
 
-          <Link href="/article/7" className="group">
-            <article className="space-y-2 cursor-pointer">
-              <div className="bg-gray-100 overflow-hidden rounded-xs h-40">
-                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="Technology" className="w-full h-full object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-              <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
-                The Quiet Revolution in Quantum Computing
-              </h3>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-800">
-                ADAM CHALMERS
-              </p>
-            </article>
-          </Link>
+                  <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                    {item.source}
+                  </p>
 
-          <Link href="/article/8" className="group">
-            <article className="space-y-2 cursor-pointer">
-              <div className="bg-gray-100 overflow-hidden rounded-xs h-40">
-                <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80" alt="Economy" className="w-full h-full object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-              <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
-                Why Interest Rates Aren't Coming Down Fast
-              </h3>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-800">
-                MEGAN MCARDLE
-              </p>
-            </article>
-          </Link>
+                  <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                    {item.title}
+                  </h3>
 
-          <Link href="/article/9" className="group">
-            <article className="space-y-2 cursor-pointer">
-              <div className="bg-gray-100 overflow-hidden rounded-xs h-40">
-                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Nature" className="w-full h-full object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-              <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
-                The Unseen Consequences of Forest Revival
-              </h3>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-800">
-                ROBIN WALL KIMMERER
-              </p>
-            </article>
-          </Link>
+                  <p className="text-[20px] leading-[28px] font-normal text-gray-800">
+                    {item.desc}
+                  </p>
 
-          <Link href="/article/10" className="group">
-            <article className="space-y-2 cursor-pointer">
-              <div className="bg-gray-100 overflow-hidden rounded-xs h-40">
-                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Culture" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
-              </div>
-              <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
-                The New Architecture of Digital Isolation
-              </h3>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-800">
-                KYLE CHAYKA
-              </p>
-            </article>
-          </Link>
-
+                  <div className="pt-1">
+                    <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                      {item.author}
+                    </p>
+                  </div>
+                </article>
+              </Link>
+            ))}
+          </div>
         </section>
 
-        {/* 4. KORUNAN THE ATLANTIC GAMES / OYUN KUTULARI */}
-        <section className="border-b border-gray-300 pb-10">
-          <div className="flex items-center justify-between mb-4 font-sans">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900">
-              The Atlantic Games
+        {/* THE ATLANTIC GAMES (BIREBIR GÖRSELDEN ALINAN KUSURSUZ TEMIZ TASARIM - image_7a2d5d.png) */}
+        <section className="pt-8 pb-8 border-t border-gray-300">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-sm font-bold font-sans tracking-wider uppercase text-gray-900">
+              THE ATLANTIC GAMES
             </h2>
-            <a href="#" className="text-xs font-semibold text-gray-600 hover:text-black">
-              See All Games &rarr;
+            <a href="#" className="text-xs font-sans font-semibold text-gray-700 hover:text-black hover:underline flex items-center space-x-1">
+              <span>See All Games</span>
+              <span>&rarr;</span>
             </a>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            
-            {/* Game Card 1 */}
-            <div className="bg-purple-900 text-white p-5 rounded-xs flex flex-col justify-between h-36 cursor-pointer hover:opacity-95 transition-opacity">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans">
+
+            {/* Game 1: Bracket City (Purple) */}
+            <div className="bg-[#5b1d8f] text-white p-6 rounded-md flex flex-col justify-between h-[200px] shadow-xs hover:opacity-95 transition-opacity cursor-pointer">
               <div>
-                <span className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-80 block">NEW GAME</span>
-                <h3 className="text-xl font-extrabold font-sans mt-1">Bracket City</h3>
+                <span className="text-[10px] font-black uppercase tracking-widest text-purple-200 block mb-2">
+                  NEW GAME
+                </span>
+                <h3 className="text-2xl font-black tracking-tight text-white leading-tight">
+                  Bracket City
+                </h3>
               </div>
-              <p className="text-xs font-sans opacity-90">Daily Trivia League</p>
+              <p className="text-xs font-medium text-purple-100">
+                Daily Trivia League
+              </p>
             </div>
 
-            {/* Game Card 2 */}
-            <div className="bg-emerald-800 text-white p-5 rounded-xs flex flex-col justify-between h-36 cursor-pointer hover:opacity-95 transition-opacity">
+            {/* Game 2: The Crossword (Dark Green) */}
+            <div className="bg-[#006341] text-white p-6 rounded-md flex flex-col justify-between h-[200px] shadow-xs hover:opacity-95 transition-opacity cursor-pointer">
               <div>
-                <span className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-80 block">DAILY PUZZLE</span>
-                <h3 className="text-xl font-extrabold font-sans mt-1">The Crossword</h3>
+                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-200 block mb-2">
+                  DAILY PUZZLE
+                </span>
+                <h3 className="text-2xl font-black tracking-tight text-white leading-tight">
+                  The Crossword
+                </h3>
               </div>
-              <p className="text-xs font-sans opacity-90">Test your knowledge</p>
+              <p className="text-xs font-medium text-emerald-100">
+                Test your knowledge
+              </p>
             </div>
 
-            {/* Game Card 3 */}
-            <div className="bg-amber-600 text-white p-5 rounded-xs flex flex-col justify-between h-36 cursor-pointer hover:opacity-95 transition-opacity">
+            {/* Game 3: Anagrams (Orange) */}
+            <div className="bg-[#e66c00] text-white p-6 rounded-md flex flex-col justify-between h-[200px] shadow-xs hover:opacity-95 transition-opacity cursor-pointer">
               <div>
-                <span className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-80 block">WORD PUZZLE</span>
-                <h3 className="text-xl font-extrabold font-sans mt-1">Anagrams</h3>
+                <span className="text-[10px] font-black uppercase tracking-widest text-amber-100 block mb-2">
+                  WORD PUZZLE
+                </span>
+                <h3 className="text-2xl font-black tracking-tight text-white leading-tight">
+                  Anagrams
+                </h3>
               </div>
-              <p className="text-xs font-sans opacity-90">Unscramble words</p>
+              <p className="text-xs font-medium text-amber-50">
+                Unscramble words
+              </p>
             </div>
 
-            {/* Game Card 4 */}
-            <div className="bg-blue-900 text-white p-5 rounded-xs flex flex-col justify-between h-36 cursor-pointer hover:opacity-95 transition-opacity">
+            {/* Game 4: Flux (Deep Blue) */}
+            <div className="bg-[#1c3a94] text-white p-6 rounded-md flex flex-col justify-between h-[200px] shadow-xs hover:opacity-95 transition-opacity cursor-pointer">
               <div>
-                <span className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-80 block">LOGIC</span>
-                <h3 className="text-xl font-extrabold font-sans mt-1">Flux</h3>
+                <span className="text-[10px] font-black uppercase tracking-widest text-blue-200 block mb-2">
+                  LOGIC
+                </span>
+                <h3 className="text-2xl font-black tracking-tight text-white leading-tight">
+                  Flux
+                </h3>
               </div>
-              <p className="text-xs font-sans opacity-90">Connect the patterns</p>
+              <p className="text-xs font-medium text-blue-100">
+                Connect the patterns
+              </p>
             </div>
 
           </div>
         </section>
 
-        {/* 5. PREMIER LEAGUE SPORT WIDGET (SİTE SİYAH/BEYAZ PRESTİJ TEMASINA UYARLANDI) */}
-        <section className="bg-gray-900 text-white p-6 rounded-xs border-t-2 border-black">
-          <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-800 pb-4 mb-6 gap-4 font-sans">
+        {/* ========================================================================= */}
+        {/* SPORDAN SONRAKI KATEGORI WIDGET'LARI (BEYAZ BACKGROUND SPOR + 4 KATEGORI) */}
+        {/* ========================================================================= */}
+
+        {/* 1. SPORTS CATEGORY (BEYAZ ZEMIN / WHITE BACKGROUND - SITE ILE TAM UYUMLU) */}
+        <section className="pt-10 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-3">
-              <span className="w-3 h-3 bg-red-600 rounded-full animate-pulse"></span>
-              <div>
-                <h2 className="text-lg sm:text-xl font-bold tracking-tight uppercase flex items-center gap-2">
-                  <span>PREMIER LEAGUE LIVE SCOREBOARD</span>
-                  <span className="bg-white/10 text-gray-300 text-[10px] font-mono font-semibold px-2 py-0.5 rounded">
-                    MATCHDAY 9
-                  </span>
-                </h2>
-                <p className="text-xs text-gray-400">
-                  Live scores & team rankings powered by Opta Sports Data
-                </p>
-              </div>
+              <span className="w-3 h-3 bg-blue-600 inline-block"></span>
+              <h2 className="text-2xl font-bold tracking-tight uppercase font-sans text-gray-900">
+                SPORTS & PREMIER LEAGUE LIVE
+              </h2>
             </div>
-            <a href="#" className="text-xs font-mono font-bold text-gray-300 hover:text-white uppercase tracking-wider">
-              Full Match Center &rarr;
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-blue-600">
+              Live Sports Center &rarr;
             </a>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start font-sans">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
-            {/* Live Scores List */}
-            <div className="lg:col-span-7 space-y-3">
-              <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-800 pb-2">
-                Today's Fixtures
-              </h3>
-              
-              <div className="grid grid-cols-1 gap-2.5">
+            {/* Live Matches & Scores (White Background Style) */}
+            <div className="lg:col-span-5 bg-white p-5 rounded-xs border border-gray-300 space-y-4 shadow-2xs">
+              <div className="flex items-center justify-between border-b border-gray-200 pb-2 font-sans">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center space-x-2">
+                  <span className="w-2 h-2 bg-red-600 rounded-full animate-ping"></span>
+                  <span>CANLI SKORLAR & MAÇLAR</span>
+                </span>
+                <span className="font-mono text-[10px] bg-blue-50 text-blue-800 px-2 py-0.5 rounded border border-blue-200 font-bold">
+                  PREMIER LEAGUE
+                </span>
+              </div>
+
+              <div className="space-y-2.5 font-sans">
                 {premierLeagueMatches.map((match) => (
-                  <div key={match.id} className="bg-gray-800/80 hover:bg-gray-800 p-3 rounded-xs border border-gray-700/60 flex items-center justify-between transition-colors">
+                  <div key={match.id} className="bg-gray-50 hover:bg-gray-100 p-3 rounded border border-gray-200 flex items-center justify-between transition-colors">
                     <div className="flex items-center space-x-3 flex-1">
-                      <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded-xs ${
+                      <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded ${
                         match.status === 'LIVE' ? 'bg-red-600 text-white animate-pulse' :
-                        match.status === 'FT' ? 'bg-gray-700 text-gray-300' : 'bg-gray-900 text-gray-400'
+                        match.status === 'FT' ? 'bg-gray-700 text-white' : 'bg-blue-100 text-blue-800'
                       }`}>
                         {match.status} {match.minute !== 'TODAY' && match.minute}
                       </span>
-                      <div className="flex items-center space-x-2 text-sm font-semibold">
-                        <span className="text-white">{match.home}</span>
-                        <span className="bg-gray-900 px-2 py-0.5 rounded text-red-500 font-mono text-xs border border-gray-700">
+                      <div className="flex items-center space-x-2 text-xs sm:text-sm font-semibold text-gray-900">
+                        <span>{match.home}</span>
+                        <span className="bg-white px-2 py-0.5 rounded border border-gray-300 text-blue-700 font-mono">
                           {match.homeScore} - {match.awayScore}
                         </span>
-                        <span className="text-white">{match.away}</span>
+                        <span>{match.away}</span>
                       </div>
                     </div>
-                    <span className="text-[11px] text-gray-400 font-serif italic hidden sm:inline">
+                    <span className="text-[11px] text-gray-500 font-serif italic hidden sm:inline">
                       {match.highlight}
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
 
-            {/* League Table Standings */}
-            <div className="lg:col-span-5 bg-gray-800/50 p-4 rounded-xs border border-gray-700 space-y-3">
-              <div className="flex justify-between items-center border-b border-gray-700 pb-2">
-                <h3 className="text-xs font-bold text-gray-300 uppercase tracking-wider">
-                  Top 5 Standings
-                </h3>
-                <span className="text-[10px] text-gray-400 font-mono">LIVE TABLE</span>
-              </div>
-
-              <table className="w-full text-xs text-left text-gray-300">
-                <thead>
-                  <tr className="border-b border-gray-700 text-gray-400 text-[10px] uppercase">
-                    <th className="py-1">#</th>
-                    <th className="py-1">Team</th>
-                    <th className="py-1 text-center">MP</th>
-                    <th className="py-1 text-center">GD</th>
-                    <th className="py-1 text-right">PTS</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-700/50">
-                  {premierLeagueStandings.map((row) => (
-                    <tr key={row.rank} className={row.rank === 1 ? 'text-red-400 font-bold' : ''}>
-                      <td className="py-1.5 font-mono text-gray-500">{row.rank}</td>
-                      <td className="py-1.5 font-medium">{row.team}</td>
-                      <td className="py-1.5 text-center font-mono">{row.mp}</td>
-                      <td className="py-1.5 text-center font-mono">{row.gd}</td>
-                      <td className="py-1.5 text-right font-bold font-mono text-white">{row.pts}</td>
+              {/* Standings Table inside Sports */}
+              <div className="pt-2 border-t border-gray-200 font-sans">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">CANLI PUAN DURUMU</span>
+                  <span className="text-[10px] text-gray-500 font-mono">TOP 5</span>
+                </div>
+                <table className="w-full text-xs text-left text-gray-800">
+                  <thead>
+                    <tr className="border-b border-gray-200 text-gray-500 text-[10px] uppercase font-mono">
+                      <th className="py-1">#</th>
+                      <th className="py-1">Takım</th>
+                      <th className="py-1 text-center">OM</th>
+                      <th className="py-1 text-center">AV</th>
+                      <th className="py-1 text-right">P</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-          </div>
-        </section>
-
-        {/* 6. RECOMMENDED FOR YOU & ARCHIVE DÜZENİ */}
-        <section className="pt-4 border-t-2 border-black">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-
-            {/* RECOMMENDED FOR YOU */}
-            <div className="space-y-6">
-              <div className="border-b-2 border-black pb-2">
-                <h2 className="text-xl font-bold uppercase tracking-wider font-sans">
-                  RECOMMENDED FOR YOU
-                </h2>
-              </div>
-
-              <div className="space-y-6">
-                <Link href="/article/rec-1" className="block group">
-                  <div className="grid grid-cols-12 gap-4 items-start border-b border-gray-200 pb-6">
-                    <div className="col-span-7 space-y-2">
-                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
-                        You Must Respect Candy Corn
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
-                        Even in paradise, death lurks. <span className="italic text-gray-500">(From 2022)</span>
-                      </p>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
-                        IAN BOGOST
-                      </p>
-                    </div>
-                    <div className="col-span-5">
-                      <img 
-                        src="https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=600&q=80" 
-                        alt="Candy Corn Statue" 
-                        className="w-full h-32 object-cover rounded-xs"
-                      />
-                      <p className="text-[9px] text-gray-400 font-sans mt-1">Getty / The Atlantic</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link href="/article/rec-2" className="block group">
-                  <div className="grid grid-cols-12 gap-4 items-start">
-                    <div className="col-span-7 space-y-2">
-                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
-                        Don’t Let Love Take Over Your Life
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
-                        The case for love-life balance. <span className="italic text-gray-500">(From 2023)</span>
-                      </p>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
-                        FAITH HILL
-                      </p>
-                    </div>
-                    <div className="col-span-5">
-                      <img 
-                        src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" 
-                        alt="Love Illustration" 
-                        className="w-full h-32 object-cover rounded-xs"
-                      />
-                      <p className="text-[9px] text-gray-400 font-sans mt-1">Illustration / Source: Getty</p>
-                    </div>
-                  </div>
-                </Link>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {premierLeagueStandings.map((row) => (
+                      <tr key={row.rank} className={row.rank === 1 ? 'font-bold text-blue-700 bg-blue-50/50' : ''}>
+                        <td className="py-1 font-mono text-gray-500">{row.rank}</td>
+                        <td className="py-1 font-medium">{row.team}</td>
+                        <td className="py-1 text-center font-mono">{row.mp}</td>
+                        <td className="py-1 text-center font-mono">{row.gd}</td>
+                        <td className="py-1 text-right font-bold font-mono">{row.pts}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
 
-            {/* ARCHIVE */}
-            <div className="space-y-6">
-              <div className="border-b-2 border-black pb-2">
-                <h2 className="text-xl font-bold uppercase tracking-wider font-sans">
-                  ARCHIVE
-                </h2>
-              </div>
-
-              <div className="space-y-6">
-                <Link href="/article/arch-1" className="block group">
-                  <div className="grid grid-cols-12 gap-4 items-start border-b border-gray-200 pb-6">
-                    <div className="col-span-7 space-y-2">
-                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
-                        Modern Cats
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
-                        “There is a prejudice against cats because dogs hate them...” <span className="italic text-gray-500">(From 1874)</span>
-                      </p>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
-                        JOHN WILLIAM DE FOREST
-                      </p>
-                    </div>
-                    <div className="col-span-5">
-                      <img 
-                        src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" 
-                        alt="Black Cat" 
-                        className="w-full h-32 object-cover rounded-xs grayscale"
-                      />
-                      <p className="text-[9px] text-gray-400 font-sans mt-1">Harold M. Lambert / Getty</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link href="/article/arch-2" className="block group">
-                  <div className="grid grid-cols-12 gap-4 items-start">
-                    <div className="col-span-7 space-y-2">
-                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
-                        If I Should Be a Queen
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
-                        A poem. <span className="italic text-gray-500">(From 1935)</span>
-                      </p>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
-                        EMILY DICKINSON
-                      </p>
-                    </div>
-                    <div className="col-span-5">
-                      <img 
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
-                        alt="Portrait" 
-                        className="w-full h-32 object-cover rounded-xs filter contrast-125 grayscale"
-                      />
-                      <p className="text-[9px] text-gray-400 font-sans mt-1">Bettmann / Getty</p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* 7. THREE-COLUMN MAGAZINE, PODCASTS, LATEST & POPULAR SECTION */}
-        <section className="pt-8 border-t-2 border-black">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-            {/* LEFT COLUMN: MAGAZINE & PODCASTS */}
-            <div className="lg:col-span-3 space-y-8 border-r border-gray-200 pr-0 lg:pr-6">
-              
-              <div className="space-y-3">
-                <div className="flex justify-between items-center border-b border-black pb-1">
-                  <h3 className="text-lg font-bold font-sans uppercase">MAGAZINE</h3>
-                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">Past Issues</a>
-                </div>
-                <div className="bg-gray-50 p-4 border border-gray-200 space-y-3 text-center">
-                  <p className="text-xs font-serif leading-relaxed text-gray-800">
-                    Enjoy unlimited access to all of <em>The Vexia</em> journalism, in print and online.
-                  </p>
-                  <button type="button" className="w-full bg-black text-white py-2 text-xs font-sans font-bold uppercase tracking-wider hover:bg-gray-800">
-                    SUBSCRIBE
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex justify-between items-center border-b border-black pb-1">
-                  <h3 className="text-lg font-bold font-sans uppercase">PODCASTS</h3>
-                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
-                </div>
-
-                <div className="space-y-2">
+            {/* Main Sports Featured Stories Column */}
+            <div className="lg:col-span-7 space-y-6">
+              <Link href="/article/sports-main" className="block group">
+                <div className="overflow-hidden rounded-xs bg-gray-100 mb-3 border border-gray-200">
                   <img 
-                    src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80" 
-                    alt="Podcast Host" 
-                    className="w-full h-36 object-cover rounded-xs"
+                    src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80" 
+                    alt="Football Stadium" 
+                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="text-[10px] font-sans font-bold text-red-600 uppercase tracking-widest block">
-                    RADIO VEXIA &bull; EPISODE 225
-                  </span>
-                  <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                    Maria Bamford on OCD, Pugs, and Getting Paid
-                  </h4>
-                  <p className="text-xs text-gray-600 font-serif leading-relaxed">
-                    An interview with the comedian about her new documentary series.
-                  </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase">HANNA ROSIN</p>
                 </div>
-
-                <div className="space-y-2 pt-4 border-t border-gray-200">
-                  <span className="text-[10px] font-sans font-bold text-red-600 uppercase tracking-widest block">
-                    THE PERMANENT QUESTIONS &bull; EPISODE 7
-                  </span>
-                  <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                    Do Miracles Really Happen?
-                  </h4>
-                  <p className="text-xs text-gray-600 font-serif leading-relaxed">
-                    People throughout history have claimed to witness impossible occurrences.
-                  </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase">DAVID BROOKS</p>
-                </div>
-              </div>
-
-            </div>
-
-            {/* MIDDLE COLUMN: LATEST FEED */}
-            <div className="lg:col-span-6 space-y-6 lg:px-2 border-r border-gray-200 pr-0 lg:pr-6">
-              <div className="flex justify-between items-center border-b border-black pb-1">
-                <h3 className="text-lg font-bold font-sans uppercase">LATEST</h3>
-                <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
-              </div>
-
-              <div className="space-y-6 divide-y divide-gray-200">
-                
-                <Link href="/article/lat-1" className="block group pt-2">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80" 
-                        alt="Netanyahu" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        Netanyahu Goes Into Full Panic Mode
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">GRAEME WOOD &bull; 10:02 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link href="/article/lat-2" className="block group pt-4">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" 
-                        alt="Map" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        A Map for Loving America
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">ANNA HOLMES &bull; 9:00 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link href="/article/lat-3" className="block group pt-4">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" 
-                        alt="Cuba" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        The Collapse of Cuba
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">ROBERT F. WORTH &bull; 9:00 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link href="/article/lat-4" className="block group pt-4">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
-                        alt="Illustration" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        A Halloween Myth That Can Finally Die
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">OLGA KHAZAN &bull; 8:00 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: POPULAR & NEWSLETTERS */}
-            <div className="lg:col-span-3 space-y-8">
-
-              <div className="space-y-4">
-                <div className="flex justify-between items-center border-b border-black pb-1">
-                  <h3 className="text-lg font-bold font-sans uppercase">POPULAR</h3>
-                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
-                </div>
-
-                <div className="space-y-4 font-serif">
-                  <div className="flex items-start space-x-3 border-b border-gray-200 pb-3">
-                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">1</span>
-                    <div>
-                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                        The Collapse of Cuba
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">ROBERT F. WORTH</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-3 border-b border-gray-200 pb-3">
-                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">2</span>
-                    <div>
-                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                        Losing the ‘Big-Ass Truck’ Vote
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">NICK MIROFF</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-3">
-                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">3</span>
-                    <div>
-                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                        A Public Option for ... Groceries?
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">ROGÉ KARMA</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* AI WATCHDOG SPECIAL BOX */}
-              <div className="bg-gradient-to-b from-blue-600 via-blue-700 to-sky-900 text-white p-6 text-center space-y-4 rounded-xs shadow-lg">
-                <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-sky-200">THE VEXIA SPECIAL REPORT</span>
-                <h3 className="text-xl font-bold font-sans uppercase tracking-tight">AI WATCHDOG</h3>
-                <div className="text-3xl font-extrabold font-mono tracking-tight text-white py-2 border-y border-white/20">
-                  108,623,912
-                </div>
-                <p className="text-xs font-serif leading-relaxed text-sky-100">
-                  Track the creative works that tech companies are using to train their large language models.
+                <span className="text-blue-700 font-sans text-xs font-bold uppercase tracking-widest">
+                  CHAMPIONS LEAGUE & TACTICAL ANALYSIS
+                </span>
+                <h3 className="text-2xl font-normal text-gray-900 group-hover:underline leading-snug mt-1">
+                  How High-Pressing Systems Are Redefining Modern European Squad Depth and Market Values
+                </h3>
+                <p className="text-sm text-gray-700 font-serif line-clamp-2 mt-1">
+                  Analytical deep-dive into how data analytics from Transfermarkt and Opta dictate summer transfer budgets across top-tier European leagues.
                 </p>
-                <button type="button" className="bg-white text-black text-xs font-sans font-bold uppercase px-4 py-2 rounded-xs hover:bg-gray-100">
-                  Search Database
-                </button>
-              </div>
-
-              {/* NEWSLETTER FORM */}
-              <div className="space-y-3 font-sans">
-                <div className="flex justify-between items-center border-b border-black pb-1">
-                  <h3 className="text-lg font-bold uppercase">NEWSLETTERS</h3>
-                  <a href="#" className="text-[11px] text-gray-500 hover:underline">See All</a>
-                </div>
-                <p className="text-xs font-serif text-gray-700">
-                  <strong>The Vexia Daily:</strong> Get our editors' guide to what matters in the world every morning.
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-2">
+                  BY MICHAEL COX &bull; 45 MINS AGO
                 </p>
+              </Link>
 
-                {subscribed ? (
-                  <div className="bg-green-50 border border-green-300 text-green-800 text-xs p-3 rounded text-center font-bold">
-                    ✓ Thank you for subscribing!
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubscribe} className="space-y-2">
-                    <input 
-                      type="email" 
-                      placeholder="Enter your email" 
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      required
-                      className="w-full text-xs p-2 border border-gray-300 rounded-xs focus:outline-none focus:border-black"
-                    />
-                    <button type="submit" className="w-full bg-black text-white text-xs font-bold py-2 uppercase rounded-xs hover:bg-gray-800">
-                      Sign Up
-                    </button>
-                  </form>
-                )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-gray-200">
+                <Link href="/article/sports-2" className="block group">
+                  <span className="text-[10px] font-sans font-bold text-blue-600 uppercase tracking-wider block mb-1">
+                    FORMULA 1 &bull; MOTORSPORTS
+                  </span>
+                  <h4 className="text-base font-normal text-gray-900 group-hover:underline leading-snug">
+                    Aerodynamic Upgrades Alter Title Race Dynamics Heading Into Silverstone
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-gray-500 mt-1 uppercase">2 HOURS AGO</p>
+                </Link>
+
+                <Link href="/article/sports-3" className="block group">
+                  <span className="text-[10px] font-sans font-bold text-blue-600 uppercase tracking-wider block mb-1">
+                    TENNIS &bull; GRAND SLAM
+                  </span>
+                  <h4 className="text-base font-normal text-gray-900 group-hover:underline leading-snug">
+                    Next-Gen Baseline Tactics Dominate Clay Season Strategy
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-gray-500 mt-1 uppercase">4 HOURS AGO</p>
+                </Link>
               </div>
-
             </div>
 
+          </div>
+        </section>
+
+        {/* 2. CULTURE CATEGORY (CELEBRITIES, MUSIC, MOVIES, STREAMING, FASHION) */}
+        <section className="pt-10 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <div className="flex items-center space-x-3">
+              <span className="w-3 h-3 bg-purple-600 inline-block"></span>
+              <h2 className="text-2xl font-bold tracking-tight uppercase font-sans text-gray-900">
+                CULTURE
+              </h2>
+            </div>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-purple-600">
+              Explore Culture &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Culture Story 1 */}
+            <Link href="/article/culture-1" className="block group">
+              <article className="space-y-3">
+                <div className="relative h-52 rounded-xs overflow-hidden bg-gray-100 border border-gray-200">
+                  <img 
+                    src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" 
+                    alt="Music & Cinema" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <span className="text-purple-600 font-sans text-[11px] font-bold uppercase tracking-widest block">
+                  CINEMA & STREAMING
+                </span>
+                <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
+                  The Resurgence of Celluloid Film in the Age of Infinite Digital Streaming
+                </h3>
+                <p className="text-xs text-gray-600 font-serif line-clamp-2">
+                  Why auteur filmmakers and young audiences alike are turning back to analog physical media.
+                </p>
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900">
+                  STEPHANIE HAYES
+                </p>
+              </article>
+            </Link>
+
+            {/* Culture Story 2 */}
+            <Link href="/article/culture-2" className="block group">
+              <article className="space-y-3">
+                <div className="relative h-52 rounded-xs overflow-hidden bg-gray-100 border border-gray-200">
+                  <img 
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80" 
+                    alt="Fashion & Society" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <span className="text-purple-600 font-sans text-[11px] font-bold uppercase tracking-widest block">
+                  FASHION & STYLE
+                </span>
+                <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
+                  How Micro-Trends on Social Media Destroyed the Concept of Seasons
+                </h3>
+                <p className="text-xs text-gray-600 font-serif line-clamp-2">
+                  From "Quiet Luxury" to hyper-niche aesthetics, fashion cycles now mutate faster than manufacturing.
+                </p>
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900">
+                  ANNA HOLMES
+                </p>
+              </article>
+            </Link>
+
+            {/* Culture Story 3 */}
+            <Link href="/article/culture-3" className="block group">
+              <article className="space-y-3">
+                <div className="relative h-52 rounded-xs overflow-hidden bg-gray-100 border border-gray-200">
+                  <img 
+                    src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" 
+                    alt="Music concert" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <span className="text-purple-600 font-sans text-[11px] font-bold uppercase tracking-widest block">
+                  MUSIC & INDUSTRY
+                </span>
+                <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
+                  The Stadium Tour Boom and the Financial Economics of Live Concerts
+                </h3>
+                <p className="text-xs text-gray-600 font-serif line-clamp-2">
+                  Global touring revenues hit record peaks as live experiences replace recorded music sales.
+                </p>
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900">
+                  SPENCER KORNHABER
+                </p>
+              </article>
+            </Link>
+          </div>
+        </section>
+
+        {/* 3. TRENDS CATEGORY (VIRAL STORIES, TIKTOK TRENDS, MEMES, SOCIAL MEDIA DRAMA) */}
+        <section className="pt-10 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <div className="flex items-center space-x-3">
+              <span className="w-3 h-3 bg-amber-500 inline-block"></span>
+              <h2 className="text-2xl font-bold tracking-tight uppercase font-sans text-gray-900">
+                TRENDS & VIRAL CULTURE
+              </h2>
+            </div>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-amber-600">
+              Viral Feed &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Link href="/article/trend-1" className="block group">
+              <div className="bg-amber-50/60 p-5 rounded-xs border border-amber-200/80 hover:border-amber-400 transition-colors h-full flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="bg-amber-500 text-black text-[10px] font-sans font-black px-2 py-0.5 rounded-full uppercase">
+                      #TikTokViral
+                    </span>
+                    <span className="text-[10px] font-mono text-gray-500">1.4M SHARES</span>
+                  </div>
+                  <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    The Unexpected Revival of Early 2000s Web Aesthetics Across Social Platforms
+                  </h3>
+                  <p className="text-xs text-gray-600 font-serif">
+                    Retro digital nostalgic design formats are taking over short-form feeds.
+                  </p>
+                </div>
+                <p className="font-mono text-[10px] font-bold text-gray-700 uppercase">
+                  TRENDING NOW &bull; 18K READS
+                </p>
+              </div>
+            </Link>
+
+            <Link href="/article/trend-2" className="block group">
+              <div className="bg-amber-50/60 p-5 rounded-xs border border-amber-200/80 hover:border-amber-400 transition-colors h-full flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="bg-amber-500 text-black text-[10px] font-sans font-black px-2 py-0.5 rounded-full uppercase">
+                      #MEME_CULTURE
+                    </span>
+                    <span className="text-[10px] font-mono text-gray-500">850K SHARES</span>
+                  </div>
+                  <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    Why Absurdist Humor Is Dominating Gen-Z Workplace Discussions Online
+                  </h3>
+                  <p className="text-xs text-gray-600 font-serif">
+                    Satirical remote work memes are becoming mainstream corporate commentary.
+                  </p>
+                </div>
+                <p className="font-mono text-[10px] font-bold text-gray-700 uppercase">
+                  VIRAL DISCUSSIONS &bull; 24K READS
+                </p>
+              </div>
+            </Link>
+
+            <Link href="/article/trend-3" className="block group">
+              <div className="bg-amber-50/60 p-5 rounded-xs border border-amber-200/80 hover:border-amber-400 transition-colors h-full flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="bg-amber-500 text-black text-[10px] font-sans font-black px-2 py-0.5 rounded-full uppercase">
+                      #CREATOR_ECONOMY
+                    </span>
+                    <span className="text-[10px] font-mono text-gray-500">2.1M SHARES</span>
+                  </div>
+                  <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    Algorithm Shifts Force Content Creators Beyond Single Video Platforms
+                  </h3>
+                  <p className="text-xs text-gray-600 font-serif">
+                    Influencers pivot toward independent newsletters and pod networks.
+                  </p>
+                </div>
+                <p className="font-mono text-[10px] font-bold text-gray-700 uppercase">
+                  CREATOR INSIGHTS &bull; 32K READS
+                </p>
+              </div>
+            </Link>
+
+            <Link href="/article/trend-4" className="block group">
+              <div className="bg-amber-50/60 p-5 rounded-xs border border-amber-200/80 hover:border-amber-400 transition-colors h-full flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="bg-amber-500 text-black text-[10px] font-sans font-black px-2 py-0.5 rounded-full uppercase">
+                      #SOCIAL_DRAMA
+                    </span>
+                    <span className="text-[10px] font-mono text-gray-500">3.8M SHARES</span>
+                  </div>
+                  <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    The Ethics of Public Feuds Played Out in Live Comments Sections
+                  </h3>
+                  <p className="text-xs text-gray-600 font-serif">
+                    When digital drama becomes national spectacle and entertainment news.
+                  </p>
+                </div>
+                <p className="font-mono text-[10px] font-bold text-gray-700 uppercase">
+                  HOT TOPIC &bull; 41K READS
+                </p>
+              </div>
+            </Link>
+          </div>
+        </section>
+
+        {/* 4. GAMING CATEGORY (OYUN HABERLERI, YENI OYUNLAR, E-SPOR, REHBERLER) */}
+        <section className="pt-10 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <div className="flex items-center space-x-3">
+              <span className="w-3 h-3 bg-emerald-600 inline-block"></span>
+              <h2 className="text-2xl font-bold tracking-tight uppercase font-sans text-gray-900">
+                GAMING & ESPORTS
+              </h2>
+            </div>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-emerald-600">
+              Gaming Hub &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-7 space-y-4">
+              <Link href="/article/gaming-main" className="block group">
+                <div className="overflow-hidden rounded-xs bg-gray-100 mb-3 border border-gray-200">
+                  <img 
+                    src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80" 
+                    alt="Next-Gen Gaming Engine" 
+                    className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <span className="text-emerald-700 font-sans text-xs font-bold uppercase tracking-widest">
+                  ENGINE & HARDWARE BREAKTHROUGH
+                </span>
+                <h3 className="text-2xl font-normal text-gray-900 group-hover:underline leading-snug mt-1">
+                  Unreal Engine 6 Preview: Photorealism Meets Procedural Open-World Generation
+                </h3>
+                <p className="text-sm text-gray-700 font-serif line-clamp-2 mt-1">
+                  Next-generation graphics pipelines promise real-time physics and ray tracing on mainstream GPU hardware.
+                </p>
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
+                  BY JASON SCHREIER &bull; 1 HOUR AGO
+                </p>
+              </Link>
+            </div>
+
+            <div className="lg:col-span-5 space-y-4 divide-y divide-gray-200">
+              <div className="pb-3">
+                <span className="text-[10px] font-sans font-bold text-emerald-700 uppercase tracking-wider block mb-1">
+                  ESPORTS & WORLD FINALS
+                </span>
+                <Link href="/article/gaming-1" className="group">
+                  <h4 className="text-base font-normal text-gray-900 group-hover:underline leading-snug">
+                    Global Championship Finals Break All-Time Concurrent Streaming Records
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-gray-500 mt-1 uppercase">2 HOURS AGO</p>
+                </Link>
+              </div>
+
+              <div className="py-3">
+                <span className="text-[10px] font-sans font-bold text-emerald-700 uppercase tracking-wider block mb-1">
+                  STEAM & INDIE REVIEWS
+                </span>
+                <Link href="/article/gaming-2" className="group">
+                  <h4 className="text-base font-normal text-gray-900 group-hover:underline leading-snug">
+                    Indie RPG Novelties Overthrow Triple-A Blockbusters in Steam Best-Seller List
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-gray-500 mt-1 uppercase">5 HOURS AGO</p>
+                </Link>
+              </div>
+
+              <div className="py-3">
+                <span className="text-[10px] font-sans font-bold text-emerald-700 uppercase tracking-wider block mb-1">
+                  COMMUNITY & GUIDES
+                </span>
+                <Link href="/article/gaming-3" className="group">
+                  <h4 className="text-base font-normal text-gray-900 group-hover:underline leading-snug">
+                    Essential Performance Optimization Settings for Handheld PC Gaming
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-gray-500 mt-1 uppercase">1 DAY AGO</p>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. EXPLORE CATEGORY (EXPLAINERS, TEKNOLOJI, BILIM, REHBERLER, QUIZLER) */}
+        <section className="pt-10 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <div className="flex items-center space-x-3">
+              <span className="w-3 h-3 bg-teal-600 inline-block"></span>
+              <h2 className="text-2xl font-bold tracking-tight uppercase font-sans text-gray-900">
+                EXPLORE & EXPLAINERS
+              </h2>
+            </div>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-teal-600">
+              Discover All &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Link href="/article/explore-1" className="block group">
+              <div className="bg-teal-50/60 p-5 rounded-xs border border-teal-200/80 space-y-3 h-full flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-sans font-bold text-teal-800 uppercase tracking-widest block">
+                    EXPLAINER &bull; TECH
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                    How Quantum Encryption Actually Works
+                  </h3>
+                  <p className="text-xs text-gray-700 font-serif">
+                    A simple step-by-step breakdown of post-quantum cybersecurity.
+                  </p>
+                </div>
+                <span className="text-[11px] font-sans font-bold text-teal-700 uppercase">
+                  5 MIN READ &rarr;
+                </span>
+              </div>
+            </Link>
+
+            <Link href="/article/explore-2" className="block group">
+              <div className="bg-teal-50/60 p-5 rounded-xs border border-teal-200/80 space-y-3 h-full flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-sans font-bold text-teal-800 uppercase tracking-widest block">
+                    INTERACTIVE QUIZ
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                    Which Geopolitical Archetype Matches Your Worldview?
+                  </h3>
+                  <p className="text-xs text-gray-700 font-serif">
+                    Take our 8-question assessment to discover your diplomatic stance.
+                  </p>
+                </div>
+                <span className="text-[11px] font-sans font-bold text-teal-700 uppercase">
+                  START QUIZ &rarr;
+                </span>
+              </div>
+            </Link>
+
+            <Link href="/article/explore-3" className="block group">
+              <div className="bg-teal-50/60 p-5 rounded-xs border border-teal-200/80 space-y-3 h-full flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-sans font-bold text-teal-800 uppercase tracking-widest block">
+                    SCIENCE & NATURE
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                    The Deep Ocean Carbon Sink Mystery
+                  </h3>
+                  <p className="text-xs text-gray-700 font-serif">
+                    How marine ecosystems absorb atmospheric emissions naturally.
+                  </p>
+                </div>
+                <span className="text-[11px] font-sans font-bold text-teal-700 uppercase">
+                  7 MIN READ &rarr;
+                </span>
+              </div>
+            </Link>
+
+            <Link href="/article/explore-4" className="block group">
+              <div className="bg-teal-50/60 p-5 rounded-xs border border-teal-200/80 space-y-3 h-full flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-sans font-bold text-teal-800 uppercase tracking-widest block">
+                    AI GUIDE
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                    Understanding Autonomous AI Agents
+                  </h3>
+                  <p className="text-xs text-gray-700 font-serif">
+                    Everything you need to know about autonomous LLM software agents.
+                  </p>
+                </div>
+                <span className="text-[11px] font-sans font-bold text-teal-700 uppercase">
+                  4 MIN READ &rarr;
+                </span>
+              </div>
+            </Link>
           </div>
         </section>
 
@@ -897,6 +1017,7 @@ export default function Home() {
       {activeVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
           <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
+            {/* Close Button */}
             <button 
               type="button" 
               onClick={() => setActiveVideo(null)}
@@ -905,10 +1026,12 @@ export default function Home() {
               ✕
             </button>
 
+            {/* Video Header */}
             <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
               {activeVideo.title}
             </div>
 
+            {/* Embed / Video Player Placeholder */}
             <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
               <iframe
                 src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
