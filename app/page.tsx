@@ -1,4 +1,6 @@
-'use client';
+# Build the updated page.tsx with all 6 categories added below The Atlantic Games section.
+
+updated_page_tsx = ''''use client';
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
@@ -505,6 +507,456 @@ export default function Home() {
           </div>
         </section>
 
+        {/* 1. NEWS CATEGORY WIDGET - CLASSIC WIRE GRID */}
+        <section className="pt-12 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold tracking-tight uppercase font-sans flex items-center space-x-2">
+              <span className="w-3 h-3 bg-red-600 inline-block"></span>
+              <span>NEWS</span>
+            </h2>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-red-600">
+              View All News &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Main Featured News Story */}
+            <div className="lg:col-span-7 space-y-4">
+              <Link href="/article/news-main" className="block group cursor-pointer">
+                <div className="overflow-hidden rounded-xs bg-gray-100 mb-3">
+                  <img 
+                    src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80" 
+                    alt="Global Economy Summit" 
+                    className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <span className="text-[11px] font-sans font-bold text-red-600 uppercase tracking-widest">
+                    GLOBAL ECONOMY & POLITICS
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-normal leading-tight text-gray-900 group-hover:underline">
+                    Central Banks Signal Shift as Global Trade Alliances Fracture
+                  </h3>
+                  <p className="text-base text-gray-700 leading-relaxed font-serif">
+                    An unprecedented realignment in international commerce is forcing monetary authorities to re-examine decade-old inflation frameworks amidst rising energy volatility.
+                  </p>
+                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
+                    BY VEXIA NEWS DESK &bull; 12 MINS AGO
+                  </p>
+                </div>
+              </Link>
+            </div>
+
+            {/* Breaking News Feed Column */}
+            <div className="lg:col-span-5 space-y-4 divide-y divide-gray-200">
+              <div className="pb-4">
+                <span className="text-[10px] font-sans font-bold text-gray-500 uppercase tracking-wider block mb-1">
+                  BREAKING WIRE &bull; SCIENCE & TECH
+                </span>
+                <Link href="/article/news-1" className="group">
+                  <h4 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    Deep-Sea Exploration Uncovers New Geothermal Vent Systems in the Pacific
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-gray-500 mt-1 uppercase">24 MINS AGO</p>
+                </Link>
+              </div>
+
+              <div className="py-4">
+                <span className="text-[10px] font-sans font-bold text-gray-500 uppercase tracking-wider block mb-1">
+                  WORLD &bull; EUROPE
+                </span>
+                <Link href="/article/news-2" className="group">
+                  <h4 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    European Parliament Reaches Landmark Consensus on AI Infrastructure Funding
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-gray-500 mt-1 uppercase">1 HOUR AGO</p>
+                </Link>
+              </div>
+
+              <div className="py-4">
+                <span className="text-[10px] font-sans font-bold text-gray-500 uppercase tracking-wider block mb-1">
+                  POLITICS &bull; ASIA
+                </span>
+                <Link href="/article/news-3" className="group">
+                  <h4 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    Diplomatic Summits in Tokyo Target Supply Chain Resilience across APAC
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-gray-500 mt-1 uppercase">2 HOURS AGO</p>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. CULTURE CATEGORY WIDGET - MAGAZINE SPOTLIGHT */}
+        <section className="pt-12 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold tracking-tight uppercase font-sans flex items-center space-x-2">
+              <span className="w-3 h-3 bg-purple-600 inline-block"></span>
+              <span>CULTURE</span>
+            </h2>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-purple-600">
+              Explore Culture &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Culture Spotlight Card 1 */}
+            <Link href="/article/culture-1" className="block group">
+              <div className="relative h-96 rounded-xs overflow-hidden shadow-sm group-hover:shadow-md transition-shadow">
+                <img 
+                  src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" 
+                  alt="Music & Cinema" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-white space-y-2">
+                  <span className="bg-purple-600 text-white text-[10px] font-sans font-black px-2 py-0.5 rounded-xs uppercase tracking-widest">
+                    CINEMA & STREAMING
+                  </span>
+                  <h3 className="text-2xl font-normal leading-snug group-hover:underline">
+                    The Resurgence of Celluloid in the Age of Infinite Digital Streaming
+                  </h3>
+                  <p className="text-xs text-gray-300 font-sans line-clamp-2">
+                    Why auteur filmmakers and young audiences alike are turning back to analog physical media for cinematic intimacy.
+                  </p>
+                </div>
+              </div>
+            </Link>
+
+            {/* Culture Spotlight Card 2 */}
+            <Link href="/article/culture-2" className="block group">
+              <div className="relative h-96 rounded-xs overflow-hidden shadow-sm group-hover:shadow-md transition-shadow">
+                <img 
+                  src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" 
+                  alt="Fashion & Society" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-white space-y-2">
+                  <span className="bg-purple-600 text-white text-[10px] font-sans font-black px-2 py-0.5 rounded-xs uppercase tracking-widest">
+                    FASHION & INTERNET CULTURE
+                  </span>
+                  <h3 className="text-2xl font-normal leading-snug group-hover:underline">
+                    How Micro-Trends on Social Media Destroyed the Concept of Seasons
+                  </h3>
+                  <p className="text-xs text-gray-300 font-sans line-clamp-2">
+                    From "Quiet Luxury" to hyper-niche aesthetics, fashion cycles now mutate faster than manufacturing can deliver.
+                  </p>
+                </div>
+              </div>
+            </Link>
+          </div>
+        </section>
+
+        {/* 3. TRENDS CATEGORY WIDGET - THE PULSE / LIVE FEED */}
+        <section className="pt-12 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold tracking-tight uppercase font-sans flex items-center space-x-2">
+              <span className="w-3 h-3 bg-amber-500 inline-block"></span>
+              <span>TRENDS</span>
+            </h2>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-amber-600">
+              Viral Feed &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <Link href="/article/trend-1" className="block group">
+              <div className="bg-amber-50/50 p-5 rounded-xs border border-amber-200/60 hover:border-amber-400 transition-colors h-full flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="bg-amber-500 text-black text-[10px] font-sans font-bold px-2 py-0.5 rounded-full uppercase">
+                      #TikTokViral
+                    </span>
+                    <span className="text-[11px] font-mono text-gray-500">1.4M SHARES</span>
+                  </div>
+                  <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    The Unexpected Revival of Early 2000s Web Design Aesthetics Across Social Platforms
+                  </h3>
+                </div>
+                <p className="font-mono text-[11px] font-bold text-gray-600 uppercase">
+                  TRENDING NOW &bull; 18K READS
+                </p>
+              </div>
+            </Link>
+
+            <Link href="/article/trend-2" className="block group">
+              <div className="bg-amber-50/50 p-5 rounded-xs border border-amber-200/60 hover:border-amber-400 transition-colors h-full flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="bg-amber-500 text-black text-[10px] font-sans font-bold px-2 py-0.5 rounded-full uppercase">
+                      #MEME_CULTURE
+                    </span>
+                    <span className="text-[11px] font-mono text-gray-500">850K SHARES</span>
+                  </div>
+                  <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    Why Absurdist Humor Is Dominating Gen-Z Workplace Discussions Online
+                  </h3>
+                </div>
+                <p className="font-mono text-[11px] font-bold text-gray-600 uppercase">
+                  VIRAL DISCUSSIONS &bull; 24K READS
+                </p>
+              </div>
+            </Link>
+
+            <Link href="/article/trend-3" className="block group">
+              <div className="bg-amber-50/50 p-5 rounded-xs border border-amber-200/60 hover:border-amber-400 transition-colors h-full flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="bg-amber-500 text-black text-[10px] font-sans font-bold px-2 py-0.5 rounded-full uppercase">
+                      #SOCIAL_DRAMA
+                    </span>
+                    <span className="text-[11px] font-mono text-gray-500">2.1M SHARES</span>
+                  </div>
+                  <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                    Algorithm Shifts Force Content Creators to Diversify Beyond Single Video Platforms
+                  </h3>
+                </div>
+                <p className="font-mono text-[11px] font-bold text-gray-600 uppercase">
+                  CREATOR ECONOMY &bull; 32K READS
+                </p>
+              </div>
+            </Link>
+          </div>
+        </section>
+
+        {/* 4. GAMING CATEGORY WIDGET - DARK MODE IMMERSIVE CARD */}
+        <section className="pt-12 pb-8 border-t-2 border-black">
+          <div className="bg-[#121318] text-white p-6 sm:p-8 rounded-xs shadow-xl">
+            <div className="flex justify-between items-center mb-6 border-b border-gray-800 pb-4">
+              <h2 className="text-2xl font-bold tracking-tight uppercase font-sans flex items-center space-x-2">
+                <span className="w-3 h-3 bg-emerald-400 inline-block"></span>
+                <span className="text-white">GAMING</span>
+              </h2>
+              <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-emerald-400">
+                Gaming Hub &rarr;
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7">
+                <Link href="/article/gaming-main" className="block group cursor-pointer">
+                  <div className="overflow-hidden rounded-xs mb-4">
+                    <img 
+                      src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80" 
+                      alt="Next-Gen Gaming Engine" 
+                      className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <span className="text-emerald-400 font-sans text-xs font-bold uppercase tracking-widest">
+                    HARDWARE & ENGINE BREAKTHROUGH
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-normal text-white group-hover:text-emerald-300 leading-snug mt-1">
+                    Unreal Engine 6 Preview: Photorealism Meets Procedural Open-World Generation
+                  </h3>
+                </Link>
+              </div>
+
+              <div className="lg:col-span-5 space-y-4">
+                <div className="bg-gray-900/90 p-4 rounded border border-gray-800 space-y-1">
+                  <span className="text-[10px] font-sans font-bold text-emerald-400 uppercase">ESPORTS & COMMUNITY</span>
+                  <Link href="/article/gaming-1" className="block group">
+                    <h4 className="text-base font-semibold text-gray-200 group-hover:text-white leading-snug">
+                      Global Championship Finals Break All-Time Concurrent Streaming Records
+                    </h4>
+                  </Link>
+                </div>
+
+                <div className="bg-gray-900/90 p-4 rounded border border-gray-800 space-y-1">
+                  <span className="text-[10px] font-sans font-bold text-emerald-400 uppercase">GAME REVIEWS</span>
+                  <Link href="/article/gaming-2" className="block group">
+                    <h4 className="text-base font-semibold text-gray-200 group-hover:text-white leading-snug">
+                      Indie RPG Novelties Overthrow Triple-A Blockbusters in Steam Best-Seller List
+                    </h4>
+                  </Link>
+                </div>
+
+                <div className="bg-gray-900/90 p-4 rounded border border-gray-800 space-y-1">
+                  <span className="text-[10px] font-sans font-bold text-emerald-400 uppercase">INDUSTRY ANALYSIS</span>
+                  <Link href="/article/gaming-3" className="block group">
+                    <h4 className="text-base font-semibold text-gray-200 group-hover:text-white leading-snug">
+                      Cloud Gaming Subscriptions Reach Critical Mass Across Mobile Platforms
+                    </h4>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. SPORTS CATEGORY WIDGET - DATA & SCOREBOARD HUB */}
+        <section className="pt-12 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold tracking-tight uppercase font-sans flex items-center space-x-2">
+              <span className="w-3 h-3 bg-blue-600 inline-block"></span>
+              <span>SPORTS & TRANSFERMARKT DATA</span>
+            </h2>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-blue-600">
+              Live Sports Portal &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Live Scoreboard / Transfer Tracker Column */}
+            <div className="lg:col-span-5 bg-gray-50 p-5 rounded-xs border border-gray-200 space-y-4">
+              <div className="flex items-center justify-between border-b border-gray-300 pb-2">
+                <span className="font-sans text-xs font-bold uppercase tracking-wider text-blue-700">
+                  CANLI TRANSFER SÖYLENTİLERİ (RUMORS)
+                </span>
+                <span className="font-mono text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold">
+                  TRANSFERMARKT
+                </span>
+              </div>
+
+              <div className="space-y-3 font-sans">
+                <div className="bg-white p-3 rounded shadow-2xs border border-gray-200 flex justify-between items-center">
+                  <div>
+                    <p className="text-xs font-bold text-gray-900">Florian Wirtz &rarr; Real Madrid</p>
+                    <p className="text-[11px] text-gray-500">Piyasa Değeri: €130.00m</p>
+                  </div>
+                  <span className="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">
+                    %85 Olasılık
+                  </span>
+                </div>
+
+                <div className="bg-white p-3 rounded shadow-2xs border border-gray-200 flex justify-between items-center">
+                  <div>
+                    <p className="text-xs font-bold text-gray-900">Victor Osimhen &rarr; Galatasaray</p>
+                    <p className="text-[11px] text-gray-500">Piyasa Değeri: €75.00m</p>
+                  </div>
+                  <span className="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">
+                    %92 Olasılık
+                  </span>
+                </div>
+
+                <div className="bg-white p-3 rounded shadow-2xs border border-gray-200 flex justify-between items-center">
+                  <div>
+                    <p className="text-xs font-bold text-gray-900">Alexander Isak &rarr; Arsenal</p>
+                    <p className="text-[11px] text-gray-500">Piyasa Değeri: €75.00m</p>
+                  </div>
+                  <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-1 rounded">
+                    %60 Olasılık
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Main Sports Article Grid */}
+            <div className="lg:col-span-7 space-y-4">
+              <Link href="/article/sports-main" className="block group">
+                <div className="overflow-hidden rounded-xs bg-gray-100 mb-3">
+                  <img 
+                    src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80" 
+                    alt="Football Stadium" 
+                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <span className="text-blue-600 font-sans text-xs font-bold uppercase tracking-widest">
+                  CHAMPIONS LEAGUE TACTICAL ANALYSIS
+                </span>
+                <h3 className="text-2xl font-normal text-gray-900 group-hover:underline leading-snug mt-1">
+                  How High-Pressing Systems Are Redefining Modern European Squad Depth and Market Values
+                </h3>
+                <p className="text-sm text-gray-700 font-serif line-clamp-2 mt-1">
+                  Analytical deep-dive into how data analytics from Transfermarkt and Opta dictate summer transfer budgets across top-tier European leagues.
+                </p>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. EXPLORE CATEGORY WIDGET - INTERACTIVE & EXPLAINERS */}
+        <section className="pt-12 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold tracking-tight uppercase font-sans flex items-center space-x-2">
+              <span className="w-3 h-3 bg-teal-600 inline-block"></span>
+              <span>EXPLORE & EXPLAINERS</span>
+            </h2>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline font-sans text-teal-600">
+              Discover All &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Link href="/article/explore-1" className="block group">
+              <div className="bg-teal-50/60 p-5 rounded-xs border border-teal-200/60 space-y-3 h-full flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-sans font-bold text-teal-800 uppercase tracking-widest block">
+                    EXPLAINER
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                    How Quantum Encryption Actually Works
+                  </h3>
+                  <p className="text-xs text-gray-700 font-serif">
+                    A simple step-by-step breakdown of post-quantum cybersecurity.
+                  </p>
+                </div>
+                <span className="text-[11px] font-sans font-bold text-teal-700 uppercase">
+                  5 MIN READ &rarr;
+                </span>
+              </div>
+            </Link>
+
+            <Link href="/article/explore-2" className="block group">
+              <div className="bg-teal-50/60 p-5 rounded-xs border border-teal-200/60 space-y-3 h-full flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-sans font-bold text-teal-800 uppercase tracking-widest block">
+                    INTERACTIVE QUIZ
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                    Which Geopolitical Archetype Matches Your Worldview?
+                  </h3>
+                  <p className="text-xs text-gray-700 font-serif">
+                    Take our 8-question interactive assessment to discover your diplomatic stance.
+                  </p>
+                </div>
+                <span className="text-[11px] font-sans font-bold text-teal-700 uppercase">
+                  START QUIZ &rarr;
+                </span>
+              </div>
+            </Link>
+
+            <Link href="/article/explore-3" className="block group">
+              <div className="bg-teal-50/60 p-5 rounded-xs border border-teal-200/60 space-y-3 h-full flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-sans font-bold text-teal-800 uppercase tracking-widest block">
+                    SCIENCE & NATURE
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                    The Deep Ocean Carbon Sink Mystery
+                  </h3>
+                  <p className="text-xs text-gray-700 font-serif">
+                    How marine ecosystems absorb atmospheric emissions naturally.
+                  </p>
+                </div>
+                <span className="text-[11px] font-sans font-bold text-teal-700 uppercase">
+                  7 MIN READ &rarr;
+                </span>
+              </div>
+            </Link>
+
+            <Link href="/article/explore-4" className="block group">
+              <div className="bg-teal-50/60 p-5 rounded-xs border border-teal-200/60 space-y-3 h-full flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-sans font-bold text-teal-800 uppercase tracking-widest block">
+                    TECH GUIDE
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                    Understanding Autonomous AI Agents
+                  </h3>
+                  <p className="text-xs text-gray-700 font-serif">
+                    Everything you need to know about autonomous software LLMs.
+                  </p>
+                </div>
+                <span className="text-[11px] font-sans font-bold text-teal-700 uppercase">
+                  4 MIN READ &rarr;
+                </span>
+              </div>
+            </Link>
+          </div>
+        </section>
+
       </main>
 
       {/* YOUTUBE SHORTS STYLE MODAL PLAYER */}
@@ -542,3 +994,9 @@ export default function Home() {
     </div>
   );
 }
+'''
+
+with open('updated_page.tsx', 'w', encoding='utf-8') as f:
+    f.write(updated_page_tsx)
+
+print("UPDATED_PAGE_CREATED_SUCCESSFULLY")
