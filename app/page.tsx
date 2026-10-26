@@ -627,8 +627,8 @@ export default function Home() {
           </div>
         </section>
 
-                                {/* ========================================================================= */}
-        {/* SPOR BÖLÜMÜ (GÖRSELLERİN YER DEĞİŞTİĞİ: SOLDA 2 BÜYÜK, SAĞDA 3 KÜÇÜK GÖRSEL) */}
+                                        {/* ========================================================================= */}
+        {/* SPOR BÖLÜMÜ (SOLDA 7 COL / ~700PX: ÜSTTE CANLI SKORLAR + ALTTA PUAN DURUMU; SAĞDA 5 COL: 2 BÜYÜK + 3 KÜÇÜK GÖRSEL) */}
         {/* ========================================================================= */}
         <section className="pt-10 pb-8 border-t-2 border-black font-sans">
           {/* TOP HEADER: ■ SPORTS ... ALL MATCHES → */}
@@ -645,223 +645,228 @@ export default function Home() {
             </a>
           </div>
 
-          {/* LIVE SCORES BOX (ÜSTTEKİ TAM GENİŞLİK CANLI SKORLAR KUTUSU) */}
-          <div className="bg-white border border-gray-300 rounded-none p-4 mb-8 shadow-2xs">
-            <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
-              <div className="flex items-center space-x-2">
-                <span className="w-2.5 h-2.5 bg-red-500 rounded-full inline-block"></span>
-                <span className="text-xs font-black uppercase tracking-wider text-gray-900 font-mono">LIVE SCORES</span>
-              </div>
-              <a href="#" className="text-xs font-mono font-bold text-gray-600 hover:text-black">All Matches &rarr;</a>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-200 gap-4">
-              
-              {/* Premier League Match */}
-              <div className="space-y-2 text-center px-2 pb-2 md:pb-0">
-                <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">PREMIER LEAGUE</p>
-                <div className="flex items-center justify-center space-x-2">
-                  <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
-                    <span className="w-5 h-5 bg-red-600 text-white rounded-full text-[10px] flex items-center justify-center font-bold">A</span>
-                    <span>Arsenal</span>
-                  </div>
-                  <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900">
-                    2 - 1
-                  </span>
-                  <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
-                    <span>Liverpool</span>
-                    <span className="w-5 h-5 bg-red-700 text-white rounded-full text-[10px] flex items-center justify-center font-bold">L</span>
-                  </div>
-                </div>
-                <p className="font-mono text-[11px] text-red-600 font-bold">78&apos;</p>
-              </div>
-
-              {/* Serie A Match */}
-              <div className="space-y-2 text-center px-2 pb-2 md:pb-0 pt-2 md:pt-0">
-                <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
-                <div className="flex items-center justify-center space-x-2">
-                  <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
-                    <span className="w-5 h-5 bg-blue-800 text-white rounded-full text-[10px] flex items-center justify-center font-bold">I</span>
-                    <span>Inter</span>
-                  </div>
-                  <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900">
-                    1 - 0
-                  </span>
-                  <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
-                    <span>Milan</span>
-                    <span className="w-5 h-5 bg-red-800 text-white rounded-full text-[10px] flex items-center justify-center font-bold">M</span>
-                  </div>
-                </div>
-                <p className="font-mono text-[11px] text-red-600 font-bold">56&apos;</p>
-              </div>
-
-              {/* La Liga Match */}
-              <div className="space-y-2 text-center px-2 pb-2 md:pb-0 pt-2 md:pt-0">
-                <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">LA LIGA</p>
-                <div className="flex items-center justify-center space-x-2">
-                  <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
-                    <span className="w-5 h-5 bg-blue-600 text-white rounded-full text-[10px] flex items-center justify-center font-bold">B</span>
-                    <span>Barcelona</span>
-                  </div>
-                  <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 text-center leading-tight">
-                    3 - 2
-                  </span>
-                  <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
-                    <span className="text-right">Real Madrid</span>
-                    <span className="w-5 h-5 bg-amber-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold flex-shrink-0">R</span>
-                  </div>
-                </div>
-                <p className="font-mono text-[11px] text-red-600 font-bold">67&apos;</p>
-              </div>
-
-              {/* Bundesliga Match */}
-              <div className="space-y-2 text-center px-2 pt-2 md:pt-0">
-                <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">BUNDESLIGA</p>
-                <div className="flex items-center justify-center space-x-2">
-                  <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
-                    <span className="w-5 h-5 bg-red-600 text-white rounded-full text-[10px] flex items-center justify-center font-bold">B</span>
-                    <span>Bayern</span>
-                  </div>
-                  <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900">
-                    4 - 1
-                  </span>
-                  <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
-                    <span>Dortmund</span>
-                    <span className="w-5 h-5 bg-yellow-500 text-black rounded-full text-[10px] flex items-center justify-center font-bold">D</span>
-                  </div>
-                </div>
-                <p className="font-mono text-[11px] text-red-600 font-bold">72&apos;</p>
-              </div>
-
-            </div>
-          </div>
-
-          {/* MAIN SECTION: LEFT = STANDINGS TABLE, RIGHT = 2 SUB-COLUMNS (SOLDA 2 BÜYÜK GÖRSEL, SAĞDA 3 KÜÇÜK GÖRSEL) */}
+          {/* MAIN GRID: 12 COLUMNS */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* SOL SÜTUN (lg:col-span-5 - SADECE 6 TAKIMLIK KISA PUAN DURUMU TABLOSU) */}
-            <div className="lg:col-span-5 bg-white p-6 rounded-none border border-gray-300 shadow-2xs space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                <div className="flex items-center space-x-2">
-                  <span className="text-blue-600 text-lg">🌐</span>
-                  <h3 className="text-xl font-bold font-serif text-gray-900">Premier League</h3>
-                  <span className="text-xs text-gray-400 font-serif italic">Standings</span>
+            {/* SOL TARAF (lg:col-span-7 / ~700px): CANLI SKORLAR (ÜSTTE) + PUAN DURUMU (ALTTA) AYNI GENİŞLİKTE */}
+            <div className="lg:col-span-7 space-y-6">
+              
+              {/* LIVE SCORES BOX (Puan durumu ile aynı genişlikte - 700px) */}
+              <div className="bg-white border border-gray-300 rounded-none p-4 shadow-2xs">
+                <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
+                  <div className="flex items-center space-x-2">
+                    <span className="w-2.5 h-2.5 bg-red-500 rounded-full inline-block"></span>
+                    <span className="text-xs font-black uppercase tracking-wider text-gray-900 font-mono">LIVE SCORES</span>
+                  </div>
+                  <a href="#" className="text-xs font-mono font-bold text-gray-600 hover:text-black">All Matches &rarr;</a>
                 </div>
-                <a href="#" className="text-xs font-mono font-bold text-gray-800 hover:text-black uppercase tracking-wider">FULL TABLE &rarr;</a>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-200 gap-4">
+                  
+                  {/* Premier League Match */}
+                  <div className="space-y-2 text-center px-2 pb-2 md:pb-0">
+                    <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">PREMIER LEAGUE</p>
+                    <div className="flex items-center justify-center space-x-2">
+                      <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
+                        <span className="w-5 h-5 bg-red-600 text-white rounded-full text-[10px] flex items-center justify-center font-bold">A</span>
+                        <span>Arsenal</span>
+                      </div>
+                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900">
+                        2 - 1
+                      </span>
+                      <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
+                        <span>Liverpool</span>
+                        <span className="w-5 h-5 bg-red-700 text-white rounded-full text-[10px] flex items-center justify-center font-bold">L</span>
+                      </div>
+                    </div>
+                    <p className="font-mono text-[11px] text-red-600 font-bold">78&apos;</p>
+                  </div>
+
+                  {/* Serie A Match */}
+                  <div className="space-y-2 text-center px-2 pb-2 md:pb-0 pt-2 md:pt-0">
+                    <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
+                    <div className="flex items-center justify-center space-x-2">
+                      <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
+                        <span className="w-5 h-5 bg-blue-800 text-white rounded-full text-[10px] flex items-center justify-center font-bold">I</span>
+                        <span>Inter</span>
+                      </div>
+                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900">
+                        1 - 0
+                      </span>
+                      <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
+                        <span>Milan</span>
+                        <span className="w-5 h-5 bg-red-800 text-white rounded-full text-[10px] flex items-center justify-center font-bold">M</span>
+                      </div>
+                    </div>
+                    <p className="font-mono text-[11px] text-red-600 font-bold">56&apos;</p>
+                  </div>
+
+                  {/* La Liga Match */}
+                  <div className="space-y-2 text-center px-2 pb-2 md:pb-0 pt-2 md:pt-0">
+                    <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">LA LIGA</p>
+                    <div className="flex items-center justify-center space-x-2">
+                      <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
+                        <span className="w-5 h-5 bg-blue-600 text-white rounded-full text-[10px] flex items-center justify-center font-bold">B</span>
+                        <span>Barcelona</span>
+                      </div>
+                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 text-center leading-tight">
+                        3 - 2
+                      </span>
+                      <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
+                        <span className="text-right">Real Madrid</span>
+                        <span className="w-5 h-5 bg-amber-500 text-white rounded-full text-[10px] flex items-center justify-center font-bold flex-shrink-0">R</span>
+                      </div>
+                    </div>
+                    <p className="font-mono text-[11px] text-red-600 font-bold">67&apos;</p>
+                  </div>
+
+                  {/* Bundesliga Match */}
+                  <div className="space-y-2 text-center px-2 pt-2 md:pt-0">
+                    <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">BUNDESLIGA</p>
+                    <div className="flex items-center justify-center space-x-2">
+                      <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
+                        <span className="w-5 h-5 bg-red-600 text-white rounded-full text-[10px] flex items-center justify-center font-bold">B</span>
+                        <span>Bayern</span>
+                      </div>
+                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900">
+                        4 - 1
+                      </span>
+                      <div className="flex items-center space-x-1.5 font-bold text-xs text-gray-900">
+                        <span>Dortmund</span>
+                        <span className="w-5 h-5 bg-yellow-500 text-black rounded-full text-[10px] flex items-center justify-center font-bold">D</span>
+                      </div>
+                    </div>
+                    <p className="font-mono text-[11px] text-red-600 font-bold">72&apos;</p>
+                  </div>
+
+                </div>
               </div>
 
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left text-gray-800 font-sans">
-                  <thead>
-                    <tr className="border-b border-gray-300 text-gray-400 text-[10px] uppercase font-mono">
-                      <th className="py-2 px-1">#</th>
-                      <th className="py-2 px-2">TEAM</th>
-                      <th className="py-2 px-2 text-center">P</th>
-                      <th className="py-2 px-2 text-center">W</th>
-                      <th className="py-2 px-2 text-center">D</th>
-                      <th className="py-2 px-2 text-center">L</th>
-                      <th className="py-2 px-2 text-center">GD</th>
-                      <th className="py-2 px-2 text-right">PTS</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100 text-xs font-semibold">
-                    {/* Row 1 */}
-                    <tr className="hover:bg-gray-50">
-                      <td className="py-3 px-1 font-mono text-gray-900">1</td>
-                      <td className="py-3 px-2 flex items-center space-x-2">
-                        <span className="w-4 h-4 rounded-full bg-sky-500 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">M</span>
-                        <span className="font-bold text-gray-900">Manchester City</span>
-                      </td>
-                      <td className="py-3 px-2 text-center font-mono">10</td>
-                      <td className="py-3 px-2 text-center font-mono">7</td>
-                      <td className="py-3 px-2 text-center font-mono">2</td>
-                      <td className="py-3 px-2 text-center font-mono">1</td>
-                      <td className="py-3 px-2 text-center font-mono">+15</td>
-                      <td className="py-3 px-2 text-right font-mono text-sm font-black">23</td>
-                    </tr>
-                    {/* Row 2 */}
-                    <tr className="hover:bg-gray-50">
-                      <td className="py-3 px-1 font-mono text-gray-900">2</td>
-                      <td className="py-3 px-2 flex items-center space-x-2">
-                        <span className="w-4 h-4 rounded-full bg-red-600 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">A</span>
-                        <span>Arsenal</span>
-                      </td>
-                      <td className="py-3 px-2 text-center font-mono">10</td>
-                      <td className="py-3 px-2 text-center font-mono">7</td>
-                      <td className="py-3 px-2 text-center font-mono">1</td>
-                      <td className="py-3 px-2 text-center font-mono">2</td>
-                      <td className="py-3 px-2 text-center font-mono">+12</td>
-                      <td className="py-3 px-2 text-right font-mono text-sm font-black">22</td>
-                    </tr>
-                    {/* Row 3 */}
-                    <tr className="hover:bg-gray-50">
-                      <td className="py-3 px-1 font-mono text-gray-900">3</td>
-                      <td className="py-3 px-2 flex items-center space-x-2">
-                        <span className="w-4 h-4 rounded-full bg-red-700 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">L</span>
-                        <span>Liverpool</span>
-                      </td>
-                      <td className="py-3 px-2 text-center font-mono">10</td>
-                      <td className="py-3 px-2 text-center font-mono">6</td>
-                      <td className="py-3 px-2 text-center font-mono">3</td>
-                      <td className="py-3 px-2 text-center font-mono">1</td>
-                      <td className="py-3 px-2 text-center font-mono">+10</td>
-                      <td className="py-3 px-2 text-right font-mono text-sm font-black">21</td>
-                    </tr>
-                    {/* Row 4 */}
-                    <tr className="hover:bg-gray-50">
-                      <td className="py-3 px-1 font-mono text-gray-900">4</td>
-                      <td className="py-3 px-2 flex items-center space-x-2">
-                        <span className="w-4 h-4 rounded-full bg-amber-600 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">V</span>
-                        <span>Aston Villa</span>
-                      </td>
-                      <td className="py-3 px-2 text-center font-mono">10</td>
-                      <td className="py-3 px-2 text-center font-mono">6</td>
-                      <td className="py-3 px-2 text-center font-mono">2</td>
-                      <td className="py-3 px-2 text-center font-mono">2</td>
-                      <td className="py-3 px-2 text-center font-mono">+8</td>
-                      <td className="py-3 px-2 text-right font-mono text-sm font-black">20</td>
-                    </tr>
-                    {/* Row 5 */}
-                    <tr className="hover:bg-gray-50">
-                      <td className="py-3 px-1 font-mono text-gray-900">5</td>
-                      <td className="py-3 px-2 flex items-center space-x-2">
-                        <span className="w-4 h-4 rounded-full bg-blue-900 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">T</span>
-                        <span>Tottenham</span>
-                      </td>
-                      <td className="py-3 px-2 text-center font-mono">10</td>
-                      <td className="py-3 px-2 text-center font-mono">5</td>
-                      <td className="py-3 px-2 text-center font-mono">2</td>
-                      <td className="py-3 px-2 text-center font-mono">3</td>
-                      <td className="py-3 px-2 text-center font-mono">+5</td>
-                      <td className="py-3 px-2 text-right font-mono text-sm font-black">17</td>
-                    </tr>
-                    {/* Row 6 */}
-                    <tr className="hover:bg-gray-50">
-                      <td className="py-3 px-1 font-mono text-gray-900">6</td>
-                      <td className="py-3 px-2 flex items-center space-x-2">
-                        <span className="w-4 h-4 rounded-full bg-red-800 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">U</span>
-                        <span>Manchester United</span>
-                      </td>
-                      <td className="py-3 px-2 text-center font-mono">10</td>
-                      <td className="py-3 px-2 text-center font-mono">5</td>
-                      <td className="py-3 px-2 text-center font-mono">2</td>
-                      <td className="py-3 px-2 text-center font-mono">3</td>
-                      <td className="py-3 px-2 text-center font-mono">+4</td>
-                      <td className="py-3 px-2 text-right font-mono text-sm font-black">17</td>
-                    </tr>
-                  </tbody>
-                </table>
+              {/* PREMIER LEAGUE STANDINGS TABLE (~700PX) */}
+              <div className="bg-white p-6 rounded-none border border-gray-300 shadow-2xs space-y-4">
+                <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+                  <div className="flex items-center space-x-2">
+                    <span className="text-blue-600 text-lg">🌐</span>
+                    <h3 className="text-xl font-bold font-serif text-gray-900">Premier League</h3>
+                    <span className="text-xs text-gray-400 font-serif italic">Standings</span>
+                  </div>
+                  <a href="#" className="text-xs font-mono font-bold text-gray-800 hover:text-black uppercase tracking-wider">FULL TABLE &rarr;</a>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs text-left text-gray-800 font-sans">
+                    <thead>
+                      <tr className="border-b border-gray-300 text-gray-400 text-[10px] uppercase font-mono">
+                        <th className="py-2 px-1">#</th>
+                        <th className="py-2 px-2">TEAM</th>
+                        <th className="py-2 px-2 text-center">P</th>
+                        <th className="py-2 px-2 text-center">W</th>
+                        <th className="py-2 px-2 text-center">D</th>
+                        <th className="py-2 px-2 text-center">L</th>
+                        <th className="py-2 px-2 text-center">GD</th>
+                        <th className="py-2 px-2 text-right">PTS</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100 text-xs font-semibold">
+                      {/* Row 1 */}
+                      <tr className="hover:bg-gray-50">
+                        <td className="py-3 px-1 font-mono text-gray-900">1</td>
+                        <td className="py-3 px-2 flex items-center space-x-2">
+                          <span className="w-4 h-4 rounded-full bg-sky-500 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">M</span>
+                          <span className="font-bold text-gray-900">Manchester City</span>
+                        </td>
+                        <td className="py-3 px-2 text-center font-mono">10</td>
+                        <td className="py-3 px-2 text-center font-mono">7</td>
+                        <td className="py-3 px-2 text-center font-mono">2</td>
+                        <td className="py-3 px-2 text-center font-mono">1</td>
+                        <td className="py-3 px-2 text-center font-mono">+15</td>
+                        <td className="py-3 px-2 text-right font-mono text-sm font-black">23</td>
+                      </tr>
+                      {/* Row 2 */}
+                      <tr className="hover:bg-gray-50">
+                        <td className="py-3 px-1 font-mono text-gray-900">2</td>
+                        <td className="py-3 px-2 flex items-center space-x-2">
+                          <span className="w-4 h-4 rounded-full bg-red-600 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">A</span>
+                          <span>Arsenal</span>
+                        </td>
+                        <td className="py-3 px-2 text-center font-mono">10</td>
+                        <td className="py-3 px-2 text-center font-mono">7</td>
+                        <td className="py-3 px-2 text-center font-mono">1</td>
+                        <td className="py-3 px-2 text-center font-mono">2</td>
+                        <td className="py-3 px-2 text-center font-mono">+12</td>
+                        <td className="py-3 px-2 text-right font-mono text-sm font-black">22</td>
+                      </tr>
+                      {/* Row 3 */}
+                      <tr className="hover:bg-gray-50">
+                        <td className="py-3 px-1 font-mono text-gray-900">3</td>
+                        <td className="py-3 px-2 flex items-center space-x-2">
+                          <span className="w-4 h-4 rounded-full bg-red-700 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">L</span>
+                          <span>Liverpool</span>
+                        </td>
+                        <td className="py-3 px-2 text-center font-mono">10</td>
+                        <td className="py-3 px-2 text-center font-mono">6</td>
+                        <td className="py-3 px-2 text-center font-mono">3</td>
+                        <td className="py-3 px-2 text-center font-mono">1</td>
+                        <td className="py-3 px-2 text-center font-mono">+10</td>
+                        <td className="py-3 px-2 text-right font-mono text-sm font-black">21</td>
+                      </tr>
+                      {/* Row 4 */}
+                      <tr className="hover:bg-gray-50">
+                        <td className="py-3 px-1 font-mono text-gray-900">4</td>
+                        <td className="py-3 px-2 flex items-center space-x-2">
+                          <span className="w-4 h-4 rounded-full bg-amber-600 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">V</span>
+                          <span>Aston Villa</span>
+                        </td>
+                        <td className="py-3 px-2 text-center font-mono">10</td>
+                        <td className="py-3 px-2 text-center font-mono">6</td>
+                        <td className="py-3 px-2 text-center font-mono">2</td>
+                        <td className="py-3 px-2 text-center font-mono">2</td>
+                        <td className="py-3 px-2 text-center font-mono">+8</td>
+                        <td className="py-3 px-2 text-right font-mono text-sm font-black">20</td>
+                      </tr>
+                      {/* Row 5 */}
+                      <tr className="hover:bg-gray-50">
+                        <td className="py-3 px-1 font-mono text-gray-900">5</td>
+                        <td className="py-3 px-2 flex items-center space-x-2">
+                          <span className="w-4 h-4 rounded-full bg-blue-900 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">T</span>
+                          <span>Tottenham</span>
+                        </td>
+                        <td className="py-3 px-2 text-center font-mono">10</td>
+                        <td className="py-3 px-2 text-center font-mono">5</td>
+                        <td className="py-3 px-2 text-center font-mono">2</td>
+                        <td className="py-3 px-2 text-center font-mono">3</td>
+                        <td className="py-3 px-2 text-center font-mono">+5</td>
+                        <td className="py-3 px-2 text-right font-mono text-sm font-black">17</td>
+                      </tr>
+                      {/* Row 6 */}
+                      <tr className="hover:bg-gray-50">
+                        <td className="py-3 px-1 font-mono text-gray-900">6</td>
+                        <td className="py-3 px-2 flex items-center space-x-2">
+                          <span className="w-4 h-4 rounded-full bg-red-800 text-[9px] text-white flex items-center justify-center font-bold flex-shrink-0">U</span>
+                          <span>Manchester United</span>
+                        </td>
+                        <td className="py-3 px-2 text-center font-mono">10</td>
+                        <td className="py-3 px-2 text-center font-mono">5</td>
+                        <td className="py-3 px-2 text-center font-mono">2</td>
+                        <td className="py-3 px-2 text-center font-mono">3</td>
+                        <td className="py-3 px-2 text-center font-mono">+4</td>
+                        <td className="py-3 px-2 text-right font-mono text-sm font-black">17</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
+
             </div>
 
-            {/* SAĞ TARAF (lg:col-span-7 - 2 ALT SÜTUN: SOLDA 2 BÜYÜK GÖRSEL, SAĞDA 3 KÜÇÜK GÖRSEL) */}
-            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            {/* SAĞ TARAF (lg:col-span-5 - 2 ALT SÜTUN: SOLDA 2 BÜYÜK GÖRSEL, SAĞDA 3 KÜÇÜK GÖRSEL) */}
+            <div className="lg:col-span-5 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
               
               {/* SOL SUB-COLUMN: 2 BÜYÜK GÖRSELLİ MANŞET HABER */}
               <div className="space-y-6">
                 {/* Haber 1: Haaland */}
                 <Link href="/article/sports-1" className="block group border-b border-gray-200 pb-5">
-                  <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-44">
+                  <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-40">
                     <img 
                       src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80" 
                       alt="Haaland" 
@@ -869,7 +874,7 @@ export default function Home() {
                     />
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">PREMIER LEAGUE</span>
-                  <h4 className="text-lg font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                  <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
                     Haaland Scores Again as City Keep Pressure on Arsenal
                   </h4>
                   <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-1">CLOCKWISE; 3H AGO</p>
@@ -877,7 +882,7 @@ export default function Home() {
 
                 {/* Haber 2: Mbappé */}
                 <Link href="/article/sports-2" className="block group">
-                  <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-44">
+                  <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-40">
                     <img 
                       src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=700&q=80" 
                       alt="Mbappe" 
@@ -885,7 +890,7 @@ export default function Home() {
                     />
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">LA LIGA</span>
-                  <h4 className="text-lg font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                  <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
                     Mbappé Fires Real Madrid to Crucial Win
                   </h4>
                   <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-1">CLOCKWISE; 4H AGO</p>
