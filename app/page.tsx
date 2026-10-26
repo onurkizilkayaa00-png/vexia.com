@@ -392,7 +392,7 @@ export default function Home() {
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
-                    src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=700&q=80" 
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80" 
                     alt="Erkek Model Kombini" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -413,90 +413,62 @@ export default function Home() {
 
             </div>
 
-            {/* ORTA TARAF: 6 LİSTE HABER (Aşağı boşluğu tam dolduracak şekilde 6 haber) */}
-            <div className="lg:col-span-3 border-l border-r border-gray-200 px-0 lg:px-4">
-              <div className="space-y-3.5 divide-y divide-gray-200">
+            {/* ORTA TARAF: 4 LİSTE HABER (Görseller büyütüldü ve dikey boşluk mükemmel dengelendi) */}
+            <div className="lg:col-span-3 border-l border-r border-gray-200 px-0 lg:px-4 flex flex-col justify-between h-full">
+              <div className="space-y-6 divide-y divide-gray-200 my-auto">
 
                 <Link href="/article/style-1" className="block group pt-0 first:pt-0">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=300&q=80" alt="Style" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
+                  <div className="grid grid-cols-12 gap-3.5 items-center">
+                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=300&q=80" alt="Style" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
                     </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-sm font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                    <div className="col-span-7 space-y-1">
+                      <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug">
                         Jabra&apos;s Elite Earbuds Forge a Niceties Price Cut
                       </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">TECH &bull; 1H AGO</p>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">TECH &bull; 1H AGO</p>
                     </div>
                   </div>
                 </Link>
 
-                <Link href="/article/style-2" className="block group pt-3">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=300&q=80" alt="Tech" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
+                <Link href="/article/style-2" className="block group pt-5">
+                  <div className="grid grid-cols-12 gap-3.5 items-center">
+                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=300&q=80" alt="Tech" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
                     </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-sm font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                    <div className="col-span-7 space-y-1">
+                      <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug">
                         AMD Ryzen 9 Review: Zen 4 Has Pricing Problem
                       </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">HARDWARE &bull; 3H AGO</p>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">HARDWARE &bull; 3H AGO</p>
                     </div>
                   </div>
                 </Link>
 
-                <Link href="/article/style-3" className="block group pt-3">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=300&q=80" alt="Audio" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
+                <Link href="/article/style-3" className="block group pt-5">
+                  <div className="grid grid-cols-12 gap-3.5 items-center">
+                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=300&q=80" alt="Audio" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
                     </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-sm font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                    <div className="col-span-7 space-y-1">
+                      <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug">
                         Bose QuietComfort Earbuds II Reviewed
                       </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">AUDIO &bull; 5H AGO</p>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">AUDIO &bull; 5H AGO</p>
                     </div>
                   </div>
                 </Link>
 
-                <Link href="/article/style-4" className="block group pt-3">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=300&q=80" alt="VR" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
+                <Link href="/article/style-4" className="block group pt-5">
+                  <div className="grid grid-cols-12 gap-3.5 items-center">
+                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=300&q=80" alt="VR" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
                     </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-sm font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                    <div className="col-span-7 space-y-1">
+                      <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug">
                         Review of Oculus Studios: 9 VR Studios Owned by Meta
                       </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">GAMING &bull; 6H AGO</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link href="/article/style-5" className="block group pt-3">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=300&q=80" alt="Watch" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-sm font-bold font-serif text-gray-900 group-hover:underline leading-tight">
-                        Minimalist Timepieces: Redefining Luxury Accessories
-                      </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">ACCESSORIES &bull; 7H AGO</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link href="/article/style-6" className="block group pt-3">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?auto=format&fit=crop&w=300&q=80" alt="Footwear" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-sm font-bold font-serif text-gray-900 group-hover:underline leading-tight">
-                        Sustainable Leather Footwear for Daily Elegance
-                      </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">FOOTWEAR &bull; 8H AGO</p>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">GAMING &bull; 6H AGO</p>
                     </div>
                   </div>
                 </Link>
