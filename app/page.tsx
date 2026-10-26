@@ -610,26 +610,39 @@ export default function Home() {
                     <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
                     <div className="flex items-center justify-center space-x-2">
                       
-                      {/* Inter */}
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Inter</span>
-                      </div>
+                      {/* Inter vs Juventus */}
+<div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
+  <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
+  <div className="flex items-center justify-center space-x-2">
+    
+    {/* Inter */}
+    <div className="flex flex-col items-center space-y-1">
+      <img 
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23000'/><circle cx='50' cy='50' r='40' fill='%2300529F'/><text x='50' y='58' font-size='22' font-weight='bold' fill='%23FFF' text-anchor='middle' font-family='sans-serif'>INTER</text></svg>" 
+        alt="Inter" 
+        className="w-6 h-6 object-contain flex-shrink-0" 
+      />
+      <span className="font-bold text-[9px] text-gray-900 leading-none">Inter</span>
+    </div>
 
-                      {/* Skor */}
-                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
-                        1 - 0
-                      </span>
+    {/* Skor */}
+    <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
+      1 - 0
+    </span>
 
-                      {/* Juventus */}
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="/juventus.png" alt="Juventus" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Juventus</span>
-                      </div>
+    {/* Juventus */}
+    <div className="flex flex-col items-center space-y-1">
+      <img 
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%23000'/><path d='M30 20 h40 v60 h-40 z' fill='%23FFF'/><path d='M40 20 h20 v60 h-20 z' fill='%23000'/><text x='50' y='92' font-size='16' font-weight='bold' fill='%23FFF' text-anchor='middle' font-family='sans-serif'>JUV</text></svg>" 
+        alt="Juventus" 
+        className="w-6 h-6 object-contain flex-shrink-0" 
+      />
+      <span className="font-bold text-[9px] text-gray-900 leading-none">Juventus</span>
+    </div>
 
-                    </div>
-                    <p className="font-mono text-[10px] text-red-600 font-bold">56&apos;</p>
-                  </div>
+  </div>
+  <p className="font-mono text-[10px] text-red-600 font-bold">56&apos;</p>
+</div>
 
                   {/* Barcelona vs Real Madrid */}
                   <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
