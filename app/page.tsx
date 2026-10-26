@@ -623,7 +623,7 @@ export default function Home() {
 
     {/* Milan */}
     <div className="flex flex-col items-center space-y-1">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/AC-Milan-AC-Milan.svg/512px-AC-Milan-AC-Milan.svg.png" alt="Milan" className="w-6 h-6 object-contain" />
+      <img src="/milan.png" alt="Milan" className="w-6 h-6 object-contain" />
       <span className="font-bold text-[10px] text-gray-900 leading-none">Milan</span>
     </div>
 
