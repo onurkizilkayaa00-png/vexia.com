@@ -609,7 +609,7 @@ export default function Home() {
                   <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
                     <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
                     <div className="flex items-center justify-center space-x-2">
-                      <div className="flex flex-col items-center space-y-1">
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter" className="w-6 h-6 object-contain" />
                         <img src="/milan.png" alt="Milan" className="w-6 h-6 object-contain" />
                         <span className="font-bold text-[10px] text-gray-900 leading-none">Inter</span>
                       </div>
@@ -617,7 +617,7 @@ export default function Home() {
                         1 - 0
                       </span>
                       <div className="flex flex-col items-center space-y-1">
-                        <img src="/milan.png" alt="Milan" className="w-6 h-6 object-contain" />
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/AC-Milan-AC-Milan.svg/512px-AC-Milan-AC-Milan.svg.png" alt="Milan" className="w-6 h-6 object-contain" />
                         <span className="font-bold text-[10px] text-gray-900 leading-none">Milan</span>
                       </div>
                     </div>
