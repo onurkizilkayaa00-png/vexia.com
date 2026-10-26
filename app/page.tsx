@@ -392,7 +392,7 @@ export default function Home() {
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
-                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80" 
+                    src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=700&q=80" 
                     alt="Erkek Model Kombini" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -413,9 +413,9 @@ export default function Home() {
 
             </div>
 
-            {/* ORTA TARAF: 4 LİSTE HABER (Görselli dikey liste) */}
-            <div className="lg:col-span-3 space-y-4 border-l border-r border-gray-200 px-0 lg:px-4">
-              <div className="space-y-4 divide-y divide-gray-200">
+            {/* ORTA TARAF: 6 LİSTE HABER (Aşağı boşluğu tam dolduracak şekilde 6 haber) */}
+            <div className="lg:col-span-3 border-l border-r border-gray-200 px-0 lg:px-4">
+              <div className="space-y-3.5 divide-y divide-gray-200">
 
                 <Link href="/article/style-1" className="block group pt-0 first:pt-0">
                   <div className="grid grid-cols-12 gap-3 items-center">
@@ -469,6 +469,34 @@ export default function Home() {
                         Review of Oculus Studios: 9 VR Studios Owned by Meta
                       </h4>
                       <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">GAMING &bull; 6H AGO</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/article/style-5" className="block group pt-3">
+                  <div className="grid grid-cols-12 gap-3 items-center">
+                    <div className="col-span-4 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=300&q=80" alt="Watch" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
+                    </div>
+                    <div className="col-span-8 space-y-1">
+                      <h4 className="text-sm font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                        Minimalist Timepieces: Redefining Luxury Accessories
+                      </h4>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">ACCESSORIES &bull; 7H AGO</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/article/style-6" className="block group pt-3">
+                  <div className="grid grid-cols-12 gap-3 items-center">
+                    <div className="col-span-4 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?auto=format&fit=crop&w=300&q=80" alt="Footwear" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
+                    </div>
+                    <div className="col-span-8 space-y-1">
+                      <h4 className="text-sm font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                        Sustainable Leather Footwear for Daily Elegance
+                      </h4>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold">FOOTWEAR &bull; 8H AGO</p>
                     </div>
                   </div>
                 </Link>
