@@ -606,11 +606,6 @@ export default function Home() {
                   </div>
 
                   {/* Inter vs Juventus */}
-                  <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
-                    <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
-                    <div className="flex items-center justify-center space-x-2">
-                      
-                      {/* Inter vs Juventus */}
 <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
   <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
   <div className="flex items-center justify-center space-x-2">
