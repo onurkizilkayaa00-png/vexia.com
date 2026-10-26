@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 
 // Video veritabanı (Duotone / Gradyan renkler + Unsplash fotoğrafları)
-const videoExplainers = \[
+const videoExplainers = [
 {
 id: 1,
 title: "European Security Council: New idea or a repackaged hybrid toolbox?",
