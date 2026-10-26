@@ -784,10 +784,10 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=700&q=80" 
-                      alt="Erling Haaland Man City" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+  src="/haaland.png" 
+  alt="Erling Haaland" 
+  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+/>
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MANCHESTER CITY</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
