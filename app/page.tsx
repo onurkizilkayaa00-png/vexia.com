@@ -613,7 +613,7 @@ export default function Home() {
     {/* Galatasaray */}
     <div className="flex flex-col items-center space-y-1">
       <img 
-        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23A50044'/><path d='M50 10 L80 40 L65 40 L65 90 L35 90 L35 40 L20 40 Z' fill='%23FDB912'/><text x='50' y='60' font-size='24' font-weight='bold' fill='%23A50044' text-anchor='middle' font-family='sans-serif'>GS</text></svg>" 
+        src="https://upload.wikimedia.org/wikipedia/commons/3/36/Galatasaray_SK_Logo_%282020%29.svg" 
         alt="Galatasaray" 
         className="w-6 h-6 object-contain flex-shrink-0" 
       />
@@ -628,7 +628,7 @@ export default function Home() {
     {/* Fenerbahçe */}
     <div className="flex flex-col items-center space-y-1">
       <img 
-        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23002D62'/><path d='M30 25 h40 v10 h-40 z M30 45 h40 v10 h-40 z M30 65 h40 v10 h-40 z' fill='%23FFED00'/><text x='50' y='92' font-size='14' font-weight='bold' fill='%23FFF' text-anchor='middle' font-family='sans-serif'>FB</text></svg>" 
+        src="https://upload.wikimedia.org/wikipedia/en/2/2d/Fenerbah%C3%A7e_SK.svg" 
         alt="Fenerbahçe" 
         className="w-6 h-6 object-contain flex-shrink-0" 
       />
