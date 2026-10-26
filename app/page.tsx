@@ -614,7 +614,7 @@ export default function Home() {
     <div className="flex flex-col items-center space-y-1">
       <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
         <img 
-          src="https://www.tff.org/images/kulupamblemleri/3604.jpg" 
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0OCIgZmlsbD0iI0E1MDA0NCIvPjxwYXRoIGQ9Ik01MCAxMCBMODAgNDAgTDY1IDQwIEw2NSA5MCBMMzUgOTAgTDM1IDQwIEwyMCA0MCBaIiBmaWxsPSIjRkRCOTEyIi8+PHRleHQgeD0iNTAiIHk9IjYwIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0E1MDA0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkdTPC90ZXh0Pjwvc3ZnPg==" 
           alt="Galatasaray" 
           className="w-full h-full object-contain" 
         />
@@ -631,7 +631,7 @@ export default function Home() {
     <div className="flex flex-col items-center space-y-1">
       <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
         <img 
-          src="https://www.tff.org/images/kulupamblemleri/3592.jpg" 
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0OCIgZmlsbD0iIzAwMkQ2MiIvPjxwYXRoIGQ9Ik0zMCAyNSBoNDAgdi0xMCBoLTQwIFogTTMwIDQ1IGg0MCB2LTEwIGgtNDAgWiBNMzAgNjUgaDQwIHYtMTAgaC00MCBaIiBmaWxsPSIjRkZFRDAwIi8+PHRleHQgeD0iNTAiIHk9IjkyIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkZCPC90ZXh0Pjwvc3ZnPg==" 
           alt="Fenerbahçe" 
           className="w-full h-full object-contain" 
         />
