@@ -627,8 +627,8 @@ export default function Home() {
           </div>
         </section>
 
-                        {/* ========================================================================= */}
-        {/* SPOR BÖLÜMÜ (GÖRSEL 29 İLE BİREBİR TAM UYUMLU DÜZEN)                      */}
+                                {/* ========================================================================= */}
+        {/* SPOR BÖLÜMÜ (GÖRSELLERİN YER DEĞİŞTİĞİ: SOLDA 2 BÜYÜK, SAĞDA 3 KÜÇÜK GÖRSEL) */}
         {/* ========================================================================= */}
         <section className="pt-10 pb-8 border-t-2 border-black font-sans">
           {/* TOP HEADER: ■ SPORTS ... ALL MATCHES → */}
@@ -736,11 +736,11 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 2-COLUMN MAIN SECTION (GÖRSELDEN BİREBİR: SOLDA KISA PUAN DURUMU, SAĞDA HABERLER) */}
+          {/* MAIN SECTION: LEFT = STANDINGS TABLE, RIGHT = 2 SUB-COLUMNS (SOLDA 2 BÜYÜK GÖRSEL, SAĞDA 3 KÜÇÜK GÖRSEL) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* SOL SÜTUN (lg:col-span-7 - SADECE 6 TAKIMLIK KISA PUAN DURUMU TABLOSU) */}
-            <div className="lg:col-span-7 bg-white p-6 rounded-none border border-gray-300 shadow-2xs space-y-4">
+            {/* SOL SÜTUN (lg:col-span-5 - SADECE 6 TAKIMLIK KISA PUAN DURUMU TABLOSU) */}
+            <div className="lg:col-span-5 bg-white p-6 rounded-none border border-gray-300 shadow-2xs space-y-4">
               <div className="flex items-center justify-between border-b border-gray-200 pb-3">
                 <div className="flex items-center space-x-2">
                   <span className="text-blue-600 text-lg">🌐</span>
@@ -854,85 +854,91 @@ export default function Home() {
               </div>
             </div>
 
-            {/* SAĞ SÜTUN (lg:col-span-5 - GÖRSELDEN BİREBİR HABER AKIŞI) */}
-            <div className="lg:col-span-5 space-y-6">
+            {/* SAĞ TARAF (lg:col-span-7 - 2 ALT SÜTUN: SOLDA 2 BÜYÜK GÖRSEL, SAĞDA 3 KÜÇÜK GÖRSEL) */}
+            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
               
-              {/* Haber 1: Haaland */}
-              <Link href="/article/sports-1" className="block group border-b border-gray-200 pb-5">
-                <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-48">
-                  <img 
-                    src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80" 
-                    alt="Haaland" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">PREMIER LEAGUE</span>
-                <h4 className="text-xl font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                  Haaland Scores Again as City Keep Pressure on Arsenal
-                </h4>
-                <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-1">CLOCKWISE; 3H AGO</p>
-              </Link>
+              {/* SOL SUB-COLUMN: 2 BÜYÜK GÖRSELLİ MANŞET HABER */}
+              <div className="space-y-6">
+                {/* Haber 1: Haaland */}
+                <Link href="/article/sports-1" className="block group border-b border-gray-200 pb-5">
+                  <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-44">
+                    <img 
+                      src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80" 
+                      alt="Haaland" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">PREMIER LEAGUE</span>
+                  <h4 className="text-lg font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                    Haaland Scores Again as City Keep Pressure on Arsenal
+                  </h4>
+                  <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-1">CLOCKWISE; 3H AGO</p>
+                </Link>
 
-              {/* Haber 2: Mbappé */}
-              <Link href="/article/sports-2" className="block group border-b border-gray-200 pb-5">
-                <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-48">
-                  <img 
-                    src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=700&q=80" 
-                    alt="Mbappe" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">LA LIGA</span>
-                <h4 className="text-xl font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                  Mbappé Fires Real Madrid to Crucial Win
-                </h4>
-                <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-1">CLOCKWISE; 4H AGO</p>
-              </Link>
+                {/* Haber 2: Mbappé */}
+                <Link href="/article/sports-2" className="block group">
+                  <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-44">
+                    <img 
+                      src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=700&q=80" 
+                      alt="Mbappe" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">LA LIGA</span>
+                  <h4 className="text-lg font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                    Mbappé Fires Real Madrid to Crucial Win
+                  </h4>
+                  <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-1">CLOCKWISE; 4H AGO</p>
+                </Link>
+              </div>
 
-              {/* Haber 3: Champions League Draw */}
-              <Link href="/article/sports-3" className="block group pt-1">
-                <div className="grid grid-cols-12 gap-3 items-center">
-                  <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
-                    <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=300&q=80" alt="Sport 3" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
+              {/* SAĞ SUB-COLUMN: 3 KÜÇÜK THUMBNAIL HABER */}
+              <div className="space-y-4">
+                {/* Haber 3: Champions League Draw */}
+                <Link href="/article/sports-3" className="block group border-b border-gray-200 pb-4">
+                  <div className="grid grid-cols-12 gap-3 items-center">
+                    <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=300&q=80" alt="Sport 3" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
+                    </div>
+                    <div className="col-span-8 space-y-0.5">
+                      <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                        Champions League Draw Yields Heavyweight Group Stage Clashes
+                      </h5>
+                      <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">CHAMPIONS LEAGUE &bull; 5H AGO</p>
+                    </div>
                   </div>
-                  <div className="col-span-8 space-y-0.5">
-                    <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
-                      Champions League Draw Yields Heavyweight Group Stage Clashes
-                    </h5>
-                    <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">CHAMPIONS LEAGUE &bull; 5H AGO</p>
-                  </div>
-                </div>
-              </Link>
+                </Link>
 
-              {/* Haber 4: Grassroots Academies */}
-              <Link href="/article/sports-4" className="block group pt-2 border-t border-gray-200">
-                <div className="grid grid-cols-12 gap-3 items-center pt-2">
-                  <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
-                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=300&q=80" alt="Sport 4" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
+                {/* Haber 4: Grassroots Academies */}
+                <Link href="/article/sports-4" className="block group border-b border-gray-200 pb-4">
+                  <div className="grid grid-cols-12 gap-3 items-center">
+                    <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=300&q=80" alt="Sport 4" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
+                    </div>
+                    <div className="col-span-8 space-y-0.5">
+                      <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                        Grassroots Academies Transforming European Talent Pipeline
+                      </h5>
+                      <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">DEVELOPMENT &bull; 7H AGO</p>
+                    </div>
                   </div>
-                  <div className="col-span-8 space-y-0.5">
-                    <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
-                      Grassroots Academies Transforming European Talent Pipeline
-                    </h5>
-                    <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">DEVELOPMENT &bull; 7H AGO</p>
-                  </div>
-                </div>
-              </Link>
+                </Link>
 
-              {/* Haber 5: High-Tech Analytics */}
-              <Link href="/article/sports-5" className="block group pt-2 border-t border-gray-200">
-                <div className="grid grid-cols-12 gap-3 items-center pt-2">
-                  <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
-                    <img src="https://images.unsplash.com/photo-1628891890377-5712215bf23d?auto=format&fit=crop&w=300&q=80" alt="Sport 5" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
+                {/* Haber 5: High-Tech Analytics */}
+                <Link href="/article/sports-5" className="block group pt-1">
+                  <div className="grid grid-cols-12 gap-3 items-center">
+                    <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
+                      <img src="https://images.unsplash.com/photo-1628891890377-5712215bf23d?auto=format&fit=crop&w=300&q=80" alt="Sport 5" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
+                    </div>
+                    <div className="col-span-8 space-y-0.5">
+                      <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
+                        High-Tech Player Analytics Revolutionize Grand Slam Training
+                      </h5>
+                      <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">TENNIS &bull; 8H AGO</p>
+                    </div>
                   </div>
-                  <div className="col-span-8 space-y-0.5">
-                    <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
-                      High-Tech Player Analytics Revolutionize Grand Slam Training
-                    </h5>
-                    <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">TENNIS &bull; 8H AGO</p>
-                  </div>
-                </div>
-              </Link>
+                </Link>
+              </div>
 
             </div>
 
