@@ -802,10 +802,10 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=700&q=80" 
-                      alt="Lamine Yamal Barcelona" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+  src="/yamal.png" 
+  alt="Lamine Yamal" 
+  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+/>
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">FC BARCELONA</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
@@ -820,10 +820,10 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1553778263-73a83bab9b0f?auto=format&fit=crop&w=700&q=80" 
-                      alt="Lionel Messi Argentina" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+  src="/messi.png" 
+  alt="Lionel Messi" 
+  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+/>
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">ARGENTINA NATIONAL TEAM</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
@@ -838,10 +838,10 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80" 
-                      alt="Michael Olise Bayern Munich" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+  src="/osimhen.png" 
+  alt="Michael Olise" 
+  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+/>
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BAYERN MÜNICH</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
