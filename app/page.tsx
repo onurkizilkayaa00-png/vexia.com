@@ -3,7 +3,7 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 
-// Video veritabanı (Euronews / Shorts style)
+// Video veritabanı (Euroneews / Shorts style)
 const videoExplainers = [
   {
     id: 1,
@@ -61,7 +61,7 @@ const videoExplainers = [
   }
 ];
 
-// Premier League Match Data (Dinamik Canlı Sonuçlar Widget'ı için)
+// Premier League Match Data (Sitenin Temasına Uyumlu Canlı Skor Widget'ı)
 const premierLeagueMatches = [
   { id: 1, home: "Arsenal", homeScore: 2, away: "Chelsea", awayScore: 1, status: "FT", minute: "90'", highlight: "Sakho 78'" },
   { id: 2, home: "Man City", homeScore: 3, away: "Liverpool", awayScore: 2, status: "LIVE", minute: "74'", highlight: "Haaland 62'" },
@@ -110,22 +110,6 @@ export default function Home() {
         rel="stylesheet"
       />
 
-      {/* TOP BREAKING TICKER & GEO LOCATION BAR */}
-      <div className="bg-black text-white text-[11px] font-sans py-1.5 px-4 flex justify-between items-center tracking-wide">
-        <div className="flex items-center space-x-3 overflow-hidden">
-          <span className="bg-red-600 text-white font-bold px-1.5 py-0.5 text-[9px] uppercase tracking-widest animate-pulse shrink-0">
-            LIVE WIRE
-          </span>
-          <p className="truncate text-gray-300">
-            <span className="text-white font-semibold">ENGLAND &bull; PREMIER LEAGUE:</span> Arsenal defeats Chelsea 2-1 in derby thriller; Man City leads Liverpool in Title Clash.
-          </p>
-        </div>
-        <div className="hidden md:flex items-center space-x-4 text-gray-400 shrink-0">
-          <span>EDITION: <strong className="text-white">UK / GLOBAL</strong></span>
-          <span>LOCATION: <strong className="text-white">LONDON, UK</strong></span>
-        </div>
-      </div>
-
       {/* HEADER */}
       <header className="w-full bg-white pt-6 pb-8 border-b border-gray-300">
         <div className="w-full px-4 sm:px-8 relative">
@@ -168,10 +152,10 @@ export default function Home() {
 
       <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-12">
 
-        {/* 1. TOP HERO SECTION (3 COLUMNS) */}
+        {/* 1. TOP MANŞET BÖLÜMÜ (3 SÜTUN) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b border-gray-300 pb-10">
 
-          {/* LEFT COLUMN */}
+          {/* SOL SÜTUN */}
           <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <Link href="/article/3" className="block group">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
@@ -203,7 +187,7 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* CENTER MAIN ARTICLE */}
+          {/* ORTA ANA MANŞET */}
           <div className="lg:col-span-6 space-y-4 lg:px-2">
             <Link href="/article/main" className="block group">
               <article className="space-y-3 cursor-pointer">
@@ -232,7 +216,7 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* RIGHT COLUMN */}
+          {/* SAĞ SÜTUN */}
           <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
             <Link href="/article/5" className="block group">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
@@ -266,537 +250,10 @@ export default function Home() {
 
         </div>
 
-        {/* 2. PREMIER LEAGUE LIVE SPORTS & CANLI SONUÇLAR WIDGET (USER REQUEST) */}
-        <section className="bg-slate-900 text-white p-6 rounded-xs shadow-md border-t-4 border-blue-500">
-          <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-700 pb-4 mb-6 gap-4">
-            <div className="flex items-center space-x-3">
-              <span className="w-3.5 h-3.5 bg-blue-500 rounded-full animate-ping"></span>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold font-sans tracking-tight uppercase flex items-center gap-2">
-                  <span>PREMIER LEAGUE LIVE SCOREBOARD</span>
-                  <span className="bg-blue-600 text-white text-[10px] font-black px-2 py-0.5 rounded font-mono">
-                    UK MATCHDAY 9
-                  </span>
-                </h2>
-                <p className="text-xs text-slate-400 font-sans">
-                  Real-time match updates & live standings powered by Transfermarkt & Opta Data
-                </p>
-              </div>
-            </div>
-            <a href="#" className="text-xs font-mono font-bold text-blue-400 hover:text-blue-300 uppercase tracking-wider">
-              Full Match Center &rarr;
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            {/* Live Scores Ticker List */}
-            <div className="lg:col-span-7 space-y-3 font-sans">
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-800 pb-2">
-                Today's Matches & Live Scores
-              </h3>
-              
-              <div className="grid grid-cols-1 gap-2.5">
-                {premierLeagueMatches.map((match) => (
-                  <div key={match.id} className="bg-slate-800/90 hover:bg-slate-800 p-3 rounded border border-slate-700/80 flex items-center justify-between transition-colors">
-                    <div className="flex items-center space-x-3 flex-1">
-                      <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded ${
-                        match.status === 'LIVE' ? 'bg-red-600 text-white animate-pulse' :
-                        match.status === 'FT' ? 'bg-slate-700 text-slate-300' : 'bg-blue-900 text-blue-200'
-                      }`}>
-                        {match.status} {match.minute !== 'TODAY' && match.minute}
-                      </span>
-                      <div className="flex items-center space-x-2 text-sm font-semibold">
-                        <span className="text-white">{match.home}</span>
-                        <span className="bg-slate-900 px-2 py-0.5 rounded text-blue-400 font-mono text-xs">
-                          {match.homeScore} - {match.awayScore}
-                        </span>
-                        <span className="text-white">{match.away}</span>
-                      </div>
-                    </div>
-                    <span className="text-[11px] text-slate-400 font-serif italic hidden sm:inline">
-                      {match.highlight}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Standings Table */}
-            <div className="lg:col-span-5 bg-slate-800/80 p-4 rounded border border-slate-700 font-sans space-y-3">
-              <div className="flex justify-between items-center border-b border-slate-700 pb-2">
-                <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
-                  Live League Standings
-                </h3>
-                <span className="text-[10px] text-slate-400 font-mono">TOP 5</span>
-              </div>
-
-              <table className="w-full text-xs text-left text-slate-300">
-                <thead>
-                  <tr className="border-b border-slate-700 text-slate-400 text-[10px] uppercase">
-                    <th className="py-1">#</th>
-                    <th className="py-1">Team</th>
-                    <th className="py-1 text-center">MP</th>
-                    <th className="py-1 text-center">GD</th>
-                    <th className="py-1 text-right">PTS</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-700/50">
-                  {premierLeagueStandings.map((row) => (
-                    <tr key={row.rank} className={row.rank === 1 ? 'text-blue-400 font-bold' : ''}>
-                      <td className="py-1.5 font-mono text-slate-400">{row.rank}</td>
-                      <td className="py-1.5 font-medium">{row.team}</td>
-                      <td className="py-1.5 text-center font-mono">{row.mp}</td>
-                      <td className="py-1.5 text-center font-mono">{row.gd}</td>
-                      <td className="py-1.5 text-right font-bold font-mono text-white">{row.pts}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-          </div>
-        </section>
-
-        {/* 3. "RECOMMENDED FOR YOU" & "ARCHIVE" TOP BLOCK (EXACT SCREENSHOT STRUCTURE) */}
-        <section className="pt-4 border-t-2 border-black">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-
-            {/* RECOMMENDED FOR YOU */}
-            <div className="space-y-6">
-              <div className="border-b-2 border-black pb-2">
-                <h2 className="text-xl font-bold uppercase tracking-wider font-sans">
-                  RECOMMENDED FOR YOU
-                </h2>
-              </div>
-
-              <div className="space-y-6">
-                {/* Item 1 */}
-                <Link href="/article/rec-1" className="block group">
-                  <div className="grid grid-cols-12 gap-4 items-start border-b border-gray-200 pb-6">
-                    <div className="col-span-7 space-y-2">
-                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
-                        You Must Respect Candy Corn
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
-                        Even in paradise, death lurks. <span className="italic text-gray-500">(From 2022)</span>
-                      </p>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
-                        IAN BOGOST
-                      </p>
-                    </div>
-                    <div className="col-span-5">
-                      <img 
-                        src="https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=600&q=80" 
-                        alt="Candy Corn Statue" 
-                        className="w-full h-32 object-cover rounded-xs"
-                      />
-                      <p className="text-[9px] text-gray-400 font-sans mt-1">Getty / The Atlantic</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Item 2 */}
-                <Link href="/article/rec-2" className="block group">
-                  <div className="grid grid-cols-12 gap-4 items-start">
-                    <div className="col-span-7 space-y-2">
-                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
-                        Don’t Let Love Take Over Your Life
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
-                        The case for love-life balance. <span className="italic text-gray-500">(From 2023)</span>
-                      </p>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
-                        FAITH HILL
-                      </p>
-                    </div>
-                    <div className="col-span-5">
-                      <img 
-                        src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" 
-                        alt="Love Illustration" 
-                        className="w-full h-32 object-cover rounded-xs"
-                      />
-                      <p className="text-[9px] text-gray-400 font-sans mt-1">Illustration / Source: Getty</p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-            {/* ARCHIVE */}
-            <div className="space-y-6">
-              <div className="border-b-2 border-black pb-2">
-                <h2 className="text-xl font-bold uppercase tracking-wider font-sans">
-                  ARCHIVE
-                </h2>
-              </div>
-
-              <div className="space-y-6">
-                {/* Archive Item 1 */}
-                <Link href="/article/arch-1" className="block group">
-                  <div className="grid grid-cols-12 gap-4 items-start border-b border-gray-200 pb-6">
-                    <div className="col-span-7 space-y-2">
-                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
-                        Modern Cats
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
-                        “There is a prejudice against cats because dogs hate them...” <span className="italic text-gray-500">(From 1874)</span>
-                      </p>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
-                        JOHN WILLIAM DE FOREST
-                      </p>
-                    </div>
-                    <div className="col-span-5">
-                      <img 
-                        src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" 
-                        alt="Black Cat" 
-                        className="w-full h-32 object-cover rounded-xs grayscale"
-                      />
-                      <p className="text-[9px] text-gray-400 font-sans mt-1">Harold M. Lambert / Getty</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Archive Item 2 */}
-                <Link href="/article/arch-2" className="block group">
-                  <div className="grid grid-cols-12 gap-4 items-start">
-                    <div className="col-span-7 space-y-2">
-                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
-                        If I Should Be a Queen
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
-                        A poem. <span className="italic text-gray-500">(From 1935)</span>
-                      </p>
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
-                        EMILY DICKINSON
-                      </p>
-                    </div>
-                    <div className="col-span-5">
-                      <img 
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
-                        alt="Portrait" 
-                        className="w-full h-32 object-cover rounded-xs filter contrast-125 grayscale"
-                      />
-                      <p className="text-[9px] text-gray-400 font-sans mt-1">Bettmann / Getty</p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* 4. THREE-COLUMN MAGAZINE, PODCASTS, LATEST & POPULAR SECTION (EXACT SCREENSHOT LAYOUT) */}
-        <section className="pt-8 border-t-2 border-black">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-            {/* LEFT COLUMN: MAGAZINE & PODCASTS */}
-            <div className="lg:col-span-3 space-y-8 border-r border-gray-200 pr-0 lg:pr-6">
-              
-              {/* MAGAZINE BOX */}
-              <div className="space-y-3">
-                <div className="flex justify-between items-center border-b border-black pb-1">
-                  <h3 className="text-lg font-bold font-sans uppercase">MAGAZINE</h3>
-                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">Past Issues</a>
-                </div>
-                <div className="bg-gray-50 p-4 border border-gray-200 space-y-3 text-center">
-                  <p className="text-xs font-serif leading-relaxed text-gray-800">
-                    Enjoy unlimited access to all of <em>The Vexia</em> journalism, in print and online.
-                  </p>
-                  <button type="button" className="w-full bg-black text-white py-2 text-xs font-sans font-bold uppercase tracking-wider hover:bg-gray-800">
-                    SUBSCRIBE
-                  </button>
-                </div>
-              </div>
-
-              {/* PODCASTS SECTION */}
-              <div className="space-y-6">
-                <div className="flex justify-between items-center border-b border-black pb-1">
-                  <h3 className="text-lg font-bold font-sans uppercase">PODCASTS</h3>
-                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
-                </div>
-
-                {/* Podcast Episode 1 */}
-                <div className="space-y-2">
-                  <img 
-                    src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80" 
-                    alt="Podcast Host" 
-                    className="w-full h-36 object-cover rounded-xs"
-                  />
-                  <span className="text-[10px] font-sans font-bold text-red-600 uppercase tracking-widest block">
-                    RADIO VEXIA &bull; EPISODE 225
-                  </span>
-                  <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                    Maria Bamford on OCD, Pugs, and Getting Paid
-                  </h4>
-                  <p className="text-xs text-gray-600 font-serif leading-relaxed">
-                    An interview with the comedian about her new documentary series.
-                  </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase">HANNA ROSIN</p>
-                </div>
-
-                {/* Podcast Episode 2 */}
-                <div className="space-y-2 pt-4 border-t border-gray-200">
-                  <span className="text-[10px] font-sans font-bold text-red-600 uppercase tracking-widest block">
-                    THE PERMANENT QUESTIONS &bull; EPISODE 7
-                  </span>
-                  <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                    Do Miracles Really Happen?
-                  </h4>
-                  <p className="text-xs text-gray-600 font-serif leading-relaxed">
-                    People throughout history have claimed to witness impossible occurrences.
-                  </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase">DAVID BROOKS</p>
-                </div>
-              </div>
-
-            </div>
-
-            {/* MIDDLE COLUMN: LATEST FEED (EXACT SCREENSHOT STYLE) */}
-            <div className="lg:col-span-6 space-y-6 lg:px-2 border-r border-gray-200 pr-0 lg:pr-6">
-              <div className="flex justify-between items-center border-b border-black pb-1">
-                <h3 className="text-lg font-bold font-sans uppercase">LATEST</h3>
-                <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
-              </div>
-
-              <div className="space-y-6 divide-y divide-gray-200">
-                
-                {/* Latest Item 1 */}
-                <Link href="/article/lat-1" className="block group pt-2">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80" 
-                        alt="Netanyahu" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        Netanyahu Goes Into Full Panic Mode
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">GRAEME WOOD &bull; 10:02 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Latest Item 2 */}
-                <Link href="/article/lat-2" className="block group pt-4">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" 
-                        alt="Map" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        A Map for Loving America
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">ANNA HOLMES &bull; 9:00 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Latest Item 3 */}
-                <Link href="/article/lat-3" className="block group pt-4">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" 
-                        alt="Cuba" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        The Collapse of Cuba
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">ROBERT F. WORTH &bull; 9:00 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Latest Item 4 */}
-                <Link href="/article/lat-4" className="block group pt-4">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
-                        alt="Illustration" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        A Halloween Myth That Can Finally Die
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">OLGA KHAZAN &bull; 8:00 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Latest Item 5 */}
-                <Link href="/article/lat-5" className="block group pt-4">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" 
-                        alt="Groceries" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        A Public Option for ... Groceries?
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">ROGÉ KARMA &bull; 7:00 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Latest Item 6 */}
-                <Link href="/article/lat-6" className="block group pt-4">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-4">
-                      <img 
-                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" 
-                        alt="Truck" 
-                        className="w-full h-24 object-cover rounded-xs"
-                      />
-                    </div>
-                    <div className="col-span-8 space-y-1">
-                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
-                        Losing the ‘Big-Ass Truck’ Vote
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">NICK MIROFF &bull; 6:00 AM ET</p>
-                    </div>
-                  </div>
-                </Link>
-
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: POPULAR (NUMBERED 1-5), BLUE AI WIDGET & NEWSLETTERS */}
-            <div className="lg:col-span-3 space-y-8">
-
-              {/* POPULAR NUMBERED FEED */}
-              <div className="space-y-4">
-                <div className="flex justify-between items-center border-b border-black pb-1">
-                  <h3 className="text-lg font-bold font-sans uppercase">POPULAR</h3>
-                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
-                </div>
-
-                <div className="space-y-4 font-serif">
-                  <div className="flex items-start space-x-3 border-b border-gray-200 pb-3">
-                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">1</span>
-                    <div>
-                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                        The Collapse of Cuba
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">ROBERT F. WORTH</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-3 border-b border-gray-200 pb-3">
-                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">2</span>
-                    <div>
-                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                        Losing the ‘Big-Ass Truck’ Vote
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">NICK MIROFF</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-3 border-b border-gray-200 pb-3">
-                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">3</span>
-                    <div>
-                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                        A Public Option for ... Groceries?
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">ROGÉ KARMA</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-3 border-b border-gray-200 pb-3">
-                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">4</span>
-                    <div>
-                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                        Some Parents Are Rejecting Trump’s Free Money
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">TOLUSE OLORUNNIPA</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-3">
-                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">5</span>
-                    <div>
-                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
-                        A Halloween Myth That Can Finally Die
-                      </h4>
-                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">OLGA KHAZAN</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* BLUE AI WATCHDOG FEATURE BOX (FROM SCREENSHOT) */}
-              <div className="bg-gradient-to-b from-blue-600 via-blue-700 to-sky-900 text-white p-6 text-center space-y-4 rounded-xs shadow-lg">
-                <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-sky-200">THE VEXIA SPECIAL REPORT</span>
-                <h3 className="text-xl font-bold font-sans uppercase tracking-tight">AI WATCHDOG</h3>
-                <div className="text-3xl font-extrabold font-mono tracking-tight text-white py-2 border-y border-white/20">
-                  108,623,912
-                </div>
-                <p className="text-xs font-serif leading-relaxed text-sky-100">
-                  Track the creative works that tech companies are using to train their large language models.
-                </p>
-                <button type="button" className="bg-white text-black text-xs font-sans font-bold uppercase px-4 py-2 rounded-xs hover:bg-gray-100">
-                  Search Database
-                </button>
-              </div>
-
-              {/* NEWSLETTERS BOX */}
-              <div className="space-y-3 font-sans">
-                <div className="flex justify-between items-center border-b border-black pb-1">
-                  <h3 className="text-lg font-bold uppercase">NEWSLETTERS</h3>
-                  <a href="#" className="text-[11px] text-gray-500 hover:underline">See All</a>
-                </div>
-                <p className="text-xs font-serif text-gray-700">
-                  <strong>The Vexia Daily:</strong> Get our editors' guide to what matters in the world, delivered to your inbox every morning.
-                </p>
-
-                {subscribed ? (
-                  <div className="bg-green-50 border border-green-300 text-green-800 text-xs p-3 rounded text-center font-bold">
-                    ✓ Thank you for subscribing!
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubscribe} className="space-y-2">
-                    <input 
-                      type="email" 
-                      placeholder="Enter your email" 
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      required
-                      className="w-full text-xs p-2 border border-gray-300 rounded-xs focus:outline-none focus:border-black"
-                    />
-                    <button type="submit" className="w-full bg-black text-white text-xs font-bold py-2 uppercase rounded-xs hover:bg-gray-800">
-                      Sign Up
-                    </button>
-                  </form>
-                )}
-              </div>
-
-            </div>
-
-          </div>
-        </section>
-
-        {/* 5. EURONEWS-STYLE SHORT VIDEO EXPLAINERS SECTION */}
-        <section className="pt-8 border-t border-gray-300 space-y-6">
+        {/* 2. MANŞET ALTI KORUNAN SHORT VİDEOLAR (EURONEWS-STYLE SHORT VIDEO EXPLAINERS) */}
+        <section className="pt-2 border-b border-gray-300 pb-10 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-extrabold font-sans text-gray-900 tracking-tight uppercase">
+            <h2 className="text-xl font-extrabold font-sans text-gray-900 tracking-tight uppercase">
               WATCH OUR VIDEO EXPLAINERS
             </h2>
           </div>
@@ -862,6 +319,575 @@ export default function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
               </svg>
             </button>
+          </div>
+        </section>
+
+        {/* 3. KORUNAN 4'LÜ MAKALELER GRID BÖLÜMÜ */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-b border-gray-300 pb-10">
+
+          <Link href="/article/7" className="group">
+            <article className="space-y-2 cursor-pointer">
+              <div className="bg-gray-100 overflow-hidden rounded-xs h-40">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="Technology" className="w-full h-full object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                The Quiet Revolution in Quantum Computing
+              </h3>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-800">
+                ADAM CHALMERS
+              </p>
+            </article>
+          </Link>
+
+          <Link href="/article/8" className="group">
+            <article className="space-y-2 cursor-pointer">
+              <div className="bg-gray-100 overflow-hidden rounded-xs h-40">
+                <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80" alt="Economy" className="w-full h-full object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                Why Interest Rates Aren't Coming Down Fast
+              </h3>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-800">
+                MEGAN MCARDLE
+              </p>
+            </article>
+          </Link>
+
+          <Link href="/article/9" className="group">
+            <article className="space-y-2 cursor-pointer">
+              <div className="bg-gray-100 overflow-hidden rounded-xs h-40">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Nature" className="w-full h-full object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                The Unseen Consequences of Forest Revival
+              </h3>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-800">
+                ROBIN WALL KIMMERER
+              </p>
+            </article>
+          </Link>
+
+          <Link href="/article/10" className="group">
+            <article className="space-y-2 cursor-pointer">
+              <div className="bg-gray-100 overflow-hidden rounded-xs h-40">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Culture" className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <h3 className="text-lg font-normal text-gray-900 group-hover:underline leading-snug">
+                The New Architecture of Digital Isolation
+              </h3>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-800">
+                KYLE CHAYKA
+              </p>
+            </article>
+          </Link>
+
+        </section>
+
+        {/* 4. KORUNAN THE ATLANTIC GAMES / OYUN KUTULARI */}
+        <section className="border-b border-gray-300 pb-10">
+          <div className="flex items-center justify-between mb-4 font-sans">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900">
+              The Atlantic Games
+            </h2>
+            <a href="#" className="text-xs font-semibold text-gray-600 hover:text-black">
+              See All Games &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            
+            {/* Game Card 1 */}
+            <div className="bg-purple-900 text-white p-5 rounded-xs flex flex-col justify-between h-36 cursor-pointer hover:opacity-95 transition-opacity">
+              <div>
+                <span className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-80 block">NEW GAME</span>
+                <h3 className="text-xl font-extrabold font-sans mt-1">Bracket City</h3>
+              </div>
+              <p className="text-xs font-sans opacity-90">Daily Trivia League</p>
+            </div>
+
+            {/* Game Card 2 */}
+            <div className="bg-emerald-800 text-white p-5 rounded-xs flex flex-col justify-between h-36 cursor-pointer hover:opacity-95 transition-opacity">
+              <div>
+                <span className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-80 block">DAILY PUZZLE</span>
+                <h3 className="text-xl font-extrabold font-sans mt-1">The Crossword</h3>
+              </div>
+              <p className="text-xs font-sans opacity-90">Test your knowledge</p>
+            </div>
+
+            {/* Game Card 3 */}
+            <div className="bg-amber-600 text-white p-5 rounded-xs flex flex-col justify-between h-36 cursor-pointer hover:opacity-95 transition-opacity">
+              <div>
+                <span className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-80 block">WORD PUZZLE</span>
+                <h3 className="text-xl font-extrabold font-sans mt-1">Anagrams</h3>
+              </div>
+              <p className="text-xs font-sans opacity-90">Unscramble words</p>
+            </div>
+
+            {/* Game Card 4 */}
+            <div className="bg-blue-900 text-white p-5 rounded-xs flex flex-col justify-between h-36 cursor-pointer hover:opacity-95 transition-opacity">
+              <div>
+                <span className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-80 block">LOGIC</span>
+                <h3 className="text-xl font-extrabold font-sans mt-1">Flux</h3>
+              </div>
+              <p className="text-xs font-sans opacity-90">Connect the patterns</p>
+            </div>
+
+          </div>
+        </section>
+
+        {/* 5. PREMIER LEAGUE SPORT WIDGET (SİTE SİYAH/BEYAZ PRESTİJ TEMASINA UYARLANDI) */}
+        <section className="bg-gray-900 text-white p-6 rounded-xs border-t-2 border-black">
+          <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-800 pb-4 mb-6 gap-4 font-sans">
+            <div className="flex items-center space-x-3">
+              <span className="w-3 h-3 bg-red-600 rounded-full animate-pulse"></span>
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight uppercase flex items-center gap-2">
+                  <span>PREMIER LEAGUE LIVE SCOREBOARD</span>
+                  <span className="bg-white/10 text-gray-300 text-[10px] font-mono font-semibold px-2 py-0.5 rounded">
+                    MATCHDAY 9
+                  </span>
+                </h2>
+                <p className="text-xs text-gray-400">
+                  Live scores & team rankings powered by Opta Sports Data
+                </p>
+              </div>
+            </div>
+            <a href="#" className="text-xs font-mono font-bold text-gray-300 hover:text-white uppercase tracking-wider">
+              Full Match Center &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start font-sans">
+            
+            {/* Live Scores List */}
+            <div className="lg:col-span-7 space-y-3">
+              <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-800 pb-2">
+                Today's Fixtures
+              </h3>
+              
+              <div className="grid grid-cols-1 gap-2.5">
+                {premierLeagueMatches.map((match) => (
+                  <div key={match.id} className="bg-gray-800/80 hover:bg-gray-800 p-3 rounded-xs border border-gray-700/60 flex items-center justify-between transition-colors">
+                    <div className="flex items-center space-x-3 flex-1">
+                      <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded-xs ${
+                        match.status === 'LIVE' ? 'bg-red-600 text-white animate-pulse' :
+                        match.status === 'FT' ? 'bg-gray-700 text-gray-300' : 'bg-gray-900 text-gray-400'
+                      }`}>
+                        {match.status} {match.minute !== 'TODAY' && match.minute}
+                      </span>
+                      <div className="flex items-center space-x-2 text-sm font-semibold">
+                        <span className="text-white">{match.home}</span>
+                        <span className="bg-gray-900 px-2 py-0.5 rounded text-red-500 font-mono text-xs border border-gray-700">
+                          {match.homeScore} - {match.awayScore}
+                        </span>
+                        <span className="text-white">{match.away}</span>
+                      </div>
+                    </div>
+                    <span className="text-[11px] text-gray-400 font-serif italic hidden sm:inline">
+                      {match.highlight}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* League Table Standings */}
+            <div className="lg:col-span-5 bg-gray-800/50 p-4 rounded-xs border border-gray-700 space-y-3">
+              <div className="flex justify-between items-center border-b border-gray-700 pb-2">
+                <h3 className="text-xs font-bold text-gray-300 uppercase tracking-wider">
+                  Top 5 Standings
+                </h3>
+                <span className="text-[10px] text-gray-400 font-mono">LIVE TABLE</span>
+              </div>
+
+              <table className="w-full text-xs text-left text-gray-300">
+                <thead>
+                  <tr className="border-b border-gray-700 text-gray-400 text-[10px] uppercase">
+                    <th className="py-1">#</th>
+                    <th className="py-1">Team</th>
+                    <th className="py-1 text-center">MP</th>
+                    <th className="py-1 text-center">GD</th>
+                    <th className="py-1 text-right">PTS</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-700/50">
+                  {premierLeagueStandings.map((row) => (
+                    <tr key={row.rank} className={row.rank === 1 ? 'text-red-400 font-bold' : ''}>
+                      <td className="py-1.5 font-mono text-gray-500">{row.rank}</td>
+                      <td className="py-1.5 font-medium">{row.team}</td>
+                      <td className="py-1.5 text-center font-mono">{row.mp}</td>
+                      <td className="py-1.5 text-center font-mono">{row.gd}</td>
+                      <td className="py-1.5 text-right font-bold font-mono text-white">{row.pts}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </section>
+
+        {/* 6. RECOMMENDED FOR YOU & ARCHIVE DÜZENİ */}
+        <section className="pt-4 border-t-2 border-black">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+            {/* RECOMMENDED FOR YOU */}
+            <div className="space-y-6">
+              <div className="border-b-2 border-black pb-2">
+                <h2 className="text-xl font-bold uppercase tracking-wider font-sans">
+                  RECOMMENDED FOR YOU
+                </h2>
+              </div>
+
+              <div className="space-y-6">
+                <Link href="/article/rec-1" className="block group">
+                  <div className="grid grid-cols-12 gap-4 items-start border-b border-gray-200 pb-6">
+                    <div className="col-span-7 space-y-2">
+                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
+                        You Must Respect Candy Corn
+                      </h3>
+                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
+                        Even in paradise, death lurks. <span className="italic text-gray-500">(From 2022)</span>
+                      </p>
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
+                        IAN BOGOST
+                      </p>
+                    </div>
+                    <div className="col-span-5">
+                      <img 
+                        src="https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=600&q=80" 
+                        alt="Candy Corn Statue" 
+                        className="w-full h-32 object-cover rounded-xs"
+                      />
+                      <p className="text-[9px] text-gray-400 font-sans mt-1">Getty / The Atlantic</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/article/rec-2" className="block group">
+                  <div className="grid grid-cols-12 gap-4 items-start">
+                    <div className="col-span-7 space-y-2">
+                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
+                        Don’t Let Love Take Over Your Life
+                      </h3>
+                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
+                        The case for love-life balance. <span className="italic text-gray-500">(From 2023)</span>
+                      </p>
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
+                        FAITH HILL
+                      </p>
+                    </div>
+                    <div className="col-span-5">
+                      <img 
+                        src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" 
+                        alt="Love Illustration" 
+                        className="w-full h-32 object-cover rounded-xs"
+                      />
+                      <p className="text-[9px] text-gray-400 font-sans mt-1">Illustration / Source: Getty</p>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+
+            {/* ARCHIVE */}
+            <div className="space-y-6">
+              <div className="border-b-2 border-black pb-2">
+                <h2 className="text-xl font-bold uppercase tracking-wider font-sans">
+                  ARCHIVE
+                </h2>
+              </div>
+
+              <div className="space-y-6">
+                <Link href="/article/arch-1" className="block group">
+                  <div className="grid grid-cols-12 gap-4 items-start border-b border-gray-200 pb-6">
+                    <div className="col-span-7 space-y-2">
+                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
+                        Modern Cats
+                      </h3>
+                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
+                        “There is a prejudice against cats because dogs hate them...” <span className="italic text-gray-500">(From 1874)</span>
+                      </p>
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
+                        JOHN WILLIAM DE FOREST
+                      </p>
+                    </div>
+                    <div className="col-span-5">
+                      <img 
+                        src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" 
+                        alt="Black Cat" 
+                        className="w-full h-32 object-cover rounded-xs grayscale"
+                      />
+                      <p className="text-[9px] text-gray-400 font-sans mt-1">Harold M. Lambert / Getty</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/article/arch-2" className="block group">
+                  <div className="grid grid-cols-12 gap-4 items-start">
+                    <div className="col-span-7 space-y-2">
+                      <h3 className="text-xl font-normal text-gray-900 group-hover:underline leading-snug">
+                        If I Should Be a Queen
+                      </h3>
+                      <p className="text-sm text-gray-600 leading-relaxed font-serif">
+                        A poem. <span className="italic text-gray-500">(From 1935)</span>
+                      </p>
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-gray-900 pt-1">
+                        EMILY DICKINSON
+                      </p>
+                    </div>
+                    <div className="col-span-5">
+                      <img 
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
+                        alt="Portrait" 
+                        className="w-full h-32 object-cover rounded-xs filter contrast-125 grayscale"
+                      />
+                      <p className="text-[9px] text-gray-400 font-sans mt-1">Bettmann / Getty</p>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        {/* 7. THREE-COLUMN MAGAZINE, PODCASTS, LATEST & POPULAR SECTION */}
+        <section className="pt-8 border-t-2 border-black">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            {/* LEFT COLUMN: MAGAZINE & PODCASTS */}
+            <div className="lg:col-span-3 space-y-8 border-r border-gray-200 pr-0 lg:pr-6">
+              
+              <div className="space-y-3">
+                <div className="flex justify-between items-center border-b border-black pb-1">
+                  <h3 className="text-lg font-bold font-sans uppercase">MAGAZINE</h3>
+                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">Past Issues</a>
+                </div>
+                <div className="bg-gray-50 p-4 border border-gray-200 space-y-3 text-center">
+                  <p className="text-xs font-serif leading-relaxed text-gray-800">
+                    Enjoy unlimited access to all of <em>The Vexia</em> journalism, in print and online.
+                  </p>
+                  <button type="button" className="w-full bg-black text-white py-2 text-xs font-sans font-bold uppercase tracking-wider hover:bg-gray-800">
+                    SUBSCRIBE
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                <div className="flex justify-between items-center border-b border-black pb-1">
+                  <h3 className="text-lg font-bold font-sans uppercase">PODCASTS</h3>
+                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
+                </div>
+
+                <div className="space-y-2">
+                  <img 
+                    src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80" 
+                    alt="Podcast Host" 
+                    className="w-full h-36 object-cover rounded-xs"
+                  />
+                  <span className="text-[10px] font-sans font-bold text-red-600 uppercase tracking-widest block">
+                    RADIO VEXIA &bull; EPISODE 225
+                  </span>
+                  <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
+                    Maria Bamford on OCD, Pugs, and Getting Paid
+                  </h4>
+                  <p className="text-xs text-gray-600 font-serif leading-relaxed">
+                    An interview with the comedian about her new documentary series.
+                  </p>
+                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase">HANNA ROSIN</p>
+                </div>
+
+                <div className="space-y-2 pt-4 border-t border-gray-200">
+                  <span className="text-[10px] font-sans font-bold text-red-600 uppercase tracking-widest block">
+                    THE PERMANENT QUESTIONS &bull; EPISODE 7
+                  </span>
+                  <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
+                    Do Miracles Really Happen?
+                  </h4>
+                  <p className="text-xs text-gray-600 font-serif leading-relaxed">
+                    People throughout history have claimed to witness impossible occurrences.
+                  </p>
+                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase">DAVID BROOKS</p>
+                </div>
+              </div>
+
+            </div>
+
+            {/* MIDDLE COLUMN: LATEST FEED */}
+            <div className="lg:col-span-6 space-y-6 lg:px-2 border-r border-gray-200 pr-0 lg:pr-6">
+              <div className="flex justify-between items-center border-b border-black pb-1">
+                <h3 className="text-lg font-bold font-sans uppercase">LATEST</h3>
+                <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
+              </div>
+
+              <div className="space-y-6 divide-y divide-gray-200">
+                
+                <Link href="/article/lat-1" className="block group pt-2">
+                  <div className="grid grid-cols-12 gap-4 items-center">
+                    <div className="col-span-4">
+                      <img 
+                        src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80" 
+                        alt="Netanyahu" 
+                        className="w-full h-24 object-cover rounded-xs"
+                      />
+                    </div>
+                    <div className="col-span-8 space-y-1">
+                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
+                        Netanyahu Goes Into Full Panic Mode
+                      </h4>
+                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">GRAEME WOOD &bull; 10:02 AM ET</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/article/lat-2" className="block group pt-4">
+                  <div className="grid grid-cols-12 gap-4 items-center">
+                    <div className="col-span-4">
+                      <img 
+                        src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" 
+                        alt="Map" 
+                        className="w-full h-24 object-cover rounded-xs"
+                      />
+                    </div>
+                    <div className="col-span-8 space-y-1">
+                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
+                        A Map for Loving America
+                      </h4>
+                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">ANNA HOLMES &bull; 9:00 AM ET</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/article/lat-3" className="block group pt-4">
+                  <div className="grid grid-cols-12 gap-4 items-center">
+                    <div className="col-span-4">
+                      <img 
+                        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" 
+                        alt="Cuba" 
+                        className="w-full h-24 object-cover rounded-xs"
+                      />
+                    </div>
+                    <div className="col-span-8 space-y-1">
+                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
+                        The Collapse of Cuba
+                      </h4>
+                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">ROBERT F. WORTH &bull; 9:00 AM ET</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/article/lat-4" className="block group pt-4">
+                  <div className="grid grid-cols-12 gap-4 items-center">
+                    <div className="col-span-4">
+                      <img 
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
+                        alt="Illustration" 
+                        className="w-full h-24 object-cover rounded-xs"
+                      />
+                    </div>
+                    <div className="col-span-8 space-y-1">
+                      <h4 className="text-lg sm:text-xl font-normal leading-snug text-gray-900 group-hover:underline">
+                        A Halloween Myth That Can Finally Die
+                      </h4>
+                      <p className="font-mono text-[10px] font-bold uppercase text-gray-800">OLGA KHAZAN &bull; 8:00 AM ET</p>
+                    </div>
+                  </div>
+                </Link>
+
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: POPULAR & NEWSLETTERS */}
+            <div className="lg:col-span-3 space-y-8">
+
+              <div className="space-y-4">
+                <div className="flex justify-between items-center border-b border-black pb-1">
+                  <h3 className="text-lg font-bold font-sans uppercase">POPULAR</h3>
+                  <a href="#" className="text-[11px] font-sans text-gray-500 hover:underline">See All</a>
+                </div>
+
+                <div className="space-y-4 font-serif">
+                  <div className="flex items-start space-x-3 border-b border-gray-200 pb-3">
+                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">1</span>
+                    <div>
+                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
+                        The Collapse of Cuba
+                      </h4>
+                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">ROBERT F. WORTH</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-3 border-b border-gray-200 pb-3">
+                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">2</span>
+                    <div>
+                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
+                        Losing the ‘Big-Ass Truck’ Vote
+                      </h4>
+                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">NICK MIROFF</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-3">
+                    <span className="text-2xl font-bold font-sans text-red-600 leading-none">3</span>
+                    <div>
+                      <h4 className="text-base font-normal leading-snug text-gray-900 hover:underline cursor-pointer">
+                        A Public Option for ... Groceries?
+                      </h4>
+                      <p className="font-mono text-[10px] font-bold uppercase text-gray-500">ROGÉ KARMA</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* AI WATCHDOG SPECIAL BOX */}
+              <div className="bg-gradient-to-b from-blue-600 via-blue-700 to-sky-900 text-white p-6 text-center space-y-4 rounded-xs shadow-lg">
+                <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-sky-200">THE VEXIA SPECIAL REPORT</span>
+                <h3 className="text-xl font-bold font-sans uppercase tracking-tight">AI WATCHDOG</h3>
+                <div className="text-3xl font-extrabold font-mono tracking-tight text-white py-2 border-y border-white/20">
+                  108,623,912
+                </div>
+                <p className="text-xs font-serif leading-relaxed text-sky-100">
+                  Track the creative works that tech companies are using to train their large language models.
+                </p>
+                <button type="button" className="bg-white text-black text-xs font-sans font-bold uppercase px-4 py-2 rounded-xs hover:bg-gray-100">
+                  Search Database
+                </button>
+              </div>
+
+              {/* NEWSLETTER FORM */}
+              <div className="space-y-3 font-sans">
+                <div className="flex justify-between items-center border-b border-black pb-1">
+                  <h3 className="text-lg font-bold uppercase">NEWSLETTERS</h3>
+                  <a href="#" className="text-[11px] text-gray-500 hover:underline">See All</a>
+                </div>
+                <p className="text-xs font-serif text-gray-700">
+                  <strong>The Vexia Daily:</strong> Get our editors' guide to what matters in the world every morning.
+                </p>
+
+                {subscribed ? (
+                  <div className="bg-green-50 border border-green-300 text-green-800 text-xs p-3 rounded text-center font-bold">
+                    ✓ Thank you for subscribing!
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubscribe} className="space-y-2">
+                    <input 
+                      type="email" 
+                      placeholder="Enter your email" 
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                      required
+                      className="w-full text-xs p-2 border border-gray-300 rounded-xs focus:outline-none focus:border-black"
+                    />
+                    <button type="submit" className="w-full bg-black text-white text-xs font-bold py-2 uppercase rounded-xs hover:bg-gray-800">
+                      Sign Up
+                    </button>
+                  </form>
+                )}
+              </div>
+
+            </div>
+
           </div>
         </section>
 
