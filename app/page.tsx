@@ -555,9 +555,11 @@ export default function Home() {
 
         {/* SPORTS SECTION */}
         <section className="pt-10 pb-8 border-t-2 border-black font-sans">
+          {/* HEADER: KARE BUTON YERİNE LOGONUN "V" HARFİNİN SAĞ KANADI ŞEKLİNDE EĞİMLİ KIRMIZI SİMGE */}
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2.5">
-              <span className="w-3.5 h-3.5 bg-red-600 inline-block flex-shrink-0"></span>
+              {/* Vexia Logo 'V' Eğiminde Kırmızı Çizgi/Simge */}
+              <span className="w-4 h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12 rounded-xs"></span>
               <h2 className="text-2xl font-bold tracking-tight uppercase text-gray-900 font-serif">
                 SPORTS
               </h2>
@@ -570,7 +572,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* SOL TARAF: CANLI SKORLAR + PUAN DURUMU (700px Genişlik) */}
+            {/* SOL TARAF: CANLI SKORLAR + PUAN DURUMU (DOKUNULMADI, TAMAMEN AYNI) */}
             <div className="lg:col-span-7 space-y-6">
               
               {/* LIVE SCORES BOX */}
@@ -775,84 +777,80 @@ export default function Home() {
 
             </div>
 
-            {/* SAĞ TARAF */}
-            <div className="lg:col-span-5 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            {/* SAĞ TARAF: 4 TANE AYNI BOYUTTA YÜKSEK ÇÖZÜNÜRLÜKLÜ YILDIZ FUTBOLCU GÖRSELİ (HAALAND, YAMAL, BARCELONA/REAL MADRID) */}
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
               
-              <div className="space-y-6">
-                <Link className="block group border-b border-gray-200 pb-5" href="/article/sports-1">
-                  <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-40">
+              {/* Kart 1: Erling Haaland */}
+              <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-haaland">
+                <div>
+                  <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
                       src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80" 
-                      alt="Haaland" 
+                      alt="Erling Haaland" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">PREMIER LEAGUE</span>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MANCHESTER CITY</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                    Haaland Scores Again as City Keep Pressure on Arsenal
+                    Haaland Continues Historical Goal-Scoring Run in Premier League
                   </h4>
-                  <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-1">CLOCKWISE; 3H AGO</p>
-                </Link>
+                </div>
+                <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">2 HOURS AGO</p>
+              </Link>
 
-                <Link className="block group" href="/article/sports-2">
-                  <div className="overflow-hidden rounded-none bg-gray-100 mb-2.5 border border-gray-200 h-40">
+              {/* Kart 2: Lamine Yamal & Barcelona */}
+              <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-yamal">
+                <div>
+                  <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
+                    <img 
+                      src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=80" 
+                      alt="Lamine Yamal Barcelona" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">FC BARCELONA</span>
+                  <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                    Lamine Yamal Shines as Barcelona Secure Masterclass Victory
+                  </h4>
+                </div>
+                <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">3 HOURS AGO</p>
+              </Link>
+
+              {/* Kart 3: Real Madrid Yıldızları */}
+              <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-realmadrid">
+                <div>
+                  <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
                       src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=700&q=80" 
-                      alt="Mbappe" 
+                      alt="Real Madrid Stars" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">LA LIGA</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                    Mbappé Fires Real Madrid to Crucial Win
+                    Real Madrid Dominate El Clásico with Late Winner
                   </h4>
-                  <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-1">CLOCKWISE; 4H AGO</p>
-                </Link>
-              </div>
+                </div>
+                <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">5 HOURS AGO</p>
+              </Link>
 
-              <div className="space-y-4">
-                <Link className="block group border-b border-gray-200 pb-4" href="/article/sports-3">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=300&q=80" alt="Sport 3" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-8 space-y-0.5">
-                      <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
-                        Champions League Draw Yields Heavyweight Group Stage Clashes
-                      </h5>
-                      <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">CHAMPIONS LEAGUE &bull; 5H AGO</p>
-                    </div>
+              {/* Kart 4: Şampiyonlar Ligi Yıldızları */}
+              <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-ucl">
+                <div>
+                  <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
+                    <img 
+                      src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=700&q=80" 
+                      alt="Champions League Stars" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                </Link>
-
-                <Link className="block group border-b border-gray-200 pb-4" href="/article/sports-4">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=300&q=80" alt="Sport 4" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-8 space-y-0.5">
-                      <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
-                        Grassroots Academies Transforming European Talent Pipeline
-                      </h5>
-                      <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">DEVELOPMENT &bull; 7H AGO</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link className="block group pt-1" href="/article/sports-5">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-4 overflow-hidden rounded-none bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1628891890377-5712215bf23d?auto=format&fit=crop&w=300&q=80" alt="Sport 5" className="w-full h-16 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-8 space-y-0.5">
-                      <h5 className="text-xs font-bold font-serif text-gray-900 group-hover:underline leading-tight">
-                        High-Tech Player Analytics Revolutionize Grand Slam Training
-                      </h5>
-                      <p className="font-mono text-[9px] text-gray-400 uppercase font-bold">TENNIS &bull; 8H AGO</p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">CHAMPIONS LEAGUE</span>
+                  <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                    European Giants Prepare for High-Stakes Knockout Stage
+                  </h4>
+                </div>
+                <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">7 HOURS AGO</p>
+              </Link>
 
             </div>
 
