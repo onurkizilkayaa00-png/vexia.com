@@ -575,114 +575,50 @@ export default function Home() {
             <div className="lg:col-span-7 space-y-6">
               
               {/* LIVE SCORES BOX */}
-              <div className="bg-white border border-gray-300 rounded-none p-4 shadow-2xs">
-                <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
-                  <div className="flex items-center space-x-2">
-                    <span className="w-2.5 h-2.5 bg-red-500 rounded-full inline-block"></span>
-                    <span className="text-xs font-black uppercase tracking-wider text-gray-900 font-mono">LIVE SCORES</span>
-                  </div>
-                  <a href="#" className="text-xs font-mono font-bold text-gray-600 hover:text-black">All Matches &rarr;</a>
-                </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-200 gap-4">
-                  
-                  {/* Arsenal vs Liverpool */}
-                  <div className="space-y-2 text-center px-1 pb-2 md:pb-0">
-                    <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">PREMIER LEAGUE</p>
-                    <div className="flex items-center justify-center space-x-2">
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Arsenal</span>
-                      </div>
-                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 self-center my-auto">
-                        2 - 1
-                      </span>
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Liverpool</span>
-                      </div>
-                    </div>
-                    <p className="font-mono text-[10px] text-red-600 font-bold">78&apos;</p>
-                  </div>
-
-                  {/* Galatasaray vs Fenerbahçe */}
-<div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
-  <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SÜPER LİG</p>
-  <div className="flex items-center justify-center space-x-2">
-    
-    {/* Galatasaray */}
-    <div className="flex flex-col items-center space-y-1">
-      <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
-        <img 
-          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0OCIgZmlsbD0iI0E1MDA0NCIvPjxwYXRoIGQ9Ik01MCAxMCBMODAgNDAgTDY1IDQwIEw2NSA5MCBMMzUgOTAgTDM1IDQwIEwyMCA0MCBaIiBmaWxsPSIjRkRCOTEyIi8+PHRleHQgeD0iNTAiIHk9IjYwIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0E1MDA0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkdTPC90ZXh0Pjwvc3ZnPg==" 
-          alt="Galatasaray" 
-          className="w-full h-full object-contain" 
-        />
-      </div>
-      <span className="font-bold text-[9px] text-gray-900 leading-none">Galatasaray</span>
+<div className="bg-white border border-gray-300 rounded-none p-4 shadow-2xs">
+  <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
+    <div className="flex items-center space-x-2">
+      <span className="w-2.5 h-2.5 bg-red-500 rounded-full inline-block"></span>
+      <span className="text-[10px] font-black uppercase tracking-wider text-gray-900 font-mono">LIVE SCORES</span>
     </div>
-
-    {/* Skor */}
-    <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
-      5 - 1
-    </span>
-
-    {/* Fenerbahçe */}
-    <div className="flex flex-col items-center space-y-1">
-      <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
-        <img 
-          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0OCIgZmlsbD0iIzAwMkQ2MiIvPjxwYXRoIGQ9Ik0zMCAyNSBoNDAgdi0xMCBoLTQwIFogTTMwIDQ1IGg0MCB2LTEwIGgtNDAgWiBNMzAgNjUgaDQwIHYtMTAgaC00MCBaIiBmaWxsPSIjRkZFRDAwIi8+PHRleHQgeD0iNTAiIHk9IjkyIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkZCPC90ZXh0Pjwvc3ZnPg==" 
-          alt="Fenerbahçe" 
-          className="w-full h-full object-contain" 
-        />
-      </div>
-      <span className="font-bold text-[9px] text-gray-900 leading-none">Fenerbahçe</span>
-    </div>
-
+    <a href="#" className="text-[10px] font-mono font-bold text-gray-600 hover:text-black">All Matches &rarr;</a>
   </div>
-  <p className="font-mono text-[10px] text-red-600 font-bold">89&apos;</p>
-</div>
 
-                  {/* Barcelona vs Real Madrid */}
-                  <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
-                    <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">LA LIGA</p>
-                    <div className="flex items-center justify-center space-x-2">
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Barcelona" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Barcelona</span>
-                      </div>
-                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
-                        3 - 2
-                      </span>
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">R. Madrid</span>
-                      </div>
-                    </div>
-                    <p className="font-mono text-[10px] text-red-600 font-bold">67&apos;</p>
-                  </div>
+  <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-200 gap-2">
+    
+    {/* Arsenal vs Liverpool */}
+    <div className="space-y-1.5 text-center px-1 pb-2 md:pb-0">
+      <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest">PREMIER LEAGUE</p>
+      <div className="flex items-center justify-center space-x-1.5">
+        <div className="flex flex-col items-center space-y-1">
+          <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
+            <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal" className="w-full h-full object-contain" />
+          </div>
+          <span className="font-bold text-[8px] text-gray-900 leading-none">Arsenal</span>
+        </div>
+        <span className="bg-gray-100 px-1.5 py-0.5 rounded-xs border border-gray-200 font-mono text-[10px] font-bold text-gray-900 my-auto">
+          2 - 1
+        </span>
+        <div className="flex flex-col items-center space-y-1">
+          <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
+            <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool" className="w-full h-full object-contain" />
+          </div>
+          <span className="font-bold text-[8px] text-gray-900 leading-none">Liverpool</span>
+        </div>
+      </div>
+      <p className="font-mono text-[9px] text-red-600 font-bold">78&apos;</p>
+    </div>
 
-                  {/* Bayern vs Dortmund */}
-                  <div className="space-y-2 text-center px-1 pt-2 md:pt-0">
-                    <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">BUNDESLIGA</p>
-                    <div className="flex items-center justify-center space-x-2">
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" alt="Bayern" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Bayern</span>
-                      </div>
-                      <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
-                        4 - 1
-                      </span>
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg" alt="Dortmund" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Dortmund</span>
-                      </div>
-                    </div>
-                    <p className="font-mono text-[10px] text-red-600 font-bold">72&apos;</p>
-                  </div>
-
-                </div>
-              </div>
+    {/* Galatasaray vs Fenerbahçe */}
+    <div className="space-y-1.5 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
+      <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest">SÜPER LİG</p>
+      <div className="flex items-center justify-center space-x-1.5">
+        
+        {/* Galatasaray */}
+        <div className="flex flex-col items-center space-y-1">
+          <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
+            <img 
+              src="
 
               {/* PREMIER LEAGUE STANDINGS TABLE */}
               <div className="bg-white p-6 rounded-none border border-gray-300 shadow-2xs space-y-4">
