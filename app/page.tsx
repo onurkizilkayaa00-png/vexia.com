@@ -612,11 +612,13 @@ export default function Home() {
     
     {/* Galatasaray */}
     <div className="flex flex-col items-center space-y-1">
-      <img 
-        src="https://upload.wikimedia.org/wikipedia/commons/3/36/Galatasaray_SK_Logo_%282020%29.svg" 
-        alt="Galatasaray" 
-        className="w-6 h-6 object-contain flex-shrink-0" 
-      />
+      <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+        <img 
+          src="https://upload.wikimedia.org/wikipedia/commons/3/36/Galatasaray_SK_Logo_%282020%29.svg" 
+          alt="Galatasaray" 
+          className="w-full h-full object-contain" 
+        />
+      </div>
       <span className="font-bold text-[9px] text-gray-900 leading-none">Galatasaray</span>
     </div>
 
@@ -627,11 +629,13 @@ export default function Home() {
 
     {/* Fenerbahçe */}
     <div className="flex flex-col items-center space-y-1">
-      <img 
-        src="https://upload.wikimedia.org/wikipedia/en/2/2d/Fenerbah%C3%A7e_SK.svg" 
-        alt="Fenerbahçe" 
-        className="w-6 h-6 object-contain flex-shrink-0" 
-      />
+      <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+        <img 
+          src="https://upload.wikimedia.org/wikipedia/en/2/2d/Fenerbah%C3%A7e_SK.svg" 
+          alt="Fenerbahçe" 
+          className="w-full h-full object-contain" 
+        />
+      </div>
       <span className="font-bold text-[9px] text-gray-900 leading-none">Fenerbahçe</span>
     </div>
 
