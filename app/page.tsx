@@ -605,38 +605,38 @@ export default function Home() {
                     <p className="font-mono text-[10px] text-red-600 font-bold">78&apos;</p>
                   </div>
 
-                  {/* Inter vs Juventus */}
+                  {/* Galatasaray vs Fenerbahçe */}
 <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
-  <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
+  <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SÜPER LİG</p>
   <div className="flex items-center justify-center space-x-2">
     
-    {/* Inter */}
+    {/* Galatasaray */}
     <div className="flex flex-col items-center space-y-1">
       <img 
-        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23000'/><circle cx='50' cy='50' r='40' fill='%2300529F'/><text x='50' y='58' font-size='22' font-weight='bold' fill='%23FFF' text-anchor='middle' font-family='sans-serif'>INTER</text></svg>" 
-        alt="Inter" 
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23A50044'/><path d='M50 10 L80 40 L65 40 L65 90 L35 90 L35 40 L20 40 Z' fill='%23FDB912'/><text x='50' y='60' font-size='24' font-weight='bold' fill='%23A50044' text-anchor='middle' font-family='sans-serif'>GS</text></svg>" 
+        alt="Galatasaray" 
         className="w-6 h-6 object-contain flex-shrink-0" 
       />
-      <span className="font-bold text-[9px] text-gray-900 leading-none">Inter</span>
+      <span className="font-bold text-[9px] text-gray-900 leading-none">Galatasaray</span>
     </div>
 
     {/* Skor */}
     <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
-      1 - 0
+      5 - 1
     </span>
 
-    {/* Juventus */}
+    {/* Fenerbahçe */}
     <div className="flex flex-col items-center space-y-1">
       <img 
-        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%23000'/><path d='M30 20 h40 v60 h-40 z' fill='%23FFF'/><path d='M40 20 h20 v60 h-20 z' fill='%23000'/><text x='50' y='92' font-size='16' font-weight='bold' fill='%23FFF' text-anchor='middle' font-family='sans-serif'>JUV</text></svg>" 
-        alt="Juventus" 
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23002D62'/><path d='M30 25 h40 v10 h-40 z M30 45 h40 v10 h-40 z M30 65 h40 v10 h-40 z' fill='%23FFED00'/><text x='50' y='92' font-size='14' font-weight='bold' fill='%23FFF' text-anchor='middle' font-family='sans-serif'>FB</text></svg>" 
+        alt="Fenerbahçe" 
         className="w-6 h-6 object-contain flex-shrink-0" 
       />
-      <span className="font-bold text-[9px] text-gray-900 leading-none">Juventus</span>
+      <span className="font-bold text-[9px] text-gray-900 leading-none">Fenerbahçe</span>
     </div>
 
   </div>
-  <p className="font-mono text-[10px] text-red-600 font-bold">56&apos;</p>
+  <p className="font-mono text-[10px] text-red-600 font-bold">89&apos;</p>
 </div>
 
                   {/* Barcelona vs Real Madrid */}
