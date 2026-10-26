@@ -555,11 +555,10 @@ export default function Home() {
 
         {/* SPORTS SECTION */}
         <section className="pt-10 pb-8 border-t-2 border-black font-sans">
-          {/* HEADER: KARE BUTON YERİNE LOGONUN "V" HARFİNİN SAĞ KANADI ŞEKLİNDE EĞİMLİ KIRMIZI SİMGE */}
+          {/* HEADER: İNCELTİLMİŞ EĞİMLİ KIRMIZI ÇİZGİ SİMGESİ */}
           <div className="flex justify-between items-center mb-5">
-            <div className="flex items-center space-x-2.5">
-              {/* Vexia Logo 'V' Eğiminde Kırmızı Çizgi/Simge */}
-              <span className="w-4 h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12 rounded-xs"></span>
+            <div className="flex items-center space-x-2">
+              <span className="w-[3px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
               <h2 className="text-2xl font-bold tracking-tight uppercase text-gray-900 font-serif">
                 SPORTS
               </h2>
@@ -572,7 +571,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* SOL TARAF: CANLI SKORLAR + PUAN DURUMU (DOKUNULMADI, TAMAMEN AYNI) */}
+            {/* SOL TARAF: CANLI SKORLAR + PUAN DURUMU */}
             <div className="lg:col-span-7 space-y-6">
               
               {/* LIVE SCORES BOX */}
@@ -593,14 +592,14 @@ export default function Home() {
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[11px] text-gray-900 leading-none">Arsenal</span>
+                        <span className="font-bold text-[10px] text-gray-900 leading-none">Arsenal</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 self-center my-auto">
                         2 - 1
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[11px] text-gray-900 leading-none">Liverpool</span>
+                        <span className="font-bold text-[10px] text-gray-900 leading-none">Liverpool</span>
                       </div>
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">78&apos;</p>
@@ -612,14 +611,14 @@ export default function Home() {
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[11px] text-gray-900 leading-none">Inter</span>
+                        <span className="font-bold text-[10px] text-gray-900 leading-none">Inter</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
                         1 - 0
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/AC-Milan-AC-Milan.svg" alt="Milan" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[11px] text-gray-900 leading-none">Milan</span>
+                        <span className="font-bold text-[10px] text-gray-900 leading-none">Milan</span>
                       </div>
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">56&apos;</p>
@@ -631,14 +630,14 @@ export default function Home() {
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Barcelona" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[11px] text-gray-900 leading-none">Barcelona</span>
+                        <span className="font-bold text-[10px] text-gray-900 leading-none">Barcelona</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
                         3 - 2
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[11px] text-gray-900 leading-none">R. Madrid</span>
+                        <span className="font-bold text-[10px] text-gray-900 leading-none">R. Madrid</span>
                       </div>
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">67&apos;</p>
@@ -650,14 +649,14 @@ export default function Home() {
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" alt="Bayern" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[11px] text-gray-900 leading-none">Bayern</span>
+                        <span className="font-bold text-[10px] text-gray-900 leading-none">Bayern</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
                         4 - 1
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg" alt="Dortmund" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[11px] text-gray-900 leading-none">Dortmund</span>
+                        <span className="font-bold text-[10px] text-gray-900 leading-none">Dortmund</span>
                       </div>
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">72&apos;</p>
@@ -777,7 +776,7 @@ export default function Home() {
 
             </div>
 
-            {/* SAĞ TARAF: 4 TANE AYNI BOYUTTA YÜKSEK ÇÖZÜNÜRLÜKLÜ YILDIZ FUTBOLCU GÖRSELİ (HAALAND, YAMAL, BARCELONA/REAL MADRID) */}
+            {/* SAĞ TARAF: 4 TANE EŞİT YÜKSEK ÇÖZÜNÜRLÜKLÜ FUTBOLCU GÖRSELİ */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
               
               {/* Kart 1: Erling Haaland */}
@@ -785,7 +784,7 @@ export default function Home() {
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80" 
+                      src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=700&q=80" 
                       alt="Erling Haaland" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
