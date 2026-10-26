@@ -555,10 +555,10 @@ export default function Home() {
 
         {/* SPORTS SECTION */}
         <section className="pt-10 pb-8 border-t-2 border-black font-sans">
-          {/* HEADER: İNCELTİLMİŞ EĞİMLİ KIRMIZI ÇİZGİ SİMGESİ */}
+          {/* HEADER: İSTEDİĞİN GİBİ BİRAZ DAHA BELİRGİN/KALINLAŞTIRILMIŞ EĞİMLİ KIRMIZI ÇİZGİ */}
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
-              <span className="w-[3px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
               <h2 className="text-2xl font-bold tracking-tight uppercase text-gray-900 font-serif">
                 SPORTS
               </h2>
@@ -776,16 +776,16 @@ export default function Home() {
 
             </div>
 
-            {/* SAĞ TARAF: 4 TANE EŞİT YÜKSEK ÇÖZÜNÜRLÜKLÜ FUTBOLCU GÖRSELİ */}
+            {/* SAĞ TARAF: 4 TANE İSTEDİĞİN FUTBOLCU VE FORMALARLA MAÇ ANLARI */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
               
-              {/* Kart 1: Erling Haaland */}
+              {/* Kart 1: Erling Haaland (Man City Formasıyla) */}
               <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-haaland">
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=700&q=80" 
-                      alt="Erling Haaland" 
+                      src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=700&q=80" 
+                      alt="Erling Haaland Man City" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -797,12 +797,12 @@ export default function Home() {
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">2 HOURS AGO</p>
               </Link>
 
-              {/* Kart 2: Lamine Yamal & Barcelona */}
+              {/* Kart 2: Lamine Yamal (Barcelona Formasıyla) */}
               <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-yamal">
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=80" 
+                      src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=700&q=80" 
                       alt="Lamine Yamal Barcelona" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -815,37 +815,37 @@ export default function Home() {
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">3 HOURS AGO</p>
               </Link>
 
-              {/* Kart 3: Real Madrid Yıldızları */}
-              <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-realmadrid">
+              {/* Kart 3: Lionel Messi (Arjantin Formasıyla) */}
+              <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-messi">
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=700&q=80" 
-                      alt="Real Madrid Stars" 
+                      src="https://images.unsplash.com/photo-1553778263-73a83bab9b0f?auto=format&fit=crop&w=700&q=80" 
+                      alt="Lionel Messi Argentina" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">LA LIGA</span>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">ARGENTINA NATIONAL TEAM</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                    Real Madrid Dominate El Clásico with Late Winner
+                    Lionel Messi Leads Argentina with Inspiring Performance on International Duty
                   </h4>
                 </div>
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">5 HOURS AGO</p>
               </Link>
 
-              {/* Kart 4: Şampiyonlar Ligi Yıldızları */}
-              <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-ucl">
+              {/* Kart 4: Michael Olise (Bayern Münih Formasıyla) */}
+              <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-olise">
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
                     <img 
-                      src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=700&q=80" 
-                      alt="Champions League Stars" 
+                      src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80" 
+                      alt="Michael Olise Bayern Munich" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">CHAMPIONS LEAGUE</span>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BAYERN MÜNICH</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                    European Giants Prepare for High-Stakes Knockout Stage
+                    Michael Olise Makes Immediate Impact in Bayern Munich&apos;s Tactical Setup
                   </h4>
                 </div>
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">7 HOURS AGO</p>
