@@ -68,7 +68,7 @@ export default function HeaderOnly() {
             </div>
 
             {/* ORTA KISIM: LOGO (Aşağı kaydırıldı) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-2">
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-6">
               
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-8 py-1 pointer-events-auto ${
