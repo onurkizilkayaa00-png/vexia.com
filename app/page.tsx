@@ -179,7 +179,7 @@ export default function Home() {
       {/* Header sabitlendiğinde içeriğin kaymaması için boşluk */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
 
         {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
