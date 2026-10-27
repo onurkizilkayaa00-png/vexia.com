@@ -74,12 +74,11 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Varsayılan Makale
+  // Varsayılan Makale (Orijinal veriler korunarak)
   const article = articlesData[id] || {
     category: "NATIONAL SECURITY",
     title: "The Man in the Middle of Trump's Deeply Conflicted Ukraine Policy",
-    subtitle: "CIA Director John Ratcliffe leads an agency that’s at war with Russia, even as Trump makes nice with Putin.",
+    subtitle: "CIA Director John Ratcliffe leads an agency that's at war with Russia, even as Trump makes nice with Putin.",
     author: "Shane Harris",
     authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence. He can be reached on Signal at shaneharris.64.",
-    authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
-    date: "OCTOBER 23, 2026,
+    authorImg: "
