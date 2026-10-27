@@ -99,7 +99,7 @@ export default function Home() {
 
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      const slowFactor = 0.35;
+      const slowFactor = 0.5;
       
       if (!isScrolling) {
         targetScrollY = window.scrollY;
