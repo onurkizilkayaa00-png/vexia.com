@@ -106,7 +106,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden lg:inline">Newsletters</span>
             </div>
 
-            <div className="flex justify-center items-center -ml-13">
+            <div className="flex justify-center items-center -ml-20">
               <a href="/" className="block">
                 <img src="/logo-text.png" alt="The Vexia Logo" className="h-5 md:h-6 w-auto object-contain" />
               </a>
