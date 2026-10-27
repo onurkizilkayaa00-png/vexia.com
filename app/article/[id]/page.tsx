@@ -75,7 +75,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative overflow-x-hidden">
+    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative">
       <link
         href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap"
         rel="stylesheet"
