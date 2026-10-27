@@ -656,19 +656,19 @@ export default function Home() {
                     <p className="font-mono text-[10px] text-red-600 font-bold">78&apos;</p>
                   </div>
 
-                  {/* Galatasaray vs Fenerbahçe */}
+                  {/* Inter vs Juventus */}
                   <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
                     <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
-                        https://upload.wikimedia.org/wikipedia/commons/4/49/Galatasaray_SK_football_logo.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter" className="w-6 h-6 object-contain" />
                         <span className="font-bold text-[9px] text-gray-900 leading-none">Inter</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
-                        7 - 0
+                        1 - 0
                       </span>
                       <div className="flex flex-col items-center space-y-1">
-                        https://upload.wikimedia.org/wikipedia/tr/8/86/Fenerbah%C3%A7e_SK.png?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=original
+                        <img src="/juventus.png" alt="Juventus" className="w-6 h-6 object-contain" />
                         <span className="font-bold text-[9px] text-gray-900 leading-none">Juventus</span>
                       </div>
                     </div>
