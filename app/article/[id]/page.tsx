@@ -99,12 +99,15 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
         rel="stylesheet"
       />
 
-      {/* SAĞ TARAFTAKİ İNCE DİKEY OKUMA ÇUBUĞU */}
-      <div className="fixed right-54 top-32 w-[3px] h-[50vh] bg-gray-200 z-50 hidden xl:block rounded-full overflow-hidden">
+      {/* SAĞ TARAFTAKİ DİKEY KIRMIZI OKUMA ÇUBUĞU VE YUVARLAK GÖSTERGE */}
+      <div className="fixed right-4 top-32 w-[3px] h-[50vh] bg-gray-200 z-50 hidden xl:block rounded-full">
         <div
-          className="w-full bg-red-600 transition-all duration-150 ease-out"
+          className="w-full bg-red-600 transition-all duration-150 ease-out relative rounded-full"
           style={{ height: `${readingProgress}%` }}
-        />
+        >
+          {/* İlerleme ucundaki dairesel kırmızı düğme */}
+          <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-red-600 rounded-full shadow-md border border-white" />
+        </div>
       </div>
 
       <div className={`transition-all duration-300 ${isCommentsOpen ? 'filter blur-md pointer-events-none select-none' : ''}`}>
@@ -118,12 +121,12 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               </a>
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M4 6h16M4 12h16M4 18h16" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
               <button type="button" aria-label="Search" className="text-gray-800 hover:text-black">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Popular</span>
@@ -191,7 +194,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               <button type="button" className="hover:text-black flex items-center space-x-1">
                 <span>SHARE</span>
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
                 </svg>
               </button>
 
@@ -207,7 +210,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               <button type="button" className="hover:text-black flex items-center space-x-1">
                 <span>SAVE</span>
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                 </svg>
               </button>
             </div>
@@ -293,7 +296,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               className="absolute top-4 right-4 text-gray-500 hover:text-black p-2"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
 
