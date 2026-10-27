@@ -3,18 +3,17 @@
 import React, { useState, useEffect } from 'react';
 
 export default function HeaderTestPage() {
-  // The Atlantic 3 Aşamalı Scroll State'i
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
       if (y < 25) {
-        setScrollStage(0); // 0. Aşama: En üst (Büyük V ve yazı logo alt alta)
+        setScrollStage(0); // 0. Aşama: Orijinal tek parça logo ortada büyük durur
       } else if (y >= 25 && y < 90) {
-        setScrollStage(1); // 1. Aşama: Siyah üst şerit logonun üzerinden geçer
+        setScrollStage(1); // 1. Aşama: Üst siyah şerit logonun üzerinden geçer
       } else {
-        setScrollStage(2); // 2. Aşama: Sticky (V ikonu sola menünün yanına kayar)
+        setScrollStage(2); // 2. Aşama: Sticky (V ikonu sol menünün yanına gelir, yazı logo ortada kalır)
       }
     };
 
@@ -25,7 +24,7 @@ export default function HeaderTestPage() {
   return (
     <div className="min-h-[200vh] bg-white text-gray-900 font-serif antialiased relative">
       
-      {/* 1. ÜST SİYAH ŞERİT (Ekrana sabit üst çizgi) */}
+      {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full h-[3px] bg-black fixed top-0 left-0 z-50" />
 
       {/* 2. HEADER */}
@@ -39,10 +38,10 @@ export default function HeaderTestPage() {
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* SOL KISIM: Menü, Arama, Kategoriler (+ Scrolda Sola Kayan V Logosu) */}
+            {/* SOL KISIM: Menü, Arama, Kategoriler (+ Scrolda Sola Gelen V Logosu) */}
             <div className="flex items-center space-x-6 bg-white font-sans">
               
-              {/* 2. Scrolda Menünün Soluna Gelen V İkonu */}
+              {/* 2. Scrolda Menünün Soluna Gelen V İkonu (Orijinal logondan kesilen veya ayrı V ikonun) */}
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
@@ -68,26 +67,26 @@ export default function HeaderTestPage() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Newsletters</span>
             </div>
 
-            {/* ORTA KISIM: Logolar (The Atlantic Kaydırma Efekti) */}
+            {/* ORTA KISIM: Orijinal Tek Parça Logon (/logo.png) */}
             <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
               
-              {/* Üst Kırmızı V İkonu */}
+              {/* İlk Açılışta Görünen Orijinal Büyük Logon */}
               <div
                 className={`transition-all duration-300 flex items-center justify-center overflow-hidden pointer-events-auto ${
                   scrollStage === 0
-                    ? "h-12 opacity-100 mb-1"
+                    ? "h-20 opacity-100 mb-1"
                     : scrollStage === 1
-                    ? "h-5 opacity-50 mb-0.5 -translate-y-1"
+                    ? "h-8 opacity-60 mb-0.5 -translate-y-1"
                     : "h-0 opacity-0 overflow-hidden"
                 }`}
               >
-                <img src="/logo-v.png" alt="The Vexia V" className="h-full w-auto object-contain" />
+                <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
               </div>
 
-              {/* Yazı Logo */}
-              <div className={`transition-all duration-300 pointer-events-auto ${scrollStage === 2 ? "h-5" : "h-6"}`}>
+              {/* 2. Scrolda Ortada Kalan Yazı Logo veya İsim */}
+              <div className={`transition-all duration-300 pointer-events-auto ${scrollStage === 2 ? "h-6 opacity-100" : "h-0 opacity-0 overflow-hidden"}`}>
                 <a href="/" className="block h-full">
-                  <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
+                  <img src="/logo-text.png" alt="The Vexia" className="h-full w-auto object-contain" />
                 </a>
               </div>
             </div>
@@ -105,10 +104,9 @@ export default function HeaderTestPage() {
       {/* Header sabitlendiğinde içerik kaymasın diye bırakılan boşluk */}
       {scrollStage === 2 && <div className="h-[70px]" />}
 
-      {/* Scroll test edebilmen için geçici boş alan */}
+      {/* Test alanı */}
       <div className="max-w-7xl mx-auto px-4 py-20">
-        <h1 className="text-2xl font-bold">Scroll test alanı (Aşağı kaydırarak header hareketini inceleyebilirsin)</h1>
-        <p className="text-gray-600 mt-4">Bu sayfada sadece header ve üst şerit çalışmaktadır.</p>
+        <h1 className="text-2xl font-bold">Scroll test alanı (Aşağı kaydırarak orijinal logonun hareketini inceleyebilirsin)</h1>
       </div>
 
     </div>
