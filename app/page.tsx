@@ -68,8 +68,8 @@ export default function HeaderOnly() {
             </div>
 
             {/* ORTA KISIM: LOGO */}
-            {/* DİKEY KONUM AYARI: mt-6 değerini artırıp azaltarak dikeyde aşağı/yukarı taşıyabilirsin */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-6">
+            {/* DİKEY KONUM AYARI: mt-20 değerini artırıp azaltarak dikeyde aşağı/yukarı taşıyabilirsin */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-20">
               
               {/* BOYUT AYARI: h-28 md:h-36 değerlerini büyütüp küçülterek logonun boyutunu ayarlayabilirsin */}
               <div
