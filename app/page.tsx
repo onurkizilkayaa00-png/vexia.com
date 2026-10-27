@@ -75,7 +75,7 @@ export default function HeaderOnly() {
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-8 py-1 pointer-events-auto ${
                   scrollStage === 0
-                    ? "h-28 md:h-46 opacity-100"
+                    ? "h-28 md:h-36 opacity-100"
                     : scrollStage === 1
                     ? "h-12 opacity-50 -translate-y-2"
                     : "h-0 opacity-0 overflow-hidden hidden"
