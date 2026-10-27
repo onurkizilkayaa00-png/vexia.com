@@ -668,7 +668,7 @@ export default function Home() {
                         1 - 0
                       </span>
                       <div className="flex flex-col items-center space-y-1">
-                        <img src="/juventus.png" alt="Juventus" className="w-6 h-6 object-contain" />
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original" alt="Inter" className="w-6 h-6 object-contain" />
                         <span className="font-bold text-[9px] text-gray-900 leading-none">Juventus</span>
                       </div>
                     </div>
