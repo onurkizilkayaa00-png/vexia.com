@@ -665,7 +665,7 @@ export default function Home() {
                         <span className="font-bold text-[7px] text-gray-900 leading-none">Galatasaray</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
-                        7 - 0
+                        5 - 1
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                        <img src="https://upload.wikimedia.org/wikipedia/tr/8/86/Fenerbah%C3%A7e_SK.png?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=original" alt="Inter" className="w-6 h-6 object-contain" />
