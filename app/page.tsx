@@ -65,7 +65,6 @@ export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
   
-  // Scroll durumunu takip eden state ve hook entegre edildi
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
@@ -105,19 +104,19 @@ export default function Home() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full h-[3px] bg-black fixed top-0 left-0 z-50" />
 
-      {/* 2. REVİZE EDİLMİŞ SCROLL RESPONSIVE HEADER */}
+      {/* 2. DÜZELTİLMİŞ HEADER YAPISI */}
       <header
         className={`w-full bg-white transition-all duration-300 z-40 border-b border-gray-200 ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
-            : "relative pt-5 pb-5 mt-[3px]"
+            : "relative pt-4 pb-4 mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
-          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[60px]">
+          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
             {/* SOL KISIM */}
-            <div className="flex items-center space-x-5 bg-white pr-6 py-1 z-10 font-sans">
+            <div className="flex items-center space-x-5 bg-white pr-4 py-1 z-10 font-sans">
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
@@ -143,43 +142,7 @@ export default function Home() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Newsletters</span>
             </div>
 
-            {/* ORTA KISIM: LOGO (GEÇİŞLİ) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-25">
-              <div
-                className={`transition-all duration-300 flex items-center justify-center bg-white px-8 py-1 pointer-events-auto ${
-                  scrollStage === 0
-                    ? "h-28 md:h-36 opacity-100"
-                    : scrollStage === 1
-                    ? "h-12 opacity-50 -translate-y-2"
-                    : "h-0 opacity-0 overflow-hidden hidden"
-                }`}
-              >
-                <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
-              </div>
-
-              <div
-                className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-15" : "h-0 opacity-0 overflow-hidden hidden"
-                }`}
-              >
-                <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
-              </div>
-            </div>
-
-            {/* SAĞ KISIM */}
-            <div className="flex items-center space-x-5 bg-white pl-6 py-1 z-10 font-sans">
-              <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
-            </div>
-
-          </div>
-        </div>
-      </header>
-
-      {/* Header fixed olduğunda içeriğin kaymasını önleyen boşluk */}
-      {scrollStage === 2 && <div className="h-[75px]" />}
-
-      <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
+            {/* ORTA
 
         {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
