@@ -99,7 +99,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
         rel="stylesheet"
       />
 
-      {/* 📍 SAĞ TARAFTEKİ İNCE DİKEY OKUMA ÇUBUĞU (İşaretlediğiniz bölge) */}
+      {/* SAĞ TARAFTAKİ İNCE DİKEY OKUMA ÇUBUĞU */}
       <div className="fixed right-4 top-32 w-[3px] h-[50vh] bg-gray-200 z-50 hidden xl:block rounded-full overflow-hidden">
         <div
           className="w-full bg-black transition-all duration-150 ease-out"
@@ -118,15 +118,4 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               </a>
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-              <button type="button" aria-label="Search" className="text-gray-800 hover:text-black">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Popular</span>
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Latest</span>
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden lg:inline">Newsletters</span>
-            </div>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 1
