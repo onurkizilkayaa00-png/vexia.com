@@ -32,7 +32,7 @@ export default function HeaderOnly() {
         className={`w-full bg-white transition-all duration-300 z-40 border-b border-gray-200 ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
-            : "relative pt-6 pb-6 mt-[3px]"
+            : "relative pt-5 pb-5 mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
@@ -69,7 +69,7 @@ export default function HeaderOnly() {
 
             {/* ORTA KISIM: LOGO */}
             {/* DİKEY KONUM AYARI: mt-20 değerini artırıp azaltarak dikeyde aşağı/yukarı taşıyabilirsin */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-20">
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-25">
               
               {/* BOYUT AYARI: h-28 md:h-36 değerlerini büyütüp küçülterek logonun boyutunu ayarlayabilirsin */}
               <div
