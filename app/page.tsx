@@ -32,15 +32,10 @@ export default function HeaderOnly() {
         className={`w-full bg-white transition-all duration-300 z-40 border-b border-gray-200 ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
-            : "relative pt-6 pb-8 mt-[3px]"
+            : "relative pt-10 pb-8 mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
-          
-          {/* Ortadan Geçen İnce Gri Çizgi */}
-          {scrollStage !== 2 && (
-            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-200" />
-          )}
 
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[60px]">
             
@@ -72,15 +67,15 @@ export default function HeaderOnly() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Newsletters</span>
             </div>
 
-            {/* ORTA KISIM: LOGO */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10">
+            {/* ORTA KISIM: LOGO (Aşağı kaydırıldı) */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-2">
               
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-8 py-1 pointer-events-auto ${
                   scrollStage === 0
-                    ? "h-24 md:h-32 opacity-100"
+                    ? "h-28 md:h-36 opacity-100"
                     : scrollStage === 1
-                    ? "h-10 opacity-50 -translate-y-2"
+                    ? "h-12 opacity-50 -translate-y-2"
                     : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
