@@ -67,21 +67,21 @@ export default function HeaderOnly() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Newsletters</span>
             </div>
 
-            {/* ORTA KISIM: LOGO (Aşağı kaydırıldı) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16">
+            {/* ORTA KISIM: LOGO */}
+            {/* DİKEY KONUM AYARI: mt-6 değerini artırıp azaltarak dikeyde aşağı/yukarı taşıyabilirsin */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-6">
               
+              {/* BOYUT AYARI: h-28 md:h-36 değerlerini büyütüp küçülterek logonun boyutunu ayarlayabilirsin */}
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-8 py-1 pointer-events-auto ${
                   scrollStage === 0
-                    ? "h-18 md:h-36 opacity-100"
+                    ? "h-28 md:h-36 opacity-100"
                     : scrollStage === 1
                     ? "h-12 opacity-50 -translate-y-2"
                     : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                <a href="/" className="block h-full">
-                  <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
-                </a>
+                <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
               </div>
 
               <div
@@ -89,9 +89,7 @@ export default function HeaderOnly() {
                   scrollStage === 2 ? "h-6 opacity-100 block" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                <a href="/" className="block h-full">
-                  <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
-                </a>
+                <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
               </div>
             </div>
 
