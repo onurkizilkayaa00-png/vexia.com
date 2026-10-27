@@ -89,7 +89,7 @@ export default function Home() {
       const currentScrollY = window.scrollY;
       const distance = targetScrollY - currentScrollY;
       
-      if (Math.abs(distance) > 0.5) {
+      if (Math.abs(distance) > 0.6) {
         window.scrollTo(0, currentScrollY + distance * 0.12);
         requestAnimationFrame(smoothScrollLoop);
       } else {
