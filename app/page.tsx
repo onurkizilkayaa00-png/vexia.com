@@ -100,6 +100,7 @@ export default function Home() {
         }`}
       >
         <div className="relative w-full px-4 sm:px-8">
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 border-t border-gray-300" />
           <div className={`relative z-10 mx-auto grid max-w-7xl grid-cols-3 items-center ${isHeaderCompact ? 'min-h-[60px]' : 'min-h-[140px]'}`}>
             <div className="flex items-center justify-start">
               <div className={`flex items-center bg-white pr-6 font-sans ${isHeaderCompact ? 'space-x-5 py-1' : 'space-x-6 -translate-y-12 py-2'}`}>
