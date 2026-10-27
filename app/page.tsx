@@ -269,7 +269,7 @@ export default function Home() {
                   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
 
-                <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic Staff</p>
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Vexia Staff</p>
 
                 <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
@@ -531,7 +531,7 @@ export default function Home() {
         <section className="pt-8 pb-8 border-t border-gray-300">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-xl font-extrabold font-serif tracking-wider uppercase text-gray-900">
-              THE ATLANTIC GAMES
+              THE VEXIA GAMES
             </h2>
             <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
               VIEW ALL GAMES
@@ -925,7 +925,7 @@ export default function Home() {
 
                 <div className="grid grid-cols-12 gap-3 items-center pt-2">
                   <p className="col-span-8 text-sm leading-snug font-serif text-gray-900">
-                    Enjoy unlimited access to all of <span className="italic font-normal">The Atlantic’s</span> journalism, in the print edition and online.
+                    Enjoy unlimited access to all of <span className="italic font-normal">The VEXIA’s</span> journalism, in the print edition and online.
                   </p>
                   <div className="col-span-4 border border-gray-200 shadow-xs rounded-xs overflow-hidden">
                     <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=300&q=80" alt="Magazine Cover" className="w-full h-auto object-cover" />
@@ -949,10 +949,10 @@ export default function Home() {
 
                 <div className="space-y-2">
                   <div className="border border-gray-200 overflow-hidden bg-red-600">
-                    <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80" alt="Radio Atlantic" className="w-full h-44 object-cover" />
+                    <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80" alt="Radio VEXIA" className="w-full h-44 object-cover" />
                   </div>
                   <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600">
-                    RADIO ATLANTIC &bull; <span className="text-red-600">EPISODE 225</span>
+                    RADIO VEXIA &bull; <span className="text-red-600">EPISODE 225</span>
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 hover:underline cursor-pointer leading-snug">
                     Maria Bamford on OCD, Pugs, and Getting Paid
@@ -1150,7 +1150,7 @@ export default function Home() {
               </div>
 
               <div className="bg-gradient-to-b from-sky-900 via-blue-900 to-sky-950 text-white p-6 rounded-none text-center space-y-4 border border-blue-700 shadow-md">
-                <p className="text-[11px] font-serif italic text-sky-200">The Atlantic</p>
+                <p className="text-[11px] font-serif italic text-sky-200">The VEXIA</p>
                 <h3 className="text-xl font-bold font-mono tracking-widest text-white uppercase">AI WATCHDOG</h3>
                 <div className="bg-black/60 border border-sky-400/40 py-2 px-3 rounded font-mono text-xl font-bold tracking-widest text-sky-300">
                   108,623,915
@@ -1170,7 +1170,7 @@ export default function Home() {
                   <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">See All</a>
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-base font-bold text-gray-900 hover:underline cursor-pointer">The Atlantic Daily</h4>
+                  <h4 className="text-base font-bold text-gray-900 hover:underline cursor-pointer">The VEXIA Daily</h4>
                   <p className="text-xs text-gray-700 leading-snug">Our daily guide to the biggest stories and ideas of the day.</p>
                 </div>
               </div>
