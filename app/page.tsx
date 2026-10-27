@@ -69,31 +69,23 @@ export default function Home() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      if (y < 30) {
-        setScrollStage(0);
-      } else if (y >= 30 && y < 100) {
-        setScrollStage(1);
-      } else {
-        setScrollStage(2);
-      }
+    const handleWheel = (e: WheelEvent) => {
+      // Sayfanın varsayılan ani kaymasını engelliyoruz
+      e.preventDefault();
+      
+      // Hız çarpanı: 0.5 yarı yarıya yavaşlatır, 0.3 daha da yavaşlatır.
+      const slowFactor = 0.5; 
+      
+      window.scrollBy({
+        top: e.deltaY * slowFactor,
+        behavior: 'auto'
+      });
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    // passive: false, e.preventDefault() çalışabilmesi için zorunludur
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    return () => window.removeEventListener("wheel", handleWheel);
   }, []);
-
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollRef.current) {
-      const { scrollLeft, clientWidth } = scrollRef.current;
-      const scrollAmount = clientWidth * 0.75;
-      scrollRef.current.scrollTo({
-        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   return (
     <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative">
