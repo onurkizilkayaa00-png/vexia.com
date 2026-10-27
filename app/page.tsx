@@ -1,320 +1,544 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
+import React, { useRef, useState } from 'react';
+import Link from 'next/link';
+
+// Video veritabanı (Duotone / Gradyan renk renk verilmiş + Unsplash fotoğrafları)
+const videoExplainers = [
+  {
+    id: 1,
+    title: "European Security Council: New idea or a repackaged hybrid toolbox?",
+    duration: "02:29",
+    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 2,
+    title: "The EU agrees on new Return Order, longer detention and return hubs",
+    duration: "02:42",
+    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 3,
+    title: "What does it mean to be an ‘associate member’ of the EU?",
+    duration: "02:36",
+    img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 4,
+    title: "The 'EU Kids Act' targets addictive apps to protect children online",
+    duration: "02:14",
+    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 5,
+    title: "EU digital wallet: 24 members will miss deadline",
+    duration: "02:43",
+    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 6,
+    title: "Quantum computing breakthrough in European research centers",
+    duration: "03:10",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    badge: "TECH",
+    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  }
+];
+
+// Temiz Görselli Normal Kartlar (Efektsiz)
+const bottomArticles = [
+  {
+    id: 1,
+    img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80",
+    alt: "Rabbit",
+    source: "Illustration by Adam Maida / The Atlantic",
+    title: "How the Rabbit Revolution Went Too Far",
+    desc: "The golden age of vibrators is not what it seems.",
+    author: "SARAH NEPOLA",
+    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+  },
+  {
+    id: 2,
+    img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",
+    alt: "People working",
+    source: "Bloomberg / Getty",
+    title: "America Has a Police Shortage",
+    desc: "Many Americans have decided that their country has too many police officers.",
+    author: "MALCOLM GLADWELL",
+    borderClass: "lg:border-r border-gray-200 lg:pr-4"
+  },
+  {
+    id: 3,
+    img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
+    alt: "Discussion",
+    source: "The Atlantic",
+    title: "Are We Too Political?",
+    desc: "Long careers spent covering politicians have taught David Brooks the importance.",
+    author: "DAVID BROOKS",
+    borderClass: "sm:border-r border-gray-200 sm:pr-4"
+  },
+  {
+    id: 4,
+    img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
+    alt: "Retro computer",
+    source: "Illustration by Adam Maida",
+    title: "Theranos-Style Fraud Has Become the Norm",
+    desc: "Elizabeth Holmes was ahead of her time.",
+    author: "IDREES KAHLOON",
+    borderClass: ""
+  }
+];
 
 export default function Home() {
-  const [scrollState, setScrollState] = useState<"top" | "compact">("top");
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setScrollState("compact");
-      } else {
-        setScrollState("top");
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const { scrollLeft, clientWidth } = scrollRef.current;
+      const scrollAmount = clientWidth * 0.75;
+      scrollRef.current.scrollTo({
+        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-red-100 selection:text-red-900">
-      
-      {/* 1. ÜST SİYAH ÇİZGİ */}
-      <div className="w-full h-[3px] bg-black fixed top-0 left-0 z-50" />
+    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative">
+      <link
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet"
+      />
 
-      {/* 2. HEADER */}
-      <header className="w-full bg-white border-b border-gray-200 fixed top-[3px] left-0 z-40 transition-all duration-200">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between relative">
-          
-          {/* Sol Kısım */}
-          <div className="flex items-center space-x-3 z-10">
-            {/* Scroll 2. Aşamada En Sola Geçen V İkonu */}
-            <div
-              className={`transition-all duration-300 flex items-center overflow-hidden ${
-                scrollState === "compact" ? "w-6 opacity-100 mr-1" : "w-0 opacity-0"
-              }`}
-            >
-              <Image
-                src="/logo-v.png"
-                alt="V Logo"
-                width={22}
-                height={30}
-                className="object-contain"
-                priority
-              />
+      {/* HEADER */}
+      <header className="w-full bg-white pt-6 pb-12">
+        <div className="w-full px-4 sm:px-8 relative">
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
+
+          <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-3 items-center min-h-[140px]">
+            <div className="flex items-center justify-start">
+              <div className="flex items-center space-x-6 bg-white pr-6 py-2 font-sans -translate-y-12">
+                <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
+
+                <button type="button" aria-label="Search" className="text-gray-800 hover:text-black focus:outline-none">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Popular</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Latest</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75">Newsletters</span>
+              </div>
             </div>
 
-            <button className="p-1.5 hover:bg-gray-100 rounded-xs transition-colors">
-              <svg className="w-5 h-5 stroke-black" fill="none" viewBox="0 0 24 24" strokeWidth="1.8">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-              </svg>
-            </button>
-
-            <button className="p-1.5 hover:bg-gray-100 rounded-xs transition-colors">
-              <svg className="w-4 h-4 stroke-black" fill="none" viewBox="0 0 24 24" strokeWidth="1.8">
-                <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-              </svg>
-            </button>
-
-            <nav className="hidden md:flex items-center space-x-5 text-[11px] font-bold text-gray-900 tracking-wider uppercase">
-              <a href="#" className="hover:underline">Popular</a>
-              <a href="#" className="hover:underline">Latest</a>
-              <a href="#" className="hover:underline">Newsletters</a>
-            </nav>
-          </div>
-
-          {/* Orta Kısım (Merkez Logolar) */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            {/* Üst Kırmızı V İkonu */}
-            <div
-              className={`transition-all duration-300 flex items-center justify-center overflow-hidden pointer-events-auto ${
-                scrollState === "top" ? "h-7 opacity-100 mb-0.5" : "h-0 opacity-0"
-              }`}
-            >
-              <Image
-                src="/logo-v.png"
-                alt="Logo V"
-                width={26}
-                height={36}
-                className="object-contain"
-                priority
-              />
+            <div className="flex justify-center">
+              <div className="bg-white px-8 py-2">
+                <a href="/" className="block">
+                  <img src="/logo.png" alt="The Vexia Logo" className="h-28 md:h-36 w-auto object-contain" />
+                </a>
+              </div>
             </div>
 
-            {/* Yazı Logo */}
-            <div className="h-5 flex items-center pointer-events-auto">
-              <Image
-                src="/logo-text.png"
-                alt="The Vexia"
-                width={150}
-                height={20}
-                className="object-contain h-full w-auto"
-                priority
-              />
+            <div className="flex items-center justify-end">
+              <div className="flex items-center space-x-5 bg-white pl-6 py-2 font-sans -translate-y-12">
+                <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
+                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
+              </div>
             </div>
           </div>
-
-          {/* Sağ Kısım */}
-          <div className="flex items-center space-x-4 text-xs font-semibold z-10">
-            <a href="#" className="hidden sm:inline-block text-gray-800 hover:underline">Games</a>
-            <a href="#" className="hidden sm:inline-block text-gray-800 hover:underline">Sign In</a>
-            <button className="bg-[#e51937] hover:bg-red-700 text-white font-bold px-3.5 py-1.5 rounded-xs text-xs transition-colors">
-              Subscribe
-            </button>
-          </div>
-
         </div>
       </header>
 
-      {/* Header Boşluğu */}
-      <div className="h-20" />
+      <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
 
-      {/* 3. ANA SİTE İÇERİĞİ */}
-      <main className="max-w-7xl mx-auto px-4 py-6 space-y-10">
-        
-        {/* CANLI SKORLAR MODÜLÜ */}
-        <section className="bg-white border border-gray-300 rounded-none p-4 shadow-2xs">
-          <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
-            <div className="flex items-center space-x-2">
-              <span className="w-2.5 h-2.5 bg-red-500 rounded-full inline-block animate-pulse"></span>
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-900 font-mono">LIVE SCORES</span>
-            </div>
-            <a href="#" className="text-[10px] font-mono font-bold text-gray-600 hover:text-black">All Matches &rarr;</a>
+        {/* TOP NEWS GRID (5 ARTICLES TOTAL) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          {/* LEFT COLUMN */}
+          <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
+            <Link href="/article/3" className="block group">
+              <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
+                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                </div>
+
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
+
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                  Siding With Putin Is a Huge Mistake
+                </h2>
+
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    DAVID J. KRAMER, JOHN HERBST, AND WILLIAM TAYLOR
+                  </p>
+                </div>
+              </article>
+            </Link>
+
+            <Link href="/article/4" className="block group">
+              <article className="space-y-2 cursor-pointer pb-6">
+                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                </div>
+
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                  Mamdani Is the Centrist We Have Been Waiting For
+                </h2>
+
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    JONATHAN CHAIT
+                  </p>
+                </div>
+              </article>
+            </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-200 gap-2">
-            
-            {/* Premier League */}
-            <div className="space-y-1.5 text-center px-1 pb-2 md:pb-0">
-              <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest">PREMIER LEAGUE</p>
-              <div className="flex items-center justify-center space-x-1.5">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal" className="w-full h-full object-contain" />
-                  </div>
-                  <span className="font-bold text-[8px] text-gray-900 leading-none">Arsenal</span>
+          {/* CENTER MAIN ARTICLE - TRUMP & PUTIN WORKING IMAGE */}
+          <div className="lg:col-span-6 space-y-6 lg:px-4">
+            <Link href="/article/main" className="block group">
+              <article className="space-y-3 cursor-pointer">
+                <div className="overflow-hidden rounded-xs bg-gray-100 relative">
+                  <img 
+                    src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
+                    alt="Donald Trump and Vladimir Putin summit" 
+                    className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
+                  />
+                  <div className="absolute inset-0 bg-black/10"></div>
                 </div>
-                <span className="bg-gray-100 px-1.5 py-0.5 rounded-xs border border-gray-200 font-mono text-[10px] font-bold text-gray-900 my-auto">
-                  2 - 1
-                </span>
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool" className="w-full h-full object-contain" />
+
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                  Mikhail Metzel / Sputnik / Kremlin via Reuters
+                </p>
+
+                <div className="text-center space-y-3 pt-2 px-2">
+                  <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
+                    America Is Now an Ally of Russia
+                  </h1>
+
+                  <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
+                    Donald Trump has abandoned the Western order.
+                  </p>
+
+                  <div className="pt-2">
+                    <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                      TOM NICHOLS
+                    </p>
                   </div>
-                  <span className="font-bold text-[8px] text-gray-900 leading-none">Liverpool</span>
                 </div>
-              </div>
-              <p className="font-mono text-[9px] text-red-600 font-bold">78&apos;</p>
+              </article>
+            </Link>
+          </div>
+
+          {/* RIGHT COLUMN */}
+          <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
+            <Link href="/article/5" className="block group">
+              <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
+                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                </div>
+
+                <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Atlantic Staff</p>
+
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                  Like <span className="italic font-normal">Yesteryear</span>, but Better
+                </h2>
+
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    STEPHANIE HAYES
+                  </p>
+                </div>
+              </article>
+            </Link>
+
+            <Link href="/article/6" className="block group">
+              <article className="space-y-2 cursor-pointer pb-6">
+                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                </div>
+
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                  Decoupling From the US Is Awkward
+                </h2>
+
+                <div className="pt-2 border-t border-gray-200">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    PHILIPPE LAGASSE
+                  </p>
+                </div>
+              </article>
+            </Link>
+          </div>
+
+        </div>
+
+        {/* EURONEWS-STYLE SHORT VIDEO EXPLAINERS SECTION (WITH DUOTONE COLORS) */}
+        <section className="pt-8 border-t border-gray-300 space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
+              Watch our video explainers
+            </h2>
+          </div>
+
+          <div className="relative group">
+            {/* Left Scroll Arrow */}
+            <button
+              type="button"
+              onClick={() => scroll('left')}
+              className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            {/* Scrollable Video Cards Row */}
+            <div 
+              ref={scrollRef}
+              className="flex space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {videoExplainers.map((video) => (
+                <div 
+                  key={video.id} 
+                  onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
+                  className={`flex-none w-[220px] sm:w-[240px] h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+                >
+                  <img 
+                    src={video.img} 
+                    alt={video.title} 
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
+                  />
+                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
+
+                  {/* Badge */}
+                  <div className="absolute top-3 left-3 flex items-center space-x-2">
+                    <span className="bg-yellow-400 text-black text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                      {video.badge}
+                    </span>
+                  </div>
+
+                  {/* Title & Play Duration */}
+                  <div className="absolute bottom-4 left-4 right-4 space-y-2 text-white font-sans">
+                    <p className="text-sm font-semibold leading-snug line-clamp-3">
+                      {video.title}
+                    </p>
+                    <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
+                      <div className="w-6 h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                        <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                      <span>{video.duration}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Serie A */}
-            <div className="space-y-1.5 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
-              <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
-              <div className="flex items-center justify-center space-x-1.5">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter" className="w-full h-full object-contain" />
+            {/* Right Scroll Arrow */}
+            <button
+              type="button"
+              onClick={() => scroll('right')}
+              className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        {/* BOTTOM EIGHT-CARD GRID (CLEAN/NATURAL COLORS, NO DUOTONE) */}
+        <section className="pt-8 border-t border-gray-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {bottomArticles.map((item) => (
+              <Link key={item.id} href={`/article/${item.id}`} className="block group">
+                <article className={`space-y-3 cursor-pointer pb-6 ${item.borderClass}`}>
+                  <div className="relative h-44 rounded-xs overflow-hidden bg-gray-100">
+                    <img
+                      src={item.img}
+                      alt={item.alt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                  <span className="font-bold text-[8px] text-gray-900 leading-none">Inter</span>
-                </div>
-                <span className="bg-gray-100 px-1.5 py-0.5 rounded-xs border border-gray-200 font-mono text-[10px] font-bold text-gray-900 my-auto">
-                  1 - 0
-                </span>
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg" alt="Juventus" className="w-full h-full object-contain" />
+
+                  <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                    {item.source}
+                  </p>
+
+                  <h3 className="text-[20px] font-bold text-gray-900 leading-snug group-hover:underline decoration-1 underline-offset-2">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-[20px] leading-[28px] font-normal text-gray-800">
+                    {item.desc}
+                  </p>
+
+                  <div className="pt-1">
+                    <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                      {item.author}
+                    </p>
                   </div>
-                  <span className="font-bold text-[8px] text-gray-900 leading-none">Juventus</span>
+                </article>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* THE ATLANTIC GAMES */}
+        <section className="pt-12 pb-8 border-t-2 border-black">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold tracking-tight uppercase">
+              THE ATLANTIC GAMES
+            </h2>
+            <a href="#" className="text-xs font-bold uppercase tracking-wider hover:underline">
+              View All Games
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div className="bg-[#f2703f] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
+              <div className="text-center space-y-4">
+                <div className="flex justify-center">
+                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🏛️</div>
                 </div>
+                <h3 className="text-2xl font-bold font-serif">Bracket City</h3>
+                <p className="text-sm leading-relaxed">
+                  Solve nested clues to reveal a fun fact about history.
+                </p>
               </div>
-              <p className="font-mono text-[9px] text-red-600 font-bold">56&apos;</p>
+              <div className="mt-6 space-y-2">
+                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
+                  Play Game
+                </button>
+                <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">
+                  Archive
+                </button>
+              </div>
             </div>
 
-            {/* La Liga */}
-            <div className="space-y-1.5 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
-              <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest">LA LIGA</p>
-              <div className="flex items-center justify-center space-x-1.5">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Barcelona" className="w-full h-full object-contain" />
-                  </div>
-                  <span className="font-bold text-[8px] text-gray-900 leading-none">Barcelona</span>
+            <div className="bg-[#fcd138] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
+              <div className="text-center space-y-4">
+                <div className="flex justify-center">
+                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">♟️</div>
                 </div>
-                <span className="bg-gray-100 px-1.5 py-0.5 rounded-xs border border-gray-200 font-mono text-[10px] font-bold text-gray-900 my-auto">
-                  3 - 2
-                </span>
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid" className="w-full h-full object-contain" />
-                  </div>
-                  <span className="font-bold text-[8px] text-gray-900 leading-none">R. Madrid</span>
-                </div>
+                <h3 className="text-2xl font-bold font-serif">Crossword</h3>
+                <p className="text-sm leading-relaxed">
+                  This mini puzzle gets more challenging every weekday.
+                </p>
               </div>
-              <p className="font-mono text-[9px] text-red-600 font-bold">67&apos;</p>
+              <div className="mt-6 space-y-2">
+                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
+                  Play Game
+                </button>
+                <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">
+                  Archive
+                </button>
+              </div>
             </div>
 
-            {/* Bundesliga */}
-            <div className="space-y-1.5 text-center px-1 pt-2 md:pt-0">
-              <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest">BUNDESLIGA</p>
-              <div className="flex items-center justify-center space-x-1.5">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" alt="Bayern" className="w-full h-full object-contain" />
-                  </div>
-                  <span className="font-bold text-[8px] text-gray-900 leading-none">Bayern</span>
+            <div className="bg-[#f0a6be] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
+              <div className="text-center space-y-4">
+                <div className="flex justify-center">
+                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🐰</div>
                 </div>
-                <span className="bg-gray-100 px-1.5 py-0.5 rounded-xs border border-gray-200 font-mono text-[10px] font-bold text-gray-900 my-auto">
-                  4 - 1
-                </span>
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg" alt="Dortmund" className="w-full h-full object-contain" />
-                  </div>
-                  <span className="font-bold text-[8px] text-gray-900 leading-none">Dortmund</span>
-                </div>
+                <h3 className="text-2xl font-bold font-serif">Rabbithole</h3>
+                <p className="text-sm leading-relaxed">
+                  Go down a tunnel of trivia where each answer turns into the next question.
+                </p>
               </div>
-              <p className="font-mono text-[9px] text-red-600 font-bold">72&apos;</p>
+              <div className="mt-6 space-y-2">
+                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
+                  Play Game
+                </button>
+                <button type="button" className="w-full bg-transparent border border-black text-black py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-black/5 transition-colors">
+                  Archive
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-[#b3b4f5] p-6 flex flex-col justify-between rounded-xs text-black border border-black/10">
+              <div className="text-center space-y-4">
+                <div className="flex justify-center">
+                  <div className="w-12 h-12 bg-black text-white flex items-center justify-center font-bold rounded-sm">🔍</div>
+                </div>
+                <h3 className="text-2xl font-bold font-serif">
+                  Mystery Detective
+                </h3>
+                <p className="text-sm leading-relaxed">
+                  Step into the role of detective and unravel an interactive murder mystery.
+                </p>
+              </div>
+              <div className="mt-6">
+                <button type="button" className="w-full bg-black text-white py-2 text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-gray-800 transition-colors">
+                  Start Solving
+                </button>
+              </div>
             </div>
 
           </div>
         </section>
 
-        {/* ANA HABER GRID YAPISI */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Sol / Ana Haber Kutusu (8 Kolon) */}
-          <div className="lg:col-span-8 space-y-8">
-            {/* Manşet Haber */}
-            <article className="group cursor-pointer space-y-3">
-              <div className="relative aspect-16/9 bg-gray-100 overflow-hidden border border-gray-200">
-                <img
-                  src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80"
-                  alt="Main Feature"
-                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
-                />
-              </div>
-              <div className="space-y-2">
-                <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest">Global Politics</span>
-                <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 leading-tight group-hover:underline">
-                  The Changing Architecture of Global Power and Economic Security
-                </h1>
-                <p className="text-sm text-gray-600 leading-relaxed font-sans">
-                  A comprehensive analysis of recent geopolitical shifts, market reactions, and structural policy reformations across international borders.
-                </p>
-                <div className="text-[11px] font-mono text-gray-400">By Sarah Jenkins &bull; 12 mins ago</div>
-              </div>
-            </article>
+      </main>
 
-            {/* İkili Alt Haber Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-gray-200">
-              <article className="space-y-2 group cursor-pointer">
-                <div className="aspect-3/2 bg-gray-100 overflow-hidden border border-gray-200">
-                  <img
-                    src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80"
-                    alt="Article Image"
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
-                  />
-                </div>
-                <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">Economy</span>
-                <h3 className="text-lg font-serif font-bold text-gray-900 group-hover:underline leading-snug">
-                  Central Banks Reassess Rate Trajectories Amid Inflation Signals
-                </h3>
-              </article>
+      {/* YOUTUBE SHORTS STYLE MODAL PLAYER */}
+      {activeVideo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
+            {/* Close Button */}
+            <button 
+              type="button" 
+              onClick={() => setActiveVideo(null)}
+              className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors"
+            >
+              ✕
+            </button>
 
-              <article className="space-y-2 group cursor-pointer">
-                <div className="aspect-3/2 bg-gray-100 overflow-hidden border border-gray-200">
-                  <img
-                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
-                    alt="Article Image"
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
-                  />
-                </div>
-                <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">Technology</span>
-                <h3 className="text-lg font-serif font-bold text-gray-900 group-hover:underline leading-snug">
-                  The Next Frontier in Autonomous Computing Systems
-                </h3>
-              </article>
+            {/* Video Header */}
+            <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
+              {activeVideo.title}
+            </div>
+
+            {/* Embed / Video Player Placeholder */}
+            <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
+              <iframe
+                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
+                title={activeVideo.title}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
             </div>
           </div>
-
-          {/* Sağ Yan Sütun (4 Kolon) */}
-          <aside className="lg:col-span-4 space-y-6 border-t lg:border-t-0 lg:border-l lg:border-gray-200 lg:pl-6 pt-6 lg:pt-0">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-gray-900 border-b border-black pb-2">
-              Latest Analysis
-            </h2>
-
-            <div className="space-y-6 divide-y divide-gray-100">
-              <article className="pt-4 first:pt-0 space-y-1.5 cursor-pointer group">
-                <span className="text-[9px] font-mono font-bold text-red-600 uppercase">Culture</span>
-                <h4 className="text-sm font-serif font-bold text-gray-900 group-hover:underline leading-snug">
-                  How Digital Media Redefined Literary Consumption
-                </h4>
-                <p className="text-xs text-gray-500 line-clamp-2">Understanding modern reading habits in an era of constant distraction.</p>
-              </article>
-
-              <article className="pt-4 space-y-1.5 cursor-pointer group">
-                <span className="text-[9px] font-mono font-bold text-gray-400 uppercase">Science</span>
-                <h4 className="text-sm font-serif font-bold text-gray-900 group-hover:underline leading-snug">
-                  New Observations Challenge Existing Astrophysical Models
-                </h4>
-                <p className="text-xs text-gray-500 line-clamp-2">Deep space telemetry reveals unexpected variance in cosmic expansion.</p>
-              </article>
-
-              <article className="pt-4 space-y-1.5 cursor-pointer group">
-                <span className="text-[9px] font-mono font-bold text-gray-400 uppercase">Ideas</span>
-                <h4 className="text-sm font-serif font-bold text-gray-900 group-hover:underline leading-snug">
-                  The Philosophy of Modern Urban Spaces
-                </h4>
-                <p className="text-xs text-gray-500 line-clamp-2">Reimagining city centers for sustainability and community integration.</p>
-              </article>
-            </div>
-          </aside>
-
         </div>
+      )}
 
-      </main>
     </div>
   );
 }
