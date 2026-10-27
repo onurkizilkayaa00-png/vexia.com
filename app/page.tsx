@@ -32,7 +32,7 @@ export default function HeaderOnly() {
         className={`w-full bg-white transition-all duration-300 z-40 border-b border-gray-200 ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
-            : "relative pt-10 pb-8 mt-[3px]"
+            : "relative pt-6 pb-8 mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
