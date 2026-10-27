@@ -2,18 +2,18 @@
 
 import React, { useState, useEffect } from 'react';
 
-export default function HeaderTestPage() {
+export default function HeaderOnly() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
       if (y < 25) {
-        setScrollStage(0); // 0. Aşama: Orijinal tek parça logo ortada büyük durur
+        setScrollStage(0); // İlk açılış: Orijinal dev logo ortada
       } else if (y >= 25 && y < 90) {
-        setScrollStage(1); // 1. Aşama: Üst siyah şerit logonun üzerinden geçer
+        setScrollStage(1); // 1. Scroll: Siyah çizgi logonun üzerinden geçer
       } else {
-        setScrollStage(2); // 2. Aşama: Sticky (V ikonu sol menünün yanına gelir, yazı logo ortada kalır)
+        setScrollStage(2); // 2. Scroll: Sticky ve V ikonu sola kayar
       }
     };
 
@@ -22,26 +22,31 @@ export default function HeaderTestPage() {
   }, []);
 
   return (
-    <div className="min-h-[200vh] bg-white text-gray-900 font-serif antialiased relative">
-      
-      {/* 1. ÜST SİYAH ŞERİT */}
+    <>
+      {/* 1. Üst Siyah Şerit */}
       <div className="w-full h-[3px] bg-black fixed top-0 left-0 z-50" />
 
-      {/* 2. HEADER */}
+      {/* 2. Header */}
       <header
         className={`w-full bg-white transition-all duration-300 z-40 border-b border-gray-200 ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-xs py-2"
-            : "relative pt-4 pb-3 mt-[3px]"
+            : "relative pt-6 pb-12 mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
+          
+          {/* Orijinal tasarımdaki ortadan geçen ince çizgi */}
+          {scrollStage !== 2 && (
+            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none border-t border-gray-300"></div>
+          )}
+
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* SOL KISIM: Menü, Arama, Kategoriler (+ Scrolda Sola Gelen V Logosu) */}
-            <div className="flex items-center space-x-6 bg-white font-sans">
+            {/* Sol Kısım */}
+            <div className="flex items-center space-x-6 bg-white py-2 font-sans">
               
-              {/* 2. Scrolda Menünün Soluna Gelen V İkonu (Orijinal logondan kesilen veya ayrı V ikonun) */}
+              {/* Scroll olunca menünün solunda beliren V ikonu */}
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
@@ -67,32 +72,34 @@ export default function HeaderTestPage() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Newsletters</span>
             </div>
 
-            {/* ORTA KISIM: Orijinal Tek Parça Logon (/logo.png) */}
+            {/* Orta Kısım: Orijinal Logo Düzeni */}
             <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
               
-              {/* İlk Açılışta Görünen Orijinal Büyük Logon */}
+              {/* İlk açılışta ve 1. scrolda görünen orijinal logo */}
               <div
-                className={`transition-all duration-300 flex items-center justify-center overflow-hidden pointer-events-auto ${
+                className={`transition-all duration-300 flex items-center justify-center bg-white px-8 py-2 overflow-hidden pointer-events-auto ${
                   scrollStage === 0
-                    ? "h-20 opacity-100 mb-1"
+                    ? "h-28 md:h-36 opacity-100 mb-1"
                     : scrollStage === 1
-                    ? "h-8 opacity-60 mb-0.5 -translate-y-1"
+                    ? "h-12 opacity-50 mb-0.5 -translate-y-1"
                     : "h-0 opacity-0 overflow-hidden"
                 }`}
               >
-                <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
+                <a href="/" className="block h-full">
+                  <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
+                </a>
               </div>
 
-              {/* 2. Scrolda Ortada Kalan Yazı Logo veya İsim */}
-              <div className={`transition-all duration-300 pointer-events-auto ${scrollStage === 2 ? "h-6 opacity-100" : "h-0 opacity-0 overflow-hidden"}`}>
+              {/* 2. Scrolda Ortada Kalan Yazı Logo */}
+              <div className={`transition-all duration-300 pointer-events-auto bg-white px-4 ${scrollStage === 2 ? "h-6 opacity-100" : "h-0 opacity-0 overflow-hidden"}`}>
                 <a href="/" className="block h-full">
-                  <img src="/logo-text.png" alt="The Vexia" className="h-full w-auto object-contain" />
+                  <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
                 </a>
               </div>
             </div>
 
-            {/* SAĞ KISIM: Sign In & Subscribe */}
-            <div className="flex items-center space-x-5 bg-white font-sans">
+            {/* Sağ Kısım */}
+            <div className="flex items-center space-x-5 bg-white py-2 font-sans">
               <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
               <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
             </div>
@@ -101,14 +108,8 @@ export default function HeaderTestPage() {
         </div>
       </header>
 
-      {/* Header sabitlendiğinde içerik kaymasın diye bırakılan boşluk */}
+      {/* Header sabitlendiğinde içeriğin kaymaması için boşluk */}
       {scrollStage === 2 && <div className="h-[70px]" />}
-
-      {/* Test alanı */}
-      <div className="max-w-7xl mx-auto px-4 py-20">
-        <h1 className="text-2xl font-bold">Scroll test alanı (Aşağı kaydırarak orijinal logonun hareketini inceleyebilirsin)</h1>
-      </div>
-
-    </div>
+    </>
   );
 }
