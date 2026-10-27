@@ -894,9 +894,9 @@ export default function Home() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BAYERN MÜNICH</span>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">GALATASARAY</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                    Michael Olise Makes Immediate Impact in Bayern Munich&apos;s Tactical Setup
+                    Osimhen Double Fires Galatasaray Past Fenerbahçe in Heated Intercontinental Derby&apos;s Tactical Setup
                   </h4>
                 </div>
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">7 HOURS AGO</p>
