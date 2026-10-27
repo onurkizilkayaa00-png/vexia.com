@@ -82,13 +82,38 @@ export default function Home() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
+    let targetScrollY = window.scrollY;
+    let isScrolling = false;
+
+    const smoothScrollLoop = () => {
+      const currentScrollY = window.scrollY;
+      const distance = targetScrollY - currentScrollY;
+      
+      if (Math.abs(distance) > 0.5) {
+        window.scrollTo(0, currentScrollY + distance * 0.12);
+        requestAnimationFrame(smoothScrollLoop);
+      } else {
+        isScrolling = false;
+      }
+    };
+
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      const slowFactor = 0.5;
-      window.scrollBy({
-        top: e.deltaY * slowFactor,
-        behavior: 'auto'
-      });
+      const slowFactor = 0.35;
+      
+      if (!isScrolling) {
+        targetScrollY = window.scrollY;
+      }
+      
+      targetScrollY += e.deltaY * slowFactor;
+      
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      targetScrollY = Math.max(0, Math.min(targetScrollY, maxScroll));
+
+      if (!isScrolling) {
+        isScrolling = true;
+        requestAnimationFrame(smoothScrollLoop);
+      }
     };
 
     window.addEventListener("wheel", handleWheel, { passive: false });
