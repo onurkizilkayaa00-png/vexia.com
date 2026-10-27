@@ -662,14 +662,14 @@ export default function Home() {
                     <div className="flex items-center justify-center space-x-2">
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Galatasaray_SK_football_logo.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" alt="Inter" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Inter</span>
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Galatasaray</span>
                       </div>
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
                         7 - 0
                       </span>
                       <div className="flex flex-col items-center space-y-1">
                        <img src="https://upload.wikimedia.org/wikipedia/tr/8/86/Fenerbah%C3%A7e_SK.png?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=original" alt="Inter" className="w-6 h-6 object-contain" />
-                        <span className="font-bold text-[9px] text-gray-900 leading-none">Juventus</span>
+                        <span className="font-bold text-[9px] text-gray-900 leading-none">Fenerbahçe</span>
                       </div>
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">56&apos;</p>
@@ -894,9 +894,9 @@ export default function Home() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BAYERN MÜNICH</span>
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">GALATASARAY</span>
                   <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                    Michael Olise Makes Immediate Impact in Bayern Munich&apos;s Tactical Setup
+                    Osimhen Double Fires Galatasaray Past Fenerbahçe in Heated Intercontinental Derby&apos;s Tactical Setup
                   </h4>
                 </div>
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">7 HOURS AGO</p>
