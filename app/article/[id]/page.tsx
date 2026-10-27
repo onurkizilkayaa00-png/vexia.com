@@ -55,30 +55,10 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
   const { id } = params;
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
 
-  // Scroll stage hook
+  // Scroll stage hook (0: Başlangıç, 1: Geçiş, 2: Sticky)
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      if (y < 30) {
-        setScrollStage(0);
-      } else if (y >= 30 && y < 100) {
-        setScrollStage(1);
-      } else {
-        setScrollStage(2);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Varsayılan Makale (Orijinal veriler korunarak)
-  const article = articlesData[id] || {
-    category: "NATIONAL SECURITY",
-    title: "The Man in the Middle of Trump's Deeply Conflicted Ukraine Policy",
-    subtitle: "CIA Director John Ratcliffe leads an agency that's at war with Russia, even as Trump makes nice with Putin.",
-    author: "Shane Harris",
-    authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence. He can be reached on Signal at shaneharris.64.",
-    authorImg: "
+      if
