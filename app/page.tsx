@@ -144,11 +144,11 @@ export default function Home() {
             </div>
 
             {/* ORTA KISIM: LOGO (TAŞMA YAPAN MARJİNLER VE BOYUTLAR DÜZELTİLDİ) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10">
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-25">
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
                   scrollStage === 0
-                    ? "h-20 md:h-28 opacity-100"
+                    ? "h-20 md:h-36 opacity-100"
                     : scrollStage === 1
                     ? "h-10 opacity-50 -translate-y-1"
                     : "h-0 opacity-0 overflow-hidden hidden"
