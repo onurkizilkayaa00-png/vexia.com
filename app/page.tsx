@@ -64,7 +64,8 @@ const videoExplainers = [
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
-  
+
+  // Scroll stage hook
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
@@ -104,7 +105,7 @@ export default function Home() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full h-[3px] bg-black fixed top-0 left-0 z-50" />
 
-      {/* 2. DÜZELTİLMİŞ HEADER YAPISI */}
+      {/* 2. DÜZELTİLMİŞ SCROLL HEADER */}
       <header
         className={`w-full bg-white transition-all duration-300 z-40 border-b border-gray-200 ${
           scrollStage === 2
@@ -142,7 +143,43 @@ export default function Home() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Newsletters</span>
             </div>
 
-            {/* ORTA
+            {/* ORTA KISIM: LOGO (TAŞMA YAPAN MARJİNLER VE BOYUTLAR DÜZELTİLDİ) */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10">
+              <div
+                className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
+                  scrollStage === 0
+                    ? "h-20 md:h-28 opacity-100"
+                    : scrollStage === 1
+                    ? "h-10 opacity-50 -translate-y-1"
+                    : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
+                <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
+              </div>
+
+              <div
+                className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-1" : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
+                <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
+              </div>
+            </div>
+
+            {/* SAĞ KISIM */}
+            <div className="flex items-center space-x-5 bg-white pl-4 py-1 z-10 font-sans">
+              <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
+            </div>
+
+          </div>
+        </div>
+      </header>
+
+      {/* Header sabitlendiğinde içeriğin kaymaması için boşluk */}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
+
+      <main className="max-w-7xl mx-auto px-4 pt-2 pb-16 space-y-12">
 
         {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -570,7 +607,6 @@ export default function Home() {
 
         {/* SPORTS SECTION */}
         <section className="pt-10 pb-8 border-t-2 border-black font-sans">
-          {/* HEADER: İSTEDİĞİN GİBİ BİRAZ DAHA BELİRGİN/KALINLAŞTIRILMIŞ EĞİMLİ KIRMIZI ÇİZGİ */}
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
@@ -624,24 +660,17 @@ export default function Home() {
                   <div className="space-y-2 text-center px-1 pb-2 md:pb-0 pt-2 md:pt-0">
                     <p className="text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest">SERIE A</p>
                     <div className="flex items-center justify-center space-x-2">
-                      
-                      {/* Inter */}
                       <div className="flex flex-col items-center space-y-1">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter" className="w-6 h-6 object-contain" />
                         <span className="font-bold text-[9px] text-gray-900 leading-none">Inter</span>
                       </div>
-
-                      {/* Skor */}
                       <span className="bg-gray-100 px-2 py-1 rounded-xs border border-gray-200 font-mono text-xs font-bold text-gray-900 my-auto">
                         1 - 0
                       </span>
-
-                      {/* Juventus */}
                       <div className="flex flex-col items-center space-y-1">
                         <img src="/juventus.png" alt="Juventus" className="w-6 h-6 object-contain" />
                         <span className="font-bold text-[9px] text-gray-900 leading-none">Juventus</span>
                       </div>
-
                     </div>
                     <p className="font-mono text-[10px] text-red-600 font-bold">56&apos;</p>
                   </div>
@@ -798,10 +827,10 @@ export default function Home() {
 
             </div>
 
-            {/* SAĞ TARAF: 4 TANE İSTEDİĞİN FUTBOLCU VE FORMALARLA MAÇ ANLARI */}
+            {/* SAĞ TARAF: KARTLAR */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
               
-              {/* Kart 1: Erling Haaland (Man City Formasıyla) */}
+              {/* Kart 1: Erling Haaland */}
               <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-haaland">
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
@@ -819,7 +848,7 @@ export default function Home() {
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">2 HOURS AGO</p>
               </Link>
 
-              {/* Kart 2: Lamine Yamal (Barcelona Formasıyla) */}
+              {/* Kart 2: Lamine Yamal */}
               <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-yamal">
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
@@ -837,7 +866,7 @@ export default function Home() {
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">3 HOURS AGO</p>
               </Link>
 
-              {/* Kart 3: Lionel Messi (Arjantin Formasıyla) */}
+              {/* Kart 3: Lionel Messi */}
               <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-messi">
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
@@ -855,7 +884,7 @@ export default function Home() {
                 <p className="font-mono text-[9px] text-gray-400 uppercase font-bold mt-3">5 HOURS AGO</p>
               </Link>
 
-              {/* Kart 4: Michael Olise (Bayern Münih Formasıyla) */}
+              {/* Kart 4: Michael Olise */}
               <Link className="block group flex flex-col justify-between border border-gray-200 p-3 bg-white rounded-none hover:shadow-sm transition-shadow" href="/article/sports-olise">
                 <div>
                   <div className="overflow-hidden rounded-none bg-gray-100 mb-3 border border-gray-100 h-44">
@@ -1152,7 +1181,8 @@ export default function Home() {
         </section>
 
       </main>
-          
+
+      {/* YOUTUBE SHORTS MODAL PLAYER */}
       {activeVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
           <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
