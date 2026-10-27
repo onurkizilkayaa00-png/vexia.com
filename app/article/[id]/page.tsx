@@ -100,7 +100,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
       />
 
       {/* SAĞ TARAFTAKİ DİKEY KIRMIZI OKUMA ÇUBUĞU VE YUVARLAK GÖSTERGE */}
-      <div className="fixed right-4 top-32 w-[3px] h-[50vh] bg-gray-200 z-50 hidden xl:block rounded-full">
+      <div className="fixed right-64 top-32 w-[3px] h-[80vh] bg-gray-200 z-50 hidden xl:block rounded-full">
         <div
           className="w-full bg-red-600 transition-all duration-150 ease-out relative rounded-full"
           style={{ height: `${readingProgress}%` }}
