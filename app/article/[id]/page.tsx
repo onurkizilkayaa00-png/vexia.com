@@ -100,7 +100,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
       />
 
       {/* SAĞ TARAFTAKİ İNCE DİKEY OKUMA ÇUBUĞU */}
-      <div className="fixed right-4 top-32 w-[3px] h-[50vh] bg-gray-200 z-50 hidden xl:block rounded-full overflow-hidden">
+      <div className="fixed right-34 top-32 w-[3px] h-[50vh] bg-gray-200 z-50 hidden xl:block rounded-full overflow-hidden">
         <div
           className="w-full bg-red-600 transition-all duration-150 ease-out"
           style={{ height: `${readingProgress}%` }}
