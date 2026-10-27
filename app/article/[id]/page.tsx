@@ -55,10 +55,49 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
   const { id } = params;
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
 
-  // Scroll stage hook (0: Başlangıç, 1: Geçiş, 2: Sticky)
+  // Scroll stage hook
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      if
+      if (y < 30) {
+        setScrollStage(0);
+      } else if (y >= 30 && y < 100) {
+        setScrollStage(1);
+      } else {
+        setScrollStage(2);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Varsayılan Makale
+  const article = articlesData[id] || {
+    category: "NATIONAL SECURITY",
+    title: "The Man in the Middle of Trump's Deeply Conflicted Ukraine Policy",
+    subtitle: "CIA Director John Ratcliffe leads an agency that is at war with Russia, even as Trump makes nice with Putin.",
+    author: "Shane Harris",
+    authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence. He can be reached on Signal at shaneharris.64.",
+    authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+    date: "OCTOBER 23, 2026, 7 AM ET",
+    source: "Illustration by The Vexia*",
+    img: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1600&q=80",
+    content: [
+      "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as \"more difficult to deal with\" than Vladimir Putin. He accused Zelensky of prolonging Ukraine's war with Russia. \"He says he wants to settle, but he doesn't,\" Trump told Newsmax, without mentioning that it was Putin who started the war nearly five years ago. \"Zelensky is not a good guy for us to deal with.\"",
+      "Behind the scenes, intelligence officials and national security advisors are attempting to navigate an unprecedented policy divide. While official posture remains committed to NATO frameworks, executive directives frequently challenge established intelligence assessments.",
+      "The result is a national security apparatus operating on dual tracks: routine defense cooperation continues uninterrupted on paper, while high-level diplomatic channels signal potential retreats from long-standing European commitments.",
+      "As military analysts evaluate the winter readiness of frontline forces, political observers in Washington and European capitals remain glued to every shift in administration rhetoric, wondering whether the foundation of post-WWII security can survive another season of turbulence."
+    ]
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative overflow-x-hidden">
+      <link
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet"
+      />
+
+      {/* ÜST SİYAH ŞER
