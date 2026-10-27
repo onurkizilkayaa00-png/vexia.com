@@ -158,14 +158,14 @@ export default function Home() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Newsletters</span>
             </div>
 
-            {/* ORTA KISIM: LOGO (TAŞMA YAPAN MARJİNLER VE BOYUTLAR DÜZELTİLDİ) */}
+            {/* ORTA KISIM: LOGO (KÜÇÜLME YERİNE ORİJİNAL BOYUTUNU KORUYUP TAŞMA YAPAR) */}
             <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-25">
               <div
-                className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
+                className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto h-20 md:h-36 ${
                   scrollStage === 0
-                    ? "h-20 md:h-36 opacity-100"
+                    ? "opacity-100"
                     : scrollStage === 1
-                    ? "h-10 opacity-50 -translate-y-1"
+                    ? "opacity-100 overflow-hidden"
                     : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
