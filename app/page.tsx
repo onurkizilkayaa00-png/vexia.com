@@ -81,22 +81,7 @@ export default function Home() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const slowFactor = 0.5;
-      window.scrollBy({
-        top: e.deltaY * slowFactor,
-        behavior: 'auto'
-      });
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: false });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("wheel", handleWheel);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scroll = (direction: 'left' | 'right') => {
