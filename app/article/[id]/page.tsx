@@ -77,4 +77,4 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
   // Varsayılan Makale (Trump / Ukraine manşet haberi)
   const article = articlesData[id] || {
     category: "NATIONAL SECURITY",
-    title: "The Man in the Middle of Trump’s
+    title: "title: "The Man in the Middle of Trump's Deeply Conflicted Ukraine Policy"
