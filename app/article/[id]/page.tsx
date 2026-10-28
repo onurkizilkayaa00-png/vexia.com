@@ -203,7 +203,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             {/* ORTA KISIM: LOGO - Ana sayfadaki boyutlar ile aynı h-6 mantığı */}
             <div className="flex justify-center items-center">
               <Link href="/" className="block">
-                <img src="/logo-text.png" alt="The Vexia Logo" className="h-4 w-auto object-contain opacity-100" />
+                <img src="/logo-text.png" alt="The Vexia Logo" className="h-5 w-auto object-contain opacity-100" />
               </Link>
             </div>
 
