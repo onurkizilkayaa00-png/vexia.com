@@ -306,7 +306,8 @@ export default function Home() {
 
         {/* SHORT VIDEO EXPLAINERS */}
         <section className="pt-8 border-t border-gray-300 space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
             <h2 className="text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
               Watch our video explainers
             </h2>
@@ -376,19 +377,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FASHION & STYLE SECTION */}
+        {/* LIFESTYLE SECTION (ESKİ FASHION & STYLE) */}
         <section className="pt-8 pb-8 border-t border-gray-300">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
-              FASHION & STYLE
-            </h2>
+            <div className="flex items-center space-x-2">
+              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+                LIFESTYLE
+              </h2>
+            </div>
             <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
-              EXPLORE STYLE &rarr;
+              EXPLORE LIFESTYLE &rarr;
             </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
@@ -411,41 +415,43 @@ export default function Home() {
                 </p>
               </div>
 
+              {/* Erkek modeli: Şekil poz veren spor streetwear fotoğrafı */}
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
-                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80" 
-                    alt="Erkek Model Kombini" 
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80" 
+                    alt="Erkek Spor Kombin" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
-                  MEN&apos;S EDIT
+                  MEN&apos;S STREETWEAR
                 </span>
                 <h3 className="text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                  The Return of Structured Streetwear and Baggy Silhouettes in Menswear
+                  The New Rules of Casual Streetwear &amp; Urban Layering
                 </h3>
                 <p className="text-xs text-gray-600 font-serif line-clamp-2">
-                  How oversized fits and technical jackets are redefining casual contemporary style.
+                  How oversized hoodies, technical jackets, and minimalist sneakers are shaping modern street fashion.
                 </p>
                 <p className="font-mono text-[10px] font-bold text-gray-900 uppercase">
-                  BY PULL&BEAR STUDIO &bull; 4 HOURS AGO
+                  BY URBAN EDITORS &bull; 4 HOURS AGO
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-3 border-l border-r border-gray-200 px-0 lg:px-4 flex flex-col justify-between h-full">
+            {/* Yan sütun: Gastronomi, Seyahat, Teknoloji & Kültür */}
+            <div className="lg:col-span-4 border-l border-gray-200 px-0 lg:px-4 flex flex-col justify-between h-full">
               <div className="space-y-6 divide-y divide-gray-200 my-auto">
                 <Link className="block group pt-0 first:pt-0" href="/article/style-1">
                   <div className="grid grid-cols-12 gap-3.5 items-center">
                     <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=300&q=80" alt="Style" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
+                      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=80" alt="Gastronomy" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
                     </div>
                     <div className="col-span-7 space-y-1">
                       <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug">
-                        Jabra&apos;s Elite Earbuds Forge a Niceties Price Cut
+                        Modern Gastronomy: The Shift Toward Wild Fermentation &amp; Foraged Fine Dining
                       </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">TECH &bull; 1H AGO</p>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">GASTRONOMY &bull; 1H AGO</p>
                     </div>
                   </div>
                 </Link>
@@ -453,13 +459,13 @@ export default function Home() {
                 <Link className="block group pt-5" href="/article/style-2">
                   <div className="grid grid-cols-12 gap-3.5 items-center">
                     <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=300&q=80" alt="Tech" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
+                      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" alt="Travel" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
                     </div>
                     <div className="col-span-7 space-y-1">
                       <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug">
-                        AMD Ryzen 9 Review: Zen 4 Has Pricing Problem
+                        Hidden Coastal Escapes in Southern Europe
                       </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">HARDWARE &bull; 3H AGO</p>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">TRAVEL &bull; 3H AGO</p>
                     </div>
                   </div>
                 </Link>
@@ -467,13 +473,13 @@ export default function Home() {
                 <Link className="block group pt-5" href="/article/style-3">
                   <div className="grid grid-cols-12 gap-3.5 items-center">
                     <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=300&q=80" alt="Audio" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
+                      <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=300&q=80" alt="Tech Gadgets" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
                     </div>
                     <div className="col-span-7 space-y-1">
                       <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug">
-                        Bose QuietComfort Earbuds II Reviewed
+                        Minimalist Tech Essentials for the Remote Workspace
                       </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">AUDIO &bull; 5H AGO</p>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">TECH &amp; GEAR &bull; 5H AGO</p>
                     </div>
                   </div>
                 </Link>
@@ -481,45 +487,15 @@ export default function Home() {
                 <Link className="block group pt-5" href="/article/style-4">
                   <div className="grid grid-cols-12 gap-3.5 items-center">
                     <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=300&q=80" alt="VR" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
+                      <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=300&q=80" alt="Culture & Living" className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
                     </div>
                     <div className="col-span-7 space-y-1">
                       <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug">
-                        Review of Oculus Studios: 9 VR Studios Owned by Meta
+                        Slow Living: Why City Dwellers Are Seeking Quiet Spaces
                       </h4>
-                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">GAMING &bull; 6H AGO</p>
+                      <p className="font-mono text-[10px] text-gray-500 uppercase font-bold pt-0.5">CULTURE &bull; 6H AGO</p>
                     </div>
                   </div>
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-3 space-y-6">
-              <div className="flex justify-between items-baseline border-b border-black pb-2">
-                <h3 className="text-xl font-bold font-sans uppercase tracking-tight text-gray-900">
-                  HIGHLIGHTS
-                </h3>
-              </div>
-
-              <div className="space-y-6">
-                <Link className="block group" href="/article/high-1">
-                  <div className="overflow-hidden rounded-xs bg-gray-100 mb-2.5 border border-gray-200">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Team" className="w-full h-36 object-cover group-hover:scale-105 transition-transform" />
-                  </div>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest">LIFESTYLE</span>
-                  <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                    How to Watch Euro 2024 Qualifier From Anywhere FREE
-                  </h4>
-                </Link>
-
-                <Link className="block group" href="/article/high-2">
-                  <div className="overflow-hidden rounded-xs bg-gray-100 mb-2.5 border border-gray-200">
-                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Wall street" className="w-full h-36 object-cover group-hover:scale-105 transition-transform" />
-                  </div>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest">WORLD</span>
-                  <h4 className="text-base font-bold font-serif text-gray-900 group-hover:underline leading-snug mt-1">
-                    Wall Street Opens 2024 With Mix of Optimism, Pessimism and Mystery
-                  </h4>
                 </Link>
               </div>
             </div>
@@ -530,9 +506,12 @@ export default function Home() {
         {/* GAMES SECTION */}
         <section className="pt-8 pb-8 border-t border-gray-300">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-extrabold font-serif tracking-wider uppercase text-gray-900">
-              THE VEXIA GAMES
-            </h2>
+            <div className="flex items-center space-x-2">
+              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+              <h2 className="text-xl font-extrabold font-serif tracking-wider uppercase text-gray-900">
+                THE VEXIA GAMES
+              </h2>
+            </div>
             <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
               VIEW ALL GAMES
             </a>
@@ -615,7 +594,7 @@ export default function Home() {
               </h2>
             </div>
             <a href="#" className="text-xs font-mono font-bold uppercase tracking-widest text-gray-900 hover:underline flex items-center space-x-1">
-              <span>ALL MATCHES</span>
+              <span>ALL SPORTS</span>
               <span>&rarr;</span>
             </a>
           </div>
@@ -907,16 +886,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 🎬 WATCHLIST & INTERNET CULTURE SECTION */}
+        {/* 🎬 WATCHLIST & THE FEED SECTION */}
         <section className="pt-10 pb-8 border-t-2 border-black font-sans">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* 1. KISIM: WATCHLIST (SOL TARAF) */}
+            {/* 1. KISIM: WATCHLIST (SOL TARAF - HABER BAŞLIKLARI EKLENDİ) */}
             <div className="lg:col-span-5 space-y-4">
               <div className="flex justify-between items-baseline border-b border-black pb-2">
-                <h2 className="text-xl font-extrabold font-serif uppercase tracking-tight text-gray-900">
-                  WATCHLIST
-                </h2>
+                <div className="flex items-center space-x-2">
+                  <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+                  <h2 className="text-xl font-extrabold font-serif uppercase tracking-tight text-gray-900">
+                    WATCHLIST
+                  </h2>
+                </div>
                 <a href="#" className="text-xs font-mono font-bold text-gray-600 hover:text-black uppercase tracking-wider">
                   View all &rarr;
                 </a>
@@ -935,6 +917,9 @@ export default function Home() {
                   <h4 className="text-xs sm:text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
                     Dune: Part Two
                   </h4>
+                  <p className="text-[11px] font-normal font-serif text-gray-700 leading-snug line-clamp-2">
+                    Denis Villeneuve expands the desert epic into a cinematic masterpiece.
+                  </p>
                   <p className="text-[9px] font-mono text-gray-500 uppercase">
                     Sci-Fi &bull; 2h 46m
                   </p>
@@ -952,6 +937,9 @@ export default function Home() {
                   <h4 className="text-xs sm:text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
                     The Bear
                   </h4>
+                  <p className="text-[11px] font-normal font-serif text-gray-700 leading-snug line-clamp-2">
+                    Kitchen chaos reaches new heights in Season 3&apos;s intense culinary drama.
+                  </p>
                   <p className="text-[9px] font-mono text-gray-500 uppercase">
                     Drama &bull; S3
                   </p>
@@ -969,6 +957,9 @@ export default function Home() {
                   <h4 className="text-xs sm:text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
                     Fallout
                   </h4>
+                  <p className="text-[11px] font-normal font-serif text-gray-700 leading-snug line-clamp-2">
+                    A post-apocalyptic wasteland brought to life with dark satirical humor.
+                  </p>
                   <p className="text-[9px] font-mono text-gray-500 uppercase">
                     Action &bull; S1
                   </p>
@@ -986,6 +977,9 @@ export default function Home() {
                   <h4 className="text-xs sm:text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
                     The Last of Us
                   </h4>
+                  <p className="text-[11px] font-normal font-serif text-gray-700 leading-snug line-clamp-2">
+                    The emotional survival saga continues with harrowing new chapters.
+                  </p>
                   <p className="text-[9px] font-mono text-gray-500 uppercase">
                     Drama &bull; S2
                   </p>
@@ -993,12 +987,15 @@ export default function Home() {
               </div>
             </div>
 
-            {/* 2. KISIM: INTERNET CULTURE (SAĞ TARAF - 7 SÜTUN, 3 ALT SÜTUNLU YAPI) */}
+            {/* 2. KISIM: THE FEED (ESKİ INTERNET CULTURE - SAĞ TARAF - 7 SÜTUN) */}
             <div className="lg:col-span-7 space-y-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-6 lg:pt-0 lg:pl-6">
               <div className="flex justify-between items-baseline border-b border-black pb-2">
-                <h2 className="text-xl font-extrabold font-serif uppercase tracking-tight text-gray-900">
-                  INTERNET CULTURE
-                </h2>
+                <div className="flex items-center space-x-2">
+                  <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+                  <h2 className="text-xl font-extrabold font-serif uppercase tracking-tight text-gray-900">
+                    THE FEED
+                  </h2>
+                </div>
                 <a href="#" className="text-xs font-mono font-bold text-gray-600 hover:text-black uppercase tracking-wider">
                   View all &rarr;
                 </a>
@@ -1137,9 +1134,12 @@ export default function Home() {
             <div className="lg:col-span-3 space-y-8 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
               <div className="space-y-4">
                 <div className="flex justify-between items-baseline border-b border-black pb-2">
-                  <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
-                    MAGAZINE
-                  </h2>
+                  <div className="flex items-center space-x-2">
+                    <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+                    <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                      MAGAZINE
+                    </h2>
+                  </div>
                   <a href="#" className="text-[11px] font-serif italic text-gray-700 hover:underline">
                     Past Issues
                   </a>
@@ -1161,9 +1161,12 @@ export default function Home() {
 
               <div className="space-y-4 pt-4 border-t border-gray-200">
                 <div className="flex justify-between items-baseline border-b border-black pb-2">
-                  <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
-                    PODCASTS
-                  </h2>
+                  <div className="flex items-center space-x-2">
+                    <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+                    <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                      PODCASTS
+                    </h2>
+                  </div>
                   <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
                     See All
                   </a>
@@ -1207,9 +1210,12 @@ export default function Home() {
             {/* COLUMN 2 */}
             <div className="lg:col-span-6 space-y-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:px-4">
               <div className="flex justify-between items-baseline border-b border-black pb-2">
-                <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
-                  LATEST
-                </h2>
+                <div className="flex items-center space-x-2">
+                  <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+                  <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                    LATEST
+                  </h2>
+                </div>
                 <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
                   See All
                 </a>
@@ -1320,9 +1326,12 @@ export default function Home() {
             <div className="lg:col-span-3 space-y-8 lg:pl-2">
               <div className="space-y-4">
                 <div className="flex justify-between items-baseline border-b border-black pb-2">
-                  <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
-                    POPULAR
-                  </h2>
+                  <div className="flex items-center space-x-2">
+                    <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+                    <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                      POPULAR
+                    </h2>
+                  </div>
                   <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
                     See All
                   </a>
@@ -1388,7 +1397,10 @@ export default function Home() {
 
               <div className="space-y-3 pt-2">
                 <div className="flex justify-between items-baseline border-b border-black pb-2">
-                  <h2 className="text-xl font-bold font-serif uppercase tracking-tight text-gray-900">NEWSLETTERS</h2>
+                  <div className="flex items-center space-x-2">
+                    <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+                    <h2 className="text-xl font-bold font-serif uppercase tracking-tight text-gray-900">NEWSLETTERS</h2>
+                  </div>
                   <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">See All</a>
                 </div>
                 <div className="space-y-1">
