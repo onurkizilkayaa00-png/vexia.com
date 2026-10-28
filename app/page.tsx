@@ -1,3 +1,4 @@
+\
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
@@ -841,7 +842,7 @@ export default function Home() {
                         <tr className="hover:bg-gray-50">
                           <td className="py-2 px-1 font-mono text-gray-900">9</td>
                           <td className="py-2 px-1 flex items-center space-x-2">
-                            <span className="w-4 h-4 rounded-full bg-blue-500 inline-block flex-shrink-0"></span>
+                            <img src="https://upload.wikimedia.org/wikipedia/en/f/fd/Brighton_%26_Hove_Albion_FC.svg" alt="Brighton" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Brighton</span>
                           </td>
                           <td className="py-2 px-1 text-center font-mono">10</td>
@@ -851,7 +852,7 @@ export default function Home() {
                         <tr className="hover:bg-gray-50">
                           <td className="py-2 px-1 font-mono text-gray-900">10</td>
                           <td className="py-2 px-1 flex items-center space-x-2">
-                            <span className="w-4 h-4 rounded-full bg-amber-600 inline-block flex-shrink-0"></span>
+                            <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Fulham_FC_%28shield%29.svg" alt="Fulham" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Fulham</span>
                           </td>
                           <td className="py-2 px-1 text-center font-mono">10</td>
@@ -861,7 +862,7 @@ export default function Home() {
                         <tr className="hover:bg-gray-50">
                           <td className="py-2 px-1 font-mono text-gray-900">11</td>
                           <td className="py-2 px-1 flex items-center space-x-2">
-                            <span className="w-4 h-4 rounded-full bg-red-500 inline-block flex-shrink-0"></span>
+                            <img src="https://upload.wikimedia.org/wikipedia/en/e/e5/AFC_Bournemouth_%282013%29.svg" alt="Bournemouth" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Bournemouth</span>
                           </td>
                           <td className="py-2 px-1 text-center font-mono">10</td>
@@ -871,7 +872,7 @@ export default function Home() {
                         <tr className="hover:bg-gray-50">
                           <td className="py-2 px-1 font-mono text-gray-900">12</td>
                           <td className="py-2 px-1 flex items-center space-x-2">
-                            <span className="w-4 h-4 rounded-full bg-sky-400 inline-block flex-shrink-0"></span>
+                            <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Crystal_Palace_FC_logo_0.svg" alt="Crystal Palace" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Crystal Palace</span>
                           </td>
                           <td className="py-2 px-1 text-center font-mono">10</td>
@@ -881,7 +882,7 @@ export default function Home() {
                         <tr className="hover:bg-gray-50">
                           <td className="py-2 px-1 font-mono text-gray-900">13</td>
                           <td className="py-2 px-1 flex items-center space-x-2">
-                            <span className="w-4 h-4 rounded-full bg-yellow-400 inline-block flex-shrink-0"></span>
+                            <img src="https://upload.wikimedia.org/wikipedia/en/2/2a/Brentford_FC_crest.svg" alt="Brentford" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Brentford</span>
                           </td>
                           <td className="py-2 px-1 text-center font-mono">10</td>
@@ -891,7 +892,7 @@ export default function Home() {
                         <tr className="hover:bg-gray-50">
                           <td className="py-2 px-1 font-mono text-gray-900">14</td>
                           <td className="py-2 px-1 flex items-center space-x-2">
-                            <span className="w-4 h-4 rounded-full bg-orange-500 inline-block flex-shrink-0"></span>
+                            <img src="https://upload.wikimedia.org/wikipedia/en/c/c2/West_Ham_United_FC_logo.svg" alt="West Ham" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>West Ham</span>
                           </td>
                           <td className="py-2 px-1 text-center font-mono">10</td>
