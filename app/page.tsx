@@ -245,7 +245,7 @@ export default function Home() {
             </div>
 
             {/* ORTA KISIM: LOGO (Masaüstü orijinal, mobil ayrıştırıldı) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-[calc(theme('spacing.25')-1px)] sm:mt-25">
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-[calc(theme('spacing.25')-10px)] sm:mt-25">
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
                   scrollStage === 0
@@ -261,7 +261,7 @@ export default function Home() {
               {/* Mobilde sticky text-logo -mt-12 ile ayarlandı, masaüstü orijinal -mt-15 */}
               <div
                 className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-2 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-1 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
