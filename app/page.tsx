@@ -1285,7 +1285,7 @@ export default function Home() {
             {/* 5. BÜYÜK VEXIA LOGOSU & MARKA ALANI (2 SÜTUN YER KAPLAR) */}
             <div className="lg:col-span-2 flex flex-col justify-between p-6 bg-white border border-neutral-300 rounded-none shadow-2xs space-y-4">
               <div className="space-y-3">
-                <img src="/logo.png" alt="The VEXIA Logo" className="h-16 w-auto object-contain" />
+                <img src="/logo.png" alt="The VEXIA Logo" className="h-16 w-auto object-contain ml-4" />
                 <p className="text-sm font-serif text-neutral-700 leading-relaxed italic">
                   &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
                 </p>
