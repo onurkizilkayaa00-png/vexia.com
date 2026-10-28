@@ -351,8 +351,8 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            {/* SOL BLOK: 3 DİKEY ÖNE ÇIKAN KART */}
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
+            {/* SOL BLOK: 3 DİKEY ÖNE ÇIKAN KART (MOBİLDE GİZLENDİ: 'hidden sm:grid') */}
+            <div className="hidden sm:grid lg:col-span-6 grid-cols-1 sm:grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
                   <img 
