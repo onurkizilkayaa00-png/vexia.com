@@ -124,17 +124,12 @@ const lifestyleColB = [
   { id: "high-4", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
 ];
 
-// Sports orta blok (2 haber)
-const sportsMain = [
+// Sports haberleri (4 eşit yatay kutu)
+const sportsNews = [
   { id: "sports-haaland", tag: "MANCHESTER CITY", title: "Haaland Continues Historical Goal-Scoring Run in Premier League", img: "/haaland.png", alt: "Erling Haaland" },
-  { id: "sports-messi", tag: "ARGENTINA", title: "Lionel Messi Leads Argentina with Inspiring Performance on International Duty", img: "/messi.png", alt: "Lionel Messi" }
-];
-
-// Sports sağ blok (3 haber)
-const sportsSide = [
+  { id: "sports-messi", tag: "ARGENTINA", title: "Lionel Messi Leads Argentina with Inspiring Performance on International Duty", img: "/messi.png", alt: "Lionel Messi" },
   { id: "sports-yamal", tag: "FC BARCELONA", title: "Lamine Yamal Shines as Barcelona Secure Masterclass Victory", img: "/yamal.png", alt: "Lamine Yamal" },
-  { id: "sports-osimhen", tag: "GALATASARAY", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby", img: "/osimhen.png", alt: "Osimhen" },
-  { id: "sports-nba", tag: "NBA BASKETBALL", title: "Celtics Secure Thrilling Overtime Victory in Eastern Conference Final", img: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=80", alt: "Basketball NBA" }
+  { id: "sports-osimhen", tag: "GALATASARAY", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby", img: "/osimhen.png", alt: "Osimhen" }
 ];
 
 // THE FEED sol blok (6 haber, 2 sütun)
@@ -147,10 +142,11 @@ const feedItems = [
   { id: 6, title: "The Unexpected Resurgence of Early 2000s Compact Cameras", tag: "TECH NOSTALGIA", alt: "Vintage Tech", img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=80" }
 ];
 
-// THE FEED sağ blok (2 yatay görsel)
-const feedWide = [
-  { id: "feed-wide-1", tag: "FEATURED VIRAL", title: "The Global Challenge Disrupting Social Media Feeds Across Continents", alt: "Viral Challenge Main", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80" },
-  { id: "feed-wide-2", tag: "TRAVEL CULTURE", title: "Inside the Weekend Escape Trend Reshaping Short-Break Travel", alt: "Weekend Escape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" }
+// THE FEED sağ blok (3 dikey afiş)
+const feedPosters = [
+  { id: "feed-poster-1", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80" },
+  { id: "feed-poster-2", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
+  { id: "feed-poster-3", tag: "WEEKEND READ", title: "Why Short Escapes Are the New Travel Status Symbol", alt: "Weekend Escape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" }
 ];
 
 // Human Stories: video explainers ile aynı renk/efekt
@@ -660,10 +656,10 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-[500px_1fr] gap-8 items-stretch">
             
             {/* SOL TARAF: CANLI SKORLAR + PUAN TABLOSU (4 SÜTUN) */}
-            <div className="lg:col-span-4 flex flex-col space-y-4">
+            <div className="flex flex-col space-y-4">
               
               {/* LIVE SCORES BOX - KAYAN ŞERİT */}
               <div className="bg-white border border-gray-300 rounded-none p-3 shadow-2xs">
@@ -775,33 +771,12 @@ export default function Home() {
 
             </div>
 
-            {/* ORTA: YATAY 2 HABER (4 SÜTUN) - YÜKSEKLİK DİĞER BLOKLARLA EŞİTLENİR */}
-            <div className="lg:col-span-4 flex flex-col gap-6 font-sans">
-              {sportsMain.map((item) => (
-                <Link key={item.id} className="group flex-1 flex flex-col gap-2.5" href={`/article/${item.id}`}>
-                  <div className="relative aspect-[2/1] lg:aspect-auto lg:flex-1 lg:min-h-[180px] overflow-hidden rounded-none bg-gray-100">
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                    <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
-                      {item.title}
-                    </h2>
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            {/* SAĞ: 3 HABER - ORTA BLOKLA AYNI YATAY KART TASARIMI VE BAŞLIK BOYUTU (4 SÜTUN) */}
-            <div className="lg:col-span-4 flex flex-col justify-between gap-6 font-sans">
-              {sportsSide.map((item) => (
+            {/* SAĞ: 4 EŞİT YATAY HABER (2 x 2) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 font-sans content-between">
+              {sportsNews.map((item) => (
                 <Link key={item.id} className="group block" href={`/article/${item.id}`}>
                   <div className="space-y-2.5">
-                    <div className="overflow-hidden rounded-none bg-gray-100 aspect-[5/2]">
+                    <div className="overflow-hidden rounded-none bg-gray-100 aspect-[16/9]">
                       <img
                         src={item.img}
                         alt={item.alt}
@@ -1004,25 +979,20 @@ export default function Home() {
               ))}
             </div>
 
-            {/* SAĞ: 2 YATAY GÖRSEL ALT ALTA (6 SÜTUN) */}
-            <div className="lg:col-span-6 flex flex-col gap-5">
-              {feedWide.map((item) => (
-                <Link
-                  key={item.id}
-                  className="group relative block flex-1 min-h-[220px] overflow-hidden rounded-xs bg-gray-100 border border-gray-200"
-                  href="#"
-                >
-                  <img
-                    src={item.img}
-                    alt={item.alt}
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-5 space-y-2">
-                    <span className="inline-block bg-red-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 uppercase tracking-wider">
-                      {item.tag}
-                    </span>
-                    <h3 className="text-2xl font-normal font-serif text-white group-hover:underline leading-snug">
+            {/* SAĞ: 3 DİKEY AFİŞ (GÖRSEL ÜSTÜNDE YAZI YOK, BAŞLIKLAR ALTTA) - (6 SÜTUN) */}
+            <div className="lg:col-span-6 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6">
+              {feedPosters.map((item) => (
+                <Link key={item.id} className="space-y-3 group cursor-pointer block" href="#">
+                  <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
+                    <img
+                      src={item.img}
+                      alt={item.alt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
+                    <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                       {item.title}
                     </h3>
                   </div>
@@ -1224,6 +1194,26 @@ export default function Home() {
                   108,623,915
                 </div>
                 <p className="text-[10px] font-mono tracking-widest text-sky-200 uppercase">WORKS TAKEN</p>
+
+                <p className="text-xs font-serif leading-relaxed text-sky-100/90 pt-1">
+                  Our searchable index tracks books, articles and artworks used to train AI models, so writers and publishers can check whether their work was taken.
+                </p>
+
+                <div className="border-t border-sky-400/30 pt-3 space-y-2 text-left font-mono text-[10px] uppercase tracking-wider text-sky-200">
+                  <div className="flex justify-between">
+                    <span>Publishers affected</span>
+                    <span className="font-bold text-white">4,812</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Models audited</span>
+                    <span className="font-bold text-white">137</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Added this week</span>
+                    <span className="font-bold text-sky-300">+21,406</span>
+                  </div>
+                </div>
+
                 <button type="button" className="bg-white text-black text-xs font-mono font-bold px-5 py-2 uppercase tracking-wider hover:bg-sky-100 transition-colors cursor-pointer w-full mt-2">
                   Search Index
                 </button>
