@@ -203,13 +203,13 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             {/* ORTA KISIM: LOGO - Ana sayfadaki boyutlar ile aynı h-6 mantığı */}
             <div className="flex justify-center items-center">
               <Link href="/" className="block">
-                <img src="/logo-text.png" alt="The Vexia Logo" className="h-6 w-auto object-contain opacity-100" />
+                <img src="/logo-text.png" alt="The Vexia Logo" className="h-4 w-auto object-contain opacity-100" />
               </Link>
             </div>
 
             <div className="flex items-center space-x-4 font-sans">
               <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Subscribe</a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
             </div>
           </div>
         </header>
