@@ -468,69 +468,174 @@ export default function Home() {
           </div>
         </section>
 
-        {/* LIFESTYLE SECTION */}
-        <section className="pt-8 pb-8 border-t border-gray-300">
-          <div className="flex justify-between items-center mb-6">
+        {/* ENTERTAINMENT SECTION (Lifestyle'ın eski yerine taşındı) */}
+        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
+          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
               <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
-                LIFESTYLE
+                ENTERTAINMENT
               </h2>
             </div>
             <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
-              EXPLORE LIFESTYLE &rarr;
+              VIEW ALL &rarr;
             </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            {/* 1. SÜTUN: KOMBİN KARTLARI (6 SÜTUN) */}
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              
-              {/* Kadın Kombini */}
+            <div className="lg:col-span-6 grid grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
               <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
+                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
                   <img 
-                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" 
-                    alt="Kadın Model Kombini" 
+                    src="https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
+                    alt="Dune: Part Two" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
-                  WOMEN&apos;S OUTFIT OF THE WEEK
-                </span>
-                <h3 className="text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                  Autumn Tailoring and Oversized Outerwear Combinations
-                </h3>
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST WATCH</span>
+                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Have You Seen Dune: Part Two? Don&apos;t Miss This Epic
+                  </h3>
+                </div>
               </div>
 
-              {/* Erkek Kombini */}
               <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
+                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
                   <img 
-                    src="https://images.splitshire.com/full/image_966ef3.jpg" 
-                    alt="Siyahi Renkli Streetwear Kombin" 
+                    src="https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
+                    alt="The Last of Us" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
-                  MEN&apos;S OUTFIT OF THE WEEK
-                </span>
-                <h3 className="text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                  The Rise of Modern Streetwear Silhouettes in Urban Culture
-                </h3>
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BINGE-WORTHY</span>
+                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Have You Watched The Last of Us? Don&apos;t Miss It
+                  </h3>
+                </div>
+              </div>
+
+              <div className="space-y-3 group cursor-pointer">
+                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
+                  <img 
+                    src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" 
+                    alt="Cyberpunk 2077" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST PLAY</span>
+                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Have You Played Cyberpunk 2077? Don&apos;t Miss Out
+                  </h3>
+                </div>
               </div>
             </div>
 
-            {/* 2. SÜTUN: 4'LÜ HABER LİSTESİ (3 SÜTUN) */}
-            <div className="lg:col-span-3 lg:border-l lg:border-r border-gray-200 px-0 lg:px-4 flex flex-col justify-between divide-y divide-gray-200">
-              {lifestyleColA.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
-                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                    <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" alt="Cinema" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Christopher Nolan Announces Next IMAX Epic Project
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Actor" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Console" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Next-Gen Console Upgrades Setting New Visual Benchmarks
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Theater" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Why High-Budget Fantasy Television is Evolving Rapidly
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Box Office" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Box Office Breaks Historic Records in Late Autumn Surge
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Fashion" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Red Carpet Fashion Highlights From International Festival
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</p>
+                </div>
+              </Link>
+            </div>
+
+          </div>
+        </section>
+
+        {/* THE FEED SECTION */}
+        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
+          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+            <div className="flex items-center space-x-2">
+              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+                THE FEED
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
+              {feedItems.map((item) => (
+                <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                  <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                    <img
+                      src={item.img}
+                      alt={item.alt}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                  <div className="flex-1 space-y-1.5">
-                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                    <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                       {item.title}
                     </h4>
                     <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
@@ -539,18 +644,21 @@ export default function Home() {
               ))}
             </div>
 
-            {/* 3. SÜTUN: 4'LÜ HABER LİSTESİ (3 SÜTUN) */}
-            <div className="lg:col-span-3 flex flex-col justify-between divide-y divide-gray-200">
-              {lifestyleColB.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
-                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                    <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div className="lg:col-span-6 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6">
+              {feedPosters.map((item) => (
+                <Link key={item.id} className="space-y-3 group cursor-pointer block" href="#">
+                  <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
+                    <img
+                      src={item.img}
+                      alt={item.alt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                  <div className="flex-1 space-y-1.5">
-                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
+                    <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                       {item.title}
-                    </h4>
-                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
+                    </h3>
                   </div>
                 </Link>
               ))}
@@ -573,8 +681,6 @@ export default function Home() {
             </a>
           </div>
 
-          {/* MOBİLDE: Görseldeki gibi 2x2 kare ızgara halinde 300x250 boyutuna sığdırılmış tek alan */}
-          {/* DESKTOPTA: Orijinal dikey 4'lü yapı */}
           <div>
             {/* MOBİL GÖRÜNÜM (Görseldeki 4 kartın 2x2 şeklinde 300x250 kutuya sığdırılmış hali) */}
             <div className="block sm:hidden w-[300px] h-[250px] mx-auto grid grid-cols-2 grid-rows-2 gap-2 p-1 font-serif">
@@ -843,174 +949,69 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ENTERTAINMENT SECTION */}
-        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+        {/* LIFESTYLE SECTION (Entertainment'ın eski yerine taşındı) */}
+        <section className="pt-8 pb-8 border-t border-gray-300">
+          <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
               <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
-                ENTERTAINMENT
+                LIFESTYLE
               </h2>
             </div>
             <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
-              VIEW ALL &rarr;
+              EXPLORE LIFESTYLE &rarr;
             </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            <div className="lg:col-span-6 grid grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
+            {/* 1. SÜTUN: KOMBİN KARTLARI (6 SÜTUN) */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              
+              {/* Kadın Kombini */}
               <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
+                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
-                    src="https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-                    alt="Dune: Part Two" 
+                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" 
+                    alt="Kadın Model Kombini" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST WATCH</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Have You Seen Dune: Part Two? Don&apos;t Miss This Epic
-                  </h3>
-                </div>
+                <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
+                  WOMEN&apos;S OUTFIT OF THE WEEK
+                </span>
+                <h3 className="text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  Autumn Tailoring and Oversized Outerwear Combinations
+                </h3>
               </div>
 
+              {/* Erkek Kombini */}
               <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
+                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
-                    src="https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-                    alt="The Last of Us" 
+                    src="https://images.splitshire.com/full/image_966ef3.jpg" 
+                    alt="Siyahi Renkli Streetwear Kombin" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BINGE-WORTHY</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Have You Watched The Last of Us? Don&apos;t Miss It
-                  </h3>
-                </div>
-              </div>
-
-              <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                  <img 
-                    src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" 
-                    alt="Cyberpunk 2077" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST PLAY</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Have You Played Cyberpunk 2077? Don&apos;t Miss Out
-                  </h3>
-                </div>
+                <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
+                  MEN&apos;S OUTFIT OF THE WEEK
+                </span>
+                <h3 className="text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  The Rise of Modern Streetwear Silhouettes in Urban Culture
+                </h3>
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" alt="Cinema" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Christopher Nolan Announces Next IMAX Epic Project
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Actor" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Console" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Next-Gen Console Upgrades Setting New Visual Benchmarks
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Theater" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Why High-Budget Fantasy Television is Evolving Rapidly
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Box Office" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Box Office Breaks Historic Records in Late Autumn Surge
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Fashion" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Red Carpet Fashion Highlights From International Festival
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</p>
-                </div>
-              </Link>
-            </div>
-
-          </div>
-        </section>
-
-        {/* THE FEED SECTION */}
-        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
-            <div className="flex items-center space-x-2">
-              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
-                THE FEED
-              </h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              {feedItems.map((item) => (
-                <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                  <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+            {/* 2. SÜTUN: 4'LÜ HABER LİSTESİ (3 SÜTUN) */}
+            <div className="lg:col-span-3 lg:border-l lg:border-r border-gray-200 px-0 lg:px-4 flex flex-col justify-between divide-y divide-gray-200">
+              {lifestyleColA.map((item) => (
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
+                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                    <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
-                  <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                    <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <div className="flex-1 space-y-1.5">
+                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                       {item.title}
                     </h4>
                     <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
@@ -1019,21 +1020,18 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6">
-              {feedPosters.map((item) => (
-                <Link key={item.id} className="space-y-3 group cursor-pointer block" href="#">
-                  <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+            {/* 3. SÜTUN: 4'LÜ HABER LİSTESİ (3 SÜTUN) */}
+            <div className="lg:col-span-3 flex flex-col justify-between divide-y divide-gray-200">
+              {lifestyleColB.map((item) => (
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
+                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                    <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                    <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <div className="flex-1 space-y-1.5">
+                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                       {item.title}
-                    </h3>
+                    </h4>
+                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
                   </div>
                 </Link>
               ))}
