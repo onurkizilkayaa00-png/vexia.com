@@ -66,7 +66,6 @@ export default function Home() {
   const sportsScoresRef = useRef<HTMLDivElement>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
 
-  // Scroll stage hook
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
@@ -173,7 +172,6 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Header sabitleme boşluğu */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
       <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
@@ -191,7 +189,7 @@ export default function Home() {
 
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
 
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3 font-serif">
                   Siding With Putin Is a Huge Mistake
                 </h2>
 
@@ -209,7 +207,7 @@ export default function Home() {
                   <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
 
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3 font-serif">
                   Mamdani Is the Centrist We Have Been Waiting For
                 </h2>
 
@@ -240,11 +238,11 @@ export default function Home() {
                 </p>
 
                 <div className="text-center space-y-3 pt-2 px-2">
-                  <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
+                  <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4 font-serif">
                     America Is Now an Ally of Russia
                   </h1>
 
-                  <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
+                  <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center font-serif">
                     Donald Trump has abandoned the Western order.
                   </p>
 
@@ -268,7 +266,7 @@ export default function Home() {
 
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Vexia Staff</p>
 
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3 font-serif">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h2>
 
@@ -286,7 +284,7 @@ export default function Home() {
                   <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
 
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3 font-serif">
                   Decoupling From the US Is Awkward
                 </h2>
 
@@ -390,7 +388,6 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
@@ -410,8 +407,8 @@ export default function Home() {
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
-                    src="https://images.splitshire.com/full/image_966ef3.jpg" 
-                    alt="Siyahi Renkli Streetwear Kombin" 
+                    src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80" 
+                    alt="Streetwear Kombin" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
@@ -656,7 +653,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SPORTS SECTION */}
+        {/* SPORTS SECTION - ÇERÇEVESİZ & FOTOĞRAFLI & SİDLİNG STYLE BAŞLIKLARLI EŞİT 4 KUTU */}
         <section className="pt-10 pb-8 border-t-2 border-black font-serif">
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
@@ -673,8 +670,10 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
+            {/* SOL: CANLI SKORLAR + UZATILMIŞ PUAN TABLOSU (5 SÜTUN) */}
             <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
               
+              {/* LIVE SCORES BOX */}
               <div className="bg-white border border-gray-300 rounded-none p-3 shadow-2xs">
                 <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
                   <div className="flex items-center space-x-2">
@@ -736,6 +735,7 @@ export default function Home() {
                 </div>
               </div>
 
+              {/* UZATILMIŞ PREMIER LEAGUE STANDINGS TABLE */}
               <div className="bg-white p-4 rounded-none border border-gray-300 shadow-2xs space-y-3 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-2">
@@ -743,7 +743,7 @@ export default function Home() {
                       <img src="https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg" alt="Premier League" className="w-5 h-5 object-contain" />
                       <h3 className="text-base font-bold font-serif text-gray-900">Premier League</h3>
                     </div>
-                    <a href="#" className="text-[10px] font-mono font-bold text-gray-800 uppercase">FULL TABLE &rarr;</a>
+                    <a href="#" className="text-[10px] font-mono font-bold text-gray-800 hover:text-black uppercase">FULL TABLE &rarr;</a>
                   </div>
 
                   <div className="overflow-x-auto">
@@ -759,84 +759,144 @@ export default function Home() {
                       </thead>
                       <tbody className="divide-y divide-gray-100 text-[11px]">
                         <tr className="hover:bg-gray-50">
-                          <td className="py-1.5 px-1 font-mono font-bold text-gray-900">1</td>
-                          <td className="py-1.5 px-1 flex items-center space-x-2">
+                          <td className="py-2 px-1 font-mono font-bold text-gray-900">1</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
                             <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" alt="Man City" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span className="font-bold text-gray-900">Man City</span>
                           </td>
-                          <td className="py-1.5 px-1 text-center font-mono">10</td>
-                          <td className="py-1.5 px-1 text-center font-mono">+15</td>
-                          <td className="py-1.5 px-1 text-right font-mono text-xs font-black">23</td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">+15</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">23</td>
                         </tr>
                         <tr className="hover:bg-gray-50">
-                          <td className="py-1.5 px-1 font-mono text-gray-900">2</td>
-                          <td className="py-1.5 px-1 flex items-center space-x-2">
+                          <td className="py-2 px-1 font-mono text-gray-900">2</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
                             <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Arsenal</span>
                           </td>
-                          <td className="py-1.5 px-1 text-center font-mono">10</td>
-                          <td className="py-1.5 px-1 text-center font-mono">+12</td>
-                          <td className="py-1.5 px-1 text-right font-mono text-xs font-black">22</td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">+12</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">22</td>
                         </tr>
                         <tr className="hover:bg-gray-50">
-                          <td className="py-1.5 px-1 font-mono text-gray-900">3</td>
-                          <td className="py-1.5 px-1 flex items-center space-x-2">
+                          <td className="py-2 px-1 font-mono text-gray-900">3</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
                             <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Liverpool</span>
                           </td>
-                          <td className="py-1.5 px-1 text-center font-mono">10</td>
-                          <td className="py-1.5 px-1 text-center font-mono">+10</td>
-                          <td className="py-1.5 px-1 text-right font-mono text-xs font-black">21</td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">+10</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">21</td>
                         </tr>
                         <tr className="hover:bg-gray-50">
-                          <td className="py-1.5 px-1 font-mono text-gray-900">4</td>
-                          <td className="py-1.5 px-1 flex items-center space-x-2">
+                          <td className="py-2 px-1 font-mono text-gray-900">4</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
                             <img src="https://upload.wikimedia.org/wikipedia/en/9/9f/Aston_Villa_logo.svg" alt="Aston Villa" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Aston Villa</span>
                           </td>
-                          <td className="py-1.5 px-1 text-center font-mono">10</td>
-                          <td className="py-1.5 px-1 text-center font-mono">+8</td>
-                          <td className="py-1.5 px-1 text-right font-mono text-xs font-black">20</td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">+8</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">20</td>
                         </tr>
                         <tr className="hover:bg-gray-50">
-                          <td className="py-1.5 px-1 font-mono text-gray-900">5</td>
-                          <td className="py-1.5 px-1 flex items-center space-x-2">
+                          <td className="py-2 px-1 font-mono text-gray-900">5</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
                             <img src="https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg" alt="Tottenham" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Tottenham</span>
                           </td>
-                          <td className="py-1.5 px-1 text-center font-mono">10</td>
-                          <td className="py-1.5 px-1 text-center font-mono">+5</td>
-                          <td className="py-1.5 px-1 text-right font-mono text-xs font-black">17</td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">+5</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">17</td>
                         </tr>
                         <tr className="hover:bg-gray-50">
-                          <td className="py-1.5 px-1 font-mono text-gray-900">6</td>
-                          <td className="py-1.5 px-1 flex items-center space-x-2">
+                          <td className="py-2 px-1 font-mono text-gray-900">6</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
                             <img src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" alt="Man Utd" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Man United</span>
                           </td>
-                          <td className="py-1.5 px-1 text-center font-mono">10</td>
-                          <td className="py-1.5 px-1 text-center font-mono">+4</td>
-                          <td className="py-1.5 px-1 text-right font-mono text-xs font-black">17</td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">+4</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">17</td>
                         </tr>
                         <tr className="hover:bg-gray-50">
-                          <td className="py-1.5 px-1 font-mono text-gray-900">7</td>
-                          <td className="py-1.5 px-1 flex items-center space-x-2">
+                          <td className="py-2 px-1 font-mono text-gray-900">7</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
                             <img src="https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg" alt="Chelsea" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Chelsea</span>
                           </td>
-                          <td className="py-1.5 px-1 text-center font-mono">10</td>
-                          <td className="py-1.5 px-1 text-center font-mono">+3</td>
-                          <td className="py-1.5 px-1 text-right font-mono text-xs font-black">16</td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">+3</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">16</td>
                         </tr>
                         <tr className="hover:bg-gray-50">
-                          <td className="py-1.5 px-1 font-mono text-gray-900">8</td>
-                          <td className="py-1.5 px-1 flex items-center space-x-2">
+                          <td className="py-2 px-1 font-mono text-gray-900">8</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
                             <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Newcastle" className="w-4 h-4 object-contain flex-shrink-0" />
                             <span>Newcastle</span>
                           </td>
-                          <td className="py-1.5 px-1 text-center font-mono">10</td>
-                          <td className="py-1.5 px-1 text-center font-mono">+1</td>
-                          <td className="py-1.5 px-1 text-right font-mono text-xs font-black">15</td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">+1</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">15</td>
+                        </tr>
+                        <tr className="hover:bg-gray-50">
+                          <td className="py-2 px-1 font-mono text-gray-900">9</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
+                            <span className="w-4 h-4 rounded-full bg-blue-500 inline-block flex-shrink-0"></span>
+                            <span>Brighton</span>
+                          </td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">0</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">14</td>
+                        </tr>
+                        <tr className="hover:bg-gray-50">
+                          <td className="py-2 px-1 font-mono text-gray-900">10</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
+                            <span className="w-4 h-4 rounded-full bg-amber-600 inline-block flex-shrink-0"></span>
+                            <span>Fulham</span>
+                          </td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">-1</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">14</td>
+                        </tr>
+                        <tr className="hover:bg-gray-50">
+                          <td className="py-2 px-1 font-mono text-gray-900">11</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
+                            <span className="w-4 h-4 rounded-full bg-red-500 inline-block flex-shrink-0"></span>
+                            <span>Bournemouth</span>
+                          </td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">-2</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">13</td>
+                        </tr>
+                        <tr className="hover:bg-gray-50">
+                          <td className="py-2 px-1 font-mono text-gray-900">12</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
+                            <span className="w-4 h-4 rounded-full bg-sky-400 inline-block flex-shrink-0"></span>
+                            <span>Crystal Palace</span>
+                          </td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">-3</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">12</td>
+                        </tr>
+                        <tr className="hover:bg-gray-50">
+                          <td className="py-2 px-1 font-mono text-gray-900">13</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
+                            <span className="w-4 h-4 rounded-full bg-yellow-400 inline-block flex-shrink-0"></span>
+                            <span>Brentford</span>
+                          </td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">-4</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">10</td>
+                        </tr>
+                        <tr className="hover:bg-gray-50">
+                          <td className="py-2 px-1 font-mono text-gray-900">14</td>
+                          <td className="py-2 px-1 flex items-center space-x-2">
+                            <span className="w-4 h-4 rounded-full bg-orange-500 inline-block flex-shrink-0"></span>
+                            <span>West Ham</span>
+                          </td>
+                          <td className="py-2 px-1 text-center font-mono">10</td>
+                          <td className="py-2 px-1 text-center font-mono">-6</td>
+                          <td className="py-2 px-1 text-right font-mono text-xs font-black">9</td>
                         </tr>
                       </tbody>
                     </table>
@@ -846,78 +906,74 @@ export default function Home() {
 
             </div>
 
-            {/* SAĞ TARAF: 4 EŞİT YATAY KUTU (ÇERÇEVESİZ, OYUNCU FOTOĞRAFLARI VE MANŞET STİLİ BAŞLIKLAR) */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch content-between">
+            {/* SAĞ: ÇERÇEVESİZ, EŞİT YATAY 4 HABER KUTUSU (7 SÜTUN) */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 content-start">
               
-              <Link className="block group bg-transparent rounded-none" href="/article/sports-haaland">
-                <div className="space-y-3 h-full flex flex-col justify-between">
-                  <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
-                    <img 
-                      src="/haaland.png" 
-                      alt="Erling Haaland" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MANCHESTER CITY</span>
-                    <h4 className="text-[24px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
-                      Haaland Continues Historical Goal-Scoring Run in Premier League
-                    </h4>
-                  </div>
+              {/* Haber 1: Haaland */}
+              <Link className="block group bg-white rounded-none space-y-2" href="/article/sports-haaland">
+                <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
+                  <img 
+                    src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" 
+                    alt="Erling Haaland" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MANCHESTER CITY</span>
+                  <h4 className="text-[20px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
+                    Haaland Continues Historical Goal-Scoring Run in Premier League
+                  </h4>
                 </div>
               </Link>
 
-              <Link className="block group bg-transparent rounded-none" href="/article/sports-messi">
-                <div className="space-y-3 h-full flex flex-col justify-between">
-                  <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
-                    <img 
-                      src="/messi.png" 
-                      alt="Lionel Messi" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">ARGENTINA</span>
-                    <h4 className="text-[24px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
-                      Lionel Messi Leads Argentina with Inspiring Performance on International Duty
-                    </h4>
-                  </div>
+              {/* Haber 2: Messi */}
+              <Link className="block group bg-white rounded-none space-y-2" href="/article/sports-messi">
+                <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
+                  <img 
+                    src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=600&q=80" 
+                    alt="Lionel Messi" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">ARGENTINA</span>
+                  <h4 className="text-[20px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
+                    Lionel Messi Leads Argentina with Inspiring Performance on International Duty
+                  </h4>
                 </div>
               </Link>
 
-              <Link className="block group bg-transparent rounded-none" href="/article/sports-yamal">
-                <div className="space-y-3 h-full flex flex-col justify-between">
-                  <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
-                    <img 
-                      src="/yamal.png" 
-                      alt="Lamine Yamal" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">FC BARCELONA</span>
-                    <h4 className="text-[24px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
-                      Lamine Yamal Shines as Barcelona Secure Masterclass Victory
-                    </h4>
-                  </div>
+              {/* Haber 3: Yamal */}
+              <Link className="block group bg-white rounded-none space-y-2" href="/article/sports-yamal">
+                <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
+                  <img 
+                    src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" 
+                    alt="Lamine Yamal" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">FC BARCELONA</span>
+                  <h4 className="text-[20px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
+                    Lamine Yamal Shines as Barcelona Secure Masterclass Victory
+                  </h4>
                 </div>
               </Link>
 
-              <Link className="block group bg-transparent rounded-none" href="/article/sports-osimhen">
-                <div className="space-y-3 h-full flex flex-col justify-between">
-                  <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
-                    <img 
-                      src="/osimhen.png" 
-                      alt="Osimhen" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">GALATASARAY</span>
-                    <h4 className="text-[24px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
-                      Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby
-                    </h4>
-                  </div>
+              {/* Haber 4: Osimhen */}
+              <Link className="block group bg-white rounded-none space-y-2" href="/article/sports-osimhen">
+                <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
+                  <img 
+                    src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" 
+                    alt="Osimhen" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">GALATASARAY</span>
+                  <h4 className="text-[20px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
+                    Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby
+                  </h4>
                 </div>
               </Link>
 
@@ -1192,7 +1248,6 @@ export default function Home() {
               </div>
 
               <div className="space-y-4">
-                
                 <div className="p-5 bg-[#f7f7f7] border border-gray-200 rounded-none space-y-3">
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
                     POEM OF THE MONTH
@@ -1242,7 +1297,6 @@ export default function Home() {
                     BY OCEAN VUONG
                   </p>
                 </div>
-
               </div>
             </div>
 
@@ -1260,7 +1314,6 @@ export default function Home() {
               </div>
 
               <div className="space-y-5 divide-y divide-gray-200">
-                
                 <Link className="block group pt-0 first:pt-0" href="#">
                   <div className="grid grid-cols-12 gap-4 items-center">
                     <div className="col-span-5 overflow-hidden rounded-xs bg-purple-900 aspect-[16/10] relative shadow-2xs border border-gray-200">
@@ -1340,7 +1393,6 @@ export default function Home() {
                     </div>
                   </div>
                 </Link>
-
               </div>
             </div>
 
@@ -1428,6 +1480,7 @@ export default function Home() {
 
       </main>
 
+      {/* FOOTER */}
       <footer className="w-full bg-neutral-100 text-neutral-900 font-serif border-t-4 border-red-600 mt-16 pt-16 pb-12">
         <div className="max-w-7xl mx-auto px-4 space-y-12">
           
