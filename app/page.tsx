@@ -573,74 +573,113 @@ export default function Home() {
             </a>
           </div>
 
-          {/* MOBİLDE: Çerçevesiz, arka planla bütünleşen, tek kompakt alan içinde yatay kaydırmalı (300x250 oranında) */}
-          {/* DESKTOPTA: Mevcut 4'lü ızgara yapısı */}
-          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 font-serif overflow-x-auto sm:overflow-visible scrollbar-none snap-x snap-mandatory pb-4 sm:pb-0" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-            
-            {/* Oyun 1 */}
-            <div className="bg-[#f06e42] sm:border sm:border-black p-5 sm:p-6 rounded-none flex flex-col justify-between text-center h-[260px] sm:min-h-[380px] w-[300px] sm:w-auto flex-shrink-0 snap-center shadow-none sm:shadow-xs">
-              <div className="flex flex-col items-center space-y-2 sm:space-y-4">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-black rounded-md flex items-center justify-center text-white">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 3L2 12h3v8h14v-8h3L12 3zm1 14h-2v-4h2v4z"/>
-                  </svg>
+          {/* MOBİLDE: Tek bir sabit 300x250 alan içinde 4 oyunun hepsi görünür */}
+          {/* DESKTOPTA: Mevcut orijinal 4'lü ızgara yapısı */}
+          <div>
+            {/* MOBİL GÖRÜNÜM (300x250 sabit alan içinde 4 oyun listesi) */}
+            <div className="block sm:hidden w-[300px] h-[250px] mx-auto bg-neutral-900 text-white p-4 rounded-none flex flex-col justify-between overflow-y-auto shadow-xs font-serif">
+              <div className="space-y-3">
+                
+                {/* Oyun 1 */}
+                <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
+                  <div className="space-y-0.5">
+                    <h4 className="text-xs font-bold text-white tracking-tight">Bracket City</h4>
+                    <p className="text-[10px] text-neutral-400 line-clamp-1">Solve nested clues about history.</p>
+                  </div>
+                  <button type="button" className="bg-[#f06e42] text-black text-[9px] font-mono font-bold px-2.5 py-1 uppercase tracking-wider flex-shrink-0 cursor-pointer">PLAY</button>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">Bracket City</h3>
-                <p className="text-xs sm:text-sm text-gray-900 leading-relaxed font-serif px-2 line-clamp-2 sm:line-clamp-none">Solve nested clues to reveal a fun fact about history.</p>
+
+                {/* Oyun 2 */}
+                <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
+                  <div className="space-y-0.5">
+                    <h4 className="text-xs font-bold text-white tracking-tight">Crossword</h4>
+                    <p className="text-[10px] text-neutral-400 line-clamp-1">Daily challenging mini puzzle.</p>
+                  </div>
+                  <button type="button" className="bg-[#f3ca40] text-black text-[9px] font-mono font-bold px-2.5 py-1 uppercase tracking-wider flex-shrink-0 cursor-pointer">PLAY</button>
+                </div>
+
+                {/* Oyun 3 */}
+                <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
+                  <div className="space-y-0.5">
+                    <h4 className="text-xs font-bold text-white tracking-tight">Rabbithole</h4>
+                    <p className="text-[10px] text-neutral-400 line-clamp-1">Tunnel of trivia questions.</p>
+                  </div>
+                  <button type="button" className="bg-[#f1a1b8] text-black text-[9px] font-mono font-bold px-2.5 py-1 uppercase tracking-wider flex-shrink-0 cursor-pointer">PLAY</button>
+                </div>
+
+                {/* Oyun 4 */}
+                <div className="flex items-center justify-between pb-1">
+                  <div className="space-y-0.5">
+                    <h4 className="text-xs font-bold text-white tracking-tight">Mystery Detective</h4>
+                    <p className="text-[10px] text-neutral-400 line-clamp-1">Unravel a murder mystery.</p>
+                  </div>
+                  <button type="button" className="bg-[#b4b7f5] text-black text-[9px] font-mono font-bold px-2.5 py-1 uppercase tracking-wider flex-shrink-0 cursor-pointer">PLAY</button>
+                </div>
+
               </div>
-              <div className="space-y-2 pt-3 sm:pt-6 font-mono">
-                <button type="button" className="w-full bg-black text-white text-xs font-bold py-2 sm:py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
+
+              <div className="pt-2 text-center border-t border-neutral-800">
+                <span className="text-[9px] font-mono text-neutral-400 uppercase tracking-widest">The Vexia Mini Games</span>
               </div>
             </div>
 
-            {/* Oyun 2 */}
-            <div className="bg-[#f3ca40] sm:border sm:border-black p-5 sm:p-6 rounded-none flex flex-col justify-between text-center h-[260px] sm:min-h-[380px] w-[300px] sm:w-auto flex-shrink-0 snap-center shadow-none sm:shadow-xs">
-              <div className="flex flex-col items-center space-y-2 sm:space-y-4">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-black rounded-md flex items-center justify-center text-purple-300">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-4h4v4zm0-6H7V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/>
-                  </svg>
+            {/* DESKTOP GÖRÜNÜM (Masaüstünde tamamiyle orijinal 4'lü yapı) */}
+            <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 font-serif">
+              <div className="bg-[#f06e42] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
+                <div className="flex flex-col items-center space-y-4">
+                  <div className="w-10 h-10 bg-black rounded-md flex items-center justify-center text-white">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h14v-8h3L12 3zm1 14h-2v-4h2v4z"/></svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 leading-tight">Bracket City</h3>
+                  <p className="text-sm text-gray-900 leading-relaxed font-serif px-2">Solve nested clues to reveal a fun fact about history.</p>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">Crossword</h3>
-                <p className="text-xs sm:text-sm text-gray-900 leading-relaxed font-serif px-2 line-clamp-2 sm:line-clamp-none">This mini puzzle gets a little more challenging every weekday.</p>
+                <div className="space-y-2 pt-6 font-mono">
+                  <button type="button" className="w-full bg-black text-white text-xs font-bold py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
+                  <button type="button" className="w-full bg-transparent border border-black text-black text-xs font-bold py-2 tracking-widest uppercase hover:bg-black/10 transition-colors cursor-pointer">ARCHIVE</button>
+                </div>
               </div>
-              <div className="space-y-2 pt-3 sm:pt-6 font-mono">
-                <button type="button" className="w-full bg-black text-white text-xs font-bold py-2 sm:py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
+
+              <div className="bg-[#f3ca40] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
+                <div className="flex flex-col items-center space-y-4">
+                  <div className="w-10 h-10 bg-black rounded-md flex items-center justify-center text-purple-300">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-4h4v4zm0-6H7V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 leading-tight">Crossword</h3>
+                  <p className="text-sm text-gray-900 leading-relaxed font-serif px-2">This mini puzzle gets a little more challenging every weekday.</p>
+                </div>
+                <div className="space-y-2 pt-6 font-mono">
+                  <button type="button" className="w-full bg-black text-white text-xs font-bold py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
+                  <button type="button" className="w-full bg-transparent border border-black text-black text-xs font-bold py-2 tracking-widest uppercase hover:bg-black/10 transition-colors cursor-pointer">ARCHIVE</button>
+                </div>
+              </div>
+
+              <div className="bg-[#f1a1b8] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
+                <div className="flex flex-col items-center space-y-4">
+                  <div className="w-10 h-10 bg-black rounded-md flex items-center justify-center text-pink-200">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 leading-tight">Rabbithole</h3>
+                  <p className="text-sm text-gray-900 leading-relaxed font-serif px-2">Go down a tunnel of trivia where each answer turns into the next question.</p>
+                </div>
+                <div className="space-y-2 pt-6 font-mono">
+                  <button type="button" className="w-full bg-black text-white text-xs font-bold py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
+                  <button type="button" className="w-full bg-transparent border border-black text-black text-xs font-bold py-2 tracking-widest uppercase hover:bg-black/10 transition-colors cursor-pointer">ARCHIVE</button>
+                </div>
+              </div>
+
+              <div className="bg-[#b4b7f5] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
+                <div className="flex flex-col items-center space-y-4">
+                  <div className="w-10 h-10 bg-black rounded-md flex items-center justify-center text-cyan-300">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 leading-tight">Mystery Detective</h3>
+                  <p className="text-sm text-gray-900 leading-relaxed font-serif px-2">Step into the role of detective and unravel an interactive murder mystery.</p>
+                </div>
+                <div className="pt-6 font-mono">
+                  <button type="button" className="w-full bg-black text-white text-xs font-bold py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">START SOLVING</button>
+                </div>
               </div>
             </div>
-
-            {/* Oyun 3 */}
-            <div className="bg-[#f1a1b8] sm:border sm:border-black p-5 sm:p-6 rounded-none flex flex-col justify-between text-center h-[260px] sm:min-h-[380px] w-[300px] sm:w-auto flex-shrink-0 snap-center shadow-none sm:shadow-xs">
-              <div className="flex flex-col items-center space-y-2 sm:space-y-4">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-black rounded-md flex items-center justify-center text-pink-200">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-                  </svg>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">Rabbithole</h3>
-                <p className="text-xs sm:text-sm text-gray-900 leading-relaxed font-serif px-2 line-clamp-2 sm:line-clamp-none">Go down a tunnel of trivia where each answer turns into the next question.</p>
-              </div>
-              <div className="space-y-2 pt-3 sm:pt-6 font-mono">
-                <button type="button" className="w-full bg-black text-white text-xs font-bold py-2 sm:py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
-              </div>
-            </div>
-
-            {/* Oyun 4 */}
-            <div className="bg-[#b4b7f5] sm:border sm:border-black p-5 sm:p-6 rounded-none flex flex-col justify-between text-center h-[260px] sm:min-h-[380px] w-[300px] sm:w-auto flex-shrink-0 snap-center shadow-none sm:shadow-xs">
-              <div className="flex flex-col items-center space-y-2 sm:space-y-4">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-black rounded-md flex items-center justify-center text-cyan-300">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-                  </svg>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">Mystery Detective</h3>
-                <p className="text-xs sm:text-sm text-gray-900 leading-relaxed font-serif px-2 line-clamp-2 sm:line-clamp-none">Step into the role of detective and unravel an interactive murder mystery.</p>
-              </div>
-              <div className="pt-3 sm:pt-6 font-mono">
-                <button type="button" className="w-full bg-black text-white text-xs font-bold py-2 sm:py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">START SOLVING</button>
-              </div>
-            </div>
-
           </div>
         </section>
 
