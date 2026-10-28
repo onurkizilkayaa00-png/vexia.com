@@ -178,38 +178,49 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
       {/* BLURRED BACKGROUND CONTAINER WHEN COMMENTS OPEN */}
       <div className={`transition-all duration-300 ${isCommentsOpen ? 'filter blur-md pointer-events-none select-none' : ''}`}>
         
-        {/* PERSISTENT HEADER */}
-        <header className="w-full bg-white border-b border-gray-300 sticky top-0 z-40">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
-            <div className="flex items-center space-x-5 font-sans">
-              <Link href="/" className="flex items-center">
-                <img src="/logo-v.png" alt="V Logo" className="h-6 w-auto object-contain" />
-              </Link>
-              <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black cursor-pointer">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-              <button type="button" aria-label="Search" className="text-gray-800 hover:text-black cursor-pointer">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Popular</span>
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Latest</span>
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden lg:inline">Newsletters</span>
-            </div>
+        {/* PERSISTENT HEADER (ANA SAYFADAKİ SCROLL SONRASI MENÜ İLE BİREBİR AYNI YAPIDA) */}
+        <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-40 py-2 shadow-xs">
+          <div className="w-full px-4 sm:px-8 relative">
+            <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
+              
+              {/* SOL KISIM */}
+              <div className="flex items-center space-x-5 bg-white pr-4 py-1 z-10 font-sans">
+                <div className="flex items-center overflow-hidden w-6 opacity-100 mr-2">
+                  <Link href="/" className="flex items-center">
+                    <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain cursor-pointer" />
+                  </Link>
+                </div>
 
-            {/* ORTA KISIM: LOGO - Ana sayfadaki boyutlar ile aynı h-6 mantığı */}
-            <div className="flex justify-center items-center">
-              <Link href="/" className="block">
-                <img src="/logo-text.png" alt="The Vexia Logo" className="h-5 w-auto object-contain opacity-100" />
-              </Link>
-            </div>
+                <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none cursor-pointer">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
 
-            <div className="flex items-center space-x-4 font-sans">
-              <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+                <button type="button" aria-label="Search" className="text-gray-800 hover:text-black focus:outline-none cursor-pointer">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Popular</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Latest</span>
+                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">GAMES</span>
+              </div>
+
+              {/* ORTA KISIM: TEXT LOGO */}
+              <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center bg-white px-4 pointer-events-auto h-6 opacity-100 z-10">
+                <Link href="/" className="block">
+                  <img src="/logo-text.png" alt="The Vexia Text" className="h-5 w-auto object-contain" />
+                </Link>
+              </div>
+
+              {/* SAĞ KISIM */}
+              <div className="flex items-center space-x-5 bg-white pl-4 py-1 z-10 font-sans">
+                <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
+                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+              </div>
+
             </div>
           </div>
         </header>
@@ -324,7 +335,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </main>
 
-        {/* MOST POPULAR SECTION (ENTERTAINMENT WIDGET YAPISIYLA BİREBİR VE YENİ HABERLERLE) */}
+        {/* MOST POPULAR SECTION */}
         <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 border-t border-gray-300 font-serif">
           <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
             <div className="flex items-center space-x-2">
@@ -469,7 +480,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </section>
 
-        {/* RENKLİ VİDEO STORY BÖLÜMÜ (WATCH OUR VIDEO EXPLAINERS) */}
+        {/* RENKLİ VİDEO STORY BÖLÜMÜ */}
         <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-12 border-t border-gray-300 space-y-6">
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
@@ -541,7 +552,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </section>
 
-        {/* FOOTER (ANA SAYFADAKİ İLE BİREBİR) */}
+        {/* FOOTER */}
         <footer className="w-full bg-neutral-100 text-neutral-900 font-serif border-t-4 border-red-600 mt-16 pt-16 pb-12">
           <div className="max-w-7xl mx-auto px-4 space-y-12">
             
