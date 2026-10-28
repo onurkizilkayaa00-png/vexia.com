@@ -907,11 +907,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 🎬 WATCHLIST, INTERNET CULTURE & PLAYLIST SECTION */}
+        {/* 🎬 WATCHLIST & INTERNET CULTURE SECTION */}
         <section className="pt-10 pb-8 border-t-2 border-black font-sans">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* 1. KISIM: WATCHLIST */}
+            {/* 1. KISIM: WATCHLIST (SOL TARAF) */}
             <div className="lg:col-span-5 space-y-4">
               <div className="flex justify-between items-baseline border-b border-black pb-2">
                 <h2 className="text-xl font-extrabold font-serif uppercase tracking-tight text-gray-900">
@@ -932,10 +932,10 @@ export default function Home() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
                     />
                   </div>
-                  <h4 className="text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
+                  <h4 className="text-xs sm:text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
                     Dune: Part Two
                   </h4>
-                  <p className="text-[10px] font-mono text-gray-500 uppercase">
+                  <p className="text-[9px] font-mono text-gray-500 uppercase">
                     Sci-Fi &bull; 2h 46m
                   </p>
                 </div>
@@ -949,10 +949,10 @@ export default function Home() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
                     />
                   </div>
-                  <h4 className="text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
+                  <h4 className="text-xs sm:text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
                     The Bear
                   </h4>
-                  <p className="text-[10px] font-mono text-gray-500 uppercase">
+                  <p className="text-[9px] font-mono text-gray-500 uppercase">
                     Drama &bull; S3
                   </p>
                 </div>
@@ -966,10 +966,10 @@ export default function Home() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
                     />
                   </div>
-                  <h4 className="text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
+                  <h4 className="text-xs sm:text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
                     Fallout
                   </h4>
-                  <p className="text-[10px] font-mono text-gray-500 uppercase">
+                  <p className="text-[9px] font-mono text-gray-500 uppercase">
                     Action &bull; S1
                   </p>
                 </div>
@@ -983,28 +983,32 @@ export default function Home() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
                     />
                   </div>
-                  <h4 className="text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
+                  <h4 className="text-xs sm:text-sm font-bold font-serif text-gray-900 leading-tight group-hover:underline">
                     The Last of Us
                   </h4>
-                  <p className="text-[10px] font-mono text-gray-500 uppercase">
+                  <p className="text-[9px] font-mono text-gray-500 uppercase">
                     Drama &bull; S2
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* 2. KISIM: INTERNET CULTURE */}
-            <div className="lg:col-span-4 space-y-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-6 lg:pt-0 lg:pl-6">
+            {/* 2. KISIM: INTERNET CULTURE (SAĞ TARAF - 7 SÜTUN, 3 ALT SÜTUNLU YAPI) */}
+            <div className="lg:col-span-7 space-y-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-6 lg:pt-0 lg:pl-6">
               <div className="flex justify-between items-baseline border-b border-black pb-2">
                 <h2 className="text-xl font-extrabold font-serif uppercase tracking-tight text-gray-900">
                   INTERNET CULTURE
                 </h2>
+                <a href="#" className="text-xs font-mono font-bold text-gray-600 hover:text-black uppercase tracking-wider">
+                  View all &rarr;
+                </a>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                {/* Sol Büyük Kart */}
-                <div className="sm:col-span-7 space-y-2.5 group cursor-pointer">
-                  <div className="relative overflow-hidden rounded-sm bg-gray-100 border border-gray-200 aspect-[16/10]">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+                
+                {/* 1. SÜTUN: Büyük Görselli Manşet */}
+                <div className="md:col-span-5 space-y-2.5 group cursor-pointer">
+                  <div className="relative overflow-hidden rounded-sm bg-gray-100 border border-gray-200 aspect-[16/11]">
                     <img 
                       src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" 
                       alt="TikTok Challenge" 
@@ -1025,15 +1029,16 @@ export default function Home() {
                   </p>
                 </div>
 
-                {/* Sağ 3 Küçük Liste */}
-                <div className="sm:col-span-5 space-y-3 divide-y divide-gray-100">
-                  <div className="flex space-x-2.5 items-center pt-0">
+                {/* 2. SÜTUN: 3 Adet Büyütülmüş Thumbnail'li Haber */}
+                <div className="md:col-span-3.5 md:col-span-4 space-y-3.5 divide-y divide-gray-100">
+                  
+                  <div className="flex space-x-3 items-center pt-0">
                     <img 
-                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" 
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" 
                       alt="Cottagecore" 
-                      className="w-11 h-11 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
+                      className="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
                     />
-                    <div className="space-y-0.5">
+                    <div className="space-y-1">
                       <h4 className="text-xs font-bold font-serif text-gray-900 hover:underline leading-snug cursor-pointer line-clamp-2">
                         The Rise of &apos;Cottagecore 2.0&apos;
                       </h4>
@@ -1041,13 +1046,13 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="flex space-x-2.5 items-center pt-2.5">
+                  <div className="flex space-x-3 items-center pt-3.5">
                     <img 
-                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" 
                       alt="Duolingo" 
-                      className="w-11 h-11 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
+                      className="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
                     />
-                    <div className="space-y-0.5">
+                    <div className="space-y-1">
                       <h4 className="text-xs font-bold font-serif text-gray-900 hover:underline leading-snug cursor-pointer line-clamp-2">
                         Why Are We Obsessed With Duolingo?
                       </h4>
@@ -1055,92 +1060,67 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="flex space-x-2.5 items-center pt-2.5">
+                  <div className="flex space-x-3 items-center pt-3.5">
                     <img 
-                      src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80" 
+                      src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80" 
                       alt="Memes" 
-                      className="w-11 h-11 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
+                      className="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
                     />
-                    <div className="space-y-0.5">
+                    <div className="space-y-1">
                       <h4 className="text-xs font-bold font-serif text-gray-900 hover:underline leading-snug cursor-pointer line-clamp-2">
                         The Best Memes of the Week
                       </h4>
                       <p className="text-[9px] font-mono text-gray-400 uppercase">6h ago</p>
                     </div>
                   </div>
+
                 </div>
-              </div>
-            </div>
 
-            {/* 3. KISIM: THE VEXIA PLAYLIST */}
-            <div className="lg:col-span-3 space-y-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-6 lg:pt-0 lg:pl-6">
-              <div className="flex justify-between items-baseline border-b border-black pb-2">
-                <h2 className="text-xl font-extrabold font-serif uppercase tracking-tight text-gray-900">
-                  THE VEXIA PLAYLIST
-                </h2>
-                <a href="#" className="text-xs font-mono font-bold text-gray-600 hover:text-black uppercase tracking-wider">
-                  View all &rarr;
-                </a>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4">
-                {/* Ana Müzik Kartı */}
-                <div className="space-y-2 group cursor-pointer">
-                  <div className="relative overflow-hidden rounded-sm bg-gray-100 border border-gray-200 aspect-[16/9]">
+                {/* 3. SÜTUN: İlave 3 Adet Büyütülmüş Thumbnail'li Haber */}
+                <div className="md:col-span-3.5 md:col-span-3 space-y-3.5 divide-y divide-gray-100">
+                  
+                  <div className="flex space-x-3 items-center pt-0">
                     <img 
-                      src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" 
-                      alt="Playlist Cover" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
+                      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=300&q=80" 
+                      alt="Digital Identity" 
+                      className="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
                     />
-                    <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-                      <div className="w-10 h-10 bg-white/90 backdrop-blur-xs rounded-full flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                        <svg className="w-5 h-5 fill-current text-black ml-0.5" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                  <h3 className="text-base font-bold font-serif text-gray-900 leading-tight group-hover:underline">
-                    Songs That Define This Summer
-                  </h3>
-                  <p className="text-xs text-gray-500 font-serif">
-                    From indie hits to viral tracks.
-                  </p>
-                </div>
-
-                {/* 4 Şarkılık Liste */}
-                <div className="space-y-2.5 divide-y divide-gray-100 font-sans pt-1">
-                  <div className="flex items-center space-x-3 pt-0">
-                    <span className="font-mono text-xs font-bold text-gray-400 w-3">1</span>
-                    <div className="flex-grow">
-                      <h4 className="text-xs font-bold text-gray-900 hover:underline cursor-pointer leading-none">Espresso</h4>
-                      <p className="text-[10px] text-gray-500 font-medium mt-0.5">Sabrina Carpenter</p>
+                    <div className="space-y-1">
+                      <h4 className="text-xs font-bold font-serif text-gray-900 hover:underline leading-snug cursor-pointer line-clamp-2">
+                        How Avatar Culture Shapes Identity
+                      </h4>
+                      <p className="text-[9px] font-mono text-gray-400 uppercase">7h ago</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-3 pt-2">
-                    <span className="font-mono text-xs font-bold text-gray-400 w-3">2</span>
-                    <div className="flex-grow">
-                      <h4 className="text-xs font-bold text-gray-900 hover:underline cursor-pointer leading-none">Beautiful Things</h4>
-                      <p className="text-[10px] text-gray-500 font-medium mt-0.5">Benson Boone</p>
+                  <div className="flex space-x-3 items-center pt-3.5">
+                    <img 
+                      src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80" 
+                      alt="Audio Trends" 
+                      className="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
+                    />
+                    <div className="space-y-1">
+                      <h4 className="text-xs font-bold font-serif text-gray-900 hover:underline leading-snug cursor-pointer line-clamp-2">
+                        Viral Audio Snippets Redefining Pop
+                      </h4>
+                      <p className="text-[9px] font-mono text-gray-400 uppercase">8h ago</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-3 pt-2">
-                    <span className="font-mono text-xs font-bold text-gray-400 w-3">3</span>
-                    <div className="flex-grow">
-                      <h4 className="text-xs font-bold text-gray-900 hover:underline cursor-pointer leading-none">Lose Control</h4>
-                      <p className="text-[10px] text-gray-500 font-medium mt-0.5">Teddy Swims</p>
+                  <div className="flex space-x-3 items-center pt-3.5">
+                    <img 
+                      src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=300&q=80" 
+                      alt="Tech Humor" 
+                      className="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xs border border-gray-200 flex-shrink-0" 
+                    />
+                    <div className="space-y-1">
+                      <h4 className="text-xs font-bold font-serif text-gray-900 hover:underline leading-snug cursor-pointer line-clamp-2">
+                        Inside the Underground AI Meme Hubs
+                      </h4>
+                      <p className="text-[9px] font-mono text-gray-400 uppercase">10h ago</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-3 pt-2">
-                    <span className="font-mono text-xs font-bold text-gray-400 w-3">4</span>
-                    <div className="flex-grow">
-                      <h4 className="text-xs font-bold text-gray-900 hover:underline cursor-pointer leading-none">I Had Some Help</h4>
-                      <p className="text-[10px] text-gray-500 font-medium mt-0.5">Post Malone</p>
-                    </div>
-                  </div>
                 </div>
 
               </div>
