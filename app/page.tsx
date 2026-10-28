@@ -416,7 +416,7 @@ export default function Home() {
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
                   <img 
-                    src="https://unsplash.com/photos/a-man-wearing-a-green-jacket-and-glasses-iBkfyj1YB30" 
+                    src="https://images.splitshire.com/full/image_966ef3.jpg" 
                     alt="Erkek Spor Streetwear Kombini" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
