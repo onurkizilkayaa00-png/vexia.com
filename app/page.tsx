@@ -149,7 +149,7 @@ const feedItems = [
   { id: 6, title: "The Unexpected Resurgence of Early 2000s Compact Cameras", tag: "TECH NOSTALGIA", alt: "Vintage Tech", img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=80" }
 ];
 
-// THE FEED sağ blok (3 dikey afiş)
+// THE FEED sağ blok (3 dikey slider afiş)
 const feedPosters = [
   { id: "feed-poster-1", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Leonardo_DiCaprio_-_BFI_Southbank.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
   { id: "feed-poster-2", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
@@ -168,6 +168,7 @@ const humanStories = [
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
+  const feedScrollRef = useRef<HTMLDivElement>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
 
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
@@ -188,11 +189,11 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollRef.current) {
-      const { scrollLeft, clientWidth } = scrollRef.current;
+  const scroll = (ref: React.RefObject<HTMLDivElement | null>, direction: 'left' | 'right') => {
+    if (ref.current) {
+      const { scrollLeft, clientWidth } = ref.current;
       const scrollAmount = clientWidth * 0.75;
-      scrollRef.current.scrollTo({
+      ref.current.scrollTo({
         left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
         behavior: 'smooth'
       });
@@ -243,8 +244,8 @@ export default function Home() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">GAMES</span>
             </div>
 
-            {/* ORTA KISIM: LOGO */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-25">
+            {/* ORTA KISIM: LOGO (Mobilde 3px yukarı taşındı) */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-22 sm:mt-25">
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
                   scrollStage === 0
@@ -276,12 +277,12 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Header sabitleme boşluğu (Mobilde logo-ilk kutu arası kaydırma uygulandı) */}
-      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-2 sm:h-6 -mt-1 sm:mt-0" />}
+      {/* Header sabitleme boşluğu */}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-1 sm:h-6 -mt-2 sm:mt-0" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-12 sm:pt-20 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-10 sm:pt-20 pb-16 space-y-12">
 
-        {/* TOP NEWS GRID */}
+        {/* TOP NEWS GRID (Başlık ile kategori ismi arasındaki çizgiler kaldırıldı) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
@@ -294,15 +295,13 @@ export default function Home() {
 
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
 
+                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  GEOPOLITICS
+                </p>
+
                 <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
                   Siding With Putin Is a Huge Mistake
                 </h2>
-
-                <div className="pt-2 border-t border-gray-200">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                    GEOPOLITICS
-                  </p>
-                </div>
               </article>
             </Link>
 
@@ -312,20 +311,18 @@ export default function Home() {
                   <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
 
+                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  POLITICS ESSAY
+                </p>
+
                 <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
                   Mamdani Is the Centrist We Have Been Waiting For
                 </h2>
-
-                <div className="pt-2 border-t border-gray-200">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                    POLITICS ESSAY
-                  </p>
-                </div>
               </article>
             </Link>
           </div>
 
-          {/* CENTER MAIN ARTICLE (Mobilde görsel yükseklikten 5px kırpıldı: sm:h-[400px] h-[395px]) */}
+          {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
@@ -343,6 +340,10 @@ export default function Home() {
                 </p>
 
                 <div className="text-center space-y-3 pt-2 px-2">
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                    WORLD AFFAIRS COVER STORY
+                  </p>
+
                   <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
                     America Is Now an Ally of Russia
                   </h1>
@@ -350,12 +351,6 @@ export default function Home() {
                   <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
                     Donald Trump has abandoned the Western order.
                   </p>
-
-                  <div className="pt-2">
-                    <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
-                      WORLD AFFAIRS COVER STORY
-                    </p>
-                  </div>
                 </div>
               </article>
             </Link>
@@ -371,15 +366,13 @@ export default function Home() {
 
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Vexia Staff</p>
 
+                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  CULTURE ESSAY
+                </p>
+
                 <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h2>
-
-                <div className="pt-2 border-t border-gray-200">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                    CULTURE ESSAY
-                  </p>
-                </div>
               </article>
             </Link>
 
@@ -389,15 +382,13 @@ export default function Home() {
                   <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
 
+                <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  GLOBAL ECONOMY
+                </p>
+
                 <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
                   Decoupling From the US Is Awkward
                 </h2>
-
-                <div className="pt-2 border-t border-gray-200">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
-                    GLOBAL ECONOMY
-                  </p>
-                </div>
               </article>
             </Link>
           </div>
@@ -416,7 +407,7 @@ export default function Home() {
           <div className="relative group">
             <button
               type="button"
-              onClick={() => scroll('left')}
+              onClick={() => scroll(scrollRef, 'left')}
               className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -466,7 +457,7 @@ export default function Home() {
 
             <button
               type="button"
-              onClick={() => scroll('right')}
+              onClick={() => scroll(scrollRef, 'right')}
               className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -476,7 +467,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ENTERTAINMENT SECTION (Mobilde dikey kutular Shorts Video boyutuyla slider yapıldı) */}
+        {/* ENTERTAINMENT SECTION (Mobilde ve Desktopta slider yapısı, ok butonları eklendi) */}
         <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
           <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
             <div className="flex items-center space-x-2">
@@ -492,86 +483,50 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            {/* SOL KISIM: Mobilde Shorts Video boyutuyla (150x240) yatay slider, Desktopta orijinal 3'lü dikey yapı */}
-            <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
-              
-              {/* MOBİL SLİDER (sm:hidden) */}
-              <div className="block sm:hidden relative">
-                <div 
-                  ref={entScrollRef}
-                  className="flex space-x-3 overflow-x-auto scrollbar-none scroll-smooth pb-2"
-                  style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                >
-                  {entertainmentVerticals.map((item) => (
-                    <div key={item.id} className="flex-none w-[150px] h-[240px] relative rounded-lg overflow-hidden group cursor-pointer shadow-sm border border-gray-200 bg-gray-900">
-                      <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-                      <div className="absolute top-2 left-2">
-                        <span className="bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                          {item.badge}
-                        </span>
-                      </div>
-                      <div className="absolute bottom-3 left-3 right-3 text-white">
-                        <h3 className="text-xs font-semibold leading-snug line-clamp-3">
-                          {item.title}
-                        </h3>
-                      </div>
+            {/* SOL KISIM: Slider yapısı (Sağ sol oklar eklendi) */}
+            <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6 relative">
+              <button
+                type="button"
+                onClick={() => scroll(entScrollRef, 'left')}
+                className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              >
+                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <div 
+                ref={entScrollRef}
+                className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
+                {entertainmentVerticals.map((item) => (
+                  <div key={item.id} className="flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group cursor-pointer shadow-sm border border-gray-200 bg-gray-900">
+                    <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div className="absolute top-2 left-2 sm:top-3 sm:left-3">
+                      <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                        {item.badge}
+                      </span>
                     </div>
-                  ))}
-                </div>
+                    <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-white">
+                      <h3 className="text-xs sm:text-lg font-semibold sm:font-normal font-serif leading-snug line-clamp-3">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              {/* DESKTOP 3'LÜ YAPI (hidden sm:grid) */}
-              <div className="hidden sm:grid grid-cols-3 gap-4">
-                <div className="space-y-3 group cursor-pointer">
-                  <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                    <img 
-                      src="https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-                      alt="Dune: Part Two" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST WATCH</span>
-                    <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                      Have You Seen Dune: Part Two? Don&apos;t Miss This Epic
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="space-y-3 group cursor-pointer">
-                  <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                    <img 
-                      src="https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-                      alt="The Last of Us" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BINGE-WORTHY</span>
-                    <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                      Have You Watched The Last of Us? Don&apos;t Miss It
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="space-y-3 group cursor-pointer">
-                  <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                    <img 
-                      src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" 
-                      alt="Cyberpunk 2077" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST PLAY</span>
-                    <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                      Have You Played Cyberpunk 2077? Don&apos;t Miss Out
-                    </h3>
-                  </div>
-                </div>
-              </div>
-
+              <button
+                type="button"
+                onClick={() => scroll(entScrollRef, 'right')}
+                className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              >
+                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
             </div>
 
             {/* SAĞ KISIM: 6'LI HABER LİSTESİ */}
@@ -652,7 +607,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* THE FEED SECTION */}
+        {/* THE FEED SECTION (Sağ blok slider yapısına getirildi, ok butonları eklendi) */}
         <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
           <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
             <div className="flex items-center space-x-2">
@@ -685,24 +640,51 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6">
-              {feedPosters.map((item) => (
-                <Link key={item.id} className="space-y-3 group cursor-pointer block" href="#">
-                  <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                    <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                      {item.title}
-                    </h3>
-                  </div>
-                </Link>
-              ))}
+            {/* SAĞ BLOK: Slider yapısı (Sağ sol oklar eklendi) */}
+            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6 relative">
+              <button
+                type="button"
+                onClick={() => scroll(feedScrollRef, 'left')}
+                className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              >
+                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <div 
+                ref={feedScrollRef}
+                className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
+                {feedPosters.map((item) => (
+                  <Link key={item.id} className="flex-none w-[150px] sm:w-[240px] space-y-3 group cursor-pointer block" href="#">
+                    <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[240px] sm:h-[380px] shadow-xs">
+                      <img
+                        src={item.img}
+                        alt={item.alt}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
+                      <h3 className="text-xs sm:text-lg font-semibold sm:font-normal font-serif text-gray-900 group-hover:underline leading-snug line-clamp-3">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => scroll(feedScrollRef, 'right')}
+                className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              >
+                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
             </div>
 
           </div>
@@ -982,7 +964,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* LIFESTYLE SECTION */}
+        {/* LIFESTYLE SECTION (Kadın ve erkek kombin görselleri küçültülüp yan yana getirildi - hem desktop hem mobile) */}
         <section className="pt-8 pb-8 border-t border-gray-300">
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-2">
@@ -998,37 +980,38 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* KOMBİN KARTLARI (Yanyana ve küçültülmüş boyutlar) */}
+            <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               
               <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
+                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[240px] sm:h-[300px]">
                   <img 
                     src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" 
                     alt="Kadın Model Kombini" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
-                  WOMEN&apos;S OUTFIT OF THE WEEK
+                <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
+                  WOMEN&apos;S OUTFIT
                 </span>
-                <h3 className="text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                  Autumn Tailoring and Oversized Outerwear Combinations
+                <h3 className="text-sm sm:text-xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  Autumn Tailoring and Oversized Outerwear
                 </h3>
               </div>
 
               <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[420px]">
+                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[240px] sm:h-[300px]">
                   <img 
                     src="https://images.splitshire.com/full/image_966ef3.jpg" 
                     alt="Siyahi Renkli Streetwear Kombin" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
-                  MEN&apos;S OUTFIT OF THE WEEK
+                <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
+                  MEN&apos;S OUTFIT
                 </span>
-                <h3 className="text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                  The Rise of Modern Streetwear Silhouettes in Urban Culture
+                <h3 className="text-sm sm:text-xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  Modern Streetwear Silhouettes in Urban Culture
                 </h3>
               </div>
             </div>
