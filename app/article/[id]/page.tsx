@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import Link from 'next/link';
 
 // Haber Veritabanı
 const articlesData: Record<string, {
@@ -54,38 +55,20 @@ const articlesData: Record<string, {
 export default function ArticleDetail({ params }: { params: { id: string } }) {
   const { id } = params;
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
-  const [readingProgress, setReadingProgress] = useState(0);
 
-  // Sağ taraftaki dikey okuma ilerleme çubuğu scroll takibi
-  useEffect(() => {
-    const updateScrollProgress = () => {
-      const currentScrollY = window.scrollY;
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-      if (scrollHeight > 0) {
-        setReadingProgress(
-          Number((currentScrollY / scrollHeight).toFixed(4)) * 100
-        );
-      }
-    };
-
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    return () => window.removeEventListener('scroll', updateScrollProgress);
-  }, []);
-
-  // Varsayılan Makale
+  // Varsayılan Makale (Trump / Ukraine manşet haberi)
   const article = articlesData[id] || {
     category: "NATIONAL SECURITY",
-    title: "The Man in the Middle of Trump Deeply Conflicted Ukraine Policy",
-    subtitle: "CIA Director John Ratcliffe leads an agency that is at war with Russia, even as Trump makes nice with Putin.",
+    title: "The Man in the Middle of Trump’s Deeply Conflicted Ukraine Policy",
+    subtitle: "CIA Director John Ratcliffe leads an agency that’s at war with Russia, even as Trump makes nice with Putin.",
     author: "Shane Harris",
-    authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence.",
+    authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence. He can be reached on Signal at shaneharris.64.",
     authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
     date: "OCTOBER 23, 2026, 7 AM ET",
-    source: "Illustration by The Vexia",
+    source: "Illustration by The Vexia*",
     img: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1600&q=80",
     content: [
-      "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as more difficult to deal with than Vladimir Putin. He accused Zelensky of prolonging Ukraine war with Russia.",
+      "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as “more difficult to deal with” than Vladimir Putin. He accused Zelensky of prolonging Ukraine’s war with Russia. “He says he wants to settle, but he doesn’t,” Trump told Newsmax, without mentioning that it was Putin who started the war nearly five years ago. “Zelensky is not a good guy for us to deal with.”",
       "Behind the scenes, intelligence officials and national security advisors are attempting to navigate an unprecedented policy divide. While official posture remains committed to NATO frameworks, executive directives frequently challenge established intelligence assessments.",
       "The result is a national security apparatus operating on dual tracks: routine defense cooperation continues uninterrupted on paper, while high-level diplomatic channels signal potential retreats from long-standing European commitments.",
       "As military analysts evaluate the winter readiness of frontline forces, political observers in Washington and European capitals remain glued to every shift in administration rhetoric, wondering whether the foundation of post-WWII security can survive another season of turbulence."
@@ -99,26 +82,16 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
         rel="stylesheet"
       />
 
-      {/* SAĞ TARAFTAKİ DİKEY KIRMIZI OKUMA ÇUBUĞU VE YUVARLAK GÖSTERGE */}
-      <div className="fixed right-64 top-32 w-[3px] h-[80vh] bg-gray-200 z-50 hidden xl:block rounded-full">
-        <div
-          className="w-full bg-red-600 transition-all duration-150 ease-out relative rounded-full"
-          style={{ height: `${readingProgress}%` }}
-        >
-          {/* İlerleme ucundaki dairesel kırmızı düğme */}
-          <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-red-600 rounded-full shadow-md border border-white" />
-        </div>
-      </div>
-
+      {/* BLURRED BACKGROUND CONTAINER WHEN COMMENTS OPEN */}
       <div className={`transition-all duration-300 ${isCommentsOpen ? 'filter blur-md pointer-events-none select-none' : ''}`}>
         
-        {/* HEADER */}
-        <header className="w-full bg-white border-b border-gray-300 sticky top-0 z-40">
+        {/* PERSISTENT HEADER */}
+        <header className="w-full bg-white border-b border-gray-300 sticky top-0 z-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
             <div className="flex items-center space-x-5 font-sans">
-              <a href="/" className="flex items-center">
+              <Link href="/" className="flex items-center">
                 <img src="/logo-v.png" alt="V Logo" className="h-6 w-auto object-contain" />
-              </a>
+              </Link>
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -134,10 +107,11 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden lg:inline">Newsletters</span>
             </div>
 
-            <div className="flex justify-center items-center -ml-20">
-              <a href="/" className="block">
-                <img src="/logo-text.png" alt="The Vexia Logo" className="h-5 md:h-6 w-auto object-contain" />
-              </a>
+            {/* ORTA KISIM: LOGO - Ana sayfadaki boyutlar ile aynı h-6/h-24 mantığı eklendi */}
+            <div className="flex justify-center items-center">
+              <Link href="/" className="block">
+                <img src="/logo-text.png" alt="The Vexia Logo" className="h-6 opacity-100 w-auto object-contain" />
+              </Link>
             </div>
 
             <div className="flex items-center space-x-4 font-sans">
@@ -147,7 +121,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </header>
 
-        {/* TITLE SECTION */}
+        {/* TOP SECTION: NARROW CONTAINER FOR TITLE */}
         <section className="max-w-3xl mx-auto px-4 pt-10 pb-6">
           <div className="mb-4">
             <span className="text-[11px] font-sans font-bold tracking-widest text-red-600 uppercase">
@@ -172,7 +146,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </section>
 
-        {/* IMAGE SECTION */}
+        {/* WIDE IMAGE SECTION */}
         <section className="max-w-5xl mx-auto px-4 mb-8">
           <div className="overflow-hidden bg-gray-100 shadow-sm">
             <img 
@@ -185,6 +159,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             {article.source}
           </p>
 
+          {/* DATE & DISCUSS BAR */}
           <div className="border-y border-gray-200 py-3 mt-4 flex flex-wrap items-center justify-between text-[11px] font-sans text-gray-700 font-medium tracking-wider">
             <div className="uppercase">
               {article.date}
@@ -243,6 +218,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             })}
           </div>
 
+          {/* VIEW DISCUSSION BUTTON AT END OF ARTICLE */}
           <div className="my-12 text-center">
             <button
               type="button"
@@ -253,43 +229,166 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               <span className="bg-white text-black px-2 py-0.5 rounded-full text-[11px] font-bold">42</span>
             </button>
           </div>
-
-          <div className="border-t-2 border-black pt-6 pb-8 space-y-4">
-            <h3 className="font-sans text-xs font-bold tracking-widest uppercase text-gray-900">
-              ABOUT THE AUTHOR
-            </h3>
-            <div className="flex items-start space-x-4">
-              <img 
-                src={article.authorImg} 
-                alt={article.author} 
-                className="w-16 h-16 rounded-full object-cover" 
-              />
-              <div className="space-y-1">
-                <div className="flex items-center space-x-3">
-                  <h4 className="font-serif text-lg font-bold text-black">{article.author}</h4>
-                  <button type="button" className="text-red-600 text-xs font-sans font-bold flex items-center space-x-1 hover:underline">
-                    <span>+ Follow</span>
-                  </button>
-                </div>
-                <p className="font-serif text-sm text-gray-700 leading-relaxed">
-                  {article.authorBio}
-                </p>
-              </div>
-            </div>
-          </div>
         </main>
 
+        {/* MOST POPULAR SECTION (ANA SAYFADAKİ ENTERTAINMENT WIDGET YAPISIYLA BİREBİR) */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 border-t border-gray-300 font-serif">
+          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+            <div className="flex items-center space-x-2">
+              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+                MOST POPULAR
+              </h2>
+            </div>
+            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+              VIEW ALL &rarr;
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            {/* SOL BLOK: 3 DİKEY ÖNE ÇIKAN KART */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
+              <div className="space-y-3 group cursor-pointer">
+                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
+                  <img 
+                    src="https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
+                    alt="Dune: Part Two" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST WATCH</span>
+                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Have You Seen Dune: Part Two? Don&apos;t Miss This Epic
+                  </h3>
+                </div>
+              </div>
+
+              <div className="space-y-3 group cursor-pointer">
+                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
+                  <img 
+                    src="https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
+                    alt="The Last of Us" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BINGE-WORTHY</span>
+                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Have You Watched The Last of Us? Don&apos;t Miss It
+                  </h3>
+                </div>
+              </div>
+
+              <div className="space-y-3 group cursor-pointer">
+                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
+                  <img 
+                    src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" 
+                    alt="Cyberpunk 2077" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST PLAY</span>
+                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Have You Played Cyberpunk 2077? Don&apos;t Miss Out
+                  </h3>
+                </div>
+              </div>
+            </div>
+
+            {/* SAĞ BLOK: 6'LI IZGARA HABER LİSTESİ */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" alt="Cinema" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Christopher Nolan Announces Next IMAX Epic Project
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Actor" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Console" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Next-Gen Console Upgrades Setting New Visual Benchmarks
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Theater" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Why High-Budget Fantasy Television is Evolving Rapidly
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Box Office" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Box Office Breaks Historic Records in Late Autumn Surge
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</p>
+                </div>
+              </Link>
+
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Fashion" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    Red Carpet Fashion Highlights From International Festival
+                  </h4>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</p>
+                </div>
+              </Link>
+            </div>
+
+          </div>
+        </section>
       </div>
 
-      {/* COMMENTS DRAWER */}
+      {/* RIGHT SIDE COMMENTS SLIDE-OVER DRAWER */}
       {isCommentsOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
+          {/* Overlay Click to Close */}
           <div 
-            className="fixed inset-0 bg-black/25 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-black/20 backdrop-blur-xs transition-opacity"
             onClick={() => setIsCommentsOpen(false)}
           ></div>
 
+          {/* Drawer Panel */}
           <div className="relative w-full max-w-md bg-white h-full shadow-2xl z-10 flex flex-col justify-between p-8 font-sans overflow-y-auto">
+            {/* Close Button */}
             <button 
               type="button" 
               onClick={() => setIsCommentsOpen(false)}
@@ -301,6 +400,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             </button>
 
             <div className="space-y-8 mt-8 text-center flex flex-col items-center">
+              {/* Illustration / Icon */}
               <div className="w-32 h-32 flex items-center justify-center">
                 <svg className="w-28 h-28 text-black" viewBox="0 0 100 100" fill="currentColor">
                   <path d="M50 10 C30 10 15 22 15 38 C15 48 22 56 32 61 L28 75 L42 67 C45 68 47 68 50 68 C70 68 85 56 85 38 C85 22 70 10 50 10 Z" fill="none" stroke="black" strokeWidth="3" />
@@ -315,11 +415,12 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                   Introducing Discussions
                 </div>
                 <p className="text-sm text-gray-700 leading-relaxed font-serif max-w-xs mx-auto">
-                  <span className="italic font-bold">The Vexia’s</span> home for conversation about our stories.
+                  <span className="italic font-bold">The Vexia’s</span> home for conversation about our stories. See others’ perspectives, spark new ideas, and move the discussion forward.
                 </p>
               </div>
             </div>
 
+            {/* Bottom Actions */}
             <div className="space-y-3 w-full mt-8">
               <button 
                 type="button"
@@ -327,10 +428,17 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               >
                 Get started
               </button>
+              <button 
+                type="button"
+                className="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xs transition-colors"
+              >
+                Subscribe to add your voice
+              </button>
             </div>
           </div>
         </div>
       )}
+
     </div>
   );
 }
