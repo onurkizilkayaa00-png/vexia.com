@@ -66,12 +66,12 @@ const standings = [
   { pos: 1, name: "Man City", logo: "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg", p: 10, gd: "+15", pts: 23 },
   { pos: 2, name: "Arsenal", logo: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg", p: 10, gd: "+12", pts: 22 },
   { pos: 3, name: "Liverpool", logo: "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg", p: 10, gd: "+10", pts: 21 },
-  { pos: 4, name: "Aston Villa", logo: "https://upload.wikimedia.org/wikipedia/en/f/f9/Aston_Villa_FC_crest_%282016%29.svg", p: 10, gd: "+8", pts: 20 },
+  { pos: 4, name: "Aston Villa", logo: "https://upload.wikimedia.org/wikipedia/tr/5/57/Aston_Villa.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original", p: 10, gd: "+8", pts: 20 },
   { pos: 5, name: "Tottenham", logo: "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg", p: 10, gd: "+5", pts: 17 },
   { pos: 6, name: "Man United", logo: "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg", p: 10, gd: "+4", pts: 17 },
   { pos: 7, name: "Chelsea", logo: "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg", p: 10, gd: "+3", pts: 16 },
   { pos: 8, name: "Newcastle", logo: "https://upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg", p: 10, gd: "+1", pts: 15 },
-  { pos: 9, name: "Brighton", logo: "https://upload.wikimedia.org/wikipedia/en/f/fd/Brighton_%26_Hove_Albion_logo.svg", p: 10, gd: "+2", pts: 14 },
+  { pos: 9, name: "Brighton", logo: "https://upload.wikimedia.org/wikipedia/tr/e/e3/Brighton%26Hove.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original", p: 10, gd: "+2", pts: 14 },
   { pos: 10, name: "Brentford", logo: "https://upload.wikimedia.org/wikipedia/en/2/2a/Brentford_FC_crest.svg", p: 10, gd: "0", pts: 13 }
 ];
 
@@ -144,7 +144,7 @@ const feedItems = [
 
 // THE FEED sağ blok (3 dikey afiş)
 const feedPosters = [
-  { id: "feed-poster-1", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80" },
+  { id: "feed-poster-1", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Leonardo_DiCaprio_-_BFI_Southbank.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
   { id: "feed-poster-2", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
   { id: "feed-poster-3", tag: "WEEKEND READ", title: "Why Short Escapes Are the New Travel Status Symbol", alt: "Weekend Escape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" }
 ];
@@ -819,7 +819,7 @@ export default function Home() {
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
                   <img 
-                    src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=500&q=80" 
+                    src="https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
                     alt="Dune: Part Two" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -836,7 +836,7 @@ export default function Home() {
               <div className="space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
                   <img 
-                    src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=500&q=80" 
+                    src="https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
                     alt="The Last of Us" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
