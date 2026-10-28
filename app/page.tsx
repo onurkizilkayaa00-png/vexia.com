@@ -245,7 +245,7 @@ export default function Home() {
             </div>
 
             {/* ORTA KISIM: LOGO */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-[calc(theme('spacing.25')-3px)] sm:mt-25">
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-[calc(theme('spacing.25')-20px)] sm:mt-25">
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
                   scrollStage === 0
