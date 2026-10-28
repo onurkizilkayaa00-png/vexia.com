@@ -1016,13 +1016,13 @@ export default function Home() {
                   <svg className="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                   </svg>
-                  <span>Piyasalar</span>
+                  <span>Markets</span>
                 </div>
                 <div className="flex space-x-3 font-mono text-[11px] text-gray-500 font-semibold">
-                  <span className="text-black border-b-2 border-red-600 pb-0.5 cursor-pointer">Döviz</span>
-                  <span className="hover:text-black cursor-pointer">Kripto</span>
+                  <span className="text-black border-b-2 border-red-600 pb-0.5 cursor-pointer">Currencies</span>
+                  <span className="hover:text-black cursor-pointer">Crypto</span>
                   <span className="hover:text-black cursor-pointer">Forex</span>
-                  <span className="hover:text-black cursor-pointer">Emtia</span>
+                  <span className="hover:text-black cursor-pointer">Commodities</span>
                 </div>
               </div>
 
@@ -1083,7 +1083,7 @@ export default function Home() {
                     <div className="w-8 h-8 rounded-full bg-yellow-500/10 text-yellow-600 flex items-center justify-center font-bold text-xs font-mono">Au</div>
                     <div>
                       <h4 className="font-bold text-sm text-gray-900 leading-tight">XAU/USD</h4>
-                      <p className="text-[11px] text-gray-500">Altın / Dolar</p>
+                      <p className="text-[11px] text-gray-500">GOLD / Dolar</p>
                     </div>
                   </div>
                   <div className="text-right font-mono text-sm font-bold text-gray-900">2,345.60</div>
@@ -1100,7 +1100,7 @@ export default function Home() {
                     <div className="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-xs font-mono">OIL</div>
                     <div>
                       <h4 className="font-bold text-sm text-gray-900 leading-tight">Brent Oil</h4>
-                      <p className="text-[11px] text-gray-500">Brent Petrol</p>
+                      <p className="text-[11px] text-gray-500">Brent Oil</p>
                     </div>
                   </div>
                   <div className="text-right font-mono text-sm font-bold text-gray-900">82.31</div>
@@ -1122,9 +1122,9 @@ export default function Home() {
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
                   <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Fed&apos;in faiz kararı piyasaları nasıl etkiler?
+                    How the Fed Interest Rate Decision Affects Markets
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">MERKEZ BANKASI</p>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">MARKETS</p>
                 </div>
               </Link>
 
@@ -1134,9 +1134,9 @@ export default function Home() {
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
                   <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Altın fiyatlarında yükseliş trendi sürüyor
+                    Gold Prices Continue to Rise
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">EMTİA PİYASASI</p>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">COMMODITIES</p>
                 </div>
               </Link>
 
@@ -1146,9 +1146,9 @@ export default function Home() {
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
                   <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Bitcoin&apos;de yeni rekor seviyeler görüldü
+                    Bitcoin Reaches New Record Highs
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">KRİPTO</p>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">CRYPTO</p>
                 </div>
               </Link>
 
@@ -1158,9 +1158,9 @@ export default function Home() {
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
                   <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Petrol fiyatları yeniden yükselişte
+                    Oil Prices Are Rising Again
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ENERJİ</p>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ENERGY</p>
                 </div>
               </Link>
 
@@ -1170,9 +1170,9 @@ export default function Home() {
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
                   <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Dolar endeksinde kritik eşik aşıldı
+                    The Dollar Index Crosses a Critical Threshold
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">DÖVİZ KURU</p>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">CURRENCIES</p>
                 </div>
               </Link>
 
@@ -1182,9 +1182,9 @@ export default function Home() {
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
                   <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Küresel piyasalarda risk iştahı artıyor
+                   Risk Appetite Increases Across Global Markets
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">MAKRO EKONOMİ</p>
+                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ECONOMY</p>
                 </div>
               </Link>
             </div>
