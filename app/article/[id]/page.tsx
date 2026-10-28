@@ -166,7 +166,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
     <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative selection:bg-red-600 selection:text-white">
 
       {/* SAĞ TARAFTAKİ DİKEY OKUMA İLERLEME ÇUBUĞU (RED SIDE READING BAR) */}
-      <div className="fixed right-26 top-1/3 z-80 hidden lg:block w-1.5 h-80 bg-gray-200 rounded-full overflow-visible">
+      <div className="fixed right-26 top-1/3 z-80 hidden lg:block w-1 h-150 bg-gray-200 rounded-full overflow-visible">
         <div 
           className="bg-red-600 w-full transition-all duration-150 ease-out relative rounded-full"
           style={{ height: `${scrollProgress}%` }}
