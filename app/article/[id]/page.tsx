@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 
 // Haber Veritabanı
 const articlesData: Record<string, {
@@ -76,7 +75,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative">
+    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative overflow-x-hidden">
       <link
         href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap"
         rel="stylesheet"
@@ -86,12 +85,12 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
       <div className={`transition-all duration-300 ${isCommentsOpen ? 'filter blur-md pointer-events-none select-none' : ''}`}>
         
         {/* PERSISTENT HEADER */}
-        <header className="w-full bg-white border-b border-gray-300 sticky top-0 z-50">
+        <header className="w-full bg-white border-b border-gray-300 sticky top-0 z-40">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
             <div className="flex items-center space-x-5 font-sans">
-              <Link href="/" className="flex items-center">
+              <a href="/" className="flex items-center">
                 <img src="/logo-v.png" alt="V Logo" className="h-6 w-auto object-contain" />
-              </Link>
+              </a>
               <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -107,11 +106,10 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden lg:inline">Newsletters</span>
             </div>
 
-            {/* ORTA KISIM: LOGO - Ana sayfadaki boyutlar ile aynı h-6/h-24 mantığı eklendi */}
-            <div className="flex justify-center items-center">
-              <Link href="/" className="block">
-                <img src="/logo-text.png" alt="The Vexia Logo" className="h-6 opacity-100 w-auto object-contain" />
-              </Link>
+            <div className="flex justify-center items-center -ml-20">
+              <a href="/" className="block">
+                <img src="/logo-text.png" alt="The Vexia Logo" className="h-5 md:h-6 w-auto object-contain" />
+              </a>
             </div>
 
             <div className="flex items-center space-x-4 font-sans">
@@ -146,7 +144,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </section>
 
-        {/* WIDE IMAGE SECTION */}
+        {/* WIDE IMAGE SECTION (Wider than title block as in The Atlantic screenshot) */}
         <section className="max-w-5xl mx-auto px-4 mb-8">
           <div className="overflow-hidden bg-gray-100 shadow-sm">
             <img 
@@ -229,155 +227,152 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               <span className="bg-white text-black px-2 py-0.5 rounded-full text-[11px] font-bold">42</span>
             </button>
           </div>
+
+          {/* ABOUT THE AUTHOR SECTION */}
+          <div className="border-t-2 border-black pt-6 pb-8 space-y-4">
+            <h3 className="font-sans text-xs font-bold tracking-widest uppercase text-gray-900">
+              ABOUT THE AUTHOR
+            </h3>
+            <div className="flex items-start space-x-4">
+              <img 
+                src={article.authorImg} 
+                alt={article.author} 
+                className="w-16 h-16 rounded-full object-cover" 
+              />
+              <div className="space-y-1">
+                <div className="flex items-center space-x-3">
+                  <h4 className="font-serif text-lg font-bold text-black">{article.author}</h4>
+                  <button type="button" className="text-red-600 text-xs font-sans font-bold flex items-center space-x-1 hover:underline">
+                    <span>+ Follow</span>
+                  </button>
+                </div>
+                <p className="font-serif text-sm text-gray-700 leading-relaxed">
+                  {article.authorBio}
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-gray-200">
+              <p className="font-sans text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Explore More Topics</p>
+              <div className="flex flex-wrap gap-2 text-xs font-serif text-gray-800 underline">
+                <a href="#">Central Intelligence Agency</a>, <a href="#">Donald Trump</a>, <a href="#">John Ratcliffe</a>, <a href="#">Ukraine</a>
+              </div>
+            </div>
+          </div>
         </main>
 
-        {/* MOST POPULAR SECTION (ANA SAYFADAKİ ENTERTAINMENT WIDGET YAPISIYLA BİREBİR) */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
-            <div className="flex items-center space-x-2">
-              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
-                MOST POPULAR
-              </h2>
-            </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
-              VIEW ALL &rarr;
-            </a>
-          </div>
+        {/* REUTERS-STYLE RECOMMENDATIONS / MORE FROM AUTHOR GRID */}
+        <section className="bg-gray-50 border-t border-gray-300 py-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              
+              {/* MOST POPULAR (NUMBERED LIST) */}
+              <div className="lg:col-span-4 space-y-6">
+                <h3 className="font-sans text-xs font-bold tracking-widest uppercase text-black border-b-2 border-black pb-2">
+                  MOST POPULAR
+                </h3>
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4 group cursor-pointer border-b border-gray-200 pb-4">
+                    <span className="font-serif text-4xl font-normal text-red-600 leading-none">1</span>
+                    <div className="space-y-1">
+                      <h4 className="font-serif text-base font-bold text-gray-900 group-hover:underline">
+                        The Man in the Middle of Trump’s Deeply Conflicted Ukraine Policy
+                      </h4>
+                      <p className="font-sans text-[11px] font-bold text-gray-500 uppercase">SHANE HARRIS</p>
+                    </div>
+                  </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            
-            {/* SOL BLOK: 3 DİKEY ÖNE ÇIKAN KART */}
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
-              <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                  <img 
-                    src="https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-                    alt="Dune: Part Two" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST WATCH</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Have You Seen Dune: Part Two? Don&apos;t Miss This Epic
-                  </h3>
+                  <div className="flex items-start space-x-4 group cursor-pointer border-b border-gray-200 pb-4">
+                    <span className="font-serif text-4xl font-normal text-red-600 leading-none">2</span>
+                    <div className="space-y-1">
+                      <h4 className="font-serif text-base font-bold text-gray-900 group-hover:underline">
+                        ‘If Anything Happens to This Guy ... Everyone Is Screwed’
+                      </h4>
+                      <p className="font-sans text-[11px] font-bold text-gray-500 uppercase">CHARLIE WARZEL</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-4 group cursor-pointer">
+                    <span className="font-serif text-4xl font-normal text-red-600 leading-none">3</span>
+                    <div className="space-y-1">
+                      <h4 className="font-serif text-base font-bold text-gray-900 group-hover:underline">
+                        Why So Many Men Aren’t Working
+                      </h4>
+                      <p className="font-sans text-[11px] font-bold text-gray-500 uppercase">KEITH HUMPHREYS AND BRENT ORRELL</p>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                  <img 
-                    src="https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-                    alt="The Last of Us" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">BINGE-WORTHY</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Have You Watched The Last of Us? Don&apos;t Miss It
+              {/* MORE FROM AUTHOR / REUTERS STYLE GRID */}
+              <div className="lg:col-span-8 space-y-6">
+                <div className="flex items-center justify-between border-b-2 border-black pb-2">
+                  <h3 className="font-sans text-xs font-bold tracking-widest uppercase text-black">
+                    MORE FROM SHANE HARRIS
                   </h3>
+                  <a href="#" className="font-sans text-xs font-bold uppercase text-gray-600 hover:underline">See All</a>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  <article className="space-y-2 group cursor-pointer">
+                    <div className="h-40 overflow-hidden bg-gray-200 rounded-xs">
+                      <img 
+                        src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" 
+                        alt="Don Jr." 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform" 
+                      />
+                    </div>
+                    <p className="font-sans text-[10px] text-gray-500">Illustration by The Vexia</p>
+                    <h4 className="font-serif text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                      Don Jr.’s Wedding Trap
+                    </h4>
+                    <p className="font-serif text-xs text-gray-700 leading-relaxed">
+                      His luxurious, Russian-funded wedding celebration was a counterintelligence nightmare.
+                    </p>
+                  </article>
+
+                  <article className="space-y-2 group cursor-pointer">
+                    <div className="h-40 overflow-hidden bg-gray-200 rounded-xs">
+                      <img 
+                        src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" 
+                        alt="Air Marshals" 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform" 
+                      />
+                    </div>
+                    <p className="font-sans text-[10px] text-gray-500">Illustration by The Vexia*</p>
+                    <h4 className="font-serif text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                      The Air Marshals Keeping Watch On Eric Swalwell
+                    </h4>
+                    <p className="font-serif text-xs text-gray-700 leading-relaxed">
+                      The FBI made a highly irregular request to monitor one of Trump’s most visible critics.
+                    </p>
+                  </article>
+
+                  <article className="space-y-2 group cursor-pointer">
+                    <div className="h-40 overflow-hidden bg-gray-200 rounded-xs">
+                      <img 
+                        src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80" 
+                        alt="Airplane" 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform" 
+                      />
+                    </div>
+                    <p className="font-sans text-[10px] text-gray-500">Illustration by Alisa Gao</p>
+                    <h4 className="font-serif text-lg font-bold text-gray-900 group-hover:underline leading-snug">
+                      The Qataris Gave Trump an Airplane
+                    </h4>
+                    <p className="font-serif text-xs text-gray-700 leading-relaxed">
+                      The tiny Gulf state is learning that the U.S. president doesn’t always keep his end of the deal.
+                    </p>
+                  </article>
                 </div>
               </div>
 
-              <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                  <img 
-                    src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" 
-                    alt="Cyberpunk 2077" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MUST PLAY</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Have You Played Cyberpunk 2077? Don&apos;t Miss Out
-                  </h3>
-                </div>
-              </div>
             </div>
-
-            {/* SAĞ BLOK: 6'LI IZGARA HABER LİSTESİ */}
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" alt="Cinema" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Christopher Nolan Announces Next IMAX Epic Project
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Actor" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Console" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Next-Gen Console Upgrades Setting New Visual Benchmarks
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Theater" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Why High-Budget Fantasy Television is Evolving Rapidly
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Box Office" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Box Office Breaks Historic Records in Late Autumn Surge
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Fashion" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Red Carpet Fashion Highlights From International Festival
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</p>
-                </div>
-              </Link>
-            </div>
-
           </div>
         </section>
       </div>
 
-      {/* RIGHT SIDE COMMENTS SLIDE-OVER DRAWER */}
+      {/* RIGHT SIDE COMMENTS SLIDE-OVER DRAWER (Matches The Atlantic Screenshot) */}
       {isCommentsOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           {/* Overlay Click to Close */}
