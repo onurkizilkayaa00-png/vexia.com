@@ -66,6 +66,7 @@ export default function Home() {
   const sportsScoresRef = useRef<HTMLDivElement>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
 
+  // Scroll stage hook
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
@@ -845,75 +846,75 @@ export default function Home() {
 
             </div>
 
-            {/* SAĞ TARAF: 4 EŞİT YATAY KUTU */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch content-between">
+            {/* SAĞ TARAF: 4 EŞİT YATAY KUTU (ÇERÇEVESİZ, OYUNCU FOTOĞRAFLARI VE MANŞET STİLİ BAŞLIKLAR) */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch content-between">
               
-              <Link className="block group border border-gray-200 p-3 bg-white rounded-none hover:shadow-xs transition-shadow" href="/article/sports-haaland">
-                <div className="space-y-2 h-full flex flex-col justify-between">
-                  <div className="overflow-hidden rounded-none bg-gray-100 aspect-[16/10] border border-gray-100">
+              <Link className="block group bg-transparent rounded-none" href="/article/sports-haaland">
+                <div className="space-y-3 h-full flex flex-col justify-between">
+                  <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
                     <img 
-                      src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" 
+                      src="/haaland.png" 
                       alt="Erling Haaland" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div>
+                  <div className="space-y-1">
                     <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MANCHESTER CITY</span>
-                    <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                    <h4 className="text-[24px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
                       Haaland Continues Historical Goal-Scoring Run in Premier League
                     </h4>
                   </div>
                 </div>
               </Link>
 
-              <Link className="block group border border-gray-200 p-3 bg-white rounded-none hover:shadow-xs transition-shadow" href="/article/sports-messi">
-                <div className="space-y-2 h-full flex flex-col justify-between">
-                  <div className="overflow-hidden rounded-none bg-gray-100 aspect-[16/10] border border-gray-100">
+              <Link className="block group bg-transparent rounded-none" href="/article/sports-messi">
+                <div className="space-y-3 h-full flex flex-col justify-between">
+                  <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
                     <img 
-                      src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=600&q=80" 
+                      src="/messi.png" 
                       alt="Lionel Messi" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div>
+                  <div className="space-y-1">
                     <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">ARGENTINA</span>
-                    <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                    <h4 className="text-[24px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
                       Lionel Messi Leads Argentina with Inspiring Performance on International Duty
                     </h4>
                   </div>
                 </div>
               </Link>
 
-              <Link className="block group border border-gray-200 p-3 bg-white rounded-none hover:shadow-xs transition-shadow" href="/article/sports-yamal">
-                <div className="space-y-2 h-full flex flex-col justify-between">
-                  <div className="overflow-hidden rounded-none bg-gray-100 aspect-[16/10] border border-gray-100">
+              <Link className="block group bg-transparent rounded-none" href="/article/sports-yamal">
+                <div className="space-y-3 h-full flex flex-col justify-between">
+                  <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
                     <img 
-                      src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" 
+                      src="/yamal.png" 
                       alt="Lamine Yamal" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div>
+                  <div className="space-y-1">
                     <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">FC BARCELONA</span>
-                    <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                    <h4 className="text-[24px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
                       Lamine Yamal Shines as Barcelona Secure Masterclass Victory
                     </h4>
                   </div>
                 </div>
               </Link>
 
-              <Link className="block group border border-gray-200 p-3 bg-white rounded-none hover:shadow-xs transition-shadow" href="/article/sports-osimhen">
-                <div className="space-y-2 h-full flex flex-col justify-between">
-                  <div className="overflow-hidden rounded-none bg-gray-100 aspect-[16/10] border border-gray-100">
+              <Link className="block group bg-transparent rounded-none" href="/article/sports-osimhen">
+                <div className="space-y-3 h-full flex flex-col justify-between">
+                  <div className="overflow-hidden rounded-xs bg-gray-100 aspect-[16/10]">
                     <img 
-                      src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=600&q=80" 
+                      src="/osimhen.png" 
                       alt="Osimhen" 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div>
+                  <div className="space-y-1">
                     <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">GALATASARAY</span>
-                    <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug mt-1">
+                    <h4 className="text-[24px] font-normal font-serif text-gray-900 group-hover:underline leading-[1.18]">
                       Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby
                     </h4>
                   </div>
