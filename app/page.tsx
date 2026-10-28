@@ -244,8 +244,8 @@ export default function Home() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">GAMES</span>
             </div>
 
-            {/* ORTA KISIM: LOGO (Masaüstü orijinal, mobil ayrıştırıldı) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-[calc(theme('spacing.25')-10px)] sm:mt-25">
+            {/* ORTA KISIM: LOGO */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-[calc(theme('spacing.25')-3px)] sm:mt-25">
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
                   scrollStage === 0
@@ -258,10 +258,10 @@ export default function Home() {
                 <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
               </div>
 
-              {/* Mobilde sticky text-logo -mt-12 ile ayarlandı, masaüstü orijinal -mt-15 */}
+              {/* Mobilde sticky text-logo detay sayfa ayarlarıyla (-mt-12) tam arama butonu hizasında, masaüstü orijinal (-mt-15) */}
               <div
                 className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-1 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-12 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
@@ -327,7 +327,7 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* CENTER MAIN ARTICLE (Mobilde ilk haber görseli -mt-[6px], masaüstü orijinal sm:mt-0) */}
+          {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[6px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
