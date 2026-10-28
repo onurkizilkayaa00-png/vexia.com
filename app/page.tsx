@@ -96,7 +96,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative flex flex-col justify-between">
+    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative">
       <link
         href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap"
         rel="stylesheet"
@@ -199,8 +199,8 @@ export default function Home() {
                 </h2>
 
                 <div className="pt-2 border-t border-gray-200">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-red-600">
-                    GEOPOLITICS &bull; DIPLOMACY
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    GEOPOLITICS
                   </p>
                 </div>
               </article>
@@ -217,8 +217,8 @@ export default function Home() {
                 </h2>
 
                 <div className="pt-2 border-t border-gray-200">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-red-600">
-                    POLITICS &bull; ESSAY
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    POLITICS ESSAY
                   </p>
                 </div>
               </article>
@@ -252,8 +252,8 @@ export default function Home() {
                   </p>
 
                   <div className="pt-2">
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-red-600">
-                      WORLD AFFAIRS &bull; COVER STORY
+                    <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                      WORLD AFFAIRS COVER STORY
                     </p>
                   </div>
                 </div>
@@ -276,8 +276,8 @@ export default function Home() {
                 </h2>
 
                 <div className="pt-2 border-t border-gray-200">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-red-600">
-                    CULTURE &bull; NOSTALGIA
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    CULTURE ESSAY
                   </p>
                 </div>
               </article>
@@ -294,8 +294,8 @@ export default function Home() {
                 </h2>
 
                 <div className="pt-2 border-t border-gray-200">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-red-600">
-                    ECONOMY &bull; TRADE
+                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                    GLOBAL ECONOMY
                   </p>
                 </div>
               </article>
@@ -392,7 +392,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* 1. SÜTUN: KOMBİN KARTLARI (6 SÜTUN - AÇIKLAMALAR TAMAMEN KALDIRILDI) */}
+            {/* 1. SÜTUN: KOMBİN KARTLARI (6 SÜTUN) */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
               
               {/* Kadın Kombini */}
@@ -1126,7 +1126,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* YENİ DÜZENLENDİ: POETRY & HUMAN STORIES & MOST READ SECTION */}
+        {/* POETRY & HUMAN STORIES & MOST READ SECTION */}
         <section className="pt-10 pb-8 border-t-2 border-black font-serif">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
