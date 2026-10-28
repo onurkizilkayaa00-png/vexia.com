@@ -166,7 +166,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
     <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative selection:bg-red-600 selection:text-white">
 
       {/* SAĞ TARAFTAKİ DİKEY OKUMA İLERLEME ÇUBUĞU (RED SIDE READING BAR) */}
-      <div className="fixed right-6 top-1/3 z-50 hidden lg:block w-0.5 h-48 bg-gray-200 rounded-full overflow-visible">
+      <div className="fixed right-26 top-1/3 z-80 hidden lg:block w-0.5 h-48 bg-gray-200 rounded-full overflow-visible">
         <div 
           className="bg-red-600 w-full transition-all duration-150 ease-out relative rounded-full"
           style={{ height: `${scrollProgress}%` }}
@@ -594,7 +594,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
 
               <div className="lg:col-span-2 flex flex-col justify-between p-6 bg-white border border-neutral-300 rounded-none shadow-2xs space-y-4">
                 <div className="space-y-3">
-                  <img src="/logo.png" alt="The VEXIA Logo" className="h-16 w-auto object-contain" />
+                  <img src="/logo.png" alt="The VEXIA Logo" className="h-16 w-auto object-contain ml-30" />
                   <p className="text-sm font-serif text-neutral-700 leading-relaxed italic">
                     &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
                   </p>
