@@ -244,8 +244,8 @@ export default function Home() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">GAMES</span>
             </div>
 
-            {/* ORTA KISIM: LOGO (Mobilde 3px yukarı taşındı -mt-[3px] sm:mt-0) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-12 sm:mt-25">
+            {/* ORTA KISIM: LOGO (Masaüstü orijinal, mobil ayrıştırıldı) */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-[calc(theme('spacing.25')-3px)] sm:mt-25">
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
                   scrollStage === 0
@@ -258,11 +258,12 @@ export default function Home() {
                 <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
               </div>
 
+              {/* Mobilde sticky text-logo -mt-12 ile ayarlandı, masaüstü orijinal -mt-15 */}
               <div
-  className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
-    scrollStage === 2 ? "h-6 opacity-100 block -mt-12" : "h-0 opacity-0 overflow-hidden hidden"
-  }`}
->
+                className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-12 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
                 <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
               </div>
             </div>
@@ -326,8 +327,8 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* CENTER MAIN ARTICLE (Mobilde ilk haber görseli 6px yukarı taşındı -mt-[6px] sm:mt-0) */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-10 sm:mt-0">
+          {/* CENTER MAIN ARTICLE (Mobilde ilk haber görseli -mt-[6px], masaüstü orijinal sm:mt-0) */}
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[6px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 relative">
@@ -477,7 +478,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ENTERTAINMENT SECTION (Mobilde short video boyutlarında slider yapısı ve oklar, masaüstü orijinal) */}
+        {/* ENTERTAINMENT SECTION */}
         <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
           <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
             <div className="flex items-center space-x-2">
@@ -493,7 +494,6 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            {/* SOL KISIM: Mobilde slider, masaüstünde 3'lü grid */}
             <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6 relative">
               <div className="block lg:hidden absolute -left-3 top-1/2 -translate-y-1/2 z-20">
                 <button
@@ -544,7 +544,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* SAĞ KISIM: 6'LI HABER LİSTESİ */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
                 <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
@@ -622,7 +621,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* THE FEED SECTION (Mobilde short video boyutlarında slider yapısı ve oklar, masaüstü orijinal) */}
+        {/* THE FEED SECTION */}
         <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
           <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
             <div className="flex items-center space-x-2">
@@ -655,7 +654,6 @@ export default function Home() {
               ))}
             </div>
 
-            {/* SAĞ BLOK: Mobilde slider, masaüstünde 3'lü grid */}
             <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6 relative">
               <div className="block lg:hidden absolute -left-3 top-1/2 -translate-y-1/2 z-20">
                 <button
@@ -709,7 +707,7 @@ export default function Home() {
           </div>
         </section>
 
-     {/* GAMES SECTION */}
+        {/* GAMES SECTION */}
         <section className="pt-8 pb-8 border-t border-gray-300">
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-2">
@@ -724,9 +722,7 @@ export default function Home() {
           </div>
 
           <div>
-            {/* MOBİL GÖRÜNÜM */}
             <div className="block sm:hidden w-[300px] h-[250px] mx-auto grid grid-cols-2 grid-rows-2 gap-2 p-1 font-serif">
-              
               <div className="bg-[#f06e42] border border-black rounded-lg p-2 flex flex-col justify-between items-center text-center shadow-2xs">
                 <div className="flex flex-col items-center space-y-1">
                   <div className="w-6 h-6 bg-black rounded flex items-center justify-center text-white">
@@ -770,10 +766,8 @@ export default function Home() {
                 </div>
                 <button type="button" className="w-full bg-black/10 hover:bg-black/20 border border-black/40 text-gray-900 text-[8px] font-mono font-bold py-1 uppercase tracking-wider rounded-xs cursor-pointer">SOLVE</button>
               </div>
-
             </div>
 
-            {/* DESKTOP GÖRÜNÜM */}
             <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 font-serif">
               <div className="bg-[#f06e42] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
                 <div className="flex flex-col items-center space-y-4">
@@ -983,7 +977,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* LIFESTYLE SECTION (Mobilde kadın ve erkek kombinleri yan yana, short video boyutundan 1 tık büyük ve başlıklar altta) */}
+        {/* LIFESTYLE SECTION */}
         <section className="pt-8 pb-8 border-t border-gray-300">
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-2">
@@ -999,9 +993,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            {/* KOMBİN KARTLARI: Mobilde 2 sütun yan yana, short video türevi ölçüler, başlıklar altta */}
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6">
-              
               <div className="space-y-2 sm:space-y-3 group cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[280px] sm:h-[420px]">
                   <img 
