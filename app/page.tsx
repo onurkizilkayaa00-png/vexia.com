@@ -75,9 +75,95 @@ const standings = [
   { pos: 10, name: "Brentford", logo: "https://upload.wikimedia.org/wikipedia/en/2/2a/Brentford_FC_crest.svg", p: 10, gd: "0", pts: 13 }
 ];
 
+// Canlı skor kartları (kayan şerit)
+const liveMatches = [
+  {
+    id: 1, league: "PREMIER LEAGUE", score: "2 - 1",
+    home: { name: "Arsenal", logo: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" },
+    away: { name: "Liverpool", logo: "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" }
+  },
+  {
+    id: 2, league: "SÜPER LİG", score: "7 - 0",
+    home: { name: "GS", logo: "https://upload.wikimedia.org/wikipedia/commons/4/49/Galatasaray_SK_football_logo.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
+    away: { name: "FB", logo: "https://upload.wikimedia.org/wikipedia/tr/archive/8/86/20210127193236%21Fenerbah%C3%A7e_SK.png" }
+  },
+  {
+    id: 3, league: "LA LIGA", score: "3 - 2",
+    home: { name: "Barça", logo: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" },
+    away: { name: "Real", logo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" }
+  },
+  {
+    id: 4, league: "PREMIER LEAGUE", score: "3 - 1",
+    home: { name: "Man City", logo: "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" },
+    away: { name: "Chelsea", logo: "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg" }
+  },
+  {
+    id: 5, league: "PREMIER LEAGUE", score: "1 - 1",
+    home: { name: "Spurs", logo: "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg" },
+    away: { name: "Man Utd", logo: "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" }
+  },
+  {
+    id: 6, league: "PREMIER LEAGUE", score: "2 - 0",
+    home: { name: "Newcastle", logo: "https://upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg" },
+    away: { name: "Villa", logo: "https://upload.wikimedia.org/wikipedia/en/f/f9/Aston_Villa_FC_crest_%282016%29.svg" }
+  }
+];
+
+// Lifestyle sağ sütunlar (2 x 4 haber)
+const lifestyleColA = [
+  { id: "style-1", title: "Nordic Culinary Trends Shaping Fine Dining", tag: "GASTRONOMY", alt: "Gastronomy", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-2", title: "Hidden Coastal Retreats of Southern Europe", tag: "TRAVEL", alt: "Travel", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-3", title: "Minimalist Tech Innovations in 2026", tag: "TECH", alt: "Tech Gadgets", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-4", title: "Living Spaces & Interior Art Trends", tag: "CULTURE", alt: "Art & Living", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" }
+];
+
+const lifestyleColB = [
+  { id: "high-1", title: "Modern Workspace Culture Evolving Globally", tag: "LIFESTYLE", alt: "Workspace", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-2", title: "Urban Architecture Redefining Skylines", tag: "ARCHITECTURE", alt: "Architecture", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-3", title: "Sustainable Homes and Green Architecture", tag: "DESIGN", alt: "Eco Living", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-4", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
+];
+
+// Sports orta blok (2 haber)
+const sportsMain = [
+  { id: "sports-haaland", tag: "MANCHESTER CITY", title: "Haaland Continues Historical Goal-Scoring Run in Premier League", img: "/haaland.png", alt: "Erling Haaland" },
+  { id: "sports-messi", tag: "ARGENTINA", title: "Lionel Messi Leads Argentina with Inspiring Performance on International Duty", img: "/messi.png", alt: "Lionel Messi" }
+];
+
+// Sports sağ blok (3 haber)
+const sportsSide = [
+  { id: "sports-yamal", tag: "FC BARCELONA", title: "Lamine Yamal Shines as Barcelona Secure Masterclass Victory", img: "/yamal.png", alt: "Lamine Yamal" },
+  { id: "sports-osimhen", tag: "GALATASARAY", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby", img: "/osimhen.png", alt: "Osimhen" },
+  { id: "sports-nba", tag: "NBA BASKETBALL", title: "Celtics Secure Thrilling Overtime Victory in Eastern Conference Final", img: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=80", alt: "Basketball NBA" }
+];
+
+// THE FEED sol blok (6 haber, 2 sütun)
+const feedItems = [
+  { id: 1, title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE", alt: "Cottagecore", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+  { id: 2, title: "Why Are We Obsessed With Unhinged Mascot Branding?", tag: "TRENDS", alt: "Mascot Branding", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+  { id: 3, title: "The Viral Meme Formats Defining Modern Satire", tag: "VIRAL", alt: "Memes", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
+  { id: 4, title: "Top Emerging Global Hubs for Remote Workers", tag: "LIFESTYLE", alt: "Digital Nomad", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
+  { id: 5, title: "Specialty Coffee Spots Taking Over European Metropolises", tag: "GASTRONOMY", alt: "Coffee Culture", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" },
+  { id: 6, title: "The Unexpected Resurgence of Early 2000s Compact Cameras", tag: "TECH NOSTALGIA", alt: "Vintage Tech", img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=80" }
+];
+
+// THE FEED sağ blok (2 yatay görsel)
+const feedWide = [
+  { id: "feed-wide-1", tag: "FEATURED VIRAL", title: "The Global Challenge Disrupting Social Media Feeds Across Continents", alt: "Viral Challenge Main", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80" },
+  { id: "feed-wide-2", tag: "TRAVEL CULTURE", title: "Inside the Weekend Escape Trend Reshaping Short-Break Travel", alt: "Weekend Escape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" }
+];
+
+// Human Stories: video explainers ile aynı renk/efekt
+const humanStories = [
+  { id: 1, title: "What You Are About to See From Oleshky Is a Lie", author: "ZARINA ZABRISKY", badge: "JOURNEY", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[0].bg },
+  { id: 2, title: "The Pants That Define the Cool Millennial Mom", author: "LILY MEYER", badge: "ESSAY", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[1].bg },
+  { id: 3, title: "The Best Kind of Book Adaptation", author: "TALYA ZAX", badge: "CULTURE", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[2].bg },
+  { id: 4, title: "How American Girl Doll Lost Its Way", author: "HILLARY KELLY", badge: "MEMOIR", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[3].bg },
+  { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
+];
+
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const sportsScoresRef = useRef<HTMLDivElement>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
 
   // Scroll stage hook
@@ -401,7 +487,7 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
             {/* 1. SÜTUN: KOMBİN KARTLARI (6 SÜTUN) */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -441,154 +527,38 @@ export default function Home() {
               </div>
             </div>
 
-            {/* 2. SÜTUN: 5'Lİ KÜÇÜK HABER LİSTESİ (3 SÜTUN) */}
-            <div className="lg:col-span-3 border-l border-r border-gray-200 px-0 lg:px-4 space-y-4">
-              <div className="space-y-4 divide-y divide-gray-200">
-                <Link className="block group pt-0 first:pt-0" href="/article/style-1">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=300&q=80" alt="Gastronomy" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Nordic Culinary Trends Shaping Fine Dining
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">GASTRONOMY</p>
-                    </div>
+            {/* 2. SÜTUN: 4'LÜ HABER LİSTESİ (3 SÜTUN) */}
+            <div className="lg:col-span-3 lg:border-l lg:border-r border-gray-200 px-0 lg:px-4 flex flex-col justify-between divide-y divide-gray-200">
+              {lifestyleColA.map((item) => (
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
+                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                    <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <div className="flex-1 space-y-1.5">
+                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
                   </div>
                 </Link>
-
-                <Link className="block group pt-4" href="/article/style-2">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" alt="Travel" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Hidden Coastal Retreats of Southern Europe
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">TRAVEL</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link className="block group pt-4" href="/article/style-3">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" alt="Tech Gadgets" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Minimalist Tech Innovations in 2026
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">TECH</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link className="block group pt-4" href="/article/style-4">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" alt="Art & Living" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Living Spaces & Interior Art Trends
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">CULTURE</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link className="block group pt-4" href="/article/style-5">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80" alt="Wellness" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Mindful Living and Wellness Rituals
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">WELLNESS</p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
+              ))}
             </div>
 
-            {/* 3. SÜTUN: 5'Lİ KÜÇÜK HABER LİSTESİ (3 SÜTUN) */}
-            <div className="lg:col-span-3 space-y-4">
-              <div className="space-y-4 divide-y divide-gray-200">
-                <Link className="block group pt-0 first:pt-0" href="/article/high-1">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=300&q=80" alt="Workspace" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Modern Workspace Culture Evolving Globally
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">LIFESTYLE</p>
-                    </div>
+            {/* 3. SÜTUN: 4'LÜ HABER LİSTESİ (3 SÜTUN) */}
+            <div className="lg:col-span-3 flex flex-col justify-between divide-y divide-gray-200">
+              {lifestyleColB.map((item) => (
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
+                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                    <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <div className="flex-1 space-y-1.5">
+                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
                   </div>
                 </Link>
-
-                <Link className="block group pt-4" href="/article/high-2">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80" alt="Architecture" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Urban Architecture Redefining Skylines
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">ARCHITECTURE</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link className="block group pt-4" href="/article/high-3">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=300&q=80" alt="Eco Living" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Sustainable Homes and Green Architecture
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">DESIGN</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link className="block group pt-4" href="/article/high-4">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=300&q=80" alt="Automotive Culture" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Electric Luxury Vehicles Redefining Roads
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">AUTOMOTIVE</p>
-                    </div>
-                  </div>
-                </Link>
-
-                <Link className="block group pt-4" href="/article/high-5">
-                  <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="Photography" className="w-full h-20 object-cover group-hover:scale-105 transition-transform" />
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-sm font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        Analog Photography Revival in Modern Era
-                      </h4>
-                      <p className="font-mono text-[9px] text-red-600 uppercase font-bold pt-0.5">ARTS</p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
+              ))}
             </div>
 
           </div>
@@ -695,8 +665,26 @@ export default function Home() {
             {/* SOL TARAF: CANLI SKORLAR + PUAN TABLOSU (4 SÜTUN) */}
             <div className="lg:col-span-4 flex flex-col space-y-4">
               
-              {/* LIVE SCORES BOX */}
+              {/* LIVE SCORES BOX - KAYAN ŞERİT */}
               <div className="bg-white border border-gray-300 rounded-none p-3 shadow-2xs">
+                <style>{`
+                  @keyframes liveMarquee {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-50%); }
+                  }
+                  .live-marquee-track {
+                    display: flex;
+                    width: max-content;
+                    animation: liveMarquee 30s linear infinite;
+                  }
+                  .live-marquee-wrap:hover .live-marquee-track {
+                    animation-play-state: paused;
+                  }
+                  @media (prefers-reduced-motion: reduce) {
+                    .live-marquee-track { animation: none; }
+                  }
+                `}</style>
+
                 <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
                   <div className="flex items-center space-x-2">
                     <span className="w-2 h-2 bg-red-500 rounded-full inline-block animate-pulse"></span>
@@ -705,54 +693,38 @@ export default function Home() {
                   <a href="#" className="text-[10px] font-mono font-bold text-gray-600 hover:text-black">All Matches &rarr;</a>
                 </div>
 
-                <div 
-                  ref={sportsScoresRef} 
-                  className="flex overflow-x-auto space-x-3 scrollbar-none snap-x snap-mandatory pb-1" 
-                  style={{ scrollbarWidth: 'none' }}
-                >
-                  <div className="flex-none w-44 snap-start border border-gray-200 p-2 text-center rounded-xs bg-gray-50/50">
-                    <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-1">PREMIER LEAGUE</p>
-                    <div className="flex items-center justify-between px-1">
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal" className="w-5 h-5 object-contain" />
-                        <span className="font-bold text-[8px] text-gray-900">Arsenal</span>
+                <div className="live-marquee-wrap overflow-hidden pb-1">
+                  <div className="live-marquee-track">
+                    {[...liveMatches, ...liveMatches].map((match, idx) => (
+                      <div
+                        key={`${match.id}-${idx}`}
+                        aria-hidden={idx >= liveMatches.length}
+                        className="flex-none w-44 mr-3 border border-gray-200 p-2 text-center rounded-xs bg-gray-50/50"
+                      >
+                        <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-1">{match.league}</p>
+                        <div className="flex items-center justify-between px-1">
+                          <div className="flex flex-col items-center space-y-1">
+                            <img
+                              src={match.home.logo}
+                              alt={match.home.name}
+                              className="w-5 h-5 object-contain"
+                              onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+                            />
+                            <span className="font-bold text-[8px] text-gray-900">{match.home.name}</span>
+                          </div>
+                          <span className="bg-white px-2 py-0.5 border border-gray-300 font-mono text-xs font-bold text-gray-900">{match.score}</span>
+                          <div className="flex flex-col items-center space-y-1">
+                            <img
+                              src={match.away.logo}
+                              alt={match.away.name}
+                              className="w-5 h-5 object-contain"
+                              onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+                            />
+                            <span className="font-bold text-[8px] text-gray-900">{match.away.name}</span>
+                          </div>
+                        </div>
                       </div>
-                      <span className="bg-white px-2 py-0.5 border border-gray-300 font-mono text-xs font-bold text-gray-900">2 - 1</span>
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool" className="w-5 h-5 object-contain" />
-                        <span className="font-bold text-[8px] text-gray-900">Liverpool</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex-none w-44 snap-start border border-gray-200 p-2 text-center rounded-xs bg-gray-50/50">
-                    <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-1">SÜPER LİG</p>
-                    <div className="flex items-center justify-between px-1">
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Galatasaray_SK_football_logo.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" alt="Galatasaray" className="w-5 h-5 object-contain" />
-                        <span className="font-bold text-[8px] text-gray-900">GS</span>
-                      </div>
-                      <span className="bg-white px-2 py-0.5 border border-gray-300 font-mono text-xs font-bold text-gray-900">7 - 0</span>
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/tr/archive/8/86/20210127193236%21Fenerbah%C3%A7e_SK.png" alt="Fenerbahçe" className="w-5 h-5 object-contain" />
-                        <span className="font-bold text-[8px] text-gray-900">FB</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex-none w-44 snap-start border border-gray-200 p-2 text-center rounded-xs bg-gray-50/50">
-                    <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-1">LA LIGA</p>
-                    <div className="flex items-center justify-between px-1">
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Barcelona" className="w-5 h-5 object-contain" />
-                        <span className="font-bold text-[8px] text-gray-900">Barça</span>
-                      </div>
-                      <span className="bg-white px-2 py-0.5 border border-gray-300 font-mono text-xs font-bold text-gray-900">3 - 2</span>
-                      <div className="flex flex-col items-center space-y-1">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid" className="w-5 h-5 object-contain" />
-                        <span className="font-bold text-[8px] text-gray-900">Real</span>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -803,94 +775,48 @@ export default function Home() {
 
             </div>
 
-            {/* ORTA: YATAY 2 HABER (4 SÜTUN) - ÇERÇEVESİZ, MANŞET STİLİ BAŞLIK */}
-            <div className="lg:col-span-4 flex flex-col justify-between space-y-6 lg:space-y-0 font-sans">
-              <Link className="block group" href="/article/sports-haaland">
-                <div className="space-y-2.5">
-                  <div className="overflow-hidden rounded-none bg-gray-100 aspect-[2/1]">
-                    <img 
-                      src="/haaland.png" 
-                      alt="Erling Haaland" 
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            {/* ORTA: YATAY 2 HABER (4 SÜTUN) - YÜKSEKLİK DİĞER BLOKLARLA EŞİTLENİR */}
+            <div className="lg:col-span-4 flex flex-col gap-6 font-sans">
+              {sportsMain.map((item) => (
+                <Link key={item.id} className="group flex-1 flex flex-col gap-2.5" href={`/article/${item.id}`}>
+                  <div className="relative aspect-[2/1] lg:aspect-auto lg:flex-1 lg:min-h-[180px] overflow-hidden rounded-none bg-gray-100">
+                    <img
+                      src={item.img}
+                      alt={item.alt}
+                      className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">MANCHESTER CITY</span>
+                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
                     <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
-                      Haaland Continues Historical Goal-Scoring Run in Premier League
+                      {item.title}
                     </h2>
                   </div>
-                </div>
-              </Link>
-
-              <Link className="block group" href="/article/sports-messi">
-                <div className="space-y-2.5">
-                  <div className="overflow-hidden rounded-none bg-gray-100 aspect-[2/1]">
-                    <img 
-                      src="/messi.png" 
-                      alt="Lionel Messi" 
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">ARGENTINA</span>
-                    <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
-                      Lionel Messi Leads Argentina with Inspiring Performance on International Duty
-                    </h2>
-                  </div>
-                </div>
-              </Link>
+                </Link>
+              ))}
             </div>
 
-            {/* SAĞ: 3 HABER - BÜYÜK GÖRSEL + BÜYÜK BAŞLIK, ÇERÇEVESİZ, ALANI TAM DOLDURUR (4 SÜTUN) */}
-            <div className="lg:col-span-4 flex flex-col gap-6">
-              <Link className="group flex-1 min-h-[150px] flex gap-4 items-stretch" href="/article/sports-yamal">
-                <div className="relative w-[46%] flex-shrink-0 overflow-hidden rounded-none bg-gray-100">
-                  <img 
-                    src="/yamal.png" 
-                    alt="Lamine Yamal" 
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">FC BARCELONA</span>
-                  <h4 className="text-xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Lamine Yamal Shines as Barcelona Secure Masterclass Victory
-                  </h4>
-                </div>
-              </Link>
-
-              <Link className="group flex-1 min-h-[150px] flex gap-4 items-stretch" href="/article/sports-osimhen">
-                <div className="relative w-[46%] flex-shrink-0 overflow-hidden rounded-none bg-gray-100">
-                  <img 
-                    src="/osimhen.png" 
-                    alt="Osimhen" 
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">GALATASARAY</span>
-                  <h4 className="text-xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby
-                  </h4>
-                </div>
-              </Link>
-
-              <Link className="group flex-1 min-h-[150px] flex gap-4 items-stretch" href="/article/sports-nba">
-                <div className="relative w-[46%] flex-shrink-0 overflow-hidden rounded-none bg-gray-100">
-                  <img 
-                    src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=300&q=80" 
-                    alt="Basketball NBA" 
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">NBA BASKETBALL</span>
-                  <h4 className="text-xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Celtics Secure Thrilling Overtime Victory in Eastern Conference Final
-                  </h4>
-                </div>
-              </Link>
+            {/* SAĞ: 3 HABER - ORTA BLOKLA AYNI YATAY KART TASARIMI VE BAŞLIK BOYUTU (4 SÜTUN) */}
+            <div className="lg:col-span-4 flex flex-col justify-between gap-6 font-sans">
+              {sportsSide.map((item) => (
+                <Link key={item.id} className="group block" href={`/article/${item.id}`}>
+                  <div className="space-y-2.5">
+                    <div className="overflow-hidden rounded-none bg-gray-100 aspect-[5/2]">
+                      <img
+                        src={item.img}
+                        alt={item.alt}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
+                      <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                        {item.title}
+                      </h2>
+                    </div>
+                  </div>
+                </Link>
+              ))}
             </div>
 
           </div>
@@ -968,72 +894,72 @@ export default function Home() {
 
             {/* SAĞ TARAF: 6 HABER (BÜYÜK GÖRSEL + BÜYÜK BAŞLIK, ÇERÇEVESİZ, ALANI DOLDURUR) - (6 SÜTUN) */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              <Link className="group flex gap-4 items-stretch min-h-[120px]" href="#">
-                <div className="relative w-[44%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
                   <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" alt="Cinema" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                     Christopher Nolan Announces Next IMAX Epic Project
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</p>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[120px]" href="#">
-                <div className="relative w-[44%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
                   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Actor" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                     Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</p>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[120px]" href="#">
-                <div className="relative w-[44%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
                   <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Console" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                     Next-Gen Console Upgrades Setting New Visual Benchmarks
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</p>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[120px]" href="#">
-                <div className="relative w-[44%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
                   <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Theater" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                     Why High-Budget Fantasy Television is Evolving Rapidly
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</p>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[120px]" href="#">
-                <div className="relative w-[44%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
                   <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Box Office" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                     Box Office Breaks Historic Records in Late Autumn Surge
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</p>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[120px]" href="#">
-                <div className="relative w-[44%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
                   <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Fashion" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
-                <div className="flex-1 flex flex-col justify-center space-y-1.5">
-                  <h4 className="text-base font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
                     Red Carpet Fashion Highlights From International Festival
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</p>
@@ -1044,7 +970,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* THE FEED SECTION - REVİZE EDİLDİ (ÇERÇEVESİZ, ARKA PLANSIZ, BÜYÜK BAŞLIK) */}
+        {/* THE FEED SECTION - SOL: ENTERTAINMENT SAĞI GİBİ 2x3 HABER, SAĞ: 2 YATAY GÖRSEL */}
         <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
           <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
             <div className="flex items-center space-x-2">
@@ -1056,90 +982,52 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            
-            {/* SOL: 6 HABER (SAĞDAKİ RESMİN YÜKSEKLİĞİYLE EŞİTLENDİ) - (7 SÜTUN) */}
-            <div className="lg:col-span-7 flex flex-col justify-between gap-5">
-              <div className="flex space-x-5 items-center group cursor-pointer flex-1">
-                <div className="w-24 h-24 overflow-hidden rounded-xs bg-gray-100 flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Cottagecore" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div>
-                  <h4 className="text-[22px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">The Rise of Cottagecore 2.0 Aesthetic</h4>
-                  <span className="text-[10px] font-mono text-red-600 font-bold block mt-1 uppercase">INTERNET CULTURE</span>
-                </div>
-              </div>
 
-              <div className="flex space-x-5 items-center group cursor-pointer flex-1">
-                <div className="w-24 h-24 overflow-hidden rounded-xs bg-gray-100 flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Duolingo" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div>
-                  <h4 className="text-[22px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">Why Are We Obsessed With Unhinged Mascot Branding?</h4>
-                  <span className="text-[10px] font-mono text-red-600 font-bold block mt-1 uppercase">TRENDS</span>
-                </div>
-              </div>
-
-              <div className="flex space-x-5 items-center group cursor-pointer flex-1">
-                <div className="w-24 h-24 overflow-hidden rounded-xs bg-gray-100 flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80" alt="Memes" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div>
-                  <h4 className="text-[22px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">The Viral Meme Formats Defining Modern Satire</h4>
-                  <span className="text-[10px] font-mono text-red-600 font-bold block mt-1 uppercase">VIRAL</span>
-                </div>
-              </div>
-
-              <div className="flex space-x-5 items-center group cursor-pointer flex-1">
-                <div className="w-24 h-24 overflow-hidden rounded-xs bg-gray-100 flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="Digital Nomad" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div>
-                  <h4 className="text-[22px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">Top Emerging Global Hubs for Remote Workers</h4>
-                  <span className="text-[10px] font-mono text-red-600 font-bold block mt-1 uppercase">LIFESTYLE</span>
-                </div>
-              </div>
-
-              <div className="flex space-x-5 items-center group cursor-pointer flex-1">
-                <div className="w-24 h-24 overflow-hidden rounded-xs bg-gray-100 flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=300&q=80" alt="Coffee Culture" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div>
-                  <h4 className="text-[22px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">Specialty Coffee Spots Taking Over European Metropolises</h4>
-                  <span className="text-[10px] font-mono text-red-600 font-bold block mt-1 uppercase">GASTRONOMY</span>
-                </div>
-              </div>
-
-              <div className="flex space-x-5 items-center group cursor-pointer flex-1">
-                <div className="w-24 h-24 overflow-hidden rounded-xs bg-gray-100 flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=300&q=80" alt="Vintage Tech" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div>
-                  <h4 className="text-[22px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">The Unexpected Resurgence of Early 2000s Compact Cameras</h4>
-                  <span className="text-[10px] font-mono text-red-600 font-bold block mt-1 uppercase">TECH NOSTALGIA</span>
-                </div>
-              </div>
+            {/* SOL: 6 HABER, 2 SÜTUN (6 SÜTUN) */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
+              {feedItems.map((item) => (
+                <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href="#">
+                  <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                    <img
+                      src={item.img}
+                      alt={item.alt}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                    <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
+                  </div>
+                </Link>
+              ))}
             </div>
 
-            {/* SAĞ: EN SAĞDA BÜYÜTÜLMÜŞ ANA KAPAK GÖRSELİ (5 SÜTUN) */}
-            <div className="lg:col-span-5 space-y-3 group cursor-pointer flex flex-col justify-between">
-              <div className="relative overflow-hidden rounded-xs bg-gray-100 border border-gray-200 flex-1 min-h-[420px]">
-                <img 
-                  src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" 
-                  alt="Viral Challenge Main" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <span className="absolute bottom-3 left-3 bg-red-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 uppercase tracking-wider">
-                  FEATURED VIRAL
-                </span>
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                  The Global Challenge Disrupting Social Media Feeds Across Continents
-                </h3>
-                <p className="text-sm text-gray-600 font-serif line-clamp-2">
-                  An inside look at how algorithm-driven micro-trends are shaping young adult culture in real time.
-                </p>
-              </div>
+            {/* SAĞ: 2 YATAY GÖRSEL ALT ALTA (6 SÜTUN) */}
+            <div className="lg:col-span-6 flex flex-col gap-5">
+              {feedWide.map((item) => (
+                <Link
+                  key={item.id}
+                  className="group relative block flex-1 min-h-[220px] overflow-hidden rounded-xs bg-gray-100 border border-gray-200"
+                  href="#"
+                >
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"></div>
+                  <div className="absolute bottom-0 left-0 right-0 p-5 space-y-2">
+                    <span className="inline-block bg-red-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 uppercase tracking-wider">
+                      {item.tag}
+                    </span>
+                    <h3 className="text-2xl font-normal font-serif text-white group-hover:underline leading-snug">
+                      {item.title}
+                    </h3>
+                  </div>
+                </Link>
+              ))}
             </div>
 
           </div>
@@ -1236,92 +1124,29 @@ export default function Home() {
               </div>
 
               <div className="space-y-5 divide-y divide-gray-200">
-                
-                {/* Story 1 */}
-                <Link className="block group pt-0 first:pt-0" href="#">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-purple-900 aspect-[16/10] relative shadow-2xs border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="Human Story" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 mix-blend-overlay" />
-                      <div className="absolute inset-0 bg-gradient-to-tr from-purple-900/80 to-transparent"></div>
-                      <span className="absolute top-2 left-2 bg-purple-600 text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded-xs uppercase">JOURNEY</span>
+                {humanStories.map((story, idx) => (
+                  <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href="#">
+                    <div className="grid grid-cols-12 gap-4 items-center">
+                      <div className={`col-span-5 overflow-hidden rounded-lg aspect-[16/10] relative shadow-sm border border-gray-200 ${story.bg}`}>
+                        <img
+                          src={story.img}
+                          alt={story.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                        />
+                        <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
+                        <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                          {story.badge}
+                        </span>
+                      </div>
+                      <div className="col-span-7 space-y-1">
+                        <h4 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                          {story.title}
+                        </h4>
+                        <p className="font-mono text-[10px] text-gray-900 uppercase font-bold pt-1">BY {story.author}</p>
+                      </div>
                     </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        What You Are About to See From Oleshky Is a Lie
-                      </h4>
-                      <p className="font-mono text-[10px] text-gray-900 uppercase font-bold pt-1">BY ZARINA ZABRISKY</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Story 2 */}
-                <Link className="block group pt-4" href="#">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-rose-900 aspect-[16/10] relative shadow-2xs border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Human Story" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 mix-blend-overlay" />
-                      <div className="absolute inset-0 bg-gradient-to-tr from-rose-900/80 to-transparent"></div>
-                      <span className="absolute top-2 left-2 bg-rose-600 text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded-xs uppercase">ESSAY</span>
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        The Pants That Define the Cool Millennial Mom
-                      </h4>
-                      <p className="font-mono text-[10px] text-gray-900 uppercase font-bold pt-1">BY LILY MEYER</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Story 3 */}
-                <Link className="block group pt-4" href="#">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-amber-900 aspect-[16/10] relative shadow-2xs border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Human Story" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 mix-blend-overlay" />
-                      <div className="absolute inset-0 bg-gradient-to-tr from-amber-900/80 to-transparent"></div>
-                      <span className="absolute top-2 left-2 bg-amber-600 text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded-xs uppercase">CULTURE</span>
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        The Best Kind of Book Adaptation
-                      </h4>
-                      <p className="font-mono text-[10px] text-gray-900 uppercase font-bold pt-1">BY TALYA ZAX</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Story 4 */}
-                <Link className="block group pt-4" href="#">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-orange-900 aspect-[16/10] relative shadow-2xs border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Human Story" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 mix-blend-overlay" />
-                      <div className="absolute inset-0 bg-gradient-to-tr from-orange-900/80 to-transparent"></div>
-                      <span className="absolute top-2 left-2 bg-orange-600 text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded-xs uppercase">MEMOIR</span>
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        How American Girl Doll Lost Its Way
-                      </h4>
-                      <p className="font-mono text-[10px] text-gray-900 uppercase font-bold pt-1">BY HILLARY KELLY</p>
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Story 5 */}
-                <Link className="block group pt-4" href="#">
-                  <div className="grid grid-cols-12 gap-4 items-center">
-                    <div className="col-span-5 overflow-hidden rounded-xs bg-indigo-900 aspect-[16/10] relative shadow-2xs border border-gray-200">
-                      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80" alt="Human Story" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 mix-blend-overlay" />
-                      <div className="absolute inset-0 bg-gradient-to-tr from-indigo-900/80 to-transparent"></div>
-                      <span className="absolute top-2 left-2 bg-indigo-600 text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded-xs uppercase">POLITICS</span>
-                    </div>
-                    <div className="col-span-7 space-y-1">
-                      <h4 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                        When ICE Comes for a MAGA Supporter
-                      </h4>
-                      <p className="font-mono text-[10px] text-gray-900 uppercase font-bold pt-1">BY CONOR FRIEDERSDORF</p>
-                    </div>
-                  </div>
-                </Link>
-
+                  </Link>
+                ))}
               </div>
             </div>
 
