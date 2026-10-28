@@ -273,11 +273,11 @@ export default function Home() {
 
       <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
 
-        {/* TOP NEWS GRID */}
+        {/* TOP NEWS GRID (MOBİLDE: En büyük manşet 1. sırada, sonra sol 2 kutu, sonra sağ 2 kutu) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-          {/* LEFT COLUMN */}
-          <div className="lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
+          {/* LEFT COLUMN (Desktopta sol 2 kutu, mobilde 2. sırada) */}
+          <div className="order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
             <Link className="block group" href="/article/3">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
@@ -317,8 +317,8 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* CENTER MAIN ARTICLE */}
-          <div className="lg:col-span-6 space-y-6 lg:px-4">
+          {/* CENTER MAIN ARTICLE (Desktopta orta manşet, mobilde en başta yani 1. sırada) */}
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 relative">
@@ -353,8 +353,8 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* RIGHT COLUMN */}
-          <div className="lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
+          {/* RIGHT COLUMN (Desktopta sağ 2 kutu, mobilde 3. ve en sonda) */}
+          <div className="order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
             <Link className="block group" href="/article/5">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
@@ -396,12 +396,12 @@ export default function Home() {
 
         </div>
 
-        {/* SHORT VIDEO EXPLAINERS */}
+        {/* SHORTS VIDEO SECTION (Mobilde daha küçük boyutlar, güncellenmiş başlık) */}
         <section className="pt-8 border-t border-gray-300 space-y-6">
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className="text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
-              Watch our video explainers
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
+              Shorts Video
             </h2>
           </div>
 
@@ -409,23 +409,23 @@ export default function Home() {
             <button
               type="button"
               onClick={() => scroll('left')}
-              className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
 
             <div 
               ref={scrollRef}
-              className="flex space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
+              className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {videoExplainers.map((video) => (
                 <div 
                   key={video.id} 
                   onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[220px] sm:w-[240px] h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
                 >
                   <img 
                     src={video.img} 
@@ -434,19 +434,19 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
-                  <div className="absolute top-3 left-3 flex items-center space-x-2">
-                    <span className="bg-yellow-400 text-black text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">
+                    <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
                       {video.badge}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-4 left-4 right-4 space-y-2 text-white font-sans">
-                    <p className="text-sm font-semibold leading-snug line-clamp-3">
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
                       {video.title}
                     </p>
                     <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
-                      <div className="w-6 h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                        <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
                           <path d="M8 5v14l11-7z" />
                         </svg>
                       </div>
@@ -459,16 +459,16 @@ export default function Home() {
             <button
               type="button"
               onClick={() => scroll('right')}
-              className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
               </svg>
             </button>
           </div>
         </section>
 
-        {/* ENTERTAINMENT SECTION (Lifestyle'ın eski yerine taşındı) */}
+        {/* ENTERTAINMENT SECTION */}
         <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
           <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
             <div className="flex items-center space-x-2">
@@ -949,7 +949,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* LIFESTYLE SECTION (Entertainment'ın eski yerine taşındı) */}
+        {/* LIFESTYLE SECTION */}
         <section className="pt-8 pb-8 border-t border-gray-300">
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-2">
