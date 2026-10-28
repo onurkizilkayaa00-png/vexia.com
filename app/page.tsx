@@ -259,10 +259,10 @@ export default function Home() {
               </div>
 
               <div
-                className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-15" : "h-0 opacity-0 overflow-hidden hidden"
-                }`}
-              >
+  className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
+    scrollStage === 2 ? "h-6 opacity-100 block -mt-12" : "h-0 opacity-0 overflow-hidden hidden"
+  }`}
+>
                 <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
               </div>
             </div>
