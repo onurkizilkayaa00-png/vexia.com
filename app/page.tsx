@@ -300,7 +300,7 @@ export default function Home() {
                   Siding With Putin Is a Huge Mistake
                 </h2>
 
-                <div className="pt-2 border-t border-gray-200">
+                <div className="pt-2 ">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
                     GEOPOLITICS
                   </p>
@@ -318,7 +318,7 @@ export default function Home() {
                   Mamdani Is the Centrist We Have Been Waiting For
                 </h2>
 
-                <div className="pt-2 border-t border-gray-200">
+                <div className="pt-2 ">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
                     POLITICS ESSAY
                   </p>
@@ -327,16 +327,16 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* CENTER MAIN ARTICLE (Çizgi kaldırıldı) */}
+          {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 relative">
                   <img 
-                    src="https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-                    alt="Donald Trump and Vladimir Putin summit" 
-                    className="w-full h-[340px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
-                  />
+  src="https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
+  alt="Donald Trump and Vladimir Putin summit" 
+  className="w-full h-[340px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
+/>
                   <div className="absolute inset-0 bg-black/10"></div>
                 </div>
 
@@ -353,7 +353,7 @@ export default function Home() {
                     Donald Trump has abandoned the Western order.
                   </p>
 
-                  <div>
+                  <div className="pt-2">
                     <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
                       WORLD AFFAIRS COVER STORY
                     </p>
@@ -377,7 +377,7 @@ export default function Home() {
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h2>
 
-                <div className="pt-2 border-t border-gray-200">
+                <div className="pt-2 ">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
                     CULTURE ESSAY
                   </p>
@@ -395,7 +395,7 @@ export default function Home() {
                   Decoupling From the US Is Awkward
                 </h2>
 
-                <div className="pt-2 border-t border-gray-200">
+                <div className="pt-2 ">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
                     GLOBAL ECONOMY
                   </p>
@@ -656,9 +656,9 @@ export default function Home() {
 
             <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6 relative">
               <div className="block lg:hidden absolute -left-3 top-[42%] z-20">
-                <button
-                  type="button"
-                  onClick={() => scroll(feedScrollRef, 'left')}
+  <button
+    type="button"
+    onClick={() => scroll(feedScrollRef, 'left')}
                   className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -692,9 +692,9 @@ export default function Home() {
               </div>
 
               <div className="block lg:hidden absolute -right-3 top-[42%] z-20">
-                <button
-                  type="button"
-                  onClick={() => scroll(feedScrollRef, 'right')}
+  <button
+    type="button"
+    onClick={() => scroll(feedScrollRef, 'right')}
                   className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
