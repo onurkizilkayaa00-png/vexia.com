@@ -261,7 +261,7 @@ export default function Home() {
               {/* Mobilde sticky text-logo -mt-12, desktop sm:-mt-15 */}
               <div
                 className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-12 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-10 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
@@ -328,7 +328,7 @@ export default function Home() {
           </div>
 
           {/* CENTER MAIN ARTICLE */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[6px] sm:mt-0">
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[12px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 relative">
@@ -495,7 +495,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
             <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6 relative">
-              <div className="block lg:hidden absolute -left-3 top-1/2 -translate-y-1/2 z-20">
+              <div className="block lg:hidden absolute -left-3 top-1/3 -translate-y-1/2 z-20">
                 <button
                   type="button"
                   onClick={() => scroll(entScrollRef, 'left')}
@@ -655,7 +655,7 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6 relative">
-              <div className="block lg:hidden absolute -left-3 top-1/2 -translate-y-1/2 z-20">
+              <div className="block lg:hidden absolute -left-3 top-1/3 -translate-y-1/2 z-20">
                 <button
                   type="button"
                   onClick={() => scroll(feedScrollRef, 'left')}
