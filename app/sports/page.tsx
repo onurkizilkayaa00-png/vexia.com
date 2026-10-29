@@ -345,7 +345,7 @@ function Photo({ src, kind, seed = 0 }: { src?: string; kind: Kind; seed?: numbe
 
 // 1. ANA MANŞET SLIDER (Jude Bellingham, Kylian Mbappé, Lamine Yamal, Erling Haaland)
 const SLIDES = [
-  { league: "LaLiga", title: ["Jude Bellingham Leads", "Real Madrid's Title Push"], desc: "Real Madrid kept their grip on the LaLiga title race with a commanding performance at the Bernabéu.", kind: "football" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Jude_Bellingham_2024.jpg", score: true },
+  { league: "LaLiga", title: ["Jude Bellingham Leads", "Real Madrid's Title Push"], desc: "Real Madrid kept their grip on the LaLiga title race with a commanding performance at the Bernabéu.", kind: "football" as Kind, src: "https://ibb.co/DPrWx1F2", score: true },
   { league: "LaLiga", title: ["Kylian Mbappé Shines", "Under Madrid's Lights"], desc: "Mbappé delivers a breathtaking display to secure three crucial points for Los Blancos.", kind: "football" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/5/57/Kylian_Mbapp%C3%A9_2023.jpg", score: false },
   { league: "LaLiga", title: ["Lamine Yamal Wonderkid", "Dazzles for Barcelona"], desc: "The teenage sensation produces another masterclass performance on the right wing.", kind: "football" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Lamine_Yamal_2024.jpg", score: false },
   { league: "Premier League", title: ["Erling Haaland Smashes", "More Goal Records"], desc: "Manchester City's powerhouse striker continues his unstoppable goalscoring run.", kind: "football" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/0/07/Erling_Haaland_2023.jpg", score: false },
