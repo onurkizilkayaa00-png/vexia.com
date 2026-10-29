@@ -308,7 +308,7 @@ export default function Home() {
               </article>
             </Link>
 
-            <Link className="block group" href="/article/4">
+           <Link className="block group" href="/article/4">
               <article className="space-y-2 cursor-pointer pb-6">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
                   <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
@@ -318,14 +318,16 @@ export default function Home() {
                   Mamdani Is the Centrist We Have Been Waiting For
                 </h2>
 
-                <div className="pt-2 ">
+                <div className="pt-2">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
                     POLITICS ESSAY
                   </p>
                 </div>
               </article>
             </Link>
-          </div>
+
+            {/* Sadece mobilde çalışan, masaüstünde gizlenen alt çizgi */}
+            <div className="block lg:hidden border-b border-gray-200 mb-6"></div>
 
           {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
