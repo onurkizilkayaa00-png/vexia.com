@@ -486,11 +486,11 @@ function Photo({ src, kind, seed = 0 }: { src?: string; kind: Kind; seed?: numbe
    DATA (sample data – replace with your API)
    ========================================================= */
 const SLIDES = [
-  { league: "LaLiga", title: ["Real Madrid Extend", "Their Lead at the Top"], desc: "Real Madrid kept their grip on the LaLiga title race with another convincing win in the latest round.", kind: "football" as Kind, src: "ONUR", score: true },
-  { league: "Formula 1", title: ["Verstappen Wins", "a Thriller in Spain"], desc: "A late strategy call decided the race in the final laps.", kind: "f1" as Kind, src: "ONUR" },
-  { league: "NBA", title: ["Playoff Race Heats", "Up in the East"], desc: "The final stretch of the season brings several must-win games.", kind: "basketball" as Kind, src: "ONUR" },
-  { league: "Tennis", title: ["Alcaraz Cruises", "Into the Final"], desc: "The young star delivered a commanding performance in straight sets.", kind: "tennis" as Kind, src: "ONUR" },
-  { league: "Super Lig", title: ["Derby Day:", "Everything You Need to Know"], desc: "Injuries, suspensions, probable line-ups and the key battles to watch.", kind: "arena" as Kind, src: "ONUR" },
+  { league: "LaLiga", title: ["Real Madrid Extend", "Their Lead at the Top"], desc: "Real Madrid kept their grip on the LaLiga title race with another convincing win in the latest round.", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_2", score: true },
+  { league: "Formula 1", title: ["Verstappen Wins", "a Thriller in Spain"], desc: "A late strategy call decided the race in the final laps.", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/yamal" },
+  { league: "NBA", title: ["Playoff Race Heats", "Up in the East"], desc: "The final stretch of the season brings several must-win games.", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/james" },
+  { league: "Tennis", title: ["Alcaraz Cruises", "Into the Final"], desc: "The young star delivered a commanding performance in straight sets.", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_3" },
+  { league: "Super Lig", title: ["Derby Day:", "Everything You Need to Know"], desc: "Injuries, suspensions, probable line-ups and the key battles to watch.", kind: "arena" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/osimhen" },
 ];
 
 const LEAGUE_ROW = ["pl", "la", "sa", "bl", "l1", "ucl", "nba", "el", "f1", "atp", "wta", "motogp"];
