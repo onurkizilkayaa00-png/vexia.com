@@ -291,7 +291,7 @@ export default function Home() {
             <Link className="block group" href="/article/3">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
 
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
@@ -335,7 +335,7 @@ export default function Home() {
                   <img 
   src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
   alt="Donald Trump and Vladimir Putin summit" 
-  className="w-full h-[260px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
+  className="w-full h-[340px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
 />
                   <div className="absolute inset-0 bg-black/10"></div>
                 </div>
