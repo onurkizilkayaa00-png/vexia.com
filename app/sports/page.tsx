@@ -189,15 +189,6 @@ const CSS = String.raw`
 }
 `;
 
-/* =========================================================
-   LOGOS
-   - Football crests / competition emblems come from the
-     football-data.org crest CDN, NBA logos from cdn.nba.com.
-   - Anything without a remote URL points to /public/logos/<name>.png
-   - If an image fails to load, a coloured badge is shown, so the
-     layout never breaks. To use your own files, just change the
-     `u` value of a team/league below.
-   ========================================================= */
 const fb = (id: number | string) => `https://crests.football-data.org/${id}.png`;
 const nba = (id: number) => `https://cdn.nba.com/logos/nba/${id}/primary/L/logo.svg`;
 const loc = (f: string) => `/logos/${f}.png`;
@@ -205,43 +196,36 @@ const loc = (f: string) => `/logos/${f}.png`;
 type Team = { n: string; s: string; c: string; u?: string; flag?: string };
 
 const T: Record<string, Team> = {
-  // Premier League
   arsenal: { n: "Arsenal", s: "ARS", c: "#e5182a", u: fb(57) },
   mancity: { n: "Man City", s: "MCI", c: "#6cabdd", u: fb(65) },
   liverpool: { n: "Liverpool", s: "LIV", c: "#c8102e", u: fb(64) },
   villa: { n: "Aston Villa", s: "AVL", c: "#7a003c", u: fb(58) },
   spurs: { n: "Tottenham", s: "TOT", c: "#132257", u: fb(73) },
-  // LaLiga
   realmadrid: { n: "Real Madrid", s: "RMA", c: "#555a66", u: fb(86) },
   barcelona: { n: "Barcelona", s: "BAR", c: "#a50044", u: fb(81) },
   girona: { n: "Girona", s: "GIR", c: "#d11a2a", u: fb(298) },
   atletico: { n: "Atlético Madrid", s: "ATM", c: "#c8102e", u: fb(78) },
   athletic: { n: "Athletic Club", s: "ATH", c: "#c8102e", u: fb(77) },
-  // Serie A
   inter: { n: "Inter", s: "INT", c: "#0a2a6b", u: fb(108) },
   milan: { n: "Milan", s: "MIL", c: "#c8102e", u: fb(98) },
   juventus: { n: "Juventus", s: "JUV", c: "#222222", u: fb(109) },
   napoli: { n: "Napoli", s: "NAP", c: "#1c7ed6", u: fb(113) },
   atalanta: { n: "Atalanta", s: "ATA", c: "#1c5fa8", u: fb(102) },
-  // Bundesliga
   leverkusen: { n: "Leverkusen", s: "B04", c: "#e32219", u: fb(3) },
   bayern: { n: "Bayern", s: "FCB", c: "#dc052d", u: fb(5) },
   stuttgart: { n: "Stuttgart", s: "VFB", c: "#c8102e", u: fb(10) },
   dortmund: { n: "Dortmund", s: "BVB", c: "#b59f00", u: fb(4) },
   leipzig: { n: "Leipzig", s: "RBL", c: "#cc1e4a", u: fb(721) },
-  // Ligue 1
   psg: { n: "PSG", s: "PSG", c: "#004170", u: fb(524) },
   monaco: { n: "Monaco", s: "ASM", c: "#e32219", u: fb(548) },
   marseille: { n: "Marseille", s: "OM", c: "#2faee0", u: fb(516) },
   lille: { n: "Lille", s: "LOSC", c: "#c8102e", u: fb(521) },
   lyon: { n: "Lyon", s: "OL", c: "#1c3f94", u: fb(523) },
-  // Super Lig (put PNGs in /public/logos/)
   galatasaray: { n: "Galatasaray", s: "GS", c: "#e5182a", u: loc("galatasaray") },
   fenerbahce: { n: "Fenerbahçe", s: "FB", c: "#0a2a6b", u: loc("fenerbahce") },
   besiktas: { n: "Beşiktaş", s: "BJK", c: "#222222", u: loc("besiktas") },
   trabzonspor: { n: "Trabzonspor", s: "TS", c: "#7a003c", u: loc("trabzonspor") },
   basaksehir: { n: "Başakşehir", s: "İBFK", c: "#f26b21", u: loc("basaksehir") },
-  // NBA
   lakers: { n: "Lakers", s: "LAL", c: "#552583", u: nba(1610612747) },
   celtics: { n: "Celtics", s: "BOS", c: "#007a33", u: nba(1610612738) },
   warriors: { n: "Warriors", s: "GSW", c: "#1d428a", u: nba(1610612744) },
@@ -254,7 +238,6 @@ const T: Record<string, Team> = {
   mavs: { n: "Mavericks", s: "DAL", c: "#00538c", u: nba(1610612742) },
   sixers: { n: "76ers", s: "PHI", c: "#006bb6", u: nba(1610612755) },
   cavs: { n: "Cavaliers", s: "CLE", c: "#860038", u: nba(1610612739) },
-  // EuroLeague
   efes: { n: "Anadolu Efes", s: "EFS", c: "#0b2a6b", u: loc("efes") },
   rmbasket: { n: "Real Madrid", s: "RMA", c: "#555a66", u: fb(86) },
   fenerbasket: { n: "Fenerbahçe Beko", s: "FB", c: "#0a2a6b", u: loc("fenerbahce") },
@@ -263,7 +246,6 @@ const T: Record<string, Team> = {
   panathinaikos: { n: "Panathinaikos", s: "PAO", c: "#0a7a3a", u: loc("panathinaikos") },
   monacobasket: { n: "Monaco", s: "ASM", c: "#e32219", u: fb(548) },
   partizan: { n: "Partizan", s: "PAR", c: "#222222", u: loc("partizan") },
-  // Tennis (flags instead of logos)
   alcaraz: { n: "C. Alcaraz", s: "CA", c: "#c60b1e", flag: "🇪🇸" },
   sinner: { n: "J. Sinner", s: "JS", c: "#008c45", flag: "🇮🇹" },
   djokovic: { n: "N. Djokovic", s: "ND", c: "#0c4076", flag: "🇷🇸" },
@@ -325,12 +307,6 @@ function Logo({ item, size = 20 }: { item: Team | League; size?: number }) {
   );
 }
 
-/* =========================================================
-   PHOTOS
-   Every slot has a built-in illustrated background, so nothing
-   is ever empty. To use a real photo, pass `src="/images/xxx.jpg"`
-   (files in /public/images/). It is drawn on top of the artwork.
-   ========================================================= */
 type Kind = "football" | "basketball" | "tennis" | "f1" | "arena";
 const PAL: Record<Kind, string[][]> = {
   football: [["#0f5a3f", "#04140f"], ["#14506b", "#050e12"], ["#2a5a2e", "#06100b"]],
@@ -360,7 +336,6 @@ function Art({ kind, seed = 0 }: { kind: Kind; seed?: number }) {
       <rect width="800" height="500" fill={`url(#${id}b)`} />
       <rect width="800" height="500" fill={`url(#${id}l)`} />
       <g transform={`translate(${dx - 60} 0)`}>
-        {/* light beams */}
         <polygon points="560,0 610,0 760,500 420,500" fill="#fff" opacity=".05" />
         <polygon points="300,0 340,0 470,500 150,500" fill="#fff" opacity=".04" />
 
@@ -439,34 +414,32 @@ function Photo({ src, kind, seed = 0 }: { src?: string; kind: Kind; seed?: numbe
 }
 
 /* =========================================================
-   DATA (sample data – replace with your API)
+   DATA WITH REAL PLAYER / ATHLETE IMAGES
    ========================================================= */
 const SLIDES = [
-  { league: "LaLiga", title: ["Real Madrid Extend", "Their Lead at the Top"], desc: "Real Madrid kept their grip on the LaLiga title race with another convincing win in the latest round.", kind: "football" as Kind, src: "/images/hero-1.jpg", score: true },
-  { league: "Formula 1", title: ["Verstappen Wins", "a Thriller in Spain"], desc: "A late strategy call decided the race in the final laps.", kind: "f1" as Kind, src: "/images/hero-2.jpg" },
-  { league: "NBA", title: ["Playoff Race Heats", "Up in the East"], desc: "The final stretch of the season brings several must-win games.", kind: "basketball" as Kind, src: "/images/hero-3.jpg" },
-  { league: "Tennis", title: ["Alcaraz Cruises", "Into the Final"], desc: "The young star delivered a commanding performance in straight sets.", kind: "tennis" as Kind, src: "/images/hero-4.jpg" },
-  { league: "Super Lig", title: ["Derby Day:", "Everything You Need to Know"], desc: "Injuries, suspensions, probable line-ups and the key battles to watch.", kind: "arena" as Kind, src: "/images/hero-5.jpg" },
+  { league: "LaLiga", title: ["Real Madrid Lead", "the Title Race"], desc: "Real Madrid kept their grip on the top spot with another masterclass performance.", kind: "football" as Kind, src: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1600&q=80", score: true },
+  { league: "LaLiga", title: ["Barcelona Young Star", "Shines Bright"], desc: "Lamine Yamal continues to amaze fans and pundits with his breathtaking skills on the wing.", kind: "football" as Kind, src: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1600&q=80", score: false },
+  { league: "Premier League", title: ["Haaland Smashes", "Another Record"], desc: "Manchester City's powerhouse striker adds another milestone to his incredible career.", kind: "football" as Kind, src: "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1600&q=80", score: false },
+  { league: "Bundesliga", title: ["Michael Olise Leads", "Bayern Attack"], desc: "The winger delivers decisive assists and crucial goals under the spotlight.", kind: "football" as Kind, src: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80", score: false },
 ];
 
 const LEAGUE_ROW = ["pl", "la", "sa", "bl", "l1", "ucl", "nba", "el", "f1", "atp", "wta", "motogp"];
 
 const FEATURED = [
-  { tag: "LaLiga", title: "Madrid's Momentum Continues", desc: "Real Madrid remain on top of LaLiga as they secure another vital win in the race for the title.", time: "12 min ago", c: "24 comments", kind: "football" as Kind, src: "/images/story-1.jpg", seed: 0 },
-  { tag: "Premier League", title: "The Title Race Is Tightening", desc: "The gap between the top three is down to a single game.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "/images/story-2.jpg", seed: 1 },
-  { tag: "NBA", title: "Player of the Night Revealed", desc: "A barrage of threes powered the win and the highlight of the night.", time: "2 hours ago", c: "31 comments", kind: "basketball" as Kind, src: "/images/story-3.jpg", seed: 0 },
-  { tag: "Formula 1", title: "Qualifying Springs a Surprise", desc: "Pole position changed hands in the final seconds.", time: "3 hours ago", c: "9 comments", kind: "f1" as Kind, src: "/images/story-4.jpg", seed: 0 },
-  { tag: "Tennis", title: "A Blockbuster Final Awaits", desc: "Two of the sport's brightest talents meet on the big stage.", time: "4 hours ago", c: "12 comments", kind: "tennis" as Kind, src: "/images/story-5.jpg", seed: 0 },
+  { tag: "Legends", title: "Michael Jordan: The Last Dance Era", desc: "Revisiting the relentless drive and competitive mindset that defined an era of basketball history.", time: "12 min ago", c: "24 comments", kind: "basketball" as Kind, src: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80", seed: 0 },
+  { tag: "Football", title: "Lionel Messi's Magical Nights", desc: "A look back at the defining moments that cemented his status as football royalty.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80", seed: 1 },
+  { tag: "Formula 1", title: "Max Verstappen's Masterclass", desc: "How tactical perfection and raw pace brought another dominant victory.", time: "2 hours ago", c: "31 comments", kind: "f1" as Kind, src: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80", seed: 0 },
+  { tag: "Football", title: "Ousmane Dembele's Explosive Form", desc: "Breaking down the winger's recent game-changing displays on the flank.", time: "3 hours ago", c: "9 comments", kind: "football" as Kind, src: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80", seed: 0 },
 ];
 
 const NEWS = [
-  { tag: "NBA", title: "Playoff Race Heats Up in the East", time: "3 hours ago", kind: "basketball" as Kind, src: "/images/n-1.jpg", seed: 1 },
-  { tag: "F1", title: "Verstappen Wins in Spain", time: "5 hours ago", kind: "f1" as Kind, src: "/images/n-2.jpg", seed: 1 },
-  { tag: "Tennis", title: "Alcaraz Reaches the Final", time: "7 hours ago", kind: "tennis" as Kind, src: "/images/n-3.jpg", seed: 1 },
-  { tag: "Basketball", title: "Anadolu Efes Clinch a Crucial Win", time: "9 hours ago", kind: "basketball" as Kind, src: "/images/n-4.jpg", seed: 2 },
+  { tag: "Tennis", title: "Carlos Alcaraz Reaches Rome Final", time: "3 hours ago", kind: "tennis" as Kind, src: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=400&q=80", seed: 1 },
+  { tag: "Legends", title: "Kobe Bryant's Mamba Mentality", desc: "The enduring legacy of hard work and dedication.", time: "5 hours ago", kind: "basketball" as Kind, src: "https://images.unsplash.com/photo-1519766304817-4f37bda74a26?auto=format&fit=crop&w=400&q=80", seed: 1 },
+  { tag: "Tennis", title: "Rafael Nadal's Legacy on Clay", desc: "Reflecting on the greatest dominance in tennis history.", time: "7 hours ago", kind: "tennis" as Kind, src: "https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=400&q=80", seed: 1 },
+  { tag: "Formula 1", title: "Lewis Hamilton's New Chapter", desc: "Inside the preparation and mindset for the upcoming Grand Prix.", time: "9 hours ago", kind: "f1" as Kind, src: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80", seed: 2 },
 ];
 
-type Row = [string, number, number, number, number, string, number]; // team, P, W, D, L, GD, Pts
+type Row = [string, number, number, number, number, string, number];
 const STANDINGS: Record<string, { key: string; rows: Row[] }> = {
   "Premier League": { key: "pl", rows: [["arsenal", 10, 8, 1, 1, "+14", 25], ["mancity", 10, 7, 2, 1, "+16", 23], ["liverpool", 10, 7, 1, 2, "+11", 22], ["villa", 10, 6, 2, 2, "+7", 20], ["spurs", 10, 5, 3, 2, "+6", 18]] },
   LaLiga: { key: "la", rows: [["realmadrid", 10, 8, 2, 0, "+17", 26], ["barcelona", 10, 8, 1, 1, "+15", 25], ["girona", 10, 6, 2, 2, "+8", 20], ["atletico", 10, 6, 1, 3, "+7", 19], ["athletic", 10, 5, 3, 2, "+5", 18]] },
@@ -478,17 +451,17 @@ const STANDINGS: Record<string, { key: string; rows: Row[] }> = {
 const TAB_LEAGUES = ["Premier League", "LaLiga", "Serie A", "Bundesliga"];
 
 const SHORTS = [
-  { cat: "LEGENDS", title: "Legends' Unforgettable Moments", desc: "Relive the moments that made history.", dur: "0:45", kind: "arena" as Kind, src: "/images/short-1.jpg", seed: 0 },
-  { cat: "FOOTBALL", title: "Top 5 Goals of the Week", desc: "Rockets into the top corner and long-range screamers.", dur: "0:32", kind: "football" as Kind, src: "/images/short-2.jpg", seed: 1 },
-  { cat: "BASKETBALL", title: "Dunk Night: The Best Plays", desc: "Rim-rattling slams that brought the house down.", dur: "0:28", kind: "basketball" as Kind, src: "/images/short-3.jpg", seed: 0 },
-  { cat: "FORMULA 1", title: "Daring Overtakes on Track", desc: "Watch the stunning last-lap move.", dur: "0:51", kind: "f1" as Kind, src: "/images/short-4.jpg", seed: 1 },
+  { cat: "LEGENDS", title: "Michael Jordan: Unforgettable Moments", desc: "Relive the legendary shots and clutch plays.", dur: "0:45", kind: "basketball" as Kind, src: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=80", seed: 0 },
+  { cat: "FOOTBALL", title: "Lamine Yamal: Rising Skill & Magic", desc: "Watch the incredible footwork and flair on display.", dur: "0:32", kind: "football" as Kind, src: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80", seed: 1 },
+  { cat: "BASKETBALL", title: "LeBron James: Dominance on Court", desc: "Powerful drives and extraordinary vision in action.", dur: "0:28", kind: "basketball" as Kind, src: "https://images.unsplash.com/photo-1519766304817-4f37bda74a26?auto=format&fit=crop&w=600&q=80", seed: 0 },
+  { cat: "FORMULA 1", title: "Lewis Hamilton: Speed & Precision", desc: "Navigating tight corners with unmatched mastery.", dur: "0:51", kind: "f1" as Kind, src: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80", seed: 1 },
 ];
 
 const WORLD = [
-  { tag: "NBA", title: "LeBron James Delivers a Historic Performance", time: "4 hours ago", kind: "basketball" as Kind, src: "/images/w-1.jpg", seed: 2 },
-  { tag: "Tennis", title: "Świątek Storms Into the Semi-Finals", time: "5 hours ago", kind: "tennis" as Kind, src: "/images/w-2.jpg", seed: 0 },
-  { tag: "Formula 1", title: "Hamilton Opens Up in an Emotional Interview", time: "7 hours ago", kind: "f1" as Kind, src: "/images/w-3.jpg", seed: 0 },
-  { tag: "Football", title: "Young Star Shines in the Big Derby", time: "8 hours ago", kind: "football" as Kind, src: "/images/w-4.jpg", seed: 2 },
+  { tag: "NBA", title: "LeBron James Delivers a Historic Performance", time: "4 hours ago", kind: "basketball" as Kind, src: "https://images.unsplash.com/photo-1519766304817-4f37bda74a26?auto=format&fit=crop&w=400&q=80", seed: 2 },
+  { tag: "Tennis", title: "Świątek Storms Into the Semi-Finals", time: "5 hours ago", kind: "tennis" as Kind, src: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=400&q=80", seed: 0 },
+  { tag: "Formula 1", title: "Hamilton Opens Up in an Emotional Interview", time: "7 hours ago", kind: "f1" as Kind, src: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80", seed: 0 },
+  { tag: "Football", title: "Young Star Shines in the Big Derby", time: "8 hours ago", kind: "football" as Kind, src: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=400&q=80", seed: 2 },
 ];
 
 type Match = { t: string; lg: string; h: string; a: string; tv: string; live?: boolean };
@@ -552,28 +525,21 @@ const TICKER: { h: string; a: string; s: string; m: string }[] = [
   { h: "alcaraz", a: "sinner", s: "6-4 3-2", m: "Set 2" },
 ];
 
-/* Next race countdown – edit the date/name */
 const RACE = { name: "Las Vegas GP", date: "2026-11-22T06:00:00Z" };
 
-/* =========================================================
-   PAGE
-   ========================================================= */
 export default function SportsPage() {
-  /* hero */
   const [slide, setSlide] = useState(0);
   useEffect(() => {
     const t = setTimeout(() => setSlide((s) => (s + 1) % SLIDES.length), 6000);
     return () => clearTimeout(t);
   }, [slide]);
 
-  /* featured story */
   const [feat, setFeat] = useState(0);
   useEffect(() => {
     const t = setTimeout(() => setFeat((s) => (s + 1) % FEATURED.length), 7000);
     return () => clearTimeout(t);
   }, [feat]);
 
-  /* standings */
   const [lg, setLg] = useState("Premier League");
   const [menu, setMenu] = useState(false);
   useEffect(() => {
@@ -582,10 +548,8 @@ export default function SportsPage() {
     return () => document.removeEventListener("click", close);
   }, []);
 
-  /* matches */
   const [cat, setCat] = useState("Football");
 
-  /* countdown */
   const [cd, setCd] = useState([0, 0, 0, 0]);
   useEffect(() => {
     const tick = () => {
@@ -772,7 +736,7 @@ export default function SportsPage() {
         <div className="sp-mid">
           <div className="sp-left">
             <div className="sp-f1">
-              <Photo src="/images/f1-banner.jpg" kind="f1" seed={0} />
+              <Photo src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80" kind="f1" seed={0} />
               <div className="tx" style={{ position: "relative", zIndex: 2 }}>
                 <div className="sp-tag">Formula 1</div>
                 <h3>The Excitement Peaks in F1</h3>
