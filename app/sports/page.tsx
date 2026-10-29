@@ -496,18 +496,18 @@ const SLIDES = [
 const LEAGUE_ROW = ["pl", "la", "sa", "bl", "l1", "ucl", "nba", "el", "f1", "atp", "wta", "motogp"];
 
 const FEATURED = [
-  { tag: "LaLiga", title: "Madrid's Momentum Continues", desc: "Real Madrid remain on top of LaLiga as they secure another vital win in the race for the title.", time: "12 min ago", c: "24 comments", kind: "football" as Kind, src: "ONUR", seed: 0 },
-  { tag: "Premier League", title: "The Title Race Is Tightening", desc: "The gap between the top three is down to a single game.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "ONUR", seed: 1 },
-  { tag: "NBA", title: "Player of the Night Revealed", desc: "A barrage of threes powered the win and the highlight of the night.", time: "2 hours ago", c: "31 comments", kind: "basketball" as Kind, src: "ONUR", seed: 0 },
-  { tag: "Formula 1", title: "Qualifying Springs a Surprise", desc: "Pole position changed hands in the final seconds.", time: "3 hours ago", c: "9 comments", kind: "f1" as Kind, src: "ONUR", seed: 0 },
-  { tag: "Tennis", title: "A Blockbuster Final Awaits", desc: "Two of the sport's brightest talents meet on the big stage.", time: "4 hours ago", c: "12 comments", kind: "tennis" as Kind, src: "ONUR", seed: 0 },
+  { tag: "LaLiga", title: "Madrid's Momentum Continues", desc: "Real Madrid remain on top of LaLiga as they secure another vital win in the race for the title.", time: "12 min ago", c: "24 comments", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_4", seed: 0 },
+  { tag: "Premier League", title: "The Title Race Is Tightening", desc: "The gap between the top three is down to a single game.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/636c05cf-guttjvwpc57ctkiezwc0n", seed: 1 },
+  { tag: "NBA", title: "Player of the Night Revealed", desc: "A barrage of threes powered the win and the highlight of the night.", time: "2 hours ago", c: "31 comments", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images", seed: 0 },
+  { tag: "Formula 1", title: "Qualifying Springs a Surprise", desc: "Pole position changed hands in the final seconds.", time: "3 hours ago", c: "9 comments", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/DPPI_00125027_1287", seed: 0 },
+  { tag: "Tennis", title: "A Blockbuster Final Awaits", desc: "Two of the sport's brightest talents meet on the big stage.", time: "4 hours ago", c: "12 comments", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_1", seed: 0 },
 ];
 
 const NEWS = [
-  { tag: "NBA", title: "Playoff Race Heats Up in the East", time: "3 hours ago", kind: "basketball" as Kind, src: "ONUR", seed: 1 },
-  { tag: "F1", title: "Verstappen Wins in Spain", time: "5 hours ago", kind: "f1" as Kind, src: "ONUR", seed: 1 },
-  { tag: "Tennis", title: "Alcaraz Reaches the Final", time: "7 hours ago", kind: "tennis" as Kind, src: "ONUR", seed: 1 },
-  { tag: "Basketball", title: "Anadolu Efes Clinch a Crucial Win", time: "9 hours ago", kind: "basketball" as Kind, src: "ONUR", seed: 2 },
+  { tag: "NBA", title: "Playoff Race Heats Up in the East", time: "3 hours ago", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/DPPI_00125027_1287", seed: 1 },
+  { tag: "F1", title: "Verstappen Wins in Spain", time: "5 hours ago", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_4", seed: 1 },
+  { tag: "Tennis", title: "Alcaraz Reaches the Final", time: "7 hours ago", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_1", seed: 1 },
+  { tag: "Basketball", title: "Anadolu Efes Clinch a Crucial Win", time: "9 hours ago", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images", seed: 2 },
 ];
 
 type Row = [string, number, number, number, number, string, number]; // team, P, W, D, L, GD, Pts
