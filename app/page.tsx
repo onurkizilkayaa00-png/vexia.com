@@ -328,15 +328,15 @@ export default function Home() {
           </div>
 
           {/* CENTER MAIN ARTICLE */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[30px] sm:mt-0">
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 relative">
                   <img 
-                    src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Donald Trump and Vladimir Putin summit" 
-                    className="w-full h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
-                  />
+  src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
+  alt="Donald Trump and Vladimir Putin summit" 
+  className="w-full h-[260px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
+/>
                   <div className="absolute inset-0 bg-black/10"></div>
                 </div>
 
