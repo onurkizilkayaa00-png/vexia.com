@@ -287,7 +287,7 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
-          <div className="order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 border-r border-gray-200 pr-0 lg:pr-6">
+          <div className="order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r border-gray-200 pr-0 lg:pr-6">
             <Link className="block group" href="/article/3">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
@@ -364,7 +364,7 @@ export default function Home() {
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 border-l border-gray-200 pl-0 lg:pl-6">
+          <div className="order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l border-gray-200 pl-0 lg:pl-6">
             <Link className="block group" href="/article/5">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
