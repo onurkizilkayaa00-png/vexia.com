@@ -244,7 +244,7 @@ export default function Home() {
               <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">GAMES</span>
             </div>
 
-            {/* ORTA KISIM: LOGO (Mobilde mt-16 ile biraz daha aşağı alındı, desktop sm:mt-25 dokunulmadı) */}
+            {/* ORTA KISIM: LOGO */}
             <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
               <div
                 className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
@@ -258,10 +258,9 @@ export default function Home() {
                 <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
               </div>
 
-              {/* Mobilde sticky text-logo -mt-12, desktop sm:-mt-15 */}
               <div
                 className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-8 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
@@ -291,7 +290,7 @@ export default function Home() {
             <Link className="block group" href="/article/3">
               <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
                 <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
-                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
 
                 <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
@@ -327,16 +326,16 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* CENTER MAIN ARTICLE */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
+          {/* CENTER MAIN ARTICLE (Kategori ile başlık arasındaki çizgi kaldırıldı) */}
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[6px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 relative">
                   <img 
-  src="https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-  alt="Donald Trump and Vladimir Putin summit" 
-  className="w-full h-[340px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
-/>
+                    src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" 
+                    alt="Donald Trump and Vladimir Putin summit" 
+                    className="w-full h-[260px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
+                  />
                   <div className="absolute inset-0 bg-black/10"></div>
                 </div>
 
@@ -344,7 +343,7 @@ export default function Home() {
                   Mikhail Metzel / Sputnik / Kremlin via Reuters
                 </p>
 
-                <div className="text-center space-y-3 pt-2 px-2">
+                <div className="text-center space-y-3 px-2">
                   <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
                     America Is Now an Ally of Russia
                   </h1>
@@ -353,7 +352,7 @@ export default function Home() {
                     Donald Trump has abandoned the Western order.
                   </p>
 
-                  <div className="pt-2">
+                  <div>
                     <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
                       WORLD AFFAIRS COVER STORY
                     </p>
@@ -495,7 +494,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
             <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6 relative">
-              <div className="block lg:hidden absolute -left-3 top-1/3 -translate-y-1/2 z-20">
+              <div className="block lg:hidden absolute -left-3 top-[42%] z-20">
                 <button
                   type="button"
                   onClick={() => scroll(entScrollRef, 'left')}
@@ -531,7 +530,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <div className="block lg:hidden absolute -right-3 top-1/3 -translate-y-1/2 z-20">
+              <div className="block lg:hidden absolute -right-3 top-[42%] z-20">
                 <button
                   type="button"
                   onClick={() => scroll(entScrollRef, 'right')}
@@ -656,9 +655,9 @@ export default function Home() {
 
             <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6 relative">
               <div className="block lg:hidden absolute -left-3 top-[42%] z-20">
-  <button
-    type="button"
-    onClick={() => scroll(feedScrollRef, 'left')}
+                <button
+                  type="button"
+                  onClick={() => scroll(feedScrollRef, 'left')}
                   className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -692,9 +691,9 @@ export default function Home() {
               </div>
 
               <div className="block lg:hidden absolute -right-3 top-[42%] z-20">
-  <button
-    type="button"
-    onClick={() => scroll(feedScrollRef, 'right')}
+                <button
+                  type="button"
+                  onClick={() => scroll(feedScrollRef, 'right')}
                   className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
