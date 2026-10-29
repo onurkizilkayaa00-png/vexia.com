@@ -522,10 +522,10 @@ const STANDINGS: Record<string, { key: string; rows: Row[] }> = {
 const TAB_LEAGUES = ["Premier League", "LaLiga", "Serie A", "Bundesliga"];
 
 const SHORTS = [
-  { cat: "LEGENDS", title: "Legends' Unforgettable Moments", desc: "Relive the moments that made history.", dur: "0:45", kind: "arena" as Kind, src: "ONUR", seed: 0 },
-  { cat: "FOOTBALL", title: "Top 5 Goals of the Week", desc: "Rockets into the top corner and long-range screamers.", dur: "0:32", kind: "football" as Kind, src: "ONUR", seed: 1 },
-  { cat: "BASKETBALL", title: "Dunk Night: The Best Plays", desc: "Rim-rattling slams that brought the house down.", dur: "0:28", kind: "basketball" as Kind, src: "ONUR", seed: 0 },
-  { cat: "FORMULA 1", title: "Daring Overtakes on Track", desc: "Watch the stunning last-lap move.", dur: "0:51", kind: "f1" as Kind, src: "ONUR", seed: 1 },
+  { cat: "LEGENDS", title: "Legends' Unforgettable Moments", desc: "Relive the moments that made history.", dur: "0:45", kind: "arena" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_2", seed: 0 },
+  { cat: "FOOTBALL", title: "Top 5 Goals of the Week", desc: "Rockets into the top corner and long-range screamers.", dur: "0:32", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_5", seed: 1 },
+  { cat: "BASKETBALL", title: "Dunk Night: The Best Plays", desc: "Rim-rattling slams that brought the house down.", dur: "0:28", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_4", seed: 0 },
+  { cat: "FORMULA 1", title: "Daring Overtakes on Track", desc: "Watch the stunning last-lap move.", dur: "0:51", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/2024-08-25_Motorsport__Formel_1__Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro__medium_crop", seed: 1 },
 ];
 
 const WORLD = [
