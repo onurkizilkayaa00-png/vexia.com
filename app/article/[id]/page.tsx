@@ -153,7 +153,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
     authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
     date: "OCTOBER 23, 2026, 7 AM ET",
     source: "Illustration by The Vexia*",
-    img: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1600&q=80",
+    img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
     content: [
       "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as “more difficult to deal with” than Vladimir Putin. He accused Zelensky of prolonging Ukraine’s war with Russia. “He says he wants to settle, but he doesn’t,” Trump told Newsmax, without mentioning that it was Putin who started the war nearly five years ago. “Zelensky is not a good guy for us to deal with.”",
       "Behind the scenes, intelligence officials and national security advisors are attempting to navigate an unprecedented policy divide. While official posture remains committed to NATO frameworks, executive directives frequently challenge established intelligence assessments.",
@@ -480,12 +480,12 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </section>
 
-        {/* RENKLİ VİDEO STORY BÖLÜMÜ */}
+        {/* SHORTS VIDEO BÖLÜMÜ */}
         <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-12 border-t border-gray-300 space-y-6">
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className="text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
-              Watch our video explainers
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
+              Shorts Video
             </h2>
           </div>
 
@@ -493,23 +493,23 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             <button
               type="button"
               onClick={() => scrollVideos('left')}
-              className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
 
             <div 
               ref={videoScrollRef}
-              className="flex space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
+              className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {videoExplainers.map((video) => (
                 <div 
                   key={video.id} 
                   onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[220px] sm:w-[240px] h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
                 >
                   <img 
                     src={video.img} 
@@ -518,19 +518,19 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
-                  <div className="absolute top-3 left-3 flex items-center space-x-2">
-                    <span className="bg-yellow-400 text-black text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">
+                    <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
                       {video.badge}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-4 left-4 right-4 space-y-2 text-white font-sans">
-                    <p className="text-sm font-semibold leading-snug line-clamp-3">
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
                       {video.title}
                     </p>
                     <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
-                      <div className="w-6 h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                        <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
                           <path d="M8 5v14l11-7z" />
                         </svg>
                       </div>
@@ -543,9 +543,9 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             <button
               type="button"
               onClick={() => scrollVideos('right')}
-              className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
               </svg>
             </button>
