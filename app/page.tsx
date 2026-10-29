@@ -655,10 +655,10 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6 relative">
-              <div className="block lg:hidden absolute -left-3 top-1/3 -translate-y-1/2 z-20">
-                <button
-                  type="button"
-                  onClick={() => scroll(feedScrollRef, 'left')}
+              <div className="block lg:hidden absolute -left-3 top-[42%] z-20">
+  <button
+    type="button"
+    onClick={() => scroll(feedScrollRef, 'left')}
                   className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -691,10 +691,10 @@ export default function Home() {
                 ))}
               </div>
 
-              <div className="block lg:hidden absolute -right-3 top-1/3 -translate-y-1/2 z-20">
-                <button
-                  type="button"
-                  onClick={() => scroll(feedScrollRef, 'right')}
+              <div className="block lg:hidden absolute -right-3 top-[42%] z-20">
+  <button
+    type="button"
+    onClick={() => scroll(feedScrollRef, 'right')}
                   className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
