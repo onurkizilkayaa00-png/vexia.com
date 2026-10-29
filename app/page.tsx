@@ -328,7 +328,7 @@ export default function Home() {
           </div>
 
           {/* CENTER MAIN ARTICLE */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[16px] sm:mt-0">
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[30px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
                 <div className="overflow-hidden rounded-xs bg-gray-100 relative">
