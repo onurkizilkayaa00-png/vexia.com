@@ -326,7 +326,7 @@ export default function Home() {
               </article>
             </Link>
 
-            {/* Sadece mobilde çalışan, masaüstünde gizlenen alt çizgi */}
+            {/* Sadece sol sütundaki 2. haberin altında mobilde görünen çizgi */}
             <div className="block lg:hidden border-b border-gray-200 mb-6"></div>
 
           {/* CENTER MAIN ARTICLE */}
