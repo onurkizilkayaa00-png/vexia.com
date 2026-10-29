@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 
 const CSS = String.raw`
+/* All selectors are prefixed with "sp-" so they never clash with your global styles */
 .sp{--bg:#f6f7f9;--card:#fff;--ink:#0b0d12;--muted:#6b7280;--line:#e8eaee;--red:#e5182a;--dark:#08090c;--radius:14px;--wrap:1360px;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:64px;min-height:100vh;-webkit-font-smoothing:antialiased}
 .sp *{box-sizing:border-box}
@@ -12,12 +13,14 @@ const CSS = String.raw`
 .sp h1,.sp h2,.sp h3,.sp h4,.sp h5,.sp p{margin:0}
 .sp-wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
 
+/* ---------- art / photos ---------- */
 .sp-photo{position:absolute;inset:0;overflow:hidden;background:#0b0d12}
 .sp-photo .sp-art{position:absolute;inset:0;width:100%;height:100%}
 .sp-photo img.sp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sp-logo{object-fit:contain;flex:none}
 .sp-badge{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:800;flex:none;letter-spacing:-.02em}
 
+/* ---------- header (white) ---------- */
 .sp-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .sp-bar{display:flex;align-items:center;justify-content:space-between;height:60px}
 .sp-logo-t{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2em;font-size:14px;color:#000}
@@ -28,10 +31,14 @@ const CSS = String.raw`
 .sp-tools{display:flex;gap:18px;align-items:center}
 .sp-tools svg{width:17px;height:17px;stroke:#111;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.sp-hero{position:relative;height:420px;background:var(--dark);color:#fff;overflow:hidden}
+/* ---------- hero ---------- */
+.sp-hero{position:relative;height:400px;background:var(--dark);color:#fff;overflow:hidden}
 .sp-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 .sp-slide.on{opacity:1;visibility:visible}
-.sp-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000e 0%,#000a 40%,#0000 70%),linear-gradient(0deg,#000b,#0000 40%)}
+.sp-slide::before,.sp-slide::after{content:"";position:absolute;top:0;bottom:0;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sp-slide::before{left:0;width:44%;background:linear-gradient(90deg,#000 0%,#000e 40%,#0007 72%,#0000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 50%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 50%,transparent 100%)}
+.sp-slide::after{right:0;width:30%;background:linear-gradient(270deg,#000 0%,#000e 35%,#0007 70%,#0000 100%);-webkit-mask-image:linear-gradient(270deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(270deg,#000 0%,#000 45%,transparent 100%)}
+.sp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(0deg,#0009,#0000);z-index:4;pointer-events:none}
 .sp-in{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:space-between}
 .sp-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.05em;margin-bottom:14px;text-transform:uppercase}
 .sp-tag::before{content:"";width:10px;height:13px;background:var(--red);transform:skewX(-20deg);display:block}
@@ -49,21 +56,24 @@ const CSS = String.raw`
 .sp-dots button.on::after{content:"";position:absolute;inset:0;background:#fff;animation:spfill 6s linear forwards}
 @keyframes spfill{from{transform:translateX(-100%)}to{transform:none}}
 
+/* ---------- leagues ---------- */
 .sp-leagues{background:#fff;border-bottom:1px solid var(--line)}
 .sp-leagues .row{display:flex;gap:12px;padding:16px 28px;overflow-x:auto;scrollbar-width:none}
 .sp-lg{flex:1 0 98px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:13px 6px;border:1px solid var(--line);border-radius:12px;font-size:10px;font-weight:600;text-align:center;background:#fff;transition:.2s;line-height:1.25}
 .sp-lg:hover{box-shadow:0 8px 22px #0001;transform:translateY(-2px)}
 
+/* ---------- section titles ---------- */
 .sp-sec{margin:44px 0 18px;font-size:22px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;justify-content:space-between}
 .sp-sec a{font-size:11px;font-weight:600;color:var(--muted)}
 
+/* ---------- top stories ---------- */
 .sp-ts{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr) minmax(0,.95fr);gap:20px;align-items:start}
-.sp-feat{position:relative;height:380px;border-radius:var(--radius);overflow:hidden;color:#fff}
+.sp-feat{position:relative;height:370px;border-radius:var(--radius);overflow:hidden;color:#fff}
 .sp-fs{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .sp-fs.on{opacity:1}
 .sp-fs::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0006 45%,#0000 75%)}
 .sp-feat .cap{position:absolute;z-index:2;left:26px;right:80px;bottom:56px}
-.sp-feat h3{font-size:28px;line-height:1.1;margin:10px 0;font-weight:700}
+.sp-feat h3{font-size:30px;line-height:1.1;margin:10px 0;font-weight:700}
 .sp-feat .cap p{font-size:12px;color:#ffffffcc;max-width:380px;line-height:1.5}
 .sp-feat .meta{position:absolute;z-index:2;left:26px;bottom:20px;font-size:11px;color:#ffffffcc;display:flex;gap:18px}
 .sp-feat .ctr{position:absolute;z-index:3;right:22px;bottom:20px;font-size:11px}
@@ -71,11 +81,12 @@ const CSS = String.raw`
 .sp-arr svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2}
 .sp-list{display:flex;flex-direction:column;gap:10px}
 .sp-li{display:flex;gap:12px;background:#fff;border-radius:12px;padding:7px;border:1px solid var(--line);align-items:center}
-.sp-li .th{position:relative;width:86px;height:68px;border-radius:9px;flex:none;overflow:hidden}
+.sp-li .th{position:relative;width:86px;height:64px;border-radius:9px;flex:none;overflow:hidden}
 .sp-li small{font-size:9px;font-weight:700;color:var(--red);letter-spacing:.04em;text-transform:uppercase}
 .sp-li h4{font-size:12.5px;line-height:1.25;font-weight:600;margin:3px 0}
 .sp-li span{font-size:10px;color:var(--muted)}
 
+/* standings */
 .sp-st{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:0 6px 24px #0000000a}
 .sp-st .top{position:relative}
 .sp-dd{font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
@@ -94,6 +105,7 @@ const CSS = String.raw`
 .sp-st .pts{font-weight:800}
 .sp-full{display:block;margin:12px auto 0;width:max-content;border:1px solid var(--line);padding:8px 18px;border-radius:20px;font-size:11px;font-weight:600}
 
+/* ---------- shorts ---------- */
 .sp-shorts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .sp-sh{position:relative;aspect-ratio:9/14;border-radius:var(--radius);overflow:hidden;color:#fff;display:block;transition:.3s}
 .sp-sh:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0004}
@@ -106,6 +118,7 @@ const CSS = String.raw`
 .sp-sh h4{font-size:18px;line-height:1.2;font-weight:700;margin:6px 0}
 .sp-sh p{font-size:11px;color:#ffffffbb;line-height:1.45}
 
+/* ---------- middle ---------- */
 .sp-mid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px;margin-top:44px;align-items:stretch}
 .sp-left{display:flex;flex-direction:column}
 .sp-f1{position:relative;border-radius:var(--radius);overflow:hidden;color:#fff;min-height:170px;display:flex;align-items:center;padding:0 30px;background:#0b0d12}
@@ -127,6 +140,7 @@ const CSS = String.raw`
 .sp-wc h5{font-size:13px;line-height:1.3;margin:5px 0 6px;font-weight:700}
 .sp-wc span{font-size:10px;color:var(--muted)}
 
+/* today's matches */
 .sp-match{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 8px;display:flex;flex-direction:column}
 .sp-match h4{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .sp-match h4 span{font-size:10px;font-weight:600;color:var(--muted)}
@@ -142,6 +156,7 @@ const CSS = String.raw`
 .sp-tv{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 7px;white-space:nowrap;color:#374151}
 .sp-tv svg{width:11px;height:11px;stroke:#374151;fill:none;stroke-width:2}
 
+/* newsletter + footer */
 .sp-news{margin-top:44px;background:var(--dark);color:#fff;border-radius:var(--radius);padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:30px;background-image:linear-gradient(120deg,#e5182a30,#0000 50%)}
 .sp-news h3{font-size:22px}
 .sp-news p{font-size:12px;color:#ffffffaa;margin-top:6px}
@@ -151,6 +166,7 @@ const CSS = String.raw`
 .sp-foot{margin-top:50px;padding:26px 0 30px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .sp-foot .sp-wrap{display:flex;justify-content:space-between}
 
+/* ---------- live ticker ---------- */
 .sp-live{position:fixed;left:0;right:0;bottom:0;z-index:50;height:56px;background:#0a0b0f;color:#fff;display:flex;align-items:center;border-top:1px solid #ffffff1a}
 .sp-live .lb{flex:none;height:100%;display:flex;align-items:center;gap:10px;padding:0 24px;font-size:11px;font-weight:800;letter-spacing:.08em;background:#0a0b0f;position:relative;z-index:2;box-shadow:12px 0 16px #0a0b0f}
 .sp-live .lb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:spblink 1.2s infinite}
@@ -163,6 +179,7 @@ const CSS = String.raw`
 .sp-lm b{font-size:13px;margin:0 2px}
 .sp-lm s{text-decoration:none;color:#ff4d5d;font-size:10px}
 
+/* ---------- responsive ---------- */
 @media(max-width:1100px){
   .sp-ts{grid-template-columns:1fr 1fr}.sp-feat{grid-column:1/-1}
   .sp-shorts{grid-template-columns:repeat(2,1fr)}.sp-mid{grid-template-columns:1fr}.sp-world{grid-template-columns:repeat(2,1fr)}
@@ -175,63 +192,86 @@ const CSS = String.raw`
 }
 `;
 
-// LOGOLAR (Wikipedia & Wikimedia Commons Logoları)
+/* =========================================================
+   >>> ONUR <<<
+   Kodda "ONUR" yazan her yer bir görsel/logo adresi bekliyor.
+   Ctrl+F ile "ONUR" aratıp her birinin yerine kendi URL'ni yaz:
+     - "https://site.com/gorsel.jpg"   (internetteki adres)
+     - "/images/hero-1.jpg"            (projedeki public/images klasörü)
+   "ONUR" olarak kalan yerlerde çizilmiş arka plan görünür.
+   Fotoğraf bölümleri: SLIDES, FEATURED, NEWS, SHORTS, WORLD ve F1 bandı.
+
+   LOGOLAR hazır: T (takımlar) ve L (ligler) listelerinde.
+   u = hazır logo adresi, w = Wikipedia sayfa adı (u açılmazsa logo
+   Wikipedia'dan otomatik çekilir). Bir logoyu değiştirmek istersen
+   o satırdaki u'nun yerine kendi adresini yaz.
+   ========================================================= */
+
 const fb = (id: number | string) => `https://crests.football-data.org/${id}.png`;
 const nba = (id: number) => `https://cdn.nba.com/logos/nba/${id}/primary/L/logo.svg`;
 
-type Team = { n: string; s: string; c: string; u?: string; flag?: string };
+type Team = { n: string; s: string; c: string; u?: string; w?: string; flag?: string };
 
 const T: Record<string, Team> = {
-  arsenal: { n: "Arsenal", s: "ARS", c: "#e5182a", u: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" },
-  mancity: { n: "Man City", s: "MCI", c: "#6cabdd", u: "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" },
-  liverpool: { n: "Liverpool", s: "LIV", c: "#c8102e", u: "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" },
-  villa: { n: "Aston Villa", s: "AVL", c: "#7a003c", u: "https://upload.wikimedia.org/wikipedia/en/f/f9/Aston_Villa_FC_crest_%282016%29.svg" },
-  spurs: { n: "Tottenham", s: "TOT", c: "#132257", u: "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg" },
-  realmadrid: { n: "Real Madrid", s: "RMA", c: "#555a66", u: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" },
-  barcelona: { n: "Barcelona", s: "BAR", c: "#a50044", u: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" },
-  girona: { n: "Girona", s: "GIR", c: "#d11a2a", u: "https://upload.wikimedia.org/wikipedia/en/9/90/Girona_FC_Logo.svg" },
-  atletico: { n: "Atlético Madrid", s: "ATM", c: "#c8102e", u: "https://upload.wikimedia.org/wikipedia/en/c/c1/Atletico_Madrid_Logo_2024.svg" },
-  athletic: { n: "Athletic Club", s: "ATH", c: "#c8102e", u: "https://upload.wikimedia.org/wikipedia/en/9/98/Athletic_Club_Bilbao_logo.svg" },
-  inter: { n: "Inter", s: "INT", c: "#0a2a6b", u: "https://upload.wikimedia.org/wikipedia/en/0/05/FC_Internazionale_Milano_2021.svg" },
-  milan: { n: "Milan", s: "MIL", c: "#c8102e", u: "https://upload.wikimedia.org/wikipedia/en/d/d0/AC_Milan_Logo.svg" },
-  juventus: { n: "Juventus", s: "JUV", c: "#222222", u: "https://upload.wikimedia.org/wikipedia/en/d/d2/Juventus_FC_The_Black_White_Stripe_Logo.svg" },
-  napoli: { n: "Napoli", s: "NAP", c: "#1c7ed6", u: fb(113) },
-  atalanta: { n: "Atalanta", s: "ATA", c: "#1c5fa8", u: fb(102) },
-  leverkusen: { n: "Leverkusen", s: "B04", c: "#e32219", u: fb(3) },
-  bayern: { n: "Bayern", s: "FCB", c: "#dc052d", u: "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282002%29.svg" },
-  stuttgart: { n: "Stuttgart", s: "VFB", c: "#c8102e", u: fb(10) },
-  dortmund: { n: "Dortmund", s: "BVB", c: "#b59f00", u: "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg" },
-  leipzig: { n: "Leipzig", s: "RBL", c: "#cc1e4a", u: fb(721) },
-  psg: { n: "PSG", s: "PSG", c: "#004170", u: "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg" },
-  monaco: { n: "Monaco", s: "ASM", c: "#e32219", u: fb(548) },
-  marseille: { n: "Marseille", s: "OM", c: "#2faee0", u: fb(516) },
-  lille: { n: "Lille", s: "LOSC", c: "#c8102e", u: fb(521) },
-  lyon: { n: "Lyon", s: "OL", c: "#1c3f94", u: fb(523) },
-  galatasaray: { n: "Galatasaray", s: "GS", c: "#e5182a", u: "https://upload.wikimedia.org/wikipedia/commons/4/49/Galatasaray_SK_football_logo.png" },
-  fenerbahce: { n: "Fenerbahçe", s: "FB", c: "#0a2a6b", u: "https://upload.wikimedia.org/wikipedia/tr/archive/8/86/20210127193236%21Fenerbah%C3%A7e_SK.png" },
-  besiktas: { n: "Beşiktaş", s: "BJK", c: "#222222", u: "https://upload.wikimedia.org/wikipedia/commons/0/08/Be%C5%9Fikta%C5%9F_JK_Logo.svg" },
-  trabzonspor: { n: "Trabzonspor", s: "TS", c: "#7a003c", u: fb(585) },
-  basaksehir: { n: "Başakşehir", s: "İBFK", c: "#f26b21", u: fb(584) },
-  lakers: { n: "Lakers", s: "LAL", c: "#552583", u: nba(1610612747) },
-  celtics: { n: "Celtics", s: "BOS", c: "#007a33", u: nba(1610612738) },
-  warriors: { n: "Warriors", s: "GSW", c: "#1d428a", u: nba(1610612744) },
-  nuggets: { n: "Nuggets", s: "DEN", c: "#0e2240", u: nba(1610612743) },
-  bucks: { n: "Bucks", s: "MIL", c: "#00471b", u: nba(1610612749) },
-  heat: { n: "Heat", s: "MIA", c: "#98002e", u: nba(1610612748) },
-  knicks: { n: "Knicks", s: "NYK", c: "#006bb6", u: nba(1610612752) },
-  suns: { n: "Suns", s: "PHX", c: "#e56020", u: nba(1610612756) },
-  thunder: { n: "Thunder", s: "OKC", c: "#007ac1", u: nba(1610612760) },
-  mavs: { n: "Mavericks", s: "DAL", c: "#00538c", u: nba(1610612742) },
-  sixers: { n: "76ers", s: "PHI", c: "#006bb6", u: nba(1610612755) },
-  cavs: { n: "Cavaliers", s: "CLE", c: "#860038", u: nba(1610612739) },
-  efes: { n: "Anadolu Efes", s: "EFS", c: "#0b2a6b", u: "https://upload.wikimedia.org/wikipedia/en/a/a2/Anadolu_Efes_SK_logo.svg" },
-  rmbasket: { n: "Real Madrid", s: "RMA", c: "#555a66", u: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" },
-  fenerbasket: { n: "Fenerbahçe Beko", s: "FB", c: "#0a2a6b", u: "https://upload.wikimedia.org/wikipedia/tr/archive/8/86/20210127193236%21Fenerbah%C3%A7e_SK.png" },
-  olympiacos: { n: "Olympiacos", s: "OLY", c: "#d4002a", u: "https://upload.wikimedia.org/wikipedia/en/1/14/Olympiacos_BC_logo.svg" },
-  barcabasket: { n: "Barcelona", s: "BAR", c: "#a50044", u: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" },
-  panathinaikos: { n: "Panathinaikos", s: "PAO", c: "#0a7a3a", u: "https://upload.wikimedia.org/wikipedia/en/7/7b/Panathinaikos_BC_logo.svg" },
-  monacobasket: { n: "Monaco", s: "ASM", c: "#e32219", u: fb(548) },
-  partizan: { n: "Partizan", s: "PAR", c: "#222222", u: "https://upload.wikimedia.org/wikipedia/en/b/b3/KK_Partizan_logo.svg" },
+  // Premier League
+  arsenal: { n: "Arsenal", s: "ARS", c: "#e5182a", u: fb(57), w: "Arsenal_F.C." },
+  mancity: { n: "Man City", s: "MCI", c: "#6cabdd", u: fb(65), w: "Manchester_City_F.C." },
+  liverpool: { n: "Liverpool", s: "LIV", c: "#c8102e", u: fb(64), w: "Liverpool_F.C." },
+  villa: { n: "Aston Villa", s: "AVL", c: "#7a003c", u: fb(58), w: "Aston_Villa_F.C." },
+  spurs: { n: "Tottenham", s: "TOT", c: "#132257", u: fb(73), w: "Tottenham_Hotspur_F.C." },
+  // LaLiga
+  realmadrid: { n: "Real Madrid", s: "RMA", c: "#555a66", u: fb(86), w: "Real_Madrid_CF" },
+  barcelona: { n: "Barcelona", s: "BAR", c: "#a50044", u: fb(81), w: "FC_Barcelona" },
+  girona: { n: "Girona", s: "GIR", c: "#d11a2a", u: fb(298), w: "Girona_FC" },
+  atletico: { n: "Atlético Madrid", s: "ATM", c: "#c8102e", u: fb(78), w: "Atlético_Madrid" },
+  athletic: { n: "Athletic Club", s: "ATH", c: "#c8102e", u: fb(77), w: "Athletic_Bilbao" },
+  // Serie A
+  inter: { n: "Inter", s: "INT", c: "#0a2a6b", u: fb(108), w: "Inter_Milan" },
+  milan: { n: "Milan", s: "MIL", c: "#c8102e", u: fb(98), w: "AC_Milan" },
+  juventus: { n: "Juventus", s: "JUV", c: "#222222", u: fb(109), w: "Juventus_FC" },
+  napoli: { n: "Napoli", s: "NAP", c: "#1c7ed6", u: fb(113), w: "S.S.C._Napoli" },
+  atalanta: { n: "Atalanta", s: "ATA", c: "#1c5fa8", u: fb(102), w: "Atalanta_B.C." },
+  // Bundesliga
+  leverkusen: { n: "Leverkusen", s: "B04", c: "#e32219", u: fb(3), w: "Bayer_04_Leverkusen" },
+  bayern: { n: "Bayern", s: "FCB", c: "#dc052d", u: fb(5), w: "FC_Bayern_Munich" },
+  stuttgart: { n: "Stuttgart", s: "VFB", c: "#c8102e", u: fb(10), w: "VfB_Stuttgart" },
+  dortmund: { n: "Dortmund", s: "BVB", c: "#b59f00", u: fb(4), w: "Borussia_Dortmund" },
+  leipzig: { n: "Leipzig", s: "RBL", c: "#cc1e4a", u: fb(721), w: "RB_Leipzig" },
+  // Ligue 1
+  psg: { n: "PSG", s: "PSG", c: "#004170", u: fb(524), w: "Paris_Saint-Germain_F.C." },
+  monaco: { n: "Monaco", s: "ASM", c: "#e32219", u: fb(548), w: "AS_Monaco_FC" },
+  marseille: { n: "Marseille", s: "OM", c: "#2faee0", u: fb(516), w: "Olympique_de_Marseille" },
+  lille: { n: "Lille", s: "LOSC", c: "#c8102e", u: fb(521), w: "Lille_OSC" },
+  lyon: { n: "Lyon", s: "OL", c: "#1c3f94", u: fb(523), w: "Olympique_Lyonnais" },
+  // Super Lig (put PNGs in /public/logos/)
+  galatasaray: { n: "Galatasaray", s: "GS", c: "#e5182a", w: "Galatasaray_S.K._(football)" },
+  fenerbahce: { n: "Fenerbahçe", s: "FB", c: "#0a2a6b", w: "Fenerbahçe_S.K._(football)" },
+  besiktas: { n: "Beşiktaş", s: "BJK", c: "#222222", w: "Beşiktaş_J.K." },
+  trabzonspor: { n: "Trabzonspor", s: "TS", c: "#7a003c", w: "Trabzonspor" },
+  basaksehir: { n: "Başakşehir", s: "İBFK", c: "#f26b21", w: "İstanbul_Başakşehir_F.K." },
+  // NBA
+  lakers: { n: "Lakers", s: "LAL", c: "#552583", u: nba(1610612747), w: "Los_Angeles_Lakers" },
+  celtics: { n: "Celtics", s: "BOS", c: "#007a33", u: nba(1610612738), w: "Boston_Celtics" },
+  warriors: { n: "Warriors", s: "GSW", c: "#1d428a", u: nba(1610612744), w: "Golden_State_Warriors" },
+  nuggets: { n: "Nuggets", s: "DEN", c: "#0e2240", u: nba(1610612743), w: "Denver_Nuggets" },
+  bucks: { n: "Bucks", s: "MIL", c: "#00471b", u: nba(1610612749), w: "Milwaukee_Bucks" },
+  heat: { n: "Heat", s: "MIA", c: "#98002e", u: nba(1610612748), w: "Miami_Heat" },
+  knicks: { n: "Knicks", s: "NYK", c: "#006bb6", u: nba(1610612752), w: "New_York_Knicks" },
+  suns: { n: "Suns", s: "PHX", c: "#e56020", u: nba(1610612756), w: "Phoenix_Suns" },
+  thunder: { n: "Thunder", s: "OKC", c: "#007ac1", u: nba(1610612760), w: "Oklahoma_City_Thunder" },
+  mavs: { n: "Mavericks", s: "DAL", c: "#00538c", u: nba(1610612742), w: "Dallas_Mavericks" },
+  sixers: { n: "76ers", s: "PHI", c: "#006bb6", u: nba(1610612755), w: "Philadelphia_76ers" },
+  cavs: { n: "Cavaliers", s: "CLE", c: "#860038", u: nba(1610612739), w: "Cleveland_Cavaliers" },
+  // EuroLeague
+  efes: { n: "Anadolu Efes", s: "EFS", c: "#0b2a6b", w: "Anadolu_Efes_S.K." },
+  rmbasket: { n: "Real Madrid", s: "RMA", c: "#555a66", u: fb(86), w: "Real_Madrid_Baloncesto" },
+  fenerbasket: { n: "Fenerbahçe Beko", s: "FB", c: "#0a2a6b", w: "Fenerbahçe_Basketball" },
+  olympiacos: { n: "Olympiacos", s: "OLY", c: "#d4002a", w: "Olympiacos_B.C." },
+  barcabasket: { n: "Barcelona", s: "BAR", c: "#a50044", u: fb(81), w: "FC_Barcelona_Bàsquet" },
+  panathinaikos: { n: "Panathinaikos", s: "PAO", c: "#0a7a3a", w: "Panathinaikos_B.C." },
+  monacobasket: { n: "Monaco", s: "ASM", c: "#e32219", u: fb(548), w: "AS_Monaco_Basket" },
+  partizan: { n: "Partizan", s: "PAR", c: "#222222", w: "KK_Partizan" },
+  // Tennis (flags instead of logos)
   alcaraz: { n: "C. Alcaraz", s: "CA", c: "#c60b1e", flag: "🇪🇸" },
   sinner: { n: "J. Sinner", s: "JS", c: "#008c45", flag: "🇮🇹" },
   djokovic: { n: "N. Djokovic", s: "ND", c: "#0c4076", flag: "🇷🇸" },
@@ -244,33 +284,69 @@ const T: Record<string, Team> = {
   fritz: { n: "T. Fritz", s: "TF", c: "#3c3b6e", flag: "🇺🇸" },
 };
 
-type League = { n: string; s: string; c: string; u: string };
+type League = { n: string; s: string; c: string; u?: string; w?: string };
 const L: Record<string, League> = {
-  pl: { n: "Premier League", s: "PL", c: "#3d195b", u: "https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg" },
-  la: { n: "LaLiga", s: "LL", c: "#e5182a", u: "https://upload.wikimedia.org/wikipedia/commons/0/0f/LaLiga_EA_Sports_2023_Logo.svg" },
-  sa: { n: "Serie A", s: "SA", c: "#0a6cff", u: "https://upload.wikimedia.org/wikipedia/en/e/e9/Serie_A_logo_%282019%29.svg" },
-  bl: { n: "Bundesliga", s: "BL", c: "#d20515", u: "https://upload.wikimedia.org/wikipedia/commons/d/df/Bundesliga_logo_%282017%29.svg" },
-  l1: { n: "Ligue 1", s: "L1", c: "#0b1d4d", u: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Ligue_1_Uber_Eats_logo.svg" },
-  ucl: { n: "Champions League", s: "UCL", c: "#0a2a6b", u: "https://upload.wikimedia.org/wikipedia/en/f/f4/UEFA_Champions_League_logo_2.svg" },
-  sl: { n: "Super Lig", s: "SL", c: "#e5182a", u: "https://upload.wikimedia.org/wikipedia/tr/0/07/S%C3%BCper_Lig_logo.svg" },
-  nba: { n: "NBA", s: "NBA", c: "#c8102e", u: "https://cdn.nba.com/logos/leagues/logo-nba.svg" },
-  el: { n: "EuroLeague", s: "EL", c: "#f26b21", u: "https://upload.wikimedia.org/wikipedia/en/9/91/EuroLeague_Logo.svg" },
-  f1: { n: "Formula 1", s: "F1", c: "#e10600", u: "https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg" },
-  atp: { n: "ATP Tour", s: "ATP", c: "#0b2a6b", u: "https://upload.wikimedia.org/wikipedia/commons/a/a9/ATP_Tour_logo.svg" },
-  wta: { n: "WTA", s: "WTA", c: "#8a2be2", u: "https://upload.wikimedia.org/wikipedia/commons/b/b3/WTA_Logo.svg" },
-  motogp: { n: "MotoGP", s: "GP", c: "#111111", u: "https://upload.wikimedia.org/wikipedia/commons/df/df/MotoGP_logo.svg" },
+  pl: { n: "Premier League", s: "PL", c: "#3d195b", u: fb("PL"), w: "Premier_League" },
+  la: { n: "LaLiga", s: "LL", c: "#e5182a", u: fb("PD"), w: "La_Liga" },
+  sa: { n: "Serie A", s: "SA", c: "#0a6cff", u: fb("SA"), w: "Serie_A" },
+  bl: { n: "Bundesliga", s: "BL", c: "#d20515", u: fb("BL1"), w: "Bundesliga" },
+  l1: { n: "Ligue 1", s: "L1", c: "#0b1d4d", u: fb("FL1"), w: "Ligue_1" },
+  ucl: { n: "Champions League", s: "UCL", c: "#0a2a6b", u: fb("CL"), w: "UEFA_Champions_League" },
+  sl: { n: "Super Lig", s: "SL", c: "#e5182a", w: "Süper_Lig" },
+  nba: { n: "NBA", s: "NBA", c: "#c8102e", u: "https://cdn.nba.com/logos/leagues/logo-nba.svg", w: "National_Basketball_Association" },
+  el: { n: "EuroLeague", s: "EL", c: "#f26b21", w: "EuroLeague" },
+  f1: { n: "Formula 1", s: "F1", c: "#e10600", w: "Formula_One" },
+  atp: { n: "ATP Tour", s: "ATP", c: "#0b2a6b", w: "ATP_Tour" },
+  wta: { n: "WTA", s: "WTA", c: "#8a2be2", w: "Women's_Tennis_Association" },
+  motogp: { n: "MotoGP", s: "GP", c: "#111111", w: "Grand_Prix_motorcycle_racing" },
 };
 
+const wikiCache: Record<string, Promise<string | null>> = {};
+function wikiLogo(title: string): Promise<string | null> {
+  if (!wikiCache[title]) {
+    wikiCache[title] = fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => (j && j.thumbnail && j.thumbnail.source ? (j.thumbnail.source as string) : null))
+      .catch(() => null);
+  }
+  return wikiCache[title];
+}
+
 function Logo({ item, size = 20 }: { item: Team | League; size?: number }) {
+  const direct = item.u && item.u !== "ONUR" ? item.u : undefined;
+  const [src, setSrc] = useState<string | undefined>(direct);
+  const [triedWiki, setTriedWiki] = useState(false);
   const [bad, setBad] = useState(false);
   const flag = (item as Team).flag;
+
+  useEffect(() => {
+    if (direct || !item.w || flag) return;
+    let off = false;
+    setTriedWiki(true);
+    wikiLogo(item.w).then((u) => {
+      if (off) return;
+      if (u) setSrc(u);
+      else setBad(true);
+    });
+    return () => {
+      off = true;
+    };
+  }, [direct, item.w, flag]);
+
+  const fail = () => {
+    if (!triedWiki && item.w) {
+      setTriedWiki(true);
+      wikiLogo(item.w).then((u) => (u ? setSrc(u) : setBad(true)));
+    } else setBad(true);
+  };
+
   if (flag)
     return (
       <span className="sp-badge" style={{ width: size, height: size, fontSize: size * 0.8, background: "#f1f2f4" }}>
         {flag}
       </span>
     );
-  if (!item.u || bad)
+  if (!src || bad)
     return (
       <span
         className="sp-badge"
@@ -282,17 +358,23 @@ function Logo({ item, size = 20 }: { item: Team | League; size?: number }) {
   return (
     <img
       className="sp-logo"
-      src={item.u}
+      src={src}
       alt={item.n}
       width={size}
       height={size}
       style={{ width: size, height: size }}
-      onError={() => setBad(true)}
+      onError={fail}
       loading="lazy"
     />
   );
 }
 
+/* =========================================================
+   PHOTOS
+   Every slot has a built-in illustrated background, so nothing
+   is ever empty. To use a real photo, pass `src="ONUR"`
+   (files in /public/images/). It is drawn on top of the artwork.
+   ========================================================= */
 type Kind = "football" | "basketball" | "tennis" | "f1" | "arena";
 const PAL: Record<Kind, string[][]> = {
   football: [["#0f5a3f", "#04140f"], ["#14506b", "#050e12"], ["#2a5a2e", "#06100b"]],
@@ -322,15 +404,76 @@ function Art({ kind, seed = 0 }: { kind: Kind; seed?: number }) {
       <rect width="800" height="500" fill={`url(#${id}b)`} />
       <rect width="800" height="500" fill={`url(#${id}l)`} />
       <g transform={`translate(${dx - 60} 0)`}>
+        {/* light beams */}
         <polygon points="560,0 610,0 760,500 420,500" fill="#fff" opacity=".05" />
         <polygon points="300,0 340,0 470,500 150,500" fill="#fff" opacity=".04" />
+
+        {kind === "football" && (
+          <g>
+            <path d="M-100 500 L260 250 H900 V500Z" fill="#fff" opacity=".05" />
+            <circle cx="520" cy="360" r="120" {...ln} />
+            <line x1="520" y1="250" x2="520" y2="500" {...ln} />
+            <rect x="330" y="250" width="380" height="240" {...ln} />
+            <circle cx="520" cy="360" r="6" fill="#fff" fillOpacity=".35" />
+            <circle cx="640" cy="170" r="34" fill="#fff" fillOpacity=".92" />
+            <polygon points="640,150 658,163 651,184 629,184 622,163" fill="#111" fillOpacity=".85" />
+          </g>
+        )}
+        {kind === "basketball" && (
+          <g>
+            <path d="M260 500 A260 260 0 0 1 780 500" {...ln} />
+            <rect x="420" y="330" width="200" height="170" {...ln} />
+            <rect x="470" y="110" width="100" height="70" rx="4" {...ln} strokeOpacity=".35" />
+            <ellipse cx="520" cy="205" rx="34" ry="9" fill="none" stroke="#ff7a1a" strokeWidth="5" />
+            <circle cx="640" cy="290" r="44" fill="#ee6c1a" />
+            <path d="M596 290h88M640 246v88M610 258c20 20 20 54 0 74M670 258c-20 20-20 54 0 74" stroke="#5a2306" strokeWidth="3" fill="none" />
+          </g>
+        )}
+        {kind === "tennis" && (
+          <g>
+            <path d="M120 500 L300 230 H760 L900 500Z" fill="#fff" opacity=".05" />
+            <path d="M210 500 L340 230 M780 500 L690 230 M300 360 H820 M520 230 V500" {...ln} />
+            <line x1="250" y1="300" x2="760" y2="300" stroke="#fff" strokeOpacity=".4" strokeWidth="4" />
+            <circle cx="650" cy="150" r="30" fill="#d6f24a" />
+            <path d="M624 138c14 8 14 30 0 38M676 138c-14 8-14 30 0 38" stroke="#fff" strokeWidth="3" fill="none" strokeOpacity=".8" />
+          </g>
+        )}
+        {kind === "f1" && (
+          <g>
+            <path d="M-40 430 C160 260 320 480 470 330 S700 200 860 270" stroke="#fff" strokeOpacity=".14" strokeWidth="64" fill="none" strokeLinecap="round" />
+            <path d="M-40 430 C160 260 320 480 470 330 S700 200 860 270" stroke="#fff" strokeOpacity=".35" strokeWidth="3" strokeDasharray="18 16" fill="none" />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <line key={i} x1={80 + i * 40} y1={90 + i * 34} x2={330 + i * 40} y2={90 + i * 34} stroke="#fff" strokeOpacity=".16" strokeWidth="3" />
+            ))}
+            <g transform="translate(430 230)">
+              <polygon points="0,40 150,26 188,34 230,30 236,50 150,64 20,64" fill="#fff" fillOpacity=".92" />
+              <polygon points="214,18 246,18 246,60 232,60" fill="#e10600" />
+              <circle cx="46" cy="66" r="20" fill="#111" />
+              <circle cx="176" cy="66" r="20" fill="#111" />
+              <ellipse cx="108" cy="30" rx="22" ry="12" fill="#111" fillOpacity=".8" />
+            </g>
+          </g>
+        )}
+        {kind === "arena" && (
+          <g>
+            <polygon points="140,0 190,0 330,300 40,300" fill="#fff" opacity=".07" />
+            <polygon points="690,0 740,0 840,300 560,300" fill="#fff" opacity=".07" />
+            <path d="M0 360 Q400 280 800 360 V500 H0Z" fill="#000" opacity=".35" />
+            {Array.from({ length: 34 }).map((_, i) => (
+              <circle key={i} cx={i * 25 + (i % 2) * 8} cy={380 + ((i * 37) % 70)} r={9 + (i % 3) * 2} fill="#000" opacity=".5" />
+            ))}
+            <path d="M520 130h120v40c0 40-30 66-60 66s-60-26-60-66z" fill="#f4c542" opacity=".9" />
+            <rect x="560" y="236" width="40" height="22" fill="#f4c542" opacity=".9" />
+            <rect x="540" y="258" width="80" height="14" rx="3" fill="#f4c542" opacity=".9" />
+          </g>
+        )}
       </g>
     </svg>
   );
 }
 
 function Photo({ src, kind, seed = 0 }: { src?: string; kind: Kind; seed?: number }) {
-  const [ok, setOk] = useState(Boolean(src));
+  const [ok, setOk] = useState(Boolean(src) && src !== "ONUR");
   return (
     <div className="sp-photo">
       <Art kind={kind} seed={seed} />
@@ -340,36 +483,34 @@ function Photo({ src, kind, seed = 0 }: { src?: string; kind: Kind; seed?: numbe
 }
 
 /* =========================================================
-   İSTEDİĞİN GERÇEK SPORCU VE MANŞET GÖRSELLERİ
+   DATA (sample data – replace with your API)
    ========================================================= */
-
-// 1. ANA MANŞET SLIDER (Jude Bellingham, Kylian Mbappé, Lamine Yamal, Erling Haaland)
 const SLIDES = [
-  { league: "LaLiga", title: ["Jude Bellingham Leads", "Real Madrid's Title Push"], desc: "Real Madrid kept their grip on the LaLiga title race with a commanding performance at the Bernabéu.", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/bellinghamjude", score: true },
-  { league: "LaLiga", title: ["Kylian Mbappé Shines", "Under Madrid's Lights"], desc: "Mbappé delivers a breathtaking display to secure three crucial points for Los Blancos.", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/mbappe", score: false },
-  { league: "LaLiga", title: ["Lamine Yamal Wonderkid", "Dazzles for Barcelona"], desc: "The teenage sensation produces another masterclass performance on the right wing.", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/yamal", score: false },
-  { league: "Premier League", title: ["Erling Haaland Smashes", "More Goal Records"], desc: "Manchester City's powerhouse striker continues his unstoppable goalscoring run.", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/halland", score: false },
+  { league: "LaLiga", title: ["Real Madrid Extend", "Their Lead at the Top"], desc: "Real Madrid kept their grip on the LaLiga title race with another convincing win in the latest round.", kind: "football" as Kind, src: "ONUR", score: true },
+  { league: "Formula 1", title: ["Verstappen Wins", "a Thriller in Spain"], desc: "A late strategy call decided the race in the final laps.", kind: "f1" as Kind, src: "ONUR" },
+  { league: "NBA", title: ["Playoff Race Heats", "Up in the East"], desc: "The final stretch of the season brings several must-win games.", kind: "basketball" as Kind, src: "ONUR" },
+  { league: "Tennis", title: ["Alcaraz Cruises", "Into the Final"], desc: "The young star delivered a commanding performance in straight sets.", kind: "tennis" as Kind, src: "ONUR" },
+  { league: "Super Lig", title: ["Derby Day:", "Everything You Need to Know"], desc: "Injuries, suspensions, probable line-ups and the key battles to watch.", kind: "arena" as Kind, src: "ONUR" },
 ];
 
 const LEAGUE_ROW = ["pl", "la", "sa", "bl", "l1", "ucl", "nba", "el", "f1", "atp", "wta", "motogp"];
 
-// 2. TOP STORIES SLIDER (Michael Jordan, Lionel Messi, Max Verstappen, Ousmane Dembélé)
 const FEATURED = [
-  { tag: "Basketball", title: "Michael Jordan: The Unmatched Legacy", desc: "Revisiting the relentless drive, competitive spirit, and clutch moments of the NBA legend.", time: "12 min ago", c: "24 comments", kind: "basketball" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Michael_Jordan_in_2014.jpg", seed: 0 },
-  { tag: "Football", title: "Lionel Messi's Golden Touch", desc: "How the maestro continues to dictate games with supreme vision and match-winning magic.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Lionel_Messi_20180626.jpg", seed: 1 },
-  { tag: "Formula 1", title: "Max Verstappen Dominates Track", desc: "Analyzing Red Bull's strategy and Verstappen's flawless precision under pressure.", time: "2 hours ago", c: "31 comments", kind: "f1" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Max_Verstappen_2017_Malaysia_3.jpg", seed: 0 },
-  { tag: "Football", title: "Ousmane Dembélé's Explosive Form", desc: "The winger's speed and dribbling power a massive victory on the European stage.", time: "3 hours ago", c: "9 comments", kind: "football" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Ousmane_Demb%C3%A9l%C3%A9_2018.jpg", seed: 0 },
+  { tag: "LaLiga", title: "Madrid's Momentum Continues", desc: "Real Madrid remain on top of LaLiga as they secure another vital win in the race for the title.", time: "12 min ago", c: "24 comments", kind: "football" as Kind, src: "ONUR", seed: 0 },
+  { tag: "Premier League", title: "The Title Race Is Tightening", desc: "The gap between the top three is down to a single game.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "ONUR", seed: 1 },
+  { tag: "NBA", title: "Player of the Night Revealed", desc: "A barrage of threes powered the win and the highlight of the night.", time: "2 hours ago", c: "31 comments", kind: "basketball" as Kind, src: "ONUR", seed: 0 },
+  { tag: "Formula 1", title: "Qualifying Springs a Surprise", desc: "Pole position changed hands in the final seconds.", time: "3 hours ago", c: "9 comments", kind: "f1" as Kind, src: "ONUR", seed: 0 },
+  { tag: "Tennis", title: "A Blockbuster Final Awaits", desc: "Two of the sport's brightest talents meet on the big stage.", time: "4 hours ago", c: "12 comments", kind: "tennis" as Kind, src: "ONUR", seed: 0 },
 ];
 
-// 3. SLIDER YANINDAKİ KÜÇÜK HABERLER (Carlos Alcaraz, Kobe Bryant, Rafael Nadal, Lewis Hamilton)
 const NEWS = [
-  { tag: "Tennis", title: "Carlos Alcaraz Reaches Rome Final", time: "3 hours ago", kind: "tennis" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/3/30/Carlos_Alcaraz_2023.jpg", seed: 1 },
-  { tag: "Basketball", title: "Kobe Bryant's Mamba Mentality", time: "5 hours ago", kind: "basketball" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/8/82/Kobe_Bryant_2015.jpg", seed: 1 },
-  { tag: "Tennis", title: "Rafael Nadal's Dominance on Clay", time: "7 hours ago", kind: "tennis" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/8/8c/Rafael_Nadal_2019.jpg", seed: 1 },
-  { tag: "Formula 1", title: "Lewis Hamilton Prepares for Race Day", time: "9 hours ago", kind: "f1" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/1/18/Lewis_Hamilton_2016_Malaysia_1.jpg", seed: 2 },
+  { tag: "NBA", title: "Playoff Race Heats Up in the East", time: "3 hours ago", kind: "basketball" as Kind, src: "ONUR", seed: 1 },
+  { tag: "F1", title: "Verstappen Wins in Spain", time: "5 hours ago", kind: "f1" as Kind, src: "ONUR", seed: 1 },
+  { tag: "Tennis", title: "Alcaraz Reaches the Final", time: "7 hours ago", kind: "tennis" as Kind, src: "ONUR", seed: 1 },
+  { tag: "Basketball", title: "Anadolu Efes Clinch a Crucial Win", time: "9 hours ago", kind: "basketball" as Kind, src: "ONUR", seed: 2 },
 ];
 
-type Row = [string, number, number, number, number, string, number];
+type Row = [string, number, number, number, number, string, number]; // team, P, W, D, L, GD, Pts
 const STANDINGS: Record<string, { key: string; rows: Row[] }> = {
   "Premier League": { key: "pl", rows: [["arsenal", 10, 8, 1, 1, "+14", 25], ["mancity", 10, 7, 2, 1, "+16", 23], ["liverpool", 10, 7, 1, 2, "+11", 22], ["villa", 10, 6, 2, 2, "+7", 20], ["spurs", 10, 5, 3, 2, "+6", 18]] },
   LaLiga: { key: "la", rows: [["realmadrid", 10, 8, 2, 0, "+17", 26], ["barcelona", 10, 8, 1, 1, "+15", 25], ["girona", 10, 6, 2, 2, "+8", 20], ["atletico", 10, 6, 1, 3, "+7", 19], ["athletic", 10, 5, 3, 2, "+5", 18]] },
@@ -380,20 +521,18 @@ const STANDINGS: Record<string, { key: string; rows: Row[] }> = {
 };
 const TAB_LEAGUES = ["Premier League", "LaLiga", "Serie A", "Bundesliga"];
 
-// 4. SHORTS KISMI (Michael Jordan, Lamine Yamal, LeBron James, Lewis Hamilton)
 const SHORTS = [
-  { cat: "LEGENDS", title: "Michael Jordan: Iconic Clutch Shots", desc: "Relive the legendary game-winners in NBA history.", dur: "0:45", kind: "basketball" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Michael_Jordan_in_2014.jpg", seed: 0 },
-  { cat: "FOOTBALL", title: "Lamine Yamal: Incredible Skills", desc: "Electrifying dribbles and wing play from Barca's wonderkid.", dur: "0:32", kind: "football" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Lamine_Yamal_2024.jpg", seed: 1 },
-  { cat: "BASKETBALL", title: "LeBron James: Powerful Dunks", desc: "Rim-shattering slams from King James.", dur: "0:28", kind: "basketball" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/c/cf/LeBron_James_crop_%28cropped%29.jpg", seed: 0 },
-  { cat: "FORMULA 1", title: "Lewis Hamilton: Last-Lap Overtakes", desc: "Masterful racecraft from the 7-time World Champion.", dur: "0:51", kind: "f1" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/1/18/Lewis_Hamilton_2016_Malaysia_1.jpg", seed: 1 },
+  { cat: "LEGENDS", title: "Legends' Unforgettable Moments", desc: "Relive the moments that made history.", dur: "0:45", kind: "arena" as Kind, src: "ONUR", seed: 0 },
+  { cat: "FOOTBALL", title: "Top 5 Goals of the Week", desc: "Rockets into the top corner and long-range screamers.", dur: "0:32", kind: "football" as Kind, src: "ONUR", seed: 1 },
+  { cat: "BASKETBALL", title: "Dunk Night: The Best Plays", desc: "Rim-rattling slams that brought the house down.", dur: "0:28", kind: "basketball" as Kind, src: "ONUR", seed: 0 },
+  { cat: "FORMULA 1", title: "Daring Overtakes on Track", desc: "Watch the stunning last-lap move.", dur: "0:51", kind: "f1" as Kind, src: "ONUR", seed: 1 },
 ];
 
-// 5. EN ALTTAKİ 4 DÜNYADAN SPOR FOTOĞRAFI (LeBron James, Iga Świątek, Lewis Hamilton, Arda Güler)
 const WORLD = [
-  { tag: "NBA", title: "LeBron James Historic Performance", time: "4 hours ago", kind: "basketball" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/c/cf/LeBron_James_crop_%28cropped%29.jpg", seed: 2 },
-  { tag: "Tennis", title: "Świątek Storms Into Semi-Finals", time: "5 hours ago", kind: "tennis" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/3/31/Iga_%C5%9Awi%C4%85tek_2023.jpg", seed: 0 },
-  { tag: "Formula 1", title: "Hamilton On Grand Prix Strategy", time: "7 hours ago", kind: "f1" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/1/18/Lewis_Hamilton_2016_Malaysia_1.jpg", seed: 0 },
-  { tag: "Football", title: "Arda Güler's Spectacular Goal", time: "8 hours ago", kind: "football" as Kind, src: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Jude_Bellingham_2024.jpg", seed: 2 },
+  { tag: "NBA", title: "LeBron James Delivers a Historic Performance", time: "4 hours ago", kind: "basketball" as Kind, src: "ONUR", seed: 2 },
+  { tag: "Tennis", title: "Świątek Storms Into the Semi-Finals", time: "5 hours ago", kind: "tennis" as Kind, src: "ONUR", seed: 0 },
+  { tag: "Formula 1", title: "Hamilton Opens Up in an Emotional Interview", time: "7 hours ago", kind: "f1" as Kind, src: "ONUR", seed: 0 },
+  { tag: "Football", title: "Young Star Shines in the Big Derby", time: "8 hours ago", kind: "football" as Kind, src: "ONUR", seed: 2 },
 ];
 
 type Match = { t: string; lg: string; h: string; a: string; tv: string; live?: boolean };
@@ -457,21 +596,28 @@ const TICKER: { h: string; a: string; s: string; m: string }[] = [
   { h: "alcaraz", a: "sinner", s: "6-4 3-2", m: "Set 2" },
 ];
 
-const RACE = { name: "Monaco GP", date: "2026-05-26T14:00:00Z" };
+/* Next race countdown – edit the date/name */
+const RACE = { name: "Las Vegas GP", date: "2026-11-22T06:00:00Z" };
 
+/* =========================================================
+   PAGE
+   ========================================================= */
 export default function SportsPage() {
+  /* hero */
   const [slide, setSlide] = useState(0);
   useEffect(() => {
     const t = setTimeout(() => setSlide((s) => (s + 1) % SLIDES.length), 6000);
     return () => clearTimeout(t);
   }, [slide]);
 
+  /* featured story */
   const [feat, setFeat] = useState(0);
   useEffect(() => {
     const t = setTimeout(() => setFeat((s) => (s + 1) % FEATURED.length), 7000);
     return () => clearTimeout(t);
   }, [feat]);
 
+  /* standings */
   const [lg, setLg] = useState("Premier League");
   const [menu, setMenu] = useState(false);
   useEffect(() => {
@@ -480,8 +626,10 @@ export default function SportsPage() {
     return () => document.removeEventListener("click", close);
   }, []);
 
+  /* matches */
   const [cat, setCat] = useState("Football");
 
+  /* countdown */
   const [cd, setCd] = useState([0, 0, 0, 0]);
   useEffect(() => {
     const tick = () => {
@@ -503,6 +651,7 @@ export default function SportsPage() {
   return (
     <div className="sp">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      {/* HEADER */}
       <header className="sp-header">
         <div className="sp-wrap sp-bar">
           <a className="sp-logo-t" href="#">
@@ -525,7 +674,7 @@ export default function SportsPage() {
         </div>
       </header>
 
-      {/* HERO SLIDER */}
+      {/* HERO */}
       <section className="sp-hero">
         {SLIDES.map((s, i) => (
           <div key={i} className={"sp-slide" + (i === slide ? " on" : "")}>
@@ -559,7 +708,7 @@ export default function SportsPage() {
         </div>
       </section>
 
-      {/* LEAGUES NAVBAR */}
+      {/* LEAGUES */}
       <section className="sp-leagues">
         <div className="sp-wrap">
           <div className="row" style={{ padding: "16px 0", display: "flex", gap: 12, overflowX: "auto" }}>
@@ -663,11 +812,11 @@ export default function SportsPage() {
           ))}
         </div>
 
-        {/* MIDDLE SECTION */}
+        {/* MIDDLE */}
         <div className="sp-mid">
           <div className="sp-left">
             <div className="sp-f1">
-              <Photo src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Max_Verstappen_2017_Malaysia_3.jpg" kind="f1" seed={0} />
+              <Photo src="ONUR" kind="f1" seed={0} />
               <div className="tx" style={{ position: "relative", zIndex: 2 }}>
                 <div className="sp-tag">Formula 1</div>
                 <h3>The Excitement Peaks in F1</h3>
@@ -711,7 +860,7 @@ export default function SportsPage() {
                     <div className="cp"><Logo item={L[m.lg]} size={13} />{L[m.lg].n}</div>
                     <div className="tl">
                       <Logo item={T[m.h]} size={17} />{T[m.h].n}
-                      <span style={{ color: "#9ca3af", fontStyle: "normal", fontSize: 10 }}>vs</span>
+                      <span style={{ color: "#9ca3af", fontWeight: 500, fontSize: 10 }}>vs</span>
                       <Logo item={T[m.a]} size={17} />{T[m.a].n}
                     </div>
                   </div>
