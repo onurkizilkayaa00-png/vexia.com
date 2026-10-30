@@ -245,7 +245,7 @@ const CSS = String.raw`
 }
 `;
 
-const SITE_LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAc4AAABPCAYAAABifSV5AAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAASJdJREFUeJztfVeUVVXWLhVO3CdVoMg5hwKKDCICkkSS5JxEkiA5g4CK2tqYEEVUkoCJnAuQnIpk233vHeN/66d+6rf/qZ/WXXOuvPc+UEAdwGbNMeY4VSeuPNdM36xUyZIlS5YsWbJkyZIlS5YsWbJkyZIlS5YsWbJkyZIlS5b+pFR2q6zHjRs3B925e6f42vXr486d/21z6enSAydOnLx49Oixfxw9cvR/gI8dPfqP48ePXz9x4vjFk6dOlp46ffrY6dLSA6Vnzuw7c/bszjPnKMPjmbM7T9PPnzp16tipUyePnT17Ztup0yePnTx5ovRp9xUI2nj82PG7Bw8e+vdPP/5Eftizh2zbto38ddNfyfr168mKVSvJkqVLyaLFi8nCRYsYw9+UlyxdRpYtX4HvAV6+cgVZumIZWbxsOXnzrfnk14MHydPunyVLlixZyjDNnjOXONEYycsrJNGIQ4KBIMnOziFZWVkgBAzOopxDn8/ visual analytics logic... */
+const SITE_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40'><text x='10' y='30' font-family='sans-serif' font-size='24' font-weight='bold' fill='%23000'>SPORTS</text></svg>";
 
 const fb = (id: number | string) => `https://crests.football-data.org/${id}.png`;
 const nba = (id: number) => `https://cdn.nba.com/logos/nba/${id}/primary/L/logo.svg`;
