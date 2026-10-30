@@ -1,11 +1,11 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const CSS = String.raw`
 /* All selectors are prefixed with "sp-" so they never clash with your global styles */
 .sp{--bg:#f6f7f9;--card:#fff;--ink:#0b0d12;--muted:#6b7280;--line:#e8eaee;--red:#e5182a;--dark:#08090c;--radius:14px;--wrap:1360px;
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:64px;min-height:100vh;-webkit-font-smoothing:antialiased}
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--ink);padding-bottom:64px;min-height:100vh;-webkit-font-smoothing:antialiased}
 .sp *{box-sizing:border-box}
 .sp a{color:inherit;text-decoration:none}
 .sp button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -48,17 +48,19 @@ const CSS = String.raw`
 .sp-score .n small{font-size:11px;font-weight:500;color:#ffffffaa}
 .sp-score .m{font-size:11px;color:#ffffffbb;margin-top:12px;padding-left:76px;line-height:1.7}
 /* ---- hero photo: sharp centre + mirrored, softened sides ---- */
-.sp-hp{position:absolute;inset:0;overflow:hidden;background:#07080b;--fw:min(100%,1150px)}
+.sp-hp{position:absolute;inset:0;overflow:hidden;background:#000;--fw:min(100%,1150px)}
 .sp-hstage{position:absolute;top:0;bottom:0;left:50%;width:var(--fw);transform:translateX(-50%)}
 .sp-hmain,.sp-hmir{position:absolute;top:0;height:100%;width:100%}
 .sp-hmain img,.sp-hmir img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.sp-hmir.l{right:100%;transform:scaleX(-1)}
-.sp-hmir.r{left:100%;transform:scaleX(-1)}
-.sp-hmir img{filter:blur(4px) saturate(1.05)}
+.sp-hmir{z-index:0}.sp-hmain{position:absolute;z-index:1}
+.sp-hmir.l{right:calc(100% - 10px);transform:scaleX(-1)}
+.sp-hmir.r{left:calc(100% - 10px);transform:scaleX(-1)}
+.sp-hmir img{filter:blur(3px) saturate(1.05)}
 .sp-hshade{position:absolute;inset:0;z-index:1;pointer-events:none;background:
  linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%),
  linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 52%),
- linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.62) calc(50% - var(--fw)/2),rgba(0,0,0,0) calc(50% - var(--fw)/2 + 280px),rgba(0,0,0,0) calc(50% + var(--fw)/2 - 280px),rgba(0,0,0,.62) calc(50% + var(--fw)/2),rgba(0,0,0,.94) 100%)}
+ linear-gradient(270deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 52%),
+ linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.82) calc(50% - var(--fw)/2),rgba(0,0,0,0) calc(50% - var(--fw)/2 + 300px),rgba(0,0,0,0) calc(50% + var(--fw)/2 - 300px),rgba(0,0,0,.82) calc(50% + var(--fw)/2),rgba(0,0,0,.97) 100%)}
 .sp-hlogo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-right:56px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
 .sp-hlogo span{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .sp .sp-harr{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;transition:.2s}
@@ -81,8 +83,8 @@ const CSS = String.raw`
 .sp-sec a{font-size:11px;font-weight:600;color:var(--muted)}
 
 /* ---------- top stories ---------- */
-.sp-ts{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr) minmax(0,.95fr);gap:20px;align-items:start}
-.sp-feat{position:relative;height:370px;border-radius:var(--radius);overflow:hidden;color:#fff}
+.sp-ts{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr) minmax(0,.95fr);gap:24px;align-items:stretch}
+.sp-feat{position:relative;height:370px;border-radius:0;overflow:hidden;color:#fff}
 .sp-fs{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .sp-fs.on{opacity:1}
 .sp-fs::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0006 45%,#0000 75%)}
@@ -91,17 +93,19 @@ const CSS = String.raw`
 .sp-feat .cap p{font-size:12px;color:#ffffffcc;max-width:380px;line-height:1.5}
 .sp-feat .meta{position:absolute;z-index:2;left:26px;bottom:20px;font-size:11px;color:#ffffffcc;display:flex;gap:18px}
 .sp-feat .ctr{position:absolute;z-index:3;right:22px;bottom:20px;font-size:11px}
-.sp-arr{position:absolute;z-index:3;right:22px;top:50%;width:34px;height:34px;border-radius:50%;border:1px solid #fff9;display:grid;place-items:center;background:#0006;backdrop-filter:blur(6px)}
-.sp-arr svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2}
-.sp-list{display:flex;flex-direction:column;gap:10px}
-.sp-li{display:flex;gap:12px;background:#fff;border-radius:12px;padding:7px;border:1px solid var(--line);align-items:center}
-.sp-li .th{position:relative;width:86px;height:64px;border-radius:9px;flex:none;overflow:hidden}
-.sp-li small{font-size:9px;font-weight:700;color:var(--red);letter-spacing:.04em;text-transform:uppercase}
-.sp-li h4{font-size:12.5px;line-height:1.25;font-weight:600;margin:3px 0}
-.sp-li span{font-size:10px;color:var(--muted)}
+.sp .sp-arr{position:absolute;z-index:3;top:34%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:.2s}
+.sp .sp-arr.l{left:22px}.sp .sp-arr.r{right:22px}
+.sp .sp-arr:hover{background:#fff}.sp .sp-arr:hover svg{stroke:#000}
+.sp .sp-arr svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sp-list{display:flex;flex-direction:column;gap:14px;height:370px}
+.sp-li{flex:1;min-height:0;display:flex;gap:16px;background:none;border:0;padding:0;border-radius:0;align-items:center}
+.sp-li .th{position:relative;width:122px;height:100%;flex:none;overflow:hidden;border-radius:0}
+.sp-li small{font-size:10px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
+.sp-li h4{font-size:14px;line-height:1.3;font-weight:600;margin:4px 0}
+.sp-li span{font-size:11px;color:var(--muted)}
 
 /* standings */
-.sp-st{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:0 6px 24px #0000000a}
+.sp-st{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 12px;box-shadow:0 6px 24px #0000000a;display:flex;flex-direction:column;height:370px}
 .sp-st .top{position:relative}
 .sp-dd{font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .sp-dd svg{width:12px;height:12px;stroke:#000;fill:none;stroke-width:2.5}
@@ -111,26 +115,39 @@ const CSS = String.raw`
 .sp-tabs{display:flex;gap:14px;margin:14px 0 6px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:500;overflow-x:auto;scrollbar-width:none}
 .sp-tabs button{padding-bottom:8px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .sp-tabs button.on{color:var(--red);border-color:var(--red);font-weight:700}
-.sp-st table{width:100%;border-collapse:collapse;font-size:11px}
-.sp-st th{font-weight:500;color:var(--muted);text-align:center;padding:8px 2px}
-.sp-st td{padding:8px 2px;text-align:center;border-top:1px solid #f1f2f4}
+.sp-tbl{flex:1;min-height:0;display:flex}
+.sp-st table{width:100%;height:100%;font-size:12px;display:flex;flex-direction:column;border-collapse:collapse}
+.sp-st thead{display:block}
+.sp-st tbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.sp-st tr{display:grid;grid-template-columns:20px minmax(0,1fr) 22px 22px 22px 22px 34px 32px;align-items:center}
+.sp-st tbody tr{flex:1;border-top:1px solid #f1f2f4}
+.sp-st th{font-weight:500;color:var(--muted);text-align:center;padding:8px 0;font-size:11px}
+.sp-st td{padding:0;text-align:center}
 .sp-st th:nth-child(2),.sp-st td:nth-child(2){text-align:left}
 .sp-st .club{display:flex;align-items:center;gap:8px;font-weight:600}
 .sp-st .pts{font-weight:800}
-.sp-full{display:block;margin:12px auto 0;width:max-content;border:1px solid var(--line);padding:8px 18px;border-radius:20px;font-size:11px;font-weight:600}
+.sp .sp-full{display:block;margin:8px 0 0;text-align:center;font-size:12px;font-weight:700;color:#111}
+.sp .sp-full:hover{color:var(--red)}
 
 /* ---------- shorts ---------- */
-.sp-shorts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.sp-sh{position:relative;aspect-ratio:9/14;border-radius:var(--radius);overflow:hidden;color:#fff;display:block;transition:.3s}
-.sp-sh:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0004}
+.sp-shwrap{position:relative}
+.sp-shorts{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 10px;-webkit-overflow-scrolling:touch}
+.sp-shorts::-webkit-scrollbar{display:none}
+.sp .sp-sarr{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;background:#fff;color:#000;border:1px solid var(--line);box-shadow:0 8px 22px #0003;display:grid;place-items:center;transition:.2s}
+.sp .sp-sarr:hover{background:#000;color:#fff}
+.sp .sp-sarr.l{left:-16px}.sp .sp-sarr.r{right:-16px}
+.sp .sp-sarr svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sp-sh{position:relative;flex:0 0 calc((100% - 60px)/4);scroll-snap-align:start;aspect-ratio:9/14;border-radius:var(--radius);overflow:hidden;color:#fff;display:block;transition:.3s}
+.sp .sp-sh{color:#fff}
+.sp-sh:hover{transform:translateY(-4px)}
 .sp-sh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000f 0%,#000a 30%,#0000 62%)}
 .sp-sh .play{position:absolute;z-index:2;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:#0007;backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid #fff5}
 .sp-sh .play svg{width:12px;height:12px;fill:#fff}
 .sp-sh .dur{position:absolute;z-index:2;top:22px;left:16px;font-size:10px;font-weight:700;background:var(--red);padding:3px 8px;border-radius:5px}
-.sp-sh .cap{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}
-.sp-sh small{font-size:10px;font-weight:700;letter-spacing:.06em;color:#ffffffbb}
-.sp-sh h4{font-size:18px;line-height:1.2;font-weight:700;margin:6px 0}
-.sp-sh p{font-size:11px;color:#ffffffbb;line-height:1.45}
+.sp-sh .cap{position:absolute;z-index:2;left:20px;right:20px;bottom:20px}
+.sp-sh small{font-size:12px;font-weight:700;letter-spacing:.08em;color:#ffffffdd}
+.sp-sh h4{font-size:22px;line-height:1.2;font-weight:700;margin:8px 0}
+.sp-sh p{font-size:14px;color:#ffffffdd;line-height:1.45}
 
 /* ---------- middle ---------- */
 .sp-mid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px;margin-top:44px;align-items:stretch}
@@ -138,8 +155,8 @@ const CSS = String.raw`
 .sp-f1{position:relative;border-radius:var(--radius);overflow:hidden;color:#fff;min-height:170px;display:flex;align-items:center;padding:0 30px;background:#0b0d12}
 .sp-f1::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000c 40%,#0000 85%)}
 .sp-f1 .tx{position:relative;z-index:2}
-.sp-f1 h3{font-size:26px;margin:8px 0 6px;font-weight:700}
-.sp-f1 p{font-size:12px;color:#ffffffbb;margin-bottom:14px}
+.sp-f1 h3{font-size:28px;margin:8px 0 6px;font-weight:700}
+.sp-f1 p{font-size:14px;color:#ffffffcc;margin-bottom:14px}
 .sp-f1 .sp-btn{padding:8px 14px;font-size:11px}
 .sp-cd{position:absolute;z-index:2;right:30px;top:50%;transform:translateY(-50%);display:flex;gap:10px;text-align:center}
 .sp-cd div{background:#ffffff18;backdrop-filter:blur(8px);border:1px solid #ffffff30;border-radius:10px;padding:10px 12px;min-width:58px}
@@ -149,34 +166,32 @@ const CSS = String.raw`
 .sp-wc{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
 .sp-wc:hover{box-shadow:0 12px 28px #0001;transform:translateY(-3px)}
 .sp-wc .im{position:relative;flex:1;min-height:130px}
-.sp-wc .tx{padding:12px 14px 14px}
-.sp-wc small{font-size:9px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
-.sp-wc h5{font-size:13px;line-height:1.3;margin:5px 0 6px;font-weight:700}
-.sp-wc span{font-size:10px;color:var(--muted)}
+.sp-wc .tx{padding:14px 16px 16px}
+.sp-wc small{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.sp-wc h5{font-size:16px;line-height:1.3;margin:6px 0 8px;font-weight:700}
+.sp-wc span{font-size:12px;color:var(--muted)}
 
 /* today's matches */
-.sp-match{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 8px;display:flex;flex-direction:column}
-.sp-match h4{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.sp-match h4 span{font-size:10px;font-weight:600;color:var(--muted)}
-.sp-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 6px}
-.sp-cats button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border-radius:10px;border:1px solid var(--line);font-size:10px;font-weight:600;color:#4b5563}
+.sp-match{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 6px;display:flex;flex-direction:column}
+.sp-match .mh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sp-match h4{font-size:17px;font-weight:700}
+.sp-match .mh a{font-size:11px;font-weight:600;color:var(--muted)}
+.sp-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:4px}
+.sp-cats button{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 2px;border-radius:8px;border:1px solid var(--line);font-size:11px;font-weight:600;color:#4b5563;white-space:nowrap;min-width:0}
 .sp-cats button.on{background:#0b0d12;color:#fff;border-color:#0b0d12}
+.sp-cats .ic{font-size:13px;line-height:1}
 .sp-mrows{display:flex;flex-direction:column;flex:1}
-.sp-mr{flex:1;min-height:58px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid #f1f2f4;padding:6px 0}
-.sp-mr .tm{font-size:12px;font-weight:700;line-height:1.2}
-.sp-mr .tm em{display:block;font-style:normal;font-size:9px;font-weight:700;color:var(--red);margin-top:2px}
-.sp-mr .cp{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted);font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
-.sp-mr .tl{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-tv{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 7px;white-space:nowrap;color:#374151}
-.sp-tv svg{width:11px;height:11px;stroke:#374151;fill:none;stroke-width:2}
+.sp-mr{flex:1;min-height:62px;display:grid;grid-template-columns:48px minmax(0,1fr) 112px;gap:12px;align-items:center;border-top:1px solid #eef0f2;padding:8px 0}
+.sp-mr:first-child{border-top:0}
+.sp-mr .tm{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sp-mr .tm b{font-size:13px;font-weight:700}
+.sp-mr .tt{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sp-mr .tt div{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;min-width:0}
+.sp-mr .tt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-mr .tv{display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:11px;font-weight:600;color:#6b7280;text-align:right;line-height:1.25;white-space:nowrap}
+.sp-mr .tv svg{width:12px;height:12px;stroke:#9ca3af;fill:none;stroke-width:2;flex:none}
 
 /* newsletter + footer */
-.sp-news{margin-top:44px;background:var(--dark);color:#fff;border-radius:var(--radius);padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:30px;background-image:linear-gradient(120deg,#e5182a30,#0000 50%)}
-.sp-news h3{font-size:22px}
-.sp-news p{font-size:12px;color:#ffffffaa;margin-top:6px}
-.sp-news form{display:flex;gap:10px}
-.sp-news input{background:#ffffff14;border:1px solid #ffffff2a;color:#fff;padding:12px 16px;border-radius:9px;width:280px;font:inherit;font-size:12px;outline:0}
-.sp-news button{background:var(--red);color:#fff;font-weight:600;font-size:12px;padding:0 22px;border-radius:9px}
 .sp-foot{margin-top:50px;padding:26px 0 30px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .sp-foot .sp-wrap{display:flex;justify-content:space-between}
 
@@ -195,14 +210,14 @@ const CSS = String.raw`
 
 /* ---------- responsive ---------- */
 @media(max-width:1100px){
-  .sp-ts{grid-template-columns:1fr 1fr}.sp-feat{grid-column:1/-1}
-  .sp-shorts{grid-template-columns:repeat(2,1fr)}.sp-mid{grid-template-columns:1fr}.sp-world{grid-template-columns:repeat(2,1fr)}
+  .sp-ts{grid-template-columns:1fr 1fr}.sp-feat{grid-column:1/-1}.sp-list,.sp-st{height:auto}.sp-li{min-height:84px}.sp-st tbody tr{min-height:40px}
+  .sp-sh{flex-basis:calc((100% - 20px)/2)}.sp-mid{grid-template-columns:1fr}.sp-world{grid-template-columns:repeat(2,1fr)}
   .sp-score{display:none}.sp-nav{display:none}.sp-hlogo{display:none}
 }
 @media(max-width:640px){
+  .sp-sh{flex-basis:72%}
   .sp-hero h1{font-size:28px}.sp .sp-harr{width:36px;height:36px}.sp .sp-harr.l{left:8px}.sp .sp-harr.r{right:8px}.sp-ts{grid-template-columns:1fr}
-  .sp-news{flex-direction:column;align-items:flex-start}.sp-news input{width:100%}.sp-news form{width:100%}
-  .sp-cd{display:none}.sp-wrap{padding:0 16px}
+    .sp-cd{display:none}.sp-wrap{padding:0 16px}
 }
 `;
 
@@ -559,6 +574,11 @@ const SHORTS = [
   { cat: "FOOTBALL", title: "Top 5 Goals of the Week", desc: "Rockets into the top corner and long-range screamers.", dur: "0:32", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_5", seed: 1 },
   { cat: "BASKETBALL", title: "Dunk Night: The Best Plays", desc: "Rim-rattling slams that brought the house down.", dur: "0:28", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_4", seed: 0 },
   { cat: "FORMULA 1", title: "Daring Overtakes on Track", desc: "Watch the stunning last-lap move.", dur: "0:51", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/2024-08-25_Motorsport__Formel_1__Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro__medium_crop", seed: 1 },
+  // >>> ONUR: aşağıdaki 4 kart örnek. Görsel ekle ya da sil. <<<
+  { cat: "TENNIS", title: "Epic Rallies From the Final", desc: "The longest points of the tournament.", dur: "0:39", kind: "tennis" as Kind, src: "ONUR", seed: 0 },
+  { cat: "FOOTBALL", title: "Best Saves of the Month", desc: "Goalkeepers who stole the show.", dur: "0:36", kind: "football" as Kind, src: "ONUR", seed: 2 },
+  { cat: "NBA", title: "Buzzer Beaters You Missed", desc: "Last-second shots that won the game.", dur: "0:30", kind: "basketball" as Kind, src: "ONUR", seed: 2 },
+  { cat: "MOTOGP", title: "Wheel to Wheel at 300 km/h", desc: "The closest finish of the season.", dur: "0:44", kind: "f1" as Kind, src: "ONUR", seed: 1 },
 ];
 
 const WORLD = [
@@ -630,6 +650,9 @@ const TICKER: { h: string; a: string; s: string; m: string }[] = [
 ];
 
 /* Next race countdown – edit the date/name */
+/* >>> ONUR: Formula 1 yatay banner görseli. Aşağıdaki ONUR yerine görsel adresini yaz. <<< */
+const F1_BANNER = "ONUR";
+
 const RACE = { name: "Las Vegas GP", date: "2026-11-22T06:00:00Z" };
 
 /* =========================================================
@@ -657,6 +680,24 @@ export default function SportsPage() {
     const close = () => setMenu(false);
     document.addEventListener("click", close);
     return () => document.removeEventListener("click", close);
+  }, []);
+
+  /* shorts scroller */
+  const shortsRef = useRef<HTMLDivElement>(null);
+  const [sEdge, setSEdge] = useState({ l: false, r: true });
+  const syncShorts = () => {
+    const el = shortsRef.current;
+    if (!el) return;
+    setSEdge({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  };
+  const slideShorts = (dir: number) => {
+    const el = shortsRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
+  };
+  useEffect(() => {
+    syncShorts();
+    window.addEventListener("resize", syncShorts);
+    return () => window.removeEventListener("resize", syncShorts);
   }, []);
 
   /* matches */
@@ -721,7 +762,6 @@ export default function SportsPage() {
               </div>
               <div className="sp-hlogo">
                 <Logo item={L[s.lg]} size={120} />
-                <span>{L[s.lg].n}</span>
               </div>
             </div>
           </div>
@@ -769,7 +809,10 @@ export default function SportsPage() {
                 <div className="meta"><span>🕑 {f.time}</span><span>💬 {f.c}</span></div>
               </div>
             ))}
-            <button className="sp-arr" onClick={() => setFeat((feat + 1) % FEATURED.length)} aria-label="Next story">
+            <button className="sp-arr l" onClick={() => setFeat((feat - 1 + FEATURED.length) % FEATURED.length)} aria-label="Previous story">
+              <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button className="sp-arr r" onClick={() => setFeat((feat + 1) % FEATURED.length)} aria-label="Next story">
               <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
             </button>
             <div className="ctr">{feat + 1} / {FEATURED.length}</div>
@@ -811,7 +854,7 @@ export default function SportsPage() {
                 <button key={n} className={n === lg ? "on" : ""} onClick={() => setLg(n)}>{n}</button>
               ))}
             </div>
-            <table>
+            <div className="sp-tbl"><table>
               <thead>
                 <tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
               </thead>
@@ -825,14 +868,20 @@ export default function SportsPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             <a className="sp-full" href="#">View Full Table →</a>
           </aside>
         </div>
 
         {/* SHORTS */}
         <h2 className="sp-sec">Shorts <a href="#">See all →</a></h2>
-        <div className="sp-shorts">
+        <div className="sp-shwrap">
+        {sEdge.l && (
+          <button className="sp-sarr l" onClick={() => slideShorts(-1)} aria-label="Previous shorts">
+            <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+        )}
+        <div className="sp-shorts" ref={shortsRef} onScroll={syncShorts}>
           {SHORTS.map((s, i) => (
             <a key={i} className="sp-sh" href="#">
               <Photo src={s.src} kind={s.kind} seed={s.seed} />
@@ -842,12 +891,18 @@ export default function SportsPage() {
             </a>
           ))}
         </div>
+        {sEdge.r && (
+          <button className="sp-sarr r" onClick={() => slideShorts(1)} aria-label="Next shorts">
+            <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        )}
+        </div>
 
         {/* MIDDLE */}
         <div className="sp-mid">
           <div className="sp-left">
             <div className="sp-f1">
-              <Photo src="ONUR" kind="f1" seed={0} />
+              <Photo src={F1_BANNER} kind="f1" seed={0} />
               <div className="tx" style={{ position: "relative", zIndex: 2 }}>
                 <div className="sp-tag">Formula 1</div>
                 <h3>The Excitement Peaks in F1</h3>
@@ -874,11 +929,11 @@ export default function SportsPage() {
 
           {/* TODAY'S MATCHES */}
           <aside className="sp-match">
-            <h4>Today&apos;s Matches <span>Sample schedule</span></h4>
+            <div className="mh"><h4>Today&apos;s Matches</h4><a href="#">Full schedule →</a></div>
             <div className="sp-cats">
               {Object.keys(MATCHES).map((k) => (
                 <button key={k} className={k === cat ? "on" : ""} onClick={() => setCat(k)}>
-                  {MATCHES[k].logo ? <Logo item={L[MATCHES[k].logo!]} size={22} /> : <span style={{ fontSize: 18, lineHeight: "22px" }}>{MATCHES[k].icon}</span>}
+                  {MATCHES[k].logo ? <Logo item={L[MATCHES[k].logo!]} size={16} /> : <span className="ic">{MATCHES[k].icon}</span>}
                   {k}
                 </button>
               ))}
@@ -886,33 +941,23 @@ export default function SportsPage() {
             <div className="sp-mrows">
               {MATCHES[cat].rows.map((m, i) => (
                 <div key={i} className="sp-mr">
-                  <div className="tm">{m.t}</div>
-                  <div style={{ minWidth: 0 }}>
-                    <div className="cp"><Logo item={L[m.lg]} size={13} />{L[m.lg].n}</div>
-                    <div className="tl">
-                      <Logo item={T[m.h]} size={17} />{T[m.h].n}
-                      <span style={{ color: "#9ca3af", fontWeight: 500, fontSize: 10 }}>vs</span>
-                      <Logo item={T[m.a]} size={17} />{T[m.a].n}
-                    </div>
+                  <div className="tm">
+                    <b>{m.t}</b>
+                    <Logo item={L[m.lg]} size={16} />
                   </div>
-                  <span className="sp-tv">
+                  <div className="tt">
+                    <div><Logo item={T[m.h]} size={20} /><span>{T[m.h].n}</span></div>
+                    <div><Logo item={T[m.a]} size={20} /><span>{T[m.a].n}</span></div>
+                  </div>
+                  <div className="tv">
                     <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" /><path d="M8 21h8" /></svg>
                     {m.tv}
-                  </span>
+                  </div>
                 </div>
               ))}
             </div>
           </aside>
         </div>
-
-        {/* NEWSLETTER */}
-        <section className="sp-news">
-          <div><h3>Never Miss a Match</h3><p>Top stories and scores in your inbox every morning.</p></div>
-          <form onSubmit={(e) => { e.preventDefault(); (e.currentTarget.elements[0] as HTMLInputElement).value = ""; alert("Thanks for subscribing!"); }}>
-            <input type="email" placeholder="Your email address" required />
-            <button type="submit">Subscribe</button>
-          </form>
-        </section>
       </main>
 
       <footer className="sp-foot">
