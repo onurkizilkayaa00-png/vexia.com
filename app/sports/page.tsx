@@ -35,10 +35,6 @@ const CSS = String.raw`
 .sp-hero{position:relative;height:400px;background:var(--dark);color:#fff;overflow:hidden}
 .sp-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 .sp-slide.on{opacity:1;visibility:visible}
-.sp-slide::before,.sp-slide::after{content:"";position:absolute;top:0;bottom:0;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.sp-slide::before{left:0;width:44%;background:linear-gradient(90deg,#000 0%,#000e 40%,#0007 72%,#0000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 50%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 50%,transparent 100%)}
-.sp-slide::after{right:0;width:30%;background:linear-gradient(270deg,#000 0%,#000e 35%,#0007 70%,#0000 100%);-webkit-mask-image:linear-gradient(270deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(270deg,#000 0%,#000 45%,transparent 100%)}
-.sp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(0deg,#0009,#0000);z-index:4;pointer-events:none}
 .sp-in{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:space-between}
 .sp-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.05em;margin-bottom:14px;text-transform:uppercase}
 .sp-tag::before{content:"";width:10px;height:13px;background:var(--red);transform:skewX(-20deg);display:block}
@@ -51,6 +47,24 @@ const CSS = String.raw`
 .sp-score .n{font-size:38px;font-weight:700;display:flex;align-items:center;gap:12px}
 .sp-score .n small{font-size:11px;font-weight:500;color:#ffffffaa}
 .sp-score .m{font-size:11px;color:#ffffffbb;margin-top:12px;padding-left:76px;line-height:1.7}
+/* ---- hero photo: sharp centre + mirrored, softened sides ---- */
+.sp-hp{position:absolute;inset:0;overflow:hidden;background:#07080b;--fw:min(100%,1150px)}
+.sp-hstage{position:absolute;top:0;bottom:0;left:50%;width:var(--fw);transform:translateX(-50%)}
+.sp-hmain,.sp-hmir{position:absolute;top:0;height:100%;width:100%}
+.sp-hmain img,.sp-hmir img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.sp-hmir.l{right:100%;transform:scaleX(-1)}
+.sp-hmir.r{left:100%;transform:scaleX(-1)}
+.sp-hmir img{filter:blur(4px) saturate(1.05)}
+.sp-hshade{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+ linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%),
+ linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 52%),
+ linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.62) calc(50% - var(--fw)/2),rgba(0,0,0,0) calc(50% - var(--fw)/2 + 280px),rgba(0,0,0,0) calc(50% + var(--fw)/2 - 280px),rgba(0,0,0,.62) calc(50% + var(--fw)/2),rgba(0,0,0,.94) 100%)}
+.sp-hlogo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-right:56px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+.sp-hlogo span{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.sp .sp-harr{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;transition:.2s}
+.sp .sp-harr:hover{background:#fff;color:#000}
+.sp .sp-harr.l{left:18px}.sp .sp-harr.r{right:18px}
+.sp .sp-harr svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sp-dots{position:absolute;z-index:5;left:max(28px,calc((100% - var(--wrap))/2 + 28px));bottom:22px;display:flex;gap:8px}
 .sp-dots button{width:34px;height:3px;background:#ffffff55;border-radius:3px;overflow:hidden;position:relative}
 .sp-dots button.on::after{content:"";position:absolute;inset:0;background:#fff;animation:spfill 6s linear forwards}
@@ -183,10 +197,10 @@ const CSS = String.raw`
 @media(max-width:1100px){
   .sp-ts{grid-template-columns:1fr 1fr}.sp-feat{grid-column:1/-1}
   .sp-shorts{grid-template-columns:repeat(2,1fr)}.sp-mid{grid-template-columns:1fr}.sp-world{grid-template-columns:repeat(2,1fr)}
-  .sp-score{display:none}.sp-nav{display:none}
+  .sp-score{display:none}.sp-nav{display:none}.sp-hlogo{display:none}
 }
 @media(max-width:640px){
-  .sp-hero h1{font-size:28px}.sp-ts{grid-template-columns:1fr}
+  .sp-hero h1{font-size:28px}.sp .sp-harr{width:36px;height:36px}.sp .sp-harr.l{left:8px}.sp .sp-harr.r{right:8px}.sp-ts{grid-template-columns:1fr}
   .sp-news{flex-direction:column;align-items:flex-start}.sp-news input{width:100%}.sp-news form{width:100%}
   .sp-cd{display:none}.sp-wrap{padding:0 16px}
 }
@@ -482,15 +496,34 @@ function Photo({ src, kind, seed = 0 }: { src?: string; kind: Kind; seed?: numbe
   );
 }
 
+function HeroPhoto({ src, kind, seed = 0 }: { src?: string; kind: Kind; seed?: number }) {
+  const [ok, setOk] = useState(Boolean(src) && src !== "ONUR");
+  const has = Boolean(src) && ok;
+  return (
+    <div className="sp-hp">
+      {has ? (
+        <div className="sp-hstage">
+          <div className="sp-hmir l"><img src={src} alt="" aria-hidden="true" /></div>
+          <div className="sp-hmain"><img src={src} alt="" onError={() => setOk(false)} /></div>
+          <div className="sp-hmir r"><img src={src} alt="" aria-hidden="true" /></div>
+        </div>
+      ) : (
+        <div className="sp-photo"><Art kind={kind} seed={seed} /></div>
+      )}
+      <div className="sp-hshade" />
+    </div>
+  );
+}
+
 /* =========================================================
    DATA (sample data – replace with your API)
    ========================================================= */
 const SLIDES = [
-  { league: "LaLiga", title: ["Real Madrid Extend", "Their Lead at the Top"], desc: "Real Madrid kept their grip on the LaLiga title race with another convincing win in the latest round.", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_2", score: true },
-  { league: "Formula 1", title: ["Verstappen Wins", "a Thriller in Spain"], desc: "A late strategy call decided the race in the final laps.", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/yamal" },
-  { league: "NBA", title: ["Playoff Race Heats", "Up in the East"], desc: "The final stretch of the season brings several must-win games.", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/james" },
-  { league: "Tennis", title: ["Alcaraz Cruises", "Into the Final"], desc: "The young star delivered a commanding performance in straight sets.", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_3" },
-  { league: "Super Lig", title: ["Derby Day:", "Everything You Need to Know"], desc: "Injuries, suspensions, probable line-ups and the key battles to watch.", kind: "arena" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/osimhen" },
+  { league: "LaLiga", lg: "la", title: ["Real Madrid Extend", "Their Lead at the Top"], desc: "Real Madrid kept their grip on the LaLiga title race with another convincing win in the latest round.", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_2" },
+  { league: "Formula 1", lg: "f1", title: ["Verstappen Wins", "a Thriller in Spain"], desc: "A late strategy call decided the race in the final laps.", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/yamal" },
+  { league: "NBA", lg: "nba", title: ["Playoff Race Heats", "Up in the East"], desc: "The final stretch of the season brings several must-win games.", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/james" },
+  { league: "Tennis", lg: "atp", title: ["Alcaraz Cruises", "Into the Final"], desc: "The young star delivered a commanding performance in straight sets.", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_3" },
+  { league: "Super Lig", lg: "sl", title: ["Derby Day:", "Everything You Need to Know"], desc: "Injuries, suspensions, probable line-ups and the key battles to watch.", kind: "arena" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/osimhen" },
 ];
 
 const LEAGUE_ROW = ["pl", "la", "sa", "bl", "l1", "ucl", "nba", "el", "f1", "atp", "wta", "motogp"];
@@ -678,7 +711,7 @@ export default function SportsPage() {
       <section className="sp-hero">
         {SLIDES.map((s, i) => (
           <div key={i} className={"sp-slide" + (i === slide ? " on" : "")}>
-            <Photo src={s.src} kind={s.kind} seed={i} />
+            <HeroPhoto src={s.src} kind={s.kind} seed={i} />
             <div className="sp-wrap sp-in">
               <div>
                 <div className="sp-tag">{s.league}</div>
@@ -686,21 +719,19 @@ export default function SportsPage() {
                 <p className="d">{s.desc}</p>
                 <a className="sp-btn" href="#">Read Story <span>→</span></a>
               </div>
-              {s.score && (
-                <div className="sp-score">
-                  <div className="sp-tag">LaLiga</div>
-                  <div className="t">Real Madrid</div>
-                  <div className="row">
-                    <Logo item={T.realmadrid} size={46} />
-                    <div className="n">2 <small>vs</small> 0</div>
-                    <Logo item={T.girona} size={46} />
-                  </div>
-                  <div className="m">Full Time<br />90'</div>
-                </div>
-              )}
+              <div className="sp-hlogo">
+                <Logo item={L[s.lg]} size={120} />
+                <span>{L[s.lg].n}</span>
+              </div>
             </div>
           </div>
         ))}
+        <button className="sp-harr l" onClick={() => setSlide((slide - 1 + SLIDES.length) % SLIDES.length)} aria-label="Previous slide">
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <button className="sp-harr r" onClick={() => setSlide((slide + 1) % SLIDES.length)} aria-label="Next slide">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
         <div className="sp-dots">
           {SLIDES.map((_, i) => (
             <button key={i} className={i === slide ? "on" : ""} onClick={() => setSlide(i)} aria-label={`Slide ${i + 1}`} />
