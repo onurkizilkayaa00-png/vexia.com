@@ -62,7 +62,7 @@ const CSS = String.raw`
  linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 52%),
  linear-gradient(270deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 52%),
  linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.82) calc(50% - var(--fw)/2),rgba(0,0,0,0) calc(50% - var(--fw)/2 + 300px),rgba(0,0,0,0) calc(50% + var(--fw)/2 - 300px),rgba(0,0,0,.82) calc(50% + var(--fw)/2),rgba(0,0,0,.97) 100%)}
-.sp-hlogo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-right:56px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+.sp-hlogo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-right:20px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
 .sp-hlogo span{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .sp .sp-harr{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:0;display:grid;place-items:center;background:none;border:0;color:#fff;transition:.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 .sp .sp-harr:hover{background:none;color:#fff;transform:translateY(-50%) scale(1.18)}
