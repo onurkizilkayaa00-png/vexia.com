@@ -226,12 +226,6 @@ const CSS = String.raw`
     .sp-cd{display:none}.sp-wrap{padding:0 16px}.sp .sp-sarr{display:none}
 }
 
-/* =========================================================
-   MOBILE FIX  (sadece 768px ve altı - masaüstünü etkilemez)
-   Bu bloğu CSS sabitinin içine, en alttaki
-   @media(max-width:640px){ ... } bloğunun HEMEN ALTINA,
-   kapanış backtick'inden (`;) ÖNCE yapıştırın.
-   ========================================================= */
 @media(max-width:768px){
   .sp{overflow-x:clip;padding-bottom:76px}
   .sp .sp-wrap{padding-left:16px;padding-right:16px}
@@ -342,6 +336,7 @@ const CSS = String.raw`
   .sp .sp-lm{padding:5px 12px;font-size:10px;gap:8px}
   .sp .sp-lm b{font-size:12px}
 }
+
 `;
 
 /* =========================================================
