@@ -787,8 +787,7 @@ const RACE = { name: "Las Vegas GP", date: "2026-11-22T06:00:00Z" };
 /* =========================================================
    PAGE
    ========================================================= */
-export default function SportsPage() {
-  /* Mobilde ust slidera eklenen haberler icin lig eslemesi (logo icin) */
+
 const FEAT_LG: Record<string, string> = {
   LaLiga: "la",
   "Premier League": "pl",
