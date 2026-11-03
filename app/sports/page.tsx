@@ -236,27 +236,29 @@ const CSS = String.raw`
   .sp .sp-logo-img{height:22px}
   .sp .sp-tools{gap:14px}
 
-  /* HERO: tam genişlik görsel, yazı altta, logo sağ üstte */
-  .sp .sp-hero{height:440px}
+  /* HERO: ince, yatay; sagdan sola kaydirilabilir */
+  .sp .sp-hero{height:260px;touch-action:pan-y}
   .sp .sp-hp{--fw:100%}
   .sp .sp-hstage{width:100%;left:0;transform:none}
   .sp .sp-hmir{display:none}
-  .sp .sp-hmain img{object-position:center 20%}
-  .sp .sp-hshade{background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.08) 72%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%)}
-  .sp .sp-in{align-items:flex-end;justify-content:flex-start;padding:0 16px 54px}
+  .sp .sp-hmain img{object-position:center 25%}
+  .sp .sp-hshade{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.05) 75%),linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 25%)}
+  .sp .sp-in{align-items:flex-end;justify-content:flex-start;padding:0 16px 40px}
   .sp .sp-in>div:first-child{width:100%;max-width:100%}
-  .sp .sp-hero h1{font-size:26px;line-height:1.15;max-width:100%}
-  .sp .sp-hero .d{max-width:100%;font-size:12.5px;margin:10px 0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .sp .sp-tag{margin-bottom:10px;font-size:10.5px}
-  .sp .sp-hlogo{display:flex;position:absolute;top:14px;right:16px;margin:0;z-index:3}
-  .sp .sp-hlogo img,.sp .sp-hlogo .sp-badge{width:44px!important;height:44px!important}
-  .sp .sp-dots{left:16px;bottom:22px}
-  .sp .sp-dots button{width:26px}
-  .sp .sp-harr{top:auto;bottom:10px;transform:none;width:34px;height:34px}
-  .sp .sp-harr:hover{transform:none}
-  .sp .sp-harr.l{left:auto;right:50px}
-  .sp .sp-harr.r{left:auto;right:12px}
-  .sp .sp-harr svg{width:22px;height:22px}
+  .sp .sp-hero h1{font-size:22px;line-height:1.15;max-width:100%}
+  .sp .sp-hero .d{max-width:100%;font-size:12px;margin:6px 0 12px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .sp .sp-hero .sp-btn{padding:8px 14px;font-size:11px;gap:10px}
+  .sp .sp-tag{margin-bottom:8px;font-size:10.5px}
+  .sp .sp-hlogo{display:flex;position:absolute;top:12px;right:16px;margin:0;z-index:3}
+  .sp .sp-hlogo img,.sp .sp-hlogo .sp-badge{width:38px!important;height:38px!important}
+  .sp .sp-dots{left:16px;bottom:16px}
+  .sp .sp-dots button{width:16px}
+  /* oklar: alttaki manset gibi dikey ortada, iki yanda */
+  .sp .sp-harr{top:50%;bottom:auto;transform:translateY(-50%);width:32px;height:32px}
+  .sp .sp-harr:hover{transform:translateY(-50%)}
+  .sp .sp-harr.l{left:4px;right:auto}
+  .sp .sp-harr.r{right:4px;left:auto}
+  .sp .sp-harr svg{width:24px;height:24px}
 
   /* leagues */
   .sp .sp-leagues .row{gap:10px}
@@ -266,18 +268,9 @@ const CSS = String.raw`
   .sp .sp-sec{margin:34px 0 14px;font-size:20px}
   .sp .sp-divider{margin-top:30px}
 
-  /* TOP STORIES */
+  /* TOP STORIES: alttaki buyuk slider mobilde kalkti (haberler ustteki slidera tasindi) */
   .sp .sp-ts{grid-template-columns:minmax(0,1fr);gap:20px}
-  .sp .sp-feat{height:280px;grid-column:auto;border-radius:12px}
-  .sp .sp-feat .cap{left:16px;right:16px;bottom:38px}
-  .sp .sp-feat h3{font-size:21px;margin:8px 0 6px}
-  .sp .sp-feat .cap p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .sp .sp-feat .meta{left:16px;bottom:14px;gap:12px;font-size:10.5px}
-  .sp .sp-feat .ctr{right:16px;bottom:14px;font-size:10.5px}
-  .sp .sp-arr{top:42%;width:30px;height:30px}
-  .sp .sp-arr.l{left:8px}
-  .sp .sp-arr.r{right:8px}
-  .sp .sp-arr svg{width:24px;height:24px}
+  .sp .sp-ts .sp-feat{display:none}
   .sp .sp-list{height:auto;gap:14px}
   .sp .sp-li{flex:none;height:88px;min-height:0;gap:12px}
   .sp .sp-li .th{width:116px;border-radius:8px}
@@ -795,12 +788,48 @@ const RACE = { name: "Las Vegas GP", date: "2026-11-22T06:00:00Z" };
    PAGE
    ========================================================= */
 export default function SportsPage() {
-  /* hero */
-  const [slide, setSlide] = useState(0);
+  /* Mobilde ust slidera eklenen haberler icin lig eslemesi (logo icin) */
+const FEAT_LG: Record<string, string> = {
+  LaLiga: "la",
+  "Premier League": "pl",
+  NBA: "nba",
+  "Formula 1": "f1",
+  Tennis: "atp",
+};
+
+export default function SportsPage() {
+  /* mobil mi? (sadece 768px ve alti) */
+  const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
-    const t = setTimeout(() => setSlide((s) => (s + 1) % SLIDES.length), 6000);
+    const mq = window.matchMedia("(max-width: 768px)");
+    const on = () => setIsMobile(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  /* hero: masaustunde sadece SLIDES, mobilde SLIDES + FEATURED (tek slider) */
+  const [slide, setSlide] = useState(0);
+  const heroItems: typeof SLIDES = isMobile
+    ? [
+        ...SLIDES,
+        ...FEATURED.map((f) => ({
+          logo: "",
+          league: f.tag,
+          lg: FEAT_LG[f.tag] || "pl",
+          title: [f.title, ""],
+          desc: f.desc,
+          kind: f.kind,
+          src: f.src,
+        })),
+      ]
+    : SLIDES;
+  const n = heroItems.length;
+  const cur = slide % n;
+  useEffect(() => {
+    const t = setTimeout(() => setSlide((s) => ((s % n) + 1) % n), 6000);
     return () => clearTimeout(t);
-  }, [slide]);
+  }, [slide, n]);
 
   /* featured story */
   const [feat, setFeat] = useState(0);
@@ -808,6 +837,35 @@ export default function SportsPage() {
     const t = setTimeout(() => setFeat((s) => (s + 1) % FEATURED.length), 7000);
     return () => clearTimeout(t);
   }, [feat]);
+
+  /* sag-sol kaydirma (sadece dokunmatik ekran) */
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const swipeProps = (onPrev: () => void, onNext: () => void) => ({
+    onTouchStart: (e: { touches: ArrayLike<{ clientX: number; clientY: number }> }) => {
+      const t = e.touches[0];
+      touchStart.current = { x: t.clientX, y: t.clientY };
+    },
+    onTouchEnd: (e: { changedTouches: ArrayLike<{ clientX: number; clientY: number }> }) => {
+      const s = touchStart.current;
+      touchStart.current = null;
+      if (!s) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - s.x;
+      const dy = t.clientY - s.y;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) onNext();
+        else onPrev();
+      }
+    },
+  });
+  const swipeHero = swipeProps(
+    () => setSlide((cur - 1 + n) % n),
+    () => setSlide((cur + 1) % n)
+  );
+  const swipeFeat = swipeProps(
+    () => setFeat((feat - 1 + FEATURED.length) % FEATURED.length),
+    () => setFeat((feat + 1) % FEATURED.length)
+  );
 
   /* standings */
   const [lg, setLg] = useState("Premier League");
@@ -896,9 +954,9 @@ export default function SportsPage() {
       </header>
 
       {/* HERO */}
-      <section className="sp-hero">
-        {SLIDES.map((s, i) => (
-          <div key={i} className={"sp-slide" + (i === slide ? " on" : "")}>
+      <section className="sp-hero" {...swipeHero}>
+        {heroItems.map((s, i) => (
+          <div key={i} className={"sp-slide" + (i === cur ? " on" : "")}>
             <HeroPhoto src={s.src} kind={s.kind} seed={i} />
             <div className="sp-wrap sp-in">
               <div>
@@ -917,15 +975,15 @@ export default function SportsPage() {
             </div>
           </div>
         ))}
-        <button className="sp-harr l" onClick={() => setSlide((slide - 1 + SLIDES.length) % SLIDES.length)} aria-label="Previous slide">
+        <button className="sp-harr l" onClick={() => setSlide((cur - 1 + n) % n)} aria-label="Previous slide">
           <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
         </button>
-        <button className="sp-harr r" onClick={() => setSlide((slide + 1) % SLIDES.length)} aria-label="Next slide">
+        <button className="sp-harr r" onClick={() => setSlide((cur + 1) % n)} aria-label="Next slide">
           <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
         </button>
         <div className="sp-dots">
-          {SLIDES.map((_, i) => (
-            <button key={i} className={i === slide ? "on" : ""} onClick={() => setSlide(i)} aria-label={`Slide ${i + 1}`} />
+          {heroItems.map((_, i) => (
+            <button key={i} className={i === cur ? "on" : ""} onClick={() => setSlide(i)} aria-label={`Slide ${i + 1}`} />
           ))}
         </div>
       </section>
@@ -948,7 +1006,7 @@ export default function SportsPage() {
         {/* TOP STORIES */}
         <h2 className="sp-sec">Top Stories</h2>
         <div className="sp-ts">
-          <div className="sp-feat">
+          <div className="sp-feat" {...swipeFeat}>
             {FEATURED.map((f, i) => (
               <div key={i} className={"sp-fs" + (i === feat ? " on" : "")}>
                 <Photo src={f.src} kind={f.kind} seed={f.seed} />
