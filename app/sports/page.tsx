@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 const CSS = String.raw`
 /* All selectors are prefixed with "sp-" so they never clash with your global styles */
 .sp{--bg:#f6f7f9;--card:#fff;--ink:#0b0d12;--muted:#6b7280;--line:#e8eaee;--red:#e5182a;--dark:#08090c;--radius:14px;--wrap:1360px;
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--ink);padding-bottom:64px;min-height:100vh;-webkit-font-smoothing:antialiased}
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--ink);padding-bottom:0;min-height:100vh;-webkit-font-smoothing:antialiased}
 .sp *{box-sizing:border-box}
 .sp a{color:inherit;text-decoration:none}
 .sp button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -26,19 +26,14 @@ const CSS = String.raw`
 .sp-logo-t{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2em;font-size:14px;color:#000}
 .sp-logo-img{height:26px;width:auto;max-width:none}
 .sp-slash{width:2px;height:22px;background:#000;transform:rotate(22deg);display:block;border-radius:1px}
-.sp-nav{flex:1;min-width:0;display:flex;align-items:center;gap:4px;margin:0 22px;overflow-x:auto;scrollbar-width:none}
+.sp-navw{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:0 56px}
+.sp-nav{flex:1;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
 .sp-nav::-webkit-scrollbar{display:none}
-.sp-nav>:first-child{margin-left:auto}
-.sp-nav>:last-child{margin-right:auto}
-.sp .sp-nav a,.sp .sp-nav button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:#4b5563;white-space:nowrap;transition:.2s}
-.sp .sp-nav a:hover,.sp .sp-nav button:hover,.sp .sp-nav button.on{color:#000;background:#f3f4f6}
-.sp-nav svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.sp-more{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 36px #0000001f;max-height:calc(100vh - 130px);overflow-y:auto;z-index:45}
-.sp-more .in{padding-top:18px;padding-bottom:22px}
-.sp-more h6{margin:0 0 12px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sp-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-.sp-mgrid a{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;font-weight:600;transition:.2s}
-.sp-mgrid a:hover{box-shadow:0 8px 22px #0001;transform:translateY(-2px)}
+.sp .sp-nav a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:#4b5563;white-space:nowrap;transition:.2s}
+.sp .sp-nav a:hover{color:#000;background:#f3f4f6}
+.sp .sp-narr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f3f4f6;transition:.2s}
+.sp .sp-narr:hover{background:#e5e7eb}
+.sp-narr svg{width:14px;height:14px;stroke:#111;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .sp-tools{display:flex;gap:18px;align-items:center}
 .sp-tools svg{width:17px;height:17px;stroke:#111;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -96,7 +91,7 @@ const CSS = String.raw`
 
 /* ---------- top stories ---------- */
 .sp-divider{height:1px;background:var(--line);margin-top:44px}
-.sp-ts{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr) minmax(0,.95fr);gap:24px;align-items:stretch}
+.sp-ts{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr) minmax(0,.95fr);gap:24px;align-items:stretch;margin-top:28px}
 .sp-feat{position:relative;height:370px;border-radius:0;overflow:hidden;color:#fff}
 .sp-fs{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .sp-fs.on{opacity:1}
@@ -115,7 +110,7 @@ const CSS = String.raw`
 .sp-li .tx{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .sp-li .th{position:relative;width:122px;height:100%;flex:none;overflow:hidden;border-radius:0}
 .sp-li small{font-size:9px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
-.sp-li h4{font-size:16px;line-height:1.25;font-weight:600;margin:3px 0 0}
+.sp-li h4{font-size:15px;line-height:1.25;font-weight:600;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .sp-li span{font-size:11px;color:var(--muted)}
 
 /* standings */
@@ -142,6 +137,7 @@ const CSS = String.raw`
 .sp-st tbody tr{flex:1;border-top:1px solid #f1f2f4}
 .sp-st th{font-weight:500;color:var(--muted);text-align:center;padding:8px 0;font-size:11px}
 .sp-st td{padding:0;text-align:center}
+.sp-st td,.sp-st th{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-st th:nth-child(2),.sp-st td:nth-child(2){text-align:left}
 .sp-st .club{display:flex;align-items:center;gap:8px;font-weight:600}
 .sp-st .pts{font-weight:800}
@@ -208,9 +204,28 @@ const CSS = String.raw`
 .sp-mr .tv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;color:#6b7280;text-align:center;line-height:1.2}
 .sp-mr .tv svg{width:12px;height:12px;stroke:#9ca3af;fill:none;stroke-width:2;flex:none}
 
-/* newsletter + footer */
-.sp-foot{margin-top:50px;padding:26px 0 30px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
-.sp-foot .sp-wrap{display:flex;justify-content:space-between}
+/* ---------- footer ---------- */
+.sp-foot{margin-top:64px;background:#08090c;color:#9ca3af;padding-top:56px;font-size:13px}
+.sp-ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.5fr;gap:40px;padding-bottom:44px}
+.sp-flogo{height:28px;width:auto;max-width:none;filter:brightness(0) invert(1)}
+.sp-fabout p{margin:16px 0 20px;line-height:1.7;max-width:300px}
+.sp-soc{display:flex;gap:10px}
+.sp-soc a{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff26;display:grid;place-items:center;transition:.2s}
+.sp .sp-soc a:hover{background:#e5182a;border-color:#e5182a}
+.sp-soc svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp-foot h5{display:flex;align-items:center;gap:9px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.sp-foot h5::before{content:"";width:8px;height:12px;background:var(--red);transform:skewX(-20deg);display:block}
+.sp-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.sp .sp-foot li a{transition:.2s}
+.sp .sp-foot li a:hover{color:#fff;padding-left:4px}
+.sp-fnl p{line-height:1.6;margin:0 0 14px}
+.sp-fnl form{display:flex;gap:8px}
+.sp-foot input{flex:1;min-width:0;height:40px;padding:0 14px;border-radius:10px;border:1px solid #ffffff26;background:#ffffff0f;color:#fff;font:inherit;font-size:13px;outline:none}
+.sp-foot input::placeholder{color:#6b7280}
+.sp-foot input:focus{border-color:#ffffff66}
+.sp .sp-foot form button{height:40px;padding:0 16px;border-radius:10px;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;transition:.2s}
+.sp .sp-foot form button:hover{background:#c8101f}
+.sp-fbar{border-top:1px solid #ffffff1a;padding:20px 0 76px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#6b7280}
 
 /* ---------- live ticker ---------- */
 .sp-live{position:fixed;left:0;right:0;bottom:0;z-index:50;height:56px;background:#262e40;color:#fff;display:flex;align-items:center;border-top:1px solid #ffffff26}
@@ -228,42 +243,40 @@ const CSS = String.raw`
 /* ---------- today's matches ---------- */
 .sp-tmwrap{margin-top:22px}
 .sp-tmbox{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #0000000f}
-.sp-tmh{position:relative;display:flex;align-items:center;gap:22px;padding:16px 20px 6px}
+.sp-tmh{position:relative;display:flex;align-items:center;gap:18px;padding:12px 20px 2px}
 .sp-tmt{display:flex;align-items:center;gap:10px;flex:none;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
 .sp-tmt svg{width:24px;height:24px;stroke:var(--red);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sp-pills{flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .sp-pills::-webkit-scrollbar{display:none}
-.sp .sp-pills button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;background:#f3f4f6;font-size:12.5px;font-weight:600;color:#111;white-space:nowrap;transition:.2s}
-.sp .sp-pills button:hover{background:#e5e7eb}
-.sp .sp-pills button.on{background:#0b0d12;color:#fff}
-.sp-pills svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sp .sp-pills button,.sp .sp-tmh>button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#f3f4f6;font-size:12.5px;font-weight:600;color:#111;white-space:nowrap;transition:.2s}
+.sp .sp-pills button:hover,.sp .sp-tmh>button:hover{background:#e5e7eb}
+.sp .sp-pills button.on,.sp .sp-tmh>button.on{background:#0b0d12;color:#fff}
+.sp-pills svg,.sp-tmh>button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .sp-tmmenu{position:absolute;z-index:30;right:20px;top:calc(100% - 2px);min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 32px #0002;padding:6px;display:flex;flex-direction:column}
 .sp .sp-tmmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;font-size:12.5px;font-weight:600;border-radius:8px}
 .sp .sp-tmmenu button:hover{background:var(--bg)}
 .sp .sp-tmmenu button.on{background:#0b0d12;color:#fff}
-.sp-tmrow{display:flex;align-items:center;padding:4px 0 16px}
+.sp-tmrow{display:flex;align-items:center;padding:2px 0 10px}
 .sp-tmpad{flex:none;width:52px;display:grid;place-items:center}
 .sp .sp-tmarr{width:34px;height:34px;border-radius:50%;background:#f1f2f4;display:grid;place-items:center;transition:.2s}
 .sp .sp-tmarr:hover{background:#e5e7eb}
 .sp-tmarr svg{width:16px;height:16px;stroke:#111;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sp-tmtrack{flex:1;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sp-tmtrack::-webkit-scrollbar{display:none}
-.sp-tmcard{flex:0 0 33.3333%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto 12px minmax(0,1fr);align-items:center;gap:12px;padding:14px 20px;border-left:1px solid var(--line);transition:.2s}
+.sp-tmcard{flex:0 0 33.3333%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:8px 20px;border-left:1px solid var(--line);transition:.2s}
 .sp-tmcard:first-child{border-left:0}
 .sp-tmcard:hover{background:#fafbfc}
 .sp-tmcard .side{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:600;line-height:1.2;min-width:0}
 .sp-tmcard .time{display:flex;flex-direction:column;align-items:center;gap:2px}
-.sp-tmcard .time small{font-size:10px;color:var(--muted);font-weight:500}
+.sp-tmcard .time small{font-size:10px;color:var(--muted);font-weight:600;max-width:96px;text-align:center;line-height:1.2}
 .sp-tmcard .time b{font-size:15px;font-weight:700}
-.sp-tmcard .dash{font-style:normal;color:#9ca3af;font-weight:600;text-align:center}
 
 /* ---------- sports blocks ---------- */
 .sp-blks{margin-top:14px}
 .sp-blk{margin-top:30px;border:1px solid var(--line);border-radius:20px;padding:26px 26px 28px;background:#fff}
 .sp-bh{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.sp-bt{display:flex;align-items:center;gap:14px;min-width:0}
-.sp-bt .sp-tag{margin-bottom:6px}
-.sp-bt h2{font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.sp-blk h2{display:flex;align-items:center;gap:12px;font-size:28px;line-height:1;font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+.sp-blk h2::before{content:"";width:11px;height:24px;background:var(--red);transform:skewX(-20deg);display:block;flex:none}
 .sp-bh>a{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 .sp-bh>a:hover{color:var(--red)}
 .sp-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 20px}
@@ -275,16 +288,15 @@ const CSS = String.raw`
 .sp-mt{display:flex;flex-direction:column;gap:8px;transition:.25s}
 .sp-mt:hover{transform:translateY(-3px)}
 .sp-mt .im{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;flex:none}
-.sp-mt small{font-size:9px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
+.sp-mt small,.sp-bigt .sp-lbl{font-size:10px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
 .sp-mt h4{font-size:15px;line-height:1.28;font-weight:700}
 .sp-mt span{font-size:11px;color:var(--muted)}
-.sp-bigt{position:relative;display:block;min-height:380px;border-radius:14px;overflow:hidden;transition:.25s}
-.sp .sp-bigt{color:#fff}
-.sp-bigt::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0007 42%,#0000 75%)}
+.sp-bigt{display:flex;flex-direction:column;gap:12px;transition:.25s}
 .sp-bigt:hover{transform:translateY(-3px)}
-.sp-bigt .cap{position:absolute;z-index:2;left:26px;right:26px;bottom:24px}
-.sp-bigt .cap h3{font-size:30px;line-height:1.1;font-weight:700;margin:10px 0;letter-spacing:-.01em}
-.sp-bigt .cap span{font-size:11px;color:#ffffffcc}
+.sp-bigt .im{position:relative;flex:1;min-height:260px;border-radius:14px;overflow:hidden}
+.sp-bigt .tx{display:flex;flex-direction:column;gap:6px}
+.sp-bigt h3{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.sp-bigt .tx span{font-size:11px;color:var(--muted)}
 
 /* ---------- responsive ---------- */
 @media(max-width:1100px){
@@ -299,7 +311,7 @@ const CSS = String.raw`
 }
 
 @media(max-width:768px){
-  .sp{overflow-x:clip;padding-bottom:76px}
+  .sp{overflow-x:clip}
   .sp .sp-wrap{padding-left:16px;padding-right:16px}
   .sp-ts>*,.sp-mid>*,.sp-left,.sp-match,.sp-st{min-width:0}
 
@@ -341,7 +353,7 @@ const CSS = String.raw`
   .sp .sp-divider{margin-top:30px}
 
   /* TOP STORIES: alttaki buyuk slider mobilde kalkti (haberler ustteki slidera tasindi) */
-  .sp .sp-ts{grid-template-columns:minmax(0,1fr);gap:20px}
+  .sp .sp-ts{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:22px}
   .sp .sp-ts .sp-feat{display:none}
   .sp .sp-list{height:auto;gap:14px}
   .sp .sp-li{flex:none;height:88px;min-height:0;gap:12px}
@@ -391,10 +403,6 @@ const CSS = String.raw`
   .sp .sp-mr .tt{width:100%;margin:0}
   .sp .sp-mr .tv{font-size:9.5px}
 
-  /* footer */
-  .sp .sp-foot{margin-top:36px}
-  .sp .sp-foot .sp-wrap{flex-direction:column;gap:8px;align-items:flex-start}
-
   /* live ticker */
   .sp .sp-live{height:46px}
   .sp .sp-live .lb{padding:0 12px;font-size:9.5px;gap:7px}
@@ -405,33 +413,41 @@ const CSS = String.raw`
 @media(max-width:1100px){
   .sp .sp-bar{flex-wrap:wrap}
   .sp .sp-logo-t,.sp .sp-tools{height:54px}
-  .sp .sp-nav{order:3;flex:0 0 100%;margin:0;padding:0 0 10px}
-  .sp .sp-nav>:first-child{margin-left:0}
-  .sp .sp-nav>:last-child{margin-right:0}
+  .sp .sp-navw{order:3;flex:0 0 100%;margin:0;padding:0 0 10px}
   .sp .sp-tmcard{flex-basis:50%}
 }
 
 @media(max-width:768px){
+  .sp .sp-narr{display:none}
   .sp .sp-tmwrap{margin-top:16px}
-  .sp .sp-tmh{flex-direction:column;align-items:stretch;gap:12px;padding:14px 14px 4px}
-  .sp .sp-tmt{font-size:14px}
+  .sp .sp-tmh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 8px;padding:12px 14px 2px}
+  .sp .sp-tmt{font-size:14px;grid-column:1/-1}
+  .sp .sp-tmh>button{padding:8px 14px;font-size:12px}
   .sp .sp-pills button{padding:8px 14px;font-size:12px}
   .sp .sp-tmmenu{left:14px;right:14px;min-width:0}
   .sp .sp-tmpad{display:none}
   .sp .sp-tmrow{padding:4px 0 12px}
   .sp .sp-tmcard{flex-basis:84%;padding:12px 14px;gap:8px}
   .sp .sp-blk{padding:18px 14px 20px;margin-top:22px;border-radius:16px}
-  .sp .sp-bt{gap:10px}
-  .sp .sp-bt h2{font-size:24px}
-  .sp .sp-bt img.sp-logo{width:34px!important;height:34px!important}
-  .sp .sp-bt .sp-badge{width:34px!important;height:34px!important;font-size:26px!important}
+  .sp .sp-blk h2{font-size:21px;gap:10px}
+  .sp .sp-blk h2::before{height:20px;width:9px}
   .sp .sp-chips{margin:12px 0 14px}
   .sp .sp-bg{grid-template-columns:minmax(0,1fr);gap:16px}
-  .sp .sp-bg .sp-bigt{order:-1;min-height:250px}
-  .sp .sp-bigt .cap{left:16px;right:16px;bottom:16px}
-  .sp .sp-bigt .cap h3{font-size:21px}
+  .sp .sp-bg .sp-bigt{order:-1}
+  .sp .sp-bigt .im{flex:none;min-height:0;aspect-ratio:16/10}
+  .sp .sp-bigt h3{font-size:19px}
   .sp .sp-mg{gap:16px 12px}
   .sp .sp-mt h4{font-size:13px}
+}
+
+@media(max-width:1100px){
+  .sp .sp-ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+  .sp .sp-fabout,.sp .sp-fnl{grid-column:1/-1}
+  .sp .sp-fabout p{max-width:480px}
+}
+@media(max-width:640px){
+  .sp .sp-foot{margin-top:40px;padding-top:40px}
+  .sp .sp-fbar{flex-direction:column;padding-bottom:70px}
 }
 
 `;
@@ -553,6 +569,31 @@ const T: Record<string, Team> = {
   panthers: { n: "Panthers", s: "FLA", c: "#c8102e", w: "Florida_Panthers" },
   avalanche: { n: "Avalanche", s: "COL", c: "#6f263d", w: "Colorado_Avalanche" },
   leafs: { n: "Maple Leafs", s: "TOR", c: "#00205b", w: "Toronto_Maple_Leafs" },
+  // WNBA
+  liberty: { n: "Liberty", s: "NYL", c: "#6ecebb", w: "New_York_Liberty" },
+  aces: { n: "Aces", s: "LVA", c: "#a7a8aa", w: "Las_Vegas_Aces" },
+  lynx: { n: "Lynx", s: "MIN", c: "#266092", w: "Minnesota_Lynx" },
+  fever: { n: "Fever", s: "IND", c: "#e03a3e", w: "Indiana_Fever" },
+  storm: { n: "Storm", s: "SEA", c: "#2c5235", w: "Seattle_Storm" },
+  sky: { n: "Sky", s: "CHI", c: "#5b9bd5", w: "Chicago_Sky" },
+  // MLS
+  intermiami: { n: "Inter Miami", s: "MIA", c: "#f7b5cd", w: "Inter_Miami_CF" },
+  lafc: { n: "LAFC", s: "LAF", c: "#111111", w: "Los_Angeles_FC" },
+  seattle: { n: "Seattle Sounders", s: "SEA", c: "#5d9732", w: "Seattle_Sounders_FC" },
+  galaxy: { n: "LA Galaxy", s: "LAG", c: "#00245d", w: "LA_Galaxy" },
+  atlutd: { n: "Atlanta United", s: "ATL", c: "#80000a", w: "Atlanta_United_FC" },
+  // F1 / MotoGP / tennis flags
+  verstappen: { n: "M. Verstappen", s: "MV", c: "#222", flag: "🇳🇱" },
+  norris: { n: "L. Norris", s: "LN", c: "#222", flag: "🇬🇧" },
+  piastri: { n: "O. Piastri", s: "OP", c: "#222", flag: "🇦🇺" },
+  leclerc: { n: "C. Leclerc", s: "CL", c: "#222", flag: "🇲🇨" },
+  hamilton: { n: "L. Hamilton", s: "LH", c: "#222", flag: "🇬🇧" },
+  marquez: { n: "M. Márquez", s: "MM", c: "#222", flag: "🇪🇸" },
+  bagnaia: { n: "F. Bagnaia", s: "FB", c: "#222", flag: "🇮🇹" },
+  martin: { n: "J. Martín", s: "JM", c: "#222", flag: "🇪🇸" },
+  acosta: { n: "P. Acosta", s: "PA", c: "#222", flag: "🇪🇸" },
+  bastianini: { n: "E. Bastianini", s: "EB", c: "#222", flag: "🇮🇹" },
+  pegula: { n: "J. Pegula", s: "JP", c: "#3c3b6e", flag: "🇺🇸" },
   // Tennis (flags instead of logos)
   alcaraz: { n: "C. Alcaraz", s: "CA", c: "#c60b1e", flag: "🇪🇸" },
   sinner: { n: "J. Sinner", s: "JS", c: "#008c45", flag: "🇮🇹" },
@@ -817,7 +858,7 @@ const SLIDES = [
 const LEAGUE_ROW = ["pl", "la", "sa", "bl", "l1", "ucl", "nba", "el", "f1", "atp", "wta", "motogp"];
 
 /* ---------- TOP MENU ----------
-   [logo anahtarı, menüde görünen isim]  (logo anahtarları yukarıdaki L listesinde) */
+   [logo anahtarı, menüde görünen isim] — hepsi tek satırda, ok ile kaydırılır */
 const MENU: [string, string][] = [
   ["pl", "Premier League"],
   ["la", "LaLiga"],
@@ -826,53 +867,69 @@ const MENU: [string, string][] = [
   ["l1", "Ligue 1"],
   ["ucl", "Champions League"],
   ["nba", "NBA"],
-  ["nfl", "NFL"],
-  ["el", "EuroLeague"],
-  ["f1", "Formula 1"],
   ["atp", "Tennis"],
 ];
-/* "More" açılır panelindeki diğer branş ve ligler */
-const MORE_MENU = ["cricket", "mlb", "nhl", "volleyball", "wnba", "ufc", "rugby", "pga", "boxing", "athletics", "badminton", "tabletennis", "nascar", "mls", "swimming", "motogp", "sl", "wta"];
+/* Menünün devamı (kaydırınca görünen diğer branş ve ligler) */
+const MORE_MENU = ["sl", "mlb", "nhl", "cricket", "volleyball", "wnba", "ufc", "rugby", "pga", "boxing", "athletics", "badminton", "tabletennis", "nascar", "mls", "swimming", "motogp"];
+const NAV_ITEMS: [string, string][] = [...MENU, ...MORE_MENU.map((k): [string, string] => [k, L[k].n])];
+
+/* Footer linkleri */
+const FOOT_SPORTS = ["Football", "Basketball", "Tennis", "Formula 1", "American Football", "Baseball", "Boxing & UFC"];
+const FOOT_LEAGUES = ["Premier League", "LaLiga", "Serie A", "Bundesliga", "Ligue 1", "Champions League", "NBA", "EuroLeague"];
+const FOOT_CO = ["About Us", "Contact", "Careers", "Advertise", "Privacy Policy", "Terms of Use"];
 
 const FEATURED = [
-  { tag: "LaLiga", title: "Madrid's Momentum Continues", desc: "Real Madrid remain on top of LaLiga as they secure another vital win in the race for the title.", time: "12 min ago", c: "24 comments", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_4", seed: 0 },
-  { tag: "Premier League", title: "The Title Race Is Tightening", desc: "The gap between the top three is down to a single game.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/636c05cf-guttjvwpc57ctkiezwc0n", seed: 1 },
-  { tag: "NBA", title: "Player of the Night Revealed", desc: "A barrage of threes powered the win and the highlight of the night.", time: "2 hours ago", c: "31 comments", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images", seed: 0 },
-  { tag: "Formula 1", title: "Qualifying Springs a Surprise", desc: "Pole position changed hands in the final seconds.", time: "3 hours ago", c: "9 comments", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/DPPI_00125027_1287", seed: 0 },
-  { tag: "Tennis", title: "A Blockbuster Final Awaits", desc: "Two of the sport's brightest talents meet on the big stage.", time: "4 hours ago", c: "12 comments", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_1", seed: 0 },
+  { tag: "LaLiga", title: "Madrid's Momentum Continues With Another Vital Win at the Top", desc: "Real Madrid remain on top of LaLiga as they secure another vital win in the race for the title.", time: "12 min ago", c: "24 comments", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_4", seed: 0 },
+  { tag: "Premier League", title: "The Title Race Is Tightening: Just One Game Separates the Top Three", desc: "The gap between the top three is down to a single game.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/636c05cf-guttjvwpc57ctkiezwc0n", seed: 1 },
+  { tag: "NBA", title: "Player of the Night Revealed After a Record Barrage of Threes", desc: "A barrage of threes powered the win and the highlight of the night.", time: "2 hours ago", c: "31 comments", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images", seed: 0 },
+  { tag: "Formula 1", title: "Qualifying Springs a Surprise as Pole Changes Hands at the Death", desc: "Pole position changed hands in the final seconds.", time: "3 hours ago", c: "9 comments", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/DPPI_00125027_1287", seed: 0 },
+  { tag: "Tennis", title: "A Blockbuster Final Awaits as Two Bright Young Stars Collide", desc: "Two of the sport's brightest talents meet on the big stage.", time: "4 hours ago", c: "12 comments", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_1", seed: 0 },
 ];
 
 const NEWS = [
-  { tag: "NBA", title: "Playoff Race Heats Up in the East", time: "3 hours ago", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/DPPI_00125027_1287", seed: 1 },
-  { tag: "F1", title: "Verstappen Wins in Spain", time: "5 hours ago", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_4", seed: 1 },
-  { tag: "Tennis", title: "Alcaraz Reaches the Final", time: "7 hours ago", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_1", seed: 1 },
-  { tag: "Basketball", title: "Anadolu Efes Clinch a Crucial Win", time: "9 hours ago", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images", seed: 2 },
+  { tag: "NBA", title: "Playoff Race Heats Up in the East as Must-Win Games Pile Up", time: "3 hours ago", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/DPPI_00125027_1287", seed: 1 },
+  { tag: "F1", title: "Verstappen Wins in Spain After a Bold Late Strategy Call", time: "5 hours ago", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_4", seed: 1 },
+  { tag: "Tennis", title: "Alcaraz Reaches the Final With a Commanding Straight-Sets Win", time: "7 hours ago", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_1", seed: 1 },
+  { tag: "Basketball", title: "Anadolu Efes Clinch a Crucial Win in a Packed Home Arena", time: "9 hours ago", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images", seed: 2 },
 ];
 
-type Row = [string, number, number, number, number, string, number]; // team, P, W, D, L, GD, Pts
-const STANDINGS: Record<string, { key: string; rows: Row[] }> = {
-  "Premier League": { key: "pl", rows: [["arsenal", 10, 8, 1, 1, "+14", 25], ["mancity", 10, 7, 2, 1, "+16", 23], ["liverpool", 10, 7, 1, 2, "+11", 22], ["villa", 10, 6, 2, 2, "+7", 20], ["spurs", 10, 5, 3, 2, "+6", 18]] },
-  LaLiga: { key: "la", rows: [["realmadrid", 10, 8, 2, 0, "+17", 26], ["barcelona", 10, 8, 1, 1, "+15", 25], ["girona", 10, 6, 2, 2, "+8", 20], ["atletico", 10, 6, 1, 3, "+7", 19], ["athletic", 10, 5, 3, 2, "+5", 18]] },
-  "Serie A": { key: "sa", rows: [["inter", 10, 8, 1, 1, "+16", 25], ["napoli", 10, 7, 2, 1, "+9", 23], ["milan", 10, 6, 3, 1, "+8", 21], ["juventus", 10, 6, 2, 2, "+7", 20], ["atalanta", 10, 5, 3, 2, "+6", 18]] },
-  Bundesliga: { key: "bl", rows: [["bayern", 9, 8, 1, 0, "+22", 25], ["leverkusen", 9, 7, 1, 1, "+14", 22], ["stuttgart", 9, 6, 1, 2, "+9", 19], ["dortmund", 9, 5, 3, 1, "+8", 18], ["leipzig", 9, 5, 2, 2, "+7", 17]] },
-  "Ligue 1": { key: "l1", rows: [["psg", 10, 8, 1, 1, "+18", 25], ["marseille", 10, 6, 2, 2, "+7", 20], ["monaco", 10, 6, 1, 3, "+6", 19], ["lille", 10, 5, 3, 2, "+4", 18], ["lyon", 10, 5, 2, 3, "+3", 17]] },
-  "Super Lig": { key: "sl", rows: [["galatasaray", 10, 8, 1, 1, "+15", 25], ["fenerbahce", 10, 7, 2, 1, "+13", 23], ["trabzonspor", 10, 5, 3, 2, "+5", 18], ["besiktas", 10, 5, 2, 3, "+4", 17], ["basaksehir", 10, 4, 4, 2, "+3", 16]] },
+type Stand = { key: string; label: string; cols: string[]; w: number[]; bold: number; rows: (string | number)[][] };
+const FB_COLS = ["P", "W", "D", "L", "GD", "Pts"];
+const FB_W = [22, 22, 22, 22, 34, 32];
+const STANDINGS: Record<string, Stand> = {
+  "Premier League": { key: "pl", label: "Club", cols: FB_COLS, w: FB_W, bold: 5, rows: [["arsenal", 10, 8, 1, 1, "+14", 25], ["mancity", 10, 7, 2, 1, "+16", 23], ["liverpool", 10, 7, 1, 2, "+11", 22], ["villa", 10, 6, 2, 2, "+7", 20], ["spurs", 10, 5, 3, 2, "+6", 18]] },
+  LaLiga: { key: "la", label: "Club", cols: FB_COLS, w: FB_W, bold: 5, rows: [["realmadrid", 10, 8, 2, 0, "+17", 26], ["barcelona", 10, 8, 1, 1, "+15", 25], ["girona", 10, 6, 2, 2, "+8", 20], ["atletico", 10, 6, 1, 3, "+7", 19], ["athletic", 10, 5, 3, 2, "+5", 18]] },
+  "Serie A": { key: "sa", label: "Club", cols: FB_COLS, w: FB_W, bold: 5, rows: [["inter", 10, 8, 1, 1, "+16", 25], ["napoli", 10, 7, 2, 1, "+9", 23], ["milan", 10, 6, 3, 1, "+8", 21], ["juventus", 10, 6, 2, 2, "+7", 20], ["atalanta", 10, 5, 3, 2, "+6", 18]] },
+  Bundesliga: { key: "bl", label: "Club", cols: FB_COLS, w: FB_W, bold: 5, rows: [["bayern", 9, 8, 1, 0, "+22", 25], ["leverkusen", 9, 7, 1, 1, "+14", 22], ["stuttgart", 9, 6, 1, 2, "+9", 19], ["dortmund", 9, 5, 3, 1, "+8", 18], ["leipzig", 9, 5, 2, 2, "+7", 17]] },
+  "Ligue 1": { key: "l1", label: "Club", cols: FB_COLS, w: FB_W, bold: 5, rows: [["psg", 10, 8, 1, 1, "+18", 25], ["marseille", 10, 6, 2, 2, "+7", 20], ["monaco", 10, 6, 1, 3, "+6", 19], ["lille", 10, 5, 3, 2, "+4", 18], ["lyon", 10, 5, 2, 3, "+3", 17]] },
+  "Champions League": { key: "ucl", label: "Club", cols: FB_COLS, w: FB_W, bold: 5, rows: [["liverpool", 4, 4, 0, 0, "+9", 12], ["barcelona", 4, 3, 1, 0, "+7", 10], ["inter", 4, 3, 0, 1, "+5", 9], ["arsenal", 4, 3, 0, 1, "+4", 9], ["bayern", 4, 2, 1, 1, "+4", 7]] },
+  "Super Lig": { key: "sl", label: "Club", cols: FB_COLS, w: FB_W, bold: 5, rows: [["galatasaray", 10, 8, 1, 1, "+15", 25], ["fenerbahce", 10, 7, 2, 1, "+13", 23], ["trabzonspor", 10, 5, 3, 2, "+5", 18], ["besiktas", 10, 5, 2, 3, "+4", 17], ["basaksehir", 10, 4, 4, 2, "+3", 16]] },
+  NBA: { key: "nba", label: "Team", cols: ["W", "L", "PCT", "GB"], w: [26, 26, 42, 34], bold: 2, rows: [["celtics", 9, 1, ".900", "-"], ["thunder", 8, 2, ".800", "1.0"], ["cavs", 8, 3, ".727", "1.5"], ["nuggets", 7, 3, ".700", "2.0"], ["knicks", 7, 4, ".636", "2.5"]] },
+  WNBA: { key: "wnba", label: "Team", cols: ["W", "L", "PCT", "GB"], w: [26, 26, 42, 34], bold: 2, rows: [["liberty", 32, 8, ".800", "-"], ["lynx", 30, 10, ".750", "2.0"], ["aces", 27, 13, ".675", "5.0"], ["fever", 24, 16, ".600", "8.0"], ["storm", 22, 18, ".550", "10.0"]] },
+  EuroLeague: { key: "el", label: "Team", cols: ["P", "W", "L", "+/-"], w: [24, 24, 24, 42], bold: 1, rows: [["efes", 10, 8, 2, "+78"], ["fenerbasket", 10, 7, 3, "+55"], ["olympiacos", 10, 7, 3, "+41"], ["rmbasket", 10, 6, 4, "+37"], ["barcabasket", 10, 6, 4, "+22"]] },
+  NFL: { key: "nfl", label: "Team", cols: ["W", "L", "T", "PCT"], w: [24, 24, 24, 44], bold: 3, rows: [["chiefs", 8, 1, 0, ".889"], ["bills", 7, 2, 0, ".778"], ["ravens", 7, 2, 0, ".778"], ["eagles", 6, 3, 0, ".667"], ["niners", 6, 3, 0, ".667"]] },
+  MLB: { key: "mlb", label: "Team", cols: ["W", "L", "PCT", "GB"], w: [28, 28, 44, 34], bold: 2, rows: [["dodgers", 102, 60, ".630", "-"], ["yankees", 98, 64, ".605", "4.0"], ["braves", 94, 68, ".580", "8.0"], ["astros", 90, 72, ".556", "12.0"], ["mets", 87, 75, ".537", "15.0"]] },
+  NHL: { key: "nhl", label: "Team", cols: ["P", "W", "L", "OTL", "Pts"], w: [24, 24, 24, 30, 32], bold: 4, rows: [["rangers", 20, 14, 4, 2, 30], ["bruins", 20, 13, 5, 2, 28], ["oilers", 19, 12, 5, 2, 26], ["panthers", 20, 12, 7, 1, 25], ["avalanche", 19, 11, 6, 2, 24]] },
+  MLS: { key: "mls", label: "Club", cols: FB_COLS, w: FB_W, bold: 5, rows: [["intermiami", 34, 22, 7, 5, "+33", 73], ["lafc", 34, 20, 8, 6, "+24", 68], ["seattle", 34, 18, 9, 7, "+14", 63], ["galaxy", 34, 17, 8, 9, "+9", 59], ["atlutd", 34, 16, 9, 9, "+8", 57]] },
+  "Formula 1": { key: "f1", label: "Driver", cols: ["Team", "W", "Pts"], w: [44, 24, 38], bold: 2, rows: [["norris", "MCL", 6, 392], ["verstappen", "RBR", 5, 371], ["piastri", "MCL", 3, 340], ["leclerc", "FER", 2, 298], ["hamilton", "FER", 1, 255]] },
+  MotoGP: { key: "motogp", label: "Rider", cols: ["Team", "W", "Pts"], w: [44, 24, 38], bold: 2, rows: [["marquez", "DUC", 10, 520], ["bagnaia", "DUC", 4, 410], ["martin", "APR", 3, 355], ["acosta", "KTM", 2, 320], ["bastianini", "KTM", 1, 290]] },
+  "ATP Rankings": { key: "atp", label: "Player", cols: ["Pts"], w: [56], bold: 0, rows: [["alcaraz", 11340], ["sinner", 10980], ["djokovic", 8760], ["zverev", 7155], ["medvedev", 6020]] },
+  "WTA Rankings": { key: "wta", label: "Player", cols: ["Pts"], w: [56], bold: 0, rows: [["swiatek", 9820], ["sabalenka", 9540], ["gauff", 7210], ["rybakina", 6180], ["pegula", 5890]] },
 };
-const TAB_LEAGUES = ["Premier League", "LaLiga", "Serie A", "Bundesliga", "Ligue 1", "Super Lig"];
+const TAB_LEAGUES = ["Premier League", "LaLiga", "Serie A", "Bundesliga", "Ligue 1", "Champions League", "Super Lig", "NBA", "WNBA", "EuroLeague", "NFL", "MLB", "NHL", "MLS", "Formula 1", "MotoGP", "ATP Rankings", "WTA Rankings"];
 
 const SHORTS = [
-  { cat: "LEGENDS", title: "Legends' Unforgettable Moments", desc: "Relive the moments that made history.", dur: "0:45", kind: "arena" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_2", seed: 0 },
-  { cat: "FOOTBALL", title: "Top 5 Goals of the Week", desc: "Rockets into the top corner and long-range screamers.", dur: "0:32", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_5", seed: 1 },
-  { cat: "BASKETBALL", title: "Dunk Night: The Best Plays", desc: "Rim-rattling slams that brought the house down.", dur: "0:28", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_4", seed: 0 },
-  { cat: "FORMULA 1", title: "Daring Overtakes on Track", desc: "Watch the stunning last-lap move.", dur: "0:51", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/2024-08-25_Motorsport__Formel_1__Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro__medium_crop", seed: 1 },
+  { cat: "LEGENDS", title: "Legends' Unforgettable Moments That Changed Their Sports Forever", desc: "Relive the moments that made history.", dur: "0:45", kind: "arena" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_2", seed: 0 },
+  { cat: "FOOTBALL", title: "Top 5 Goals of the Week From Rockets to Long-Range Screamers", desc: "Rockets into the top corner and long-range screamers.", dur: "0:32", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_5", seed: 1 },
+  { cat: "BASKETBALL", title: "Dunk Night: The Best Rim-Rattling Plays You Can't Miss", desc: "Rim-rattling slams that brought the house down.", dur: "0:28", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_4", seed: 0 },
+  { cat: "FORMULA 1", title: "Daring Overtakes on Track Including a Stunning Last-Lap Move", desc: "Watch the stunning last-lap move.", dur: "0:51", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/2024-08-25_Motorsport__Formel_1__Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro__medium_crop", seed: 1 },
   // >>> ONUR: aşağıdaki 4 kart örnek. Görsel ekle ya da sil. <<<
-  { cat: "TENNIS", title: "Epic Rallies From the Final", desc: "The longest points of the tournament.", dur: "0:39", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/2024-08-25_Motorsport__Formel_1__Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro__medium_crop", seed: 0 },
-  { cat: "FOOTBALL", title: "Best Saves of the Month", desc: "Goalkeepers who stole the show.", dur: "0:36", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_4", seed: 2 },
-  { cat: "NBA", title: "Buzzer Beaters You Missed", desc: "Last-second shots that won the game.", dur: "0:30", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_5", seed: 2 },
-  { cat: "MOTOGP", title: "Wheel to Wheel at 300 km/h", desc: "The closest finish of the season.", dur: "0:44", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_2", seed: 1 },
+  { cat: "TENNIS", title: "Epic Rallies From the Final: The Longest Points of the Tournament", desc: "The longest points of the tournament.", dur: "0:39", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/2024-08-25_Motorsport__Formel_1__Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro__medium_crop", seed: 0 },
+  { cat: "FOOTBALL", title: "Best Saves of the Month From Goalkeepers Who Stole the Show", desc: "Goalkeepers who stole the show.", dur: "0:36", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_4", seed: 2 },
+  { cat: "NBA", title: "Buzzer Beaters You Missed: Last-Second Shots That Won the Game", desc: "Last-second shots that won the game.", dur: "0:30", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_5", seed: 2 },
+  { cat: "MOTOGP", title: "Wheel to Wheel at 300 km/h in the Closest Finish of the Season", desc: "The closest finish of the season.", dur: "0:44", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/images_2", seed: 1 },
 ];
 
-/* >>> ONUR: "Sports Around the World" bölümündeki 8 kartın her birinde src: "ONUR" yazan yere görsel linkini yaz. <<< */
 const WORLD = [
   { tag: "NBA", title: "LeBron James Delivers a Historic Performance", time: "4 hours ago", kind: "basketball" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto/q_auto/bold.jpg", seed: 2 },
   { tag: "Tennis", title: "Świątek Storms Into the Semi-Finals", time: "5 hours ago", kind: "tennis" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto/q_auto/images_7", seed: 0 },
@@ -886,25 +943,28 @@ const WORLD = [
 ];
 
 /* ---------- TODAY'S MATCHES ----------
-   [saat, ev sahibi (T anahtarı), deplasman (T anahtarı)] */
-const TM_VISIBLE = ["ucl", "pl", "la", "sa", "bl", "nba"];
-const TM_MORE = ["l1", "sl", "el", "nfl", "mlb", "nhl", "atp", "wta"];
+   [saat, ev sahibi (T anahtarı), deplasman (T anahtarı), yayın kanalı]
+   TM_VISIBLE: kutuda görünen butonlar · TM_MORE: "More" menüsündekiler */
+const TM_VISIBLE = ["ucl", "pl", "la", "sa", "bl", "l1", "sl", "nba", "el", "nfl"];
+const TM_MORE = ["wnba", "mls", "mlb", "nhl", "atp", "wta"];
 const tmLabel = (k: string) => (k === "ucl" ? "UEFA Champions League" : L[k].n);
-const TM: Record<string, [string, string, string][]> = {
-  ucl: [["21:00", "realmadrid", "juventus"], ["21:00", "liverpool", "galatasaray"], ["21:00", "bayern", "arsenal"], ["22:00", "barcelona", "inter"], ["22:00", "psg", "mancity"], ["22:00", "atletico", "dortmund"]],
-  pl: [["17:30", "mancity", "arsenal"], ["20:00", "liverpool", "chelsea"], ["20:00", "manutd", "villa"], ["22:30", "spurs", "newcastle"]],
-  la: [["19:00", "barcelona", "atletico"], ["21:00", "realmadrid", "girona"], ["21:00", "athletic", "sevilla"], ["22:30", "villarreal", "atletico"]],
-  sa: [["18:00", "napoli", "juventus"], ["20:45", "inter", "milan"], ["20:45", "atalanta", "roma"], ["22:45", "lazio", "milan"]],
-  bl: [["18:30", "bayern", "dortmund"], ["18:30", "leverkusen", "leipzig"], ["20:30", "stuttgart", "frankfurt"], ["20:30", "dortmund", "leverkusen"]],
-  l1: [["20:00", "psg", "monaco"], ["21:00", "marseille", "lyon"], ["21:00", "lille", "monaco"], ["22:00", "lyon", "psg"]],
-  sl: [["17:00", "basaksehir", "galatasaray"], ["19:00", "besiktas", "trabzonspor"], ["20:00", "galatasaray", "fenerbahce"], ["20:00", "fenerbahce", "besiktas"]],
-  nba: [["01:00", "celtics", "heat"], ["01:30", "knicks", "sixers"], ["02:00", "bucks", "cavs"], ["03:00", "nuggets", "thunder"], ["04:30", "lakers", "warriors"], ["04:30", "suns", "mavs"]],
-  el: [["19:00", "efes", "rmbasket"], ["20:30", "fenerbasket", "olympiacos"], ["21:00", "barcabasket", "panathinaikos"], ["21:30", "monacobasket", "partizan"], ["22:00", "zalgiris", "baskonia"]],
-  nfl: [["19:00", "chiefs", "bills"], ["20:25", "eagles", "cowboys"], ["20:25", "ravens", "niners"], ["23:20", "packers", "lions"]],
-  mlb: [["01:10", "dodgers", "yankees"], ["01:40", "braves", "astros"], ["02:10", "mets", "redsox"], ["04:10", "dodgers", "braves"]],
-  nhl: [["02:00", "rangers", "bruins"], ["03:00", "oilers", "panthers"], ["04:00", "avalanche", "leafs"], ["04:30", "bruins", "oilers"]],
-  atp: [["13:00", "alcaraz", "sinner"], ["16:00", "djokovic", "medvedev"], ["19:00", "zverev", "fritz"], ["20:30", "ruud", "tsitsipas"]],
-  wta: [["14:30", "swiatek", "sabalenka"], ["17:30", "gauff", "rybakina"], ["19:30", "swiatek", "gauff"], ["21:00", "sabalenka", "rybakina"]],
+const TM: Record<string, [string, string, string, string][]> = {
+  ucl: [["21:00", "realmadrid", "juventus", "TOD TV"], ["21:00", "liverpool", "galatasaray", "Paramount+"], ["21:00", "bayern", "arsenal", "Sky Sports"], ["22:00", "barcelona", "inter", "beIN Sports"], ["22:00", "psg", "mancity", "Canal+"], ["22:00", "atletico", "dortmund", "DAZN"]],
+  pl: [["17:30", "mancity", "arsenal", "Sky Sports"], ["20:00", "liverpool", "chelsea", "TNT Sports"], ["20:00", "manutd", "villa", "Sky Sports"], ["22:30", "spurs", "newcastle", "beIN Sports"]],
+  la: [["19:00", "barcelona", "atletico", "ESPN"], ["21:00", "realmadrid", "girona", "Movistar+"], ["21:00", "athletic", "sevilla", "DAZN"], ["22:30", "villarreal", "atletico", "ESPN"]],
+  sa: [["18:00", "napoli", "juventus", "DAZN"], ["20:45", "inter", "milan", "Sky Sport"], ["20:45", "atalanta", "roma", "DAZN"], ["22:45", "lazio", "milan", "Sky Sport"]],
+  bl: [["18:30", "bayern", "dortmund", "Sky Bundesliga"], ["18:30", "leverkusen", "leipzig", "DAZN"], ["20:30", "stuttgart", "frankfurt", "Sky Bundesliga"], ["20:30", "dortmund", "leverkusen", "DAZN"]],
+  l1: [["20:00", "psg", "monaco", "Canal+"], ["21:00", "marseille", "lyon", "beIN Sports"], ["21:00", "lille", "monaco", "Ligue 1+"], ["22:00", "lyon", "psg", "Canal+"]],
+  sl: [["17:00", "basaksehir", "galatasaray", "beIN Sports"], ["19:00", "besiktas", "trabzonspor", "beIN Sports"], ["20:00", "galatasaray", "fenerbahce", "beIN Sports"], ["20:00", "fenerbahce", "besiktas", "TRT Spor"]],
+  nba: [["01:00", "celtics", "heat", "ESPN"], ["01:30", "knicks", "sixers", "NBA TV"], ["02:00", "bucks", "cavs", "TNT"], ["03:00", "nuggets", "thunder", "ESPN"], ["04:30", "lakers", "warriors", "ABC"], ["04:30", "suns", "mavs", "TNT"]],
+  el: [["19:00", "efes", "rmbasket", "Euroleague TV"], ["20:30", "fenerbasket", "olympiacos", "S Sport Plus"], ["21:00", "barcabasket", "panathinaikos", "Movistar+"], ["21:30", "monacobasket", "partizan", "Euroleague TV"], ["22:00", "zalgiris", "baskonia", "Euroleague TV"]],
+  nfl: [["19:00", "chiefs", "bills", "CBS"], ["20:25", "eagles", "cowboys", "FOX"], ["20:25", "ravens", "niners", "NBC"], ["23:20", "packers", "lions", "ESPN"]],
+  wnba: [["02:00", "liberty", "aces", "ESPN"], ["03:00", "lynx", "fever", "ION"], ["04:00", "storm", "sky", "NBA TV"], ["04:30", "fever", "liberty", "ABC"]],
+  mls: [["01:30", "intermiami", "lafc", "Apple TV"], ["02:30", "seattle", "galaxy", "Apple TV"], ["03:30", "atlutd", "intermiami", "FOX"], ["04:30", "lafc", "seattle", "Apple TV"]],
+  mlb: [["01:10", "dodgers", "yankees", "FOX"], ["01:40", "braves", "astros", "TBS"], ["02:10", "mets", "redsox", "ESPN"], ["04:10", "dodgers", "braves", "FS1"]],
+  nhl: [["02:00", "rangers", "bruins", "TNT"], ["03:00", "oilers", "panthers", "ESPN"], ["04:00", "avalanche", "leafs", "Sportsnet"], ["04:30", "bruins", "oilers", "ABC"]],
+  atp: [["13:00", "alcaraz", "sinner", "Tennis Channel"], ["16:00", "djokovic", "medvedev", "Eurosport"], ["19:00", "zverev", "fritz", "Tennis Channel"], ["20:30", "ruud", "tsitsipas", "Eurosport"]],
+  wta: [["14:30", "swiatek", "sabalenka", "Sky Sports"], ["17:30", "gauff", "rybakina", "ESPN"], ["19:30", "swiatek", "gauff", "Eurosport"], ["21:00", "sabalenka", "rybakina", "Tennis Channel"]],
 };
 
 /* =========================================================
@@ -917,127 +977,248 @@ const TM: Record<string, [string, string, string][]> = {
 const cl = (p: string) => `https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/${p}`;
 const TIMES = ["2 hours ago", "3 hours ago", "5 hours ago", "7 hours ago", "9 hours ago"];
 
-type Sport = { k: string; name: string; tag: string; kind: Kind; chips: string[]; imgs: string[]; items: string[] };
+type Sport = { k: string; name: string; kind: Kind; chips: string[]; imgs: string[]; items: [string, string][] };
+/* items: [kırmızı etiket (lig / turnuva), başlık] — ilk haber büyük görseldir */
 const SPORTS: Sport[] = [
   {
-    k: "football", name: "Football", tag: "Soccer", kind: "football",
+    k: "football", name: "Football", kind: "football",
     chips: ["Premier League", "LaLiga", "Transfers", "Champions League"],
     imgs: [cl("Screenshot_4"), cl("636c05cf-guttjvwpc57ctkiezwc0n"), cl("images_8.jpg"), cl("osimhen.jpg"), cl("Screenshot_5.png")],
-    items: ["Madrid's Momentum Continues Into the Clásico", "The Title Race Is Tightening", "Young Star Shines in the Big Derby", "Transfer Window: The Deals Everyone Is Talking About", "Derby Day: Everything You Need to Know"],
+    items: [
+      ["LaLiga", "Madrid's Momentum Continues as Another Vital Win Keeps Them Clear in the Race for the Title"],
+      ["Premier League", "The Title Race Is Tightening With Only a Single Game Now Separating the Top Three Sides"],
+      ["Serie A", "Young Star Shines in the Big Derby and Leaves Fans Talking Long After the Final Whistle"],
+      ["Süper Lig", "Transfer Window: The Deals Everyone Is Talking About and the Clubs Still Chasing Targets"],
+      ["Champions League", "Derby Day: Injuries, Suspensions, Probable Line-Ups and the Key Battles to Watch"],
+    ],
   },
   {
-    k: "nba", name: "NBA", tag: "Basketball", kind: "basketball",
+    k: "nba", name: "NBA", kind: "basketball",
     chips: ["Standings", "Trade Rumors", "Draft", "Injury Updates"],
     imgs: [cl("bold.jpg"), cl("Screenshot_6.png"), cl("images"), cl("images_5"), cl("images_9")],
-    items: ["LeBron James Delivers a Historic Performance", "Playoff Race Heats Up in the East", "Player of the Night Revealed", "Buzzer Beaters You Might Have Missed", "Rookie of the Year Race Gets Tighter"],
+    items: [
+      ["NBA", "LeBron James Delivers a Historic Performance as the Lakers Survive a Wild Fourth Quarter"],
+      ["NBA", "Playoff Race Heats Up in the East With Several Must-Win Games Left on the Schedule"],
+      ["NBA", "Player of the Night Revealed After a Barrage of Threes Powers the Win and the Highlight Reel"],
+      ["NBA", "Buzzer Beaters You Might Have Missed From a Night Full of Last-Second Drama"],
+      ["NBA", "Rookie of the Year Race Gets Tighter as Two First-Year Stars Keep Trading Big Games"],
+    ],
   },
   {
-    k: "nfl", name: "NFL", tag: "American Football", kind: "arena",
+    k: "nfl", name: "NFL", kind: "arena",
     chips: ["Standings", "Draft", "Fantasy", "Injury Report"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Sunday's Biggest Upsets and Surprises", "Quarterback Duel Headlines the Week", "The Playoff Picture Takes Shape", "Rookie Receiver Breaks a Franchise Record", "Defensive Player of the Year Race Heats Up"],
+    items: [
+      ["NFL", "Sunday's Biggest Upsets and Surprises Shake Up the Playoff Picture Across Both Conferences"],
+      ["NFL", "Quarterback Duel Headlines the Week as Two Division Leaders Meet in Prime Time"],
+      ["NFL", "The Playoff Picture Takes Shape and Several Contenders Still Have Plenty to Prove"],
+      ["NFL", "Rookie Receiver Breaks a Franchise Record in a Breakout Afternoon at Home"],
+      ["NFL", "Defensive Player of the Year Race Heats Up After Another Dominant Sack-Filled Showing"],
+    ],
   },
   {
-    k: "cricket", name: "Cricket", tag: "Cricket", kind: "arena",
+    k: "cricket", name: "Cricket", kind: "arena",
     chips: ["Fixtures", "Rankings", "Series", "Squads"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Captain Leads the Side to a Last-Over Thriller", "Opening Pair Puts On a Record Stand", "Spin Attack Turns the Series Around", "Rising Pacer Earns a First Call-Up", "World Cup Squad Announcements Explained"],
+    items: [
+      ["Test Cricket", "Captain Leads the Side to a Last-Over Thriller in Front of a Packed and Roaring Crowd"],
+      ["T20 World Cup", "Opening Pair Puts On a Record Stand and Sets Up a Commanding Total on a Flat Pitch"],
+      ["ICC World Cup", "Spin Attack Turns the Series Around as the Hosts Collapse in a Dramatic Final Session"],
+      ["IPL", "Rising Pacer Earns a First International Call-Up After a Breakout Domestic Season"],
+      ["ICC World Cup", "World Cup Squad Announcements Explained: Who Is In, Who Is Out and Who Is Unlucky"],
+    ],
   },
   {
-    k: "mlb", name: "MLB", tag: "Baseball", kind: "arena",
+    k: "mlb", name: "MLB", kind: "arena",
     chips: ["Scores", "Standings", "Trades", "Free Agency"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Walk-Off Homer Sends the Crowd Wild", "Ace Throws a Gem in Game One", "Rookie Sensation Chasing History", "Trade Deadline Winners and Losers", "Bullpen Battles Define the Wild Card Race"],
+    items: [
+      ["MLB", "Walk-Off Homer Sends the Crowd Wild and Completes an Unforgettable Comeback in the Ninth"],
+      ["MLB", "Ace Throws a Gem in Game One and Gives His Team a Huge Early Series Advantage"],
+      ["MLB", "Rookie Sensation Chases History as the Home Run Race Becomes Must-Watch Baseball"],
+      ["MLB", "Trade Deadline Winners and Losers: Which Contenders Made the Smartest Moves This Year"],
+      ["MLB", "Bullpen Battles Define the Wild Card Race as Every Single Inning Starts to Matter"],
+    ],
   },
   {
-    k: "atp", name: "Tennis", tag: "ATP · WTA", kind: "tennis",
+    k: "atp", name: "Tennis", kind: "tennis",
     chips: ["ATP", "WTA", "Grand Slams", "Rankings"],
     imgs: [cl("images_1"), cl("images_7"), cl("Screenshot_7.png"), cl("Screenshot_3"), "ONUR"],
-    items: ["Alcaraz Reaches the Final", "Świątek Storms Into the Semi-Finals", "Rising Star Stuns the World Number One", "A Blockbuster Final Awaits", "Epic Rallies From the Final"],
+    items: [
+      ["ATP Tour", "Alcaraz Reaches the Final With a Commanding Straight-Sets Performance Under the Lights"],
+      ["WTA Tour", "Świątek Storms Into the Semi-Finals After Dismantling a Dangerous Opponent in Two Sets"],
+      ["Grand Slam", "Rising Star Stuns the World Number One in a Result Nobody Saw Coming This Week"],
+      ["ATP Finals", "A Blockbuster Final Awaits as Two of the Sport's Brightest Talents Meet on the Big Stage"],
+      ["WTA Finals", "Epic Rallies From the Final: The Longest and Most Spectacular Points of the Tournament"],
+    ],
   },
   {
-    k: "nhl", name: "NHL", tag: "Ice Hockey", kind: "arena",
+    k: "nhl", name: "NHL", kind: "arena",
     chips: ["Standings", "Trades", "Playoffs", "Rumors"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Overtime Winner Steals Game Seven", "Goalie Stands on His Head in a Shutout", "Power Play Clicks as Contenders Surge", "Young Defenseman Making Real Noise", "Rivalry Night Delivers Playoff Intensity"],
+    items: [
+      ["NHL", "Overtime Winner Steals Game Seven and Sends the Home Crowd Into Absolute Chaos"],
+      ["NHL", "Goalie Stands on His Head in a Shutout and Single-Handedly Keeps His Team Alive"],
+      ["NHL", "Power Play Clicks Again as Several Contenders Surge Up the Standings This Week"],
+      ["NHL", "Young Defenseman Is Making Real Noise Both at the Blue Line and on the Scoresheet"],
+      ["NHL", "Rivalry Night Delivers Playoff-Level Intensity With Big Hits, Fights and a Late Winner"],
+    ],
   },
   {
-    k: "volleyball", name: "Volleyball", tag: "Volleyball", kind: "arena",
+    k: "volleyball", name: "Volleyball", kind: "arena",
     chips: ["Nations League", "Rankings", "Transfers", "Highlights"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Five-Set Thriller Decides the Final", "Captain's Serve Turns the Match", "Nations League Standings Update", "Libero Wins Player of the Week", "Rising Spiker Signs a Landmark Deal"],
+    items: [
+      ["Nations League", "Five-Set Thriller Decides the Final After an Incredible Comeback From Two Sets Down"],
+      ["Sultanlar Ligi", "Captain's Serve Turns the Match as the Hosts Run Off Seven Straight Points"],
+      ["Nations League", "Standings Update: Who Is Through to the Finals and Who Must Win Next Week"],
+      ["CEV Champions League", "Libero Wins Player of the Week After a Series of Remarkable Defensive Saves"],
+      ["World Championship", "Rising Spiker Signs a Landmark Deal and Becomes One of the Most Expensive Transfers"],
+    ],
   },
   {
-    k: "f1", name: "Formula 1", tag: "Motorsport", kind: "f1",
+    k: "f1", name: "Formula 1", kind: "f1",
     chips: ["Calendar", "Drivers", "Teams", "Results"],
     imgs: [cl("Screenshot_9.png"), cl("6900de479844e7d2d0f35e40.webp"), cl("DPPI_00125027_1287"), cl("2024-08-25_Motorsport__Formel_1__Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro__medium_crop"), cl("Screenshot_8.png")],
-    items: ["The Excitement Peaks in F1", "Hamilton Opens Up in an Emotional Interview", "Qualifying Springs a Surprise", "Daring Overtakes on Track", "Championship Fight Goes Down to the Wire"],
+    items: [
+      ["Formula 1", "The Excitement Peaks in F1 as the Championship Heads Into a Thrilling Final Stretch"],
+      ["Formula 1", "Hamilton Opens Up in an Emotional Interview About Life, Pressure and His Next Chapter"],
+      ["Formula 1", "Qualifying Springs a Surprise as Pole Position Changes Hands in the Very Final Seconds"],
+      ["Formula 1", "Daring Overtakes on Track Including a Stunning Last-Lap Move That Decided the Podium"],
+      ["Formula 1", "Championship Fight Goes Down to the Wire With Just a Handful of Points in It"],
+    ],
   },
   {
-    k: "wnba", name: "WNBA", tag: "Basketball", kind: "basketball",
+    k: "wnba", name: "WNBA", kind: "basketball",
     chips: ["Standings", "Draft", "Rookies", "Schedule"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Rookie Guard Drops a Career-High", "Finals Rematch Set for Sunday", "MVP Race Comes Down to Three", "Defensive Masterclass Seals the Win", "Expansion Team Builds for the Future"],
+    items: [
+      ["WNBA", "Rookie Guard Drops a Career-High and Leads Her Team to a Statement Win on the Road"],
+      ["WNBA", "Finals Rematch Set for Sunday as Both Sides Look to Settle the Score Once and for All"],
+      ["WNBA", "MVP Race Comes Down to Three Superstars and Every Single Game Now Carries Huge Weight"],
+      ["WNBA", "Defensive Masterclass Seals the Win and Holds the League's Top Offense Under 70 Points"],
+      ["WNBA", "Expansion Team Builds for the Future With a Bold Draft Night and a Surprise Signing"],
+    ],
   },
   {
-    k: "ufc", name: "UFC", tag: "MMA", kind: "arena",
+    k: "ufc", name: "UFC", kind: "arena",
     chips: ["Fight Cards", "Rankings", "Results", "Interviews"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Title Fight Ends in a Stunning Finish", "Main Event Weigh-In Drama", "Rising Contender Earns a Title Shot", "Knockout of the Night, Replayed", "Fight Card Preview: What to Expect"],
+    items: [
+      ["UFC", "Title Fight Ends in a Stunning Finish Just Seconds Before the End of the Opening Round"],
+      ["UFC", "Main Event Weigh-In Drama Leaves the Fight Card in Doubt Less Than a Day Before the Bell"],
+      ["UFC", "Rising Contender Earns a Title Shot After Another Dominant Performance in the Octagon"],
+      ["UFC", "Knockout of the Night, Replayed: The Left Hook That Shocked the Entire Arena"],
+      ["UFC", "Fight Card Preview: What to Expect From a Stacked Night of Heavy-Hitting Matchups"],
+    ],
   },
   {
-    k: "rugby", name: "Rugby", tag: "Rugby", kind: "football",
+    k: "rugby", name: "Rugby", kind: "football",
     chips: ["Six Nations", "Rankings", "Fixtures", "Transfers"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Last-Minute Try Seals an Epic Comeback", "Six Nations Preview: The Key Battles", "Fly-Half Rewrites the Record Books", "Scrum Dominance Decides the Test", "Young Winger Bursts Onto the Scene"],
+    items: [
+      ["Six Nations", "Last-Minute Try Seals an Epic Comeback and Sends the Stadium Into Pure Celebration"],
+      ["Six Nations", "Six Nations Preview: The Key Battles, the Players to Watch and the Title Favorites"],
+      ["Rugby Championship", "Fly-Half Rewrites the Record Books With a Perfect Afternoon Off the Kicking Tee"],
+      ["Premiership Rugby", "Scrum Dominance Decides the Test as the Pack Wins Three Crucial Penalties Late On"],
+      ["Top 14", "Young Winger Bursts Onto the Scene With a Hat-Trick of Tries on His First Start"],
+    ],
   },
   {
-    k: "pga", name: "Golf", tag: "PGA Tour", kind: "tennis",
+    k: "pga", name: "Golf", kind: "tennis",
     chips: ["Leaderboard", "Majors", "Rankings", "Schedule"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Eagle at the Last Forces a Playoff", "Leaderboard Shake-Up on Moving Day", "Rookie Chases a First Major Title", "Course Preview: What Makes It So Hard", "Putting Masterclass Seals the Win"],
+    items: [
+      ["PGA Tour", "Eagle at the Last Forces a Playoff and Sets Up a Dramatic Sunday Finish for the Title"],
+      ["Masters", "Leaderboard Shake-Up on Moving Day as the Overnight Leader Stumbles on the Back Nine"],
+      ["The Open", "Rookie Chases a First Major Title With a Fearless Round in Brutal Windy Conditions"],
+      ["Ryder Cup", "Course Preview: What Makes This Layout So Hard and Where the Tournament Will Be Won"],
+      ["PGA Tour", "Putting Masterclass Seals the Win and Takes the Champion Back to Number One"],
+    ],
   },
   {
-    k: "boxing", name: "Boxing", tag: "Boxing", kind: "arena",
+    k: "boxing", name: "Boxing", kind: "arena",
     chips: ["Fight Schedule", "Rankings", "Results", "Interviews"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Heavyweight Showdown Confirmed for Winter", "Undefeated Champion Retains the Belt", "Fight Week: Press Conference Highlights", "Rising Prospect Scores a Spectacular KO", "Rematch Talk Heats Up After a Split Decision"],
+    items: [
+      ["Heavyweight", "Heavyweight Showdown Confirmed for Winter as Both Camps Agree on Terms and a Date"],
+      ["WBC", "Undefeated Champion Retains the Belt With a Dominant Performance Over Twelve Rounds"],
+      ["WBA", "Fight Week: Press Conference Highlights, Face-Offs and the Words That Raised the Temperature"],
+      ["IBF", "Rising Prospect Scores a Spectacular Knockout and Announces Himself as a Future Star"],
+      ["WBO", "Rematch Talk Heats Up After a Controversial Split Decision Left Fans Divided"],
+    ],
   },
   {
-    k: "athletics", name: "Athletics", tag: "Track & Field", kind: "arena",
+    k: "athletics", name: "Athletics", kind: "arena",
     chips: ["Diamond League", "Records", "Results", "Schedule"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Sprinter Smashes the Season's Best", "Marathon Course Record Falls", "Diamond League Final: What to Watch", "High Jumper Clears a New National Mark", "Relay Team Takes a Dramatic Gold"],
+    items: [
+      ["Diamond League", "Sprinter Smashes the Season's Best on a Perfect Night for Fast Times in the Stadium"],
+      ["Marathon Majors", "Marathon Course Record Falls as the Leaders Run an Astonishing Negative Split"],
+      ["Diamond League", "Diamond League Final: Everything You Need to Know Before the Biggest Night of the Year"],
+      ["World Athletics", "High Jumper Clears a New National Record and Eyes an Even Bigger Mark Next Month"],
+      ["European Athletics", "Relay Team Takes a Dramatic Gold After a Stunning Last-Leg Surge Down the Home Straight"],
+    ],
   },
   {
-    k: "badminton", name: "Badminton", tag: "Badminton", kind: "tennis",
+    k: "badminton", name: "Badminton", kind: "tennis",
     chips: ["BWF Tour", "Rankings", "Results", "Draws"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Top Seed Survives a Three-Game Battle", "Doubles Pair Dominates in Straight Games", "Rising Star Reaches Her First Final", "Smash of the Tournament Goes Viral", "Draw Revealed for the Season Finale"],
+    items: [
+      ["BWF World Tour", "Top Seed Survives a Three-Game Battle and Moves Into the Final After Saving Match Points"],
+      ["All England Open", "Doubles Pair Dominates in Straight Games and Barely Gives Up a Single Point"],
+      ["BWF World Tour", "Rising Star Reaches Her First Final With a Fearless Display Against the World Number Two"],
+      ["Thomas Cup", "Smash of the Tournament Goes Viral as Fans Call It the Shot of the Year"],
+      ["BWF Finals", "Draw Revealed for the Season Finale: Group Matchups, Dark Horses and Early Favorites"],
+    ],
   },
   {
-    k: "tabletennis", name: "Table Tennis", tag: "Table Tennis", kind: "tennis",
+    k: "tabletennis", name: "Table Tennis", kind: "tennis",
     chips: ["WTT", "Rankings", "Results", "Schedule"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Lightning Rally Steals the Show", "Top Seeds Advance in Straight Sets", "Teen Prodigy Upsets a Former Champion", "Team Event Final Goes to the Decider", "Serve Techniques Changing the Game"],
+    items: [
+      ["WTT Champions", "Lightning Rally Steals the Show as Both Players Refuse to Give an Inch at the Table"],
+      ["WTT Star Contender", "Top Seeds Advance in Straight Sets and Set Up a Heavyweight Quarter-Final Clash"],
+      ["WTT Finals", "Teen Prodigy Upsets a Former Champion and Becomes the Talk of the Tournament"],
+      ["ITTF World Cup", "Team Event Final Goes to the Decider After Three Absolutely Breathtaking Matches"],
+      ["WTT Champions", "Serve Techniques Are Changing the Game and Players Are Racing to Keep Up"],
+    ],
   },
   {
-    k: "nascar", name: "NASCAR", tag: "Motorsport", kind: "f1",
+    k: "nascar", name: "NASCAR", kind: "f1",
     chips: ["Standings", "Schedule", "Results", "Drivers"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Last-Lap Pass Wins the Playoff Race", "Pit Stop Strategy Pays Off", "Rookie Takes Pole at the Superspeedway", "Championship Four Set for the Finale", "A Big Wreck Reshapes the Title Fight"],
+    items: [
+      ["NASCAR Cup Series", "Last-Lap Pass Wins the Playoff Race and Keeps the Championship Hopes Alive"],
+      ["NASCAR Cup Series", "Pit Stop Strategy Pays Off as a Two-Tire Gamble Vaults the Leader Into Victory Lane"],
+      ["Daytona 500", "Rookie Takes Pole at the Superspeedway in a Qualifying Session Full of Surprises"],
+      ["NASCAR Playoffs", "Championship Four Set for the Finale as the Final Spot Is Decided in a Photo Finish"],
+      ["NASCAR Cup Series", "A Big Wreck Reshapes the Title Fight and Sends Two Contenders to the Garage Early"],
+    ],
   },
   {
-    k: "mls", name: "MLS", tag: "Soccer", kind: "football",
+    k: "mls", name: "MLS", kind: "football",
     chips: ["Standings", "Playoffs", "Transfers", "Schedule"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["Late Winner Lifts the Home Side", "Playoff Race Heats Up in the West", "Designated Player Scores a Brace", "Expansion Side Surprises the League", "Cup Final Tickets: What You Need to Know"],
+    items: [
+      ["MLS", "Late Winner Lifts the Home Side and Keeps Their Unbeaten Run Alive in Front of a Sold-Out Crowd"],
+      ["MLS Cup", "Playoff Race Heats Up in the West With Four Teams Separated by Just Two Points"],
+      ["MLS", "Designated Player Scores a Brace and Delivers a Masterclass in the Final Third"],
+      ["Leagues Cup", "Expansion Side Surprises the League and Climbs Into the Top Four Ahead of Schedule"],
+      ["MLS Cup", "Cup Final Tickets: What You Need to Know About Dates, Prices and the Big Matchup"],
+    ],
   },
   {
-    k: "swimming", name: "Swimming", tag: "Aquatics", kind: "arena",
+    k: "swimming", name: "Swimming", kind: "arena",
     chips: ["Records", "Results", "Schedule", "Athletes"],
     imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
-    items: ["World Record Falls in the Pool", "Freestyle Final Decided by a Fingertip", "Relay Squad Storms to Gold", "Teen Sensation Breaks a National Mark", "Training Secrets Behind a Champion"],
+    items: [
+      ["World Aquatics", "World Record Falls in the Pool as the Crowd Rises for an Unforgettable Swim"],
+      ["World Aquatics", "Freestyle Final Decided by a Fingertip After an Extraordinary Race Down the Last Lap"],
+      ["European Aquatics", "Relay Squad Storms to Gold After a Blistering Anchor Leg and a New Championship Record"],
+      ["World Cup Series", "Teen Sensation Breaks a National Mark and Announces Herself as a Future Champion"],
+      ["World Aquatics", "Training Secrets Behind a Champion: The Routine, the Recovery and the Mindset"],
+    ],
   },
 ];
 
@@ -1181,16 +1362,31 @@ export default function SportsPage() {
     return () => window.removeEventListener("resize", syncShorts);
   }, []);
 
-/* header "More" panel + today's matches */
-  const [moreOpen, setMoreOpen] = useState(false);
-  const headRef = useRef<HTMLElement>(null);
+  /* top menu scroller */
+  const navRef = useRef<HTMLDivElement>(null);
+  const [nEdge, setNEdge] = useState({ l: false, r: true });
+  const syncNav = () => {
+    const el = navRef.current;
+    if (!el) return;
+    setNEdge({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  };
+  const slideNav = (dir: number) => {
+    const el = navRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" });
+  };
+  useEffect(() => {
+    syncNav();
+    window.addEventListener("resize", syncNav);
+    return () => window.removeEventListener("resize", syncNav);
+  }, []);
+
+  /* today's matches */
   const [mk, setMk] = useState("ucl");
   const [tmMore, setTmMore] = useState(false);
   const tmhRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const h = (e: PointerEvent) => {
       const t = e.target as Node;
-      if (headRef.current && !headRef.current.contains(t)) setMoreOpen(false);
       if (tmhRef.current && !tmhRef.current.contains(t)) setTmMore(false);
     };
     document.addEventListener("pointerdown", h);
@@ -1221,26 +1417,31 @@ export default function SportsPage() {
   const tmInMore = TM_MORE.includes(mk);
 
     const st = STANDINGS[lg];
+  const gt = `20px minmax(0,1fr) ${st.w.map((x) => x + "px").join(" ")}`;
 
   return (
     <div className="sp">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       {/* HEADER */}
-      <header className="sp-header" ref={headRef}>
+      <header className="sp-header">
         <div className="sp-wrap sp-bar">
           <a className="sp-logo-t" href="#">
             <img className="sp-logo-img" src={SITE_LOGO} alt="SPORTS" />
           </a>
-          <nav className="sp-nav">
-            {MENU.map(([k, label]) => (
-              <a key={k} href="#">
-                <Logo item={L[k]} size={18} />
-                {label}
-              </a>
-            ))}
-            <button className={moreOpen ? "on" : ""} onClick={() => setMoreOpen(!moreOpen)} aria-expanded={moreOpen}>
-              More
-              <svg viewBox="0 0 24 24"><path d={moreOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg>
+          <nav className="sp-navw">
+            <button className="sp-narr" style={{ visibility: nEdge.l ? "visible" : "hidden" }} onClick={() => slideNav(-1)} aria-label="Scroll menu left">
+              <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <div className="sp-nav" ref={navRef} onScroll={syncNav}>
+              {NAV_ITEMS.map(([k, label]) => (
+                <a key={k} href="#">
+                  <Logo item={L[k]} size={18} />
+                  {label}
+                </a>
+              ))}
+            </div>
+            <button className="sp-narr" style={{ visibility: nEdge.r ? "visible" : "hidden" }} onClick={() => slideNav(1)} aria-label="Scroll menu right">
+              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
             </button>
           </nav>
           <div className="sp-tools">
@@ -1249,21 +1450,6 @@ export default function SportsPage() {
             <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
           </div>
         </div>
-        {moreOpen && (
-          <div className="sp-more">
-            <div className="sp-wrap in">
-              <h6>More sports &amp; leagues</h6>
-              <div className="sp-mgrid">
-                {MORE_MENU.map((k) => (
-                  <a key={k} href="#" onClick={() => setMoreOpen(false)}>
-                    <Logo item={L[k]} size={26} />
-                    {L[k].n}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </header>
 
       {/* HERO */}
@@ -1317,15 +1503,15 @@ export default function SportsPage() {
                     {tmLabel(k)}
                   </button>
                 ))}
-                <button className={tmInMore ? "on" : ""} onClick={() => setTmMore(!tmMore)} aria-expanded={tmMore}>
-                  {tmInMore ? tmLabel(mk) : "More"}
-                  {tmInMore ? (
-                    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                  )}
-                </button>
               </div>
+              <button className={tmInMore ? "on" : ""} onClick={() => setTmMore(!tmMore)} aria-expanded={tmMore}>
+                {tmInMore ? tmLabel(mk) : "More"}
+                {tmInMore ? (
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                )}
+              </button>
               {tmMore && (
                 <div className="sp-tmmenu">
                   {TM_MORE.map((k) => (
@@ -1346,10 +1532,9 @@ export default function SportsPage() {
               <div className="sp-tmtrack" ref={tmRef} onScroll={syncTm}>
                 {tmRows.map((m, i) => (
                   <a key={mk + i} className="sp-tmcard" href="#">
-                    <div className="side"><Logo item={T[m[1]]} size={38} /><span>{T[m[1]].n}</span></div>
-                    <div className="time"><small>Today</small><b>{m[0]}</b></div>
-                    <i className="dash">—</i>
-                    <div className="side"><Logo item={T[m[2]]} size={38} /><span>{T[m[2]].n}</span></div>
+                    <div className="side"><Logo item={T[m[1]]} size={34} /><span>{T[m[1]].n}</span></div>
+                    <div className="time"><small>{m[3]}</small><b>{m[0]}</b></div>
+                    <div className="side"><Logo item={T[m[2]]} size={34} /><span>{T[m[2]].n}</span></div>
                   </a>
                 ))}
               </div>
@@ -1365,7 +1550,6 @@ export default function SportsPage() {
 
       <main className="sp-wrap">
         {/* TOP STORIES */}
-        <h2 className="sp-sec">Top Stories</h2>
         <div className="sp-ts">
           <div className="sp-feat" {...swipeFeat}>
             {FEATURED.map((f, i) => (
@@ -1419,17 +1603,24 @@ export default function SportsPage() {
             </div>
             <div className="sp-tbl"><table>
               <thead>
-                <tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+                <tr style={{ gridTemplateColumns: gt }}>
+                  <th>#</th><th>{st.label}</th>
+                  {st.cols.map((c) => <th key={c}>{c}</th>)}
+                </tr>
               </thead>
               <tbody>
-                {st.rows.map((r, i) => (
-                  <tr key={r[0]}>
-                    <td>{i + 1}</td>
-                    <td><div className="club"><Logo item={T[r[0]]} size={20} />{T[r[0]].n}</div></td>
-                    <td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td><td>{r[5]}</td>
-                    <td className="pts">{r[6]}</td>
-                  </tr>
-                ))}
+                {st.rows.map((r, i) => {
+                  const tm = T[String(r[0])];
+                  return (
+                    <tr key={String(r[0])} style={{ gridTemplateColumns: gt }}>
+                      <td>{i + 1}</td>
+                      <td><div className="club"><Logo item={tm} size={20} />{tm.n}</div></td>
+                      {r.slice(1).map((v, j) => (
+                        <td key={j} className={j === st.bold ? "pts" : ""}>{v}</td>
+                      ))}
+                    </tr>
+                  );
+                })}
               </tbody>
             </table></div>
             <a className="sp-full" href="#">View Full Table →</a>
@@ -1466,23 +1657,24 @@ export default function SportsPage() {
         {/* SPORTS BLOCKS */}
         <div className="sp-blks">
           {SPORTS.map((sp, bi) => {
-            const bigRight = bi % 2 === 0;
+            const bigRight = bi % 2 === 1;
+            const [bl, bt] = sp.items[0];
             const big = (
               <a key="big" className="sp-bigt" href="#">
-                <Photo src={sp.imgs[0]} kind={sp.kind} seed={bi} />
-                <div className="cap">
-                  <div className="sp-tag">{sp.tag}</div>
-                  <h3>{sp.items[0]}</h3>
+                <div className="im"><Photo src={sp.imgs[0]} kind={sp.kind} seed={bi} /></div>
+                <div className="tx">
+                  <small className="sp-lbl">{bl}</small>
+                  <h3>{bt}</h3>
                   <span>🕑 {TIMES[0]}</span>
                 </div>
               </a>
             );
             const grid = (
               <div key="grid" className="sp-mg">
-                {sp.items.slice(1).map((t, i) => (
+                {sp.items.slice(1).map(([lbl, t], i) => (
                   <a key={i} className="sp-mt" href="#">
                     <div className="im"><Photo src={sp.imgs[i + 1]} kind={sp.kind} seed={bi + i + 1} /></div>
-                    <small>{sp.tag}</small>
+                    <small>{lbl}</small>
                     <h4>{t}</h4>
                     <span>{TIMES[i + 1]}</span>
                   </a>
@@ -1492,13 +1684,7 @@ export default function SportsPage() {
             return (
               <section key={sp.k} className="sp-blk">
                 <div className="sp-bh">
-                  <div className="sp-bt">
-                    <Logo item={L[sp.k]} size={44} />
-                    <div>
-                      <div className="sp-tag">{sp.tag}</div>
-                      <h2>{sp.name}</h2>
-                    </div>
-                  </div>
+                  <h2>{sp.name}</h2>
                   <a href="#">See all →</a>
                 </div>
                 <div className="sp-chips">
@@ -1514,7 +1700,41 @@ export default function SportsPage() {
       </main>
 
       <footer className="sp-foot">
-        <div className="sp-wrap"><span>© 2026 SPORTS. All rights reserved.</span><span>About · Contact · Privacy</span></div>
+        <div className="sp-wrap">
+          <div className="sp-ft">
+            <div className="sp-fabout">
+              <img className="sp-flogo" src={SITE_LOGO} alt="SPORTS" />
+              <p>Live scores, standings, breaking stories and shorts from the world of sport, all in one place and updated around the clock.</p>
+              <div className="sp-soc">
+                <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" /></svg></a>
+                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg></a>
+                <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10 9.5l5 2.5-5 2.5z" /></svg></a>
+                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 4h-2.5A3.5 3.5 0 0 0 9 7.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V8a1 1 0 0 1 1-1H15z" /></svg></a>
+              </div>
+            </div>
+            <div>
+              <h5>Sports</h5>
+              <ul>{FOOT_SPORTS.map((x) => <li key={x}><a href="#">{x}</a></li>)}</ul>
+            </div>
+            <div>
+              <h5>Leagues</h5>
+              <ul>{FOOT_LEAGUES.map((x) => <li key={x}><a href="#">{x}</a></li>)}</ul>
+            </div>
+            <div>
+              <h5>Company</h5>
+              <ul>{FOOT_CO.map((x) => <li key={x}><a href="#">{x}</a></li>)}</ul>
+            </div>
+            <div className="sp-fnl">
+              <h5>Newsletter</h5>
+              <p>The biggest stories and results, straight to your inbox every morning.</p>
+              <form onSubmit={(e) => e.preventDefault()}>
+                <input type="email" placeholder="Your email address" aria-label="Email address" />
+                <button type="submit">Subscribe</button>
+              </form>
+            </div>
+          </div>
+          <div className="sp-fbar"><span>© 2026 SPORTS. All rights reserved.</span><span>Privacy · Terms · Cookies</span></div>
+        </div>
       </footer>
 
       {/* LIVE SCORES TICKER */}
