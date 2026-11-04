@@ -1,5 +1,5 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
+/* eslint-disable @next/next/no-img-element, @typescript-eslint/no-unused-vars */
 import { useEffect, useId, useRef, useState } from "react";
 
 const CSS = String.raw`
@@ -26,9 +26,19 @@ const CSS = String.raw`
 .sp-logo-t{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2em;font-size:14px;color:#000}
 .sp-logo-img{height:26px;width:auto;max-width:none}
 .sp-slash{width:2px;height:22px;background:#000;transform:rotate(22deg);display:block;border-radius:1px}
-.sp-nav{display:flex;gap:34px;font-size:12.5px;font-weight:500;color:#4b5563}
-.sp-nav a:hover,.sp-nav a.on{color:#000}
-.sp-nav a.on{font-weight:600}
+.sp-nav{flex:1;min-width:0;display:flex;align-items:center;gap:4px;margin:0 22px;overflow-x:auto;scrollbar-width:none}
+.sp-nav::-webkit-scrollbar{display:none}
+.sp-nav>:first-child{margin-left:auto}
+.sp-nav>:last-child{margin-right:auto}
+.sp .sp-nav a,.sp .sp-nav button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:#4b5563;white-space:nowrap;transition:.2s}
+.sp .sp-nav a:hover,.sp .sp-nav button:hover,.sp .sp-nav button.on{color:#000;background:#f3f4f6}
+.sp-nav svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sp-more{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 36px #0000001f;max-height:calc(100vh - 130px);overflow-y:auto;z-index:45}
+.sp-more .in{padding-top:18px;padding-bottom:22px}
+.sp-more h6{margin:0 0 12px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sp-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.sp-mgrid a{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;font-weight:600;transition:.2s}
+.sp-mgrid a:hover{box-shadow:0 8px 22px #0001;transform:translateY(-2px)}
 .sp-tools{display:flex;gap:18px;align-items:center}
 .sp-tools svg{width:17px;height:17px;stroke:#111;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -36,11 +46,12 @@ const CSS = String.raw`
 .sp-hero{position:relative;height:400px;background:var(--dark);color:#fff;overflow:hidden}
 .sp-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 .sp-slide.on{opacity:1;visibility:visible}
-.sp-in{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:space-between}
+.sp-in{position:relative;z-index:2;height:100%;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:52px}
+.sp-hlink{display:block}
 .sp-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.05em;margin-bottom:14px;text-transform:uppercase}
 .sp-tag::before{content:"";width:10px;height:13px;background:var(--red);transform:skewX(-20deg);display:block}
 .sp-hero h1{font-size:40px;line-height:1.08;font-weight:700;max-width:520px;letter-spacing:-.02em}
-.sp-hero .d{font-size:13px;color:#ffffffd0;max-width:330px;margin:14px 0 22px;line-height:1.55}
+.sp-hero .d{font-size:13px;color:#ffffffd0;max-width:330px;margin:14px 0 0;line-height:1.55}
 .sp-btn{display:inline-flex;align-items:center;gap:14px;background:#fff;color:#000!important;font-weight:600;font-size:12px;padding:10px 18px;border-radius:8px}
 .sp-score{width:310px;margin-right:6px}
 .sp-score .t{font-size:13px;font-weight:600;margin-bottom:14px}
@@ -62,7 +73,7 @@ const CSS = String.raw`
  linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 52%),
  linear-gradient(270deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 52%),
  linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.82) calc(50% - var(--fw)/2),rgba(0,0,0,0) calc(50% - var(--fw)/2 + 300px),rgba(0,0,0,0) calc(50% + var(--fw)/2 - 300px),rgba(0,0,0,.82) calc(50% + var(--fw)/2),rgba(0,0,0,.97) 100%)}
-.sp-hlogo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-right:56px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+.sp-hlogo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-right:56px;align-self:center;margin-bottom:-52px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
 .sp-hlogo span{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .sp .sp-harr{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:0;display:grid;place-items:center;background:none;border:0;color:#fff;transition:.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 .sp .sp-harr:hover{background:none;color:#fff;transform:translateY(-50%) scale(1.18)}
@@ -214,11 +225,72 @@ const CSS = String.raw`
 .sp-lm b{font-size:13px;margin:0 2px}
 .sp-lm s{text-decoration:none;color:#ff4d5d;font-size:10px}
 
+/* ---------- today's matches ---------- */
+.sp-tmwrap{margin-top:22px}
+.sp-tmbox{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #0000000f}
+.sp-tmh{position:relative;display:flex;align-items:center;gap:22px;padding:16px 20px 6px}
+.sp-tmt{display:flex;align-items:center;gap:10px;flex:none;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.sp-tmt svg{width:24px;height:24px;stroke:var(--red);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sp-pills{flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.sp-pills::-webkit-scrollbar{display:none}
+.sp .sp-pills button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;background:#f3f4f6;font-size:12.5px;font-weight:600;color:#111;white-space:nowrap;transition:.2s}
+.sp .sp-pills button:hover{background:#e5e7eb}
+.sp .sp-pills button.on{background:#0b0d12;color:#fff}
+.sp-pills svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sp-tmmenu{position:absolute;z-index:30;right:20px;top:calc(100% - 2px);min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 32px #0002;padding:6px;display:flex;flex-direction:column}
+.sp .sp-tmmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;font-size:12.5px;font-weight:600;border-radius:8px}
+.sp .sp-tmmenu button:hover{background:var(--bg)}
+.sp .sp-tmmenu button.on{background:#0b0d12;color:#fff}
+.sp-tmrow{display:flex;align-items:center;padding:4px 0 16px}
+.sp-tmpad{flex:none;width:52px;display:grid;place-items:center}
+.sp .sp-tmarr{width:34px;height:34px;border-radius:50%;background:#f1f2f4;display:grid;place-items:center;transition:.2s}
+.sp .sp-tmarr:hover{background:#e5e7eb}
+.sp-tmarr svg{width:16px;height:16px;stroke:#111;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sp-tmtrack{flex:1;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sp-tmtrack::-webkit-scrollbar{display:none}
+.sp-tmcard{flex:0 0 33.3333%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto 12px minmax(0,1fr);align-items:center;gap:12px;padding:14px 20px;border-left:1px solid var(--line);transition:.2s}
+.sp-tmcard:first-child{border-left:0}
+.sp-tmcard:hover{background:#fafbfc}
+.sp-tmcard .side{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:600;line-height:1.2;min-width:0}
+.sp-tmcard .time{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sp-tmcard .time small{font-size:10px;color:var(--muted);font-weight:500}
+.sp-tmcard .time b{font-size:15px;font-weight:700}
+.sp-tmcard .dash{font-style:normal;color:#9ca3af;font-weight:600;text-align:center}
+
+/* ---------- sports blocks ---------- */
+.sp-blks{margin-top:14px}
+.sp-blk{margin-top:30px;border:1px solid var(--line);border-radius:20px;padding:26px 26px 28px;background:#fff}
+.sp-bh{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sp-bt{display:flex;align-items:center;gap:14px;min-width:0}
+.sp-bt .sp-tag{margin-bottom:6px}
+.sp-bt h2{font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.sp-bh>a{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.sp-bh>a:hover{color:var(--red)}
+.sp-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 20px}
+.sp-chips::-webkit-scrollbar{display:none}
+.sp-chips a{flex:none;padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600;color:#4b5563;background:#fff;transition:.2s}
+.sp-chips a:hover{border-color:#111;color:#111}
+.sp-bg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.sp-mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;align-content:start}
+.sp-mt{display:flex;flex-direction:column;gap:8px;transition:.25s}
+.sp-mt:hover{transform:translateY(-3px)}
+.sp-mt .im{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;flex:none}
+.sp-mt small{font-size:9px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
+.sp-mt h4{font-size:15px;line-height:1.28;font-weight:700}
+.sp-mt span{font-size:11px;color:var(--muted)}
+.sp-bigt{position:relative;display:block;min-height:380px;border-radius:14px;overflow:hidden;transition:.25s}
+.sp .sp-bigt{color:#fff}
+.sp-bigt::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0007 42%,#0000 75%)}
+.sp-bigt:hover{transform:translateY(-3px)}
+.sp-bigt .cap{position:absolute;z-index:2;left:26px;right:26px;bottom:24px}
+.sp-bigt .cap h3{font-size:30px;line-height:1.1;font-weight:700;margin:10px 0;letter-spacing:-.01em}
+.sp-bigt .cap span{font-size:11px;color:#ffffffcc}
+
 /* ---------- responsive ---------- */
 @media(max-width:1100px){
   .sp-ts{grid-template-columns:1fr 1fr}.sp-feat{grid-column:1/-1}.sp-list,.sp-st{height:auto}.sp-li{min-height:84px}.sp-st tbody tr{min-height:40px}
   .sp-sh{flex-basis:calc((100% - 20px)/2)}.sp-mid{grid-template-columns:1fr}.sp-world{grid-template-columns:repeat(2,1fr)}
-  .sp-score{display:none}.sp-nav{display:none}.sp-hlogo{display:none}
+  .sp-score{display:none}.sp-hlogo{display:none}
 }
 @media(max-width:640px){
   .sp-sh{flex-basis:72%}
@@ -232,7 +304,7 @@ const CSS = String.raw`
   .sp-ts>*,.sp-mid>*,.sp-left,.sp-match,.sp-st{min-width:0}
 
   /* header */
-  .sp .sp-bar{height:54px}
+  .sp .sp-bar{height:auto}
   .sp .sp-logo-img{height:22px}
   .sp .sp-tools{gap:14px}
 
@@ -243,10 +315,10 @@ const CSS = String.raw`
   .sp .sp-hmir{display:none}
   .sp .sp-hmain img{object-position:center 25%}
   .sp .sp-hshade{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.05) 75%),linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 25%)}
-  .sp .sp-in{align-items:flex-end;justify-content:flex-start;padding:0 16px 40px}
+  .sp .sp-in{align-items:flex-end;justify-content:flex-start;padding:0 16px 36px}
   .sp .sp-in>div:first-child{width:100%;max-width:100%}
   .sp .sp-hero h1{font-size:22px;line-height:1.15;max-width:100%}
-  .sp .sp-hero .d{max-width:100%;font-size:12px;margin:6px 0 12px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .sp .sp-hero .d{max-width:100%;font-size:12px;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
   .sp .sp-hero .sp-btn{padding:8px 14px;font-size:11px;gap:10px}
   .sp .sp-tag{margin-bottom:8px;font-size:10.5px}
   .sp .sp-hlogo{display:flex;position:absolute;top:12px;right:16px;margin:0;z-index:3}
@@ -328,6 +400,38 @@ const CSS = String.raw`
   .sp .sp-live .lb{padding:0 12px;font-size:9.5px;gap:7px}
   .sp .sp-lm{padding:5px 12px;font-size:10px;gap:8px}
   .sp .sp-lm b{font-size:12px}
+}
+
+@media(max-width:1100px){
+  .sp .sp-bar{flex-wrap:wrap}
+  .sp .sp-logo-t,.sp .sp-tools{height:54px}
+  .sp .sp-nav{order:3;flex:0 0 100%;margin:0;padding:0 0 10px}
+  .sp .sp-nav>:first-child{margin-left:0}
+  .sp .sp-nav>:last-child{margin-right:0}
+  .sp .sp-tmcard{flex-basis:50%}
+}
+
+@media(max-width:768px){
+  .sp .sp-tmwrap{margin-top:16px}
+  .sp .sp-tmh{flex-direction:column;align-items:stretch;gap:12px;padding:14px 14px 4px}
+  .sp .sp-tmt{font-size:14px}
+  .sp .sp-pills button{padding:8px 14px;font-size:12px}
+  .sp .sp-tmmenu{left:14px;right:14px;min-width:0}
+  .sp .sp-tmpad{display:none}
+  .sp .sp-tmrow{padding:4px 0 12px}
+  .sp .sp-tmcard{flex-basis:84%;padding:12px 14px;gap:8px}
+  .sp .sp-blk{padding:18px 14px 20px;margin-top:22px;border-radius:16px}
+  .sp .sp-bt{gap:10px}
+  .sp .sp-bt h2{font-size:24px}
+  .sp .sp-bt img.sp-logo{width:34px!important;height:34px!important}
+  .sp .sp-bt .sp-badge{width:34px!important;height:34px!important;font-size:26px!important}
+  .sp .sp-chips{margin:12px 0 14px}
+  .sp .sp-bg{grid-template-columns:minmax(0,1fr);gap:16px}
+  .sp .sp-bg .sp-bigt{order:-1;min-height:250px}
+  .sp .sp-bigt .cap{left:16px;right:16px;bottom:16px}
+  .sp .sp-bigt .cap h3{font-size:21px}
+  .sp .sp-mg{gap:16px 12px}
+  .sp .sp-mt h4{font-size:13px}
 }
 
 `;
@@ -417,6 +521,38 @@ const T: Record<string, Team> = {
   partizan: { n: "Partizan", s: "PAR", c: "#222222", w: "KK_Partizan" },
   zalgiris: { n: "Žalgiris", s: "ZAL", c: "#0a7a3a", w: "BC_Žalgiris" },
   baskonia: { n: "Baskonia", s: "BKN", c: "#0a2a6b", w: "Saski_Baskonia" },
+  // More Premier League / LaLiga / Serie A / Bundesliga
+  chelsea: { n: "Chelsea", s: "CHE", c: "#034694", u: fb(61), w: "Chelsea_F.C." },
+  manutd: { n: "Man United", s: "MUN", c: "#da291c", u: fb(66), w: "Manchester_United_F.C." },
+  newcastle: { n: "Newcastle", s: "NEW", c: "#222222", u: fb(67), w: "Newcastle_United_F.C." },
+  sevilla: { n: "Sevilla", s: "SEV", c: "#c8102e", u: fb(559), w: "Sevilla_FC" },
+  villarreal: { n: "Villarreal", s: "VIL", c: "#f2c600", u: fb(94), w: "Villarreal_CF" },
+  roma: { n: "Roma", s: "ROM", c: "#8e1f2f", u: fb(100), w: "AS_Roma" },
+  lazio: { n: "Lazio", s: "LAZ", c: "#87c4ec", u: fb(110), w: "S.S._Lazio" },
+  frankfurt: { n: "Frankfurt", s: "SGE", c: "#222222", u: fb(19), w: "Eintracht_Frankfurt" },
+  // NFL (logos are pulled from Wikipedia automatically)
+  chiefs: { n: "Chiefs", s: "KC", c: "#e31837", w: "Kansas_City_Chiefs" },
+  bills: { n: "Bills", s: "BUF", c: "#00338d", w: "Buffalo_Bills" },
+  eagles: { n: "Eagles", s: "PHI", c: "#004c54", w: "Philadelphia_Eagles" },
+  cowboys: { n: "Cowboys", s: "DAL", c: "#003594", w: "Dallas_Cowboys" },
+  ravens: { n: "Ravens", s: "BAL", c: "#241773", w: "Baltimore_Ravens" },
+  niners: { n: "49ers", s: "SF", c: "#aa0000", w: "San_Francisco_49ers" },
+  packers: { n: "Packers", s: "GB", c: "#203731", w: "Green_Bay_Packers" },
+  lions: { n: "Lions", s: "DET", c: "#0076b6", w: "Detroit_Lions" },
+  // MLB
+  dodgers: { n: "Dodgers", s: "LAD", c: "#005a9c", w: "Los_Angeles_Dodgers" },
+  yankees: { n: "Yankees", s: "NYY", c: "#0c2340", w: "New_York_Yankees" },
+  braves: { n: "Braves", s: "ATL", c: "#ce1141", w: "Atlanta_Braves" },
+  astros: { n: "Astros", s: "HOU", c: "#eb6e1f", w: "Houston_Astros" },
+  mets: { n: "Mets", s: "NYM", c: "#002d72", w: "New_York_Mets" },
+  redsox: { n: "Red Sox", s: "BOS", c: "#bd3039", w: "Boston_Red_Sox" },
+  // NHL
+  rangers: { n: "Rangers", s: "NYR", c: "#0038a8", w: "New_York_Rangers" },
+  bruins: { n: "Bruins", s: "BOS", c: "#fcb514", w: "Boston_Bruins" },
+  oilers: { n: "Oilers", s: "EDM", c: "#041e42", w: "Edmonton_Oilers" },
+  panthers: { n: "Panthers", s: "FLA", c: "#c8102e", w: "Florida_Panthers" },
+  avalanche: { n: "Avalanche", s: "COL", c: "#6f263d", w: "Colorado_Avalanche" },
+  leafs: { n: "Maple Leafs", s: "TOR", c: "#00205b", w: "Toronto_Maple_Leafs" },
   // Tennis (flags instead of logos)
   alcaraz: { n: "C. Alcaraz", s: "CA", c: "#c60b1e", flag: "🇪🇸" },
   sinner: { n: "J. Sinner", s: "JS", c: "#008c45", flag: "🇮🇹" },
@@ -432,7 +568,7 @@ const T: Record<string, Team> = {
   tsitsipas: { n: "S. Tsitsipas", s: "ST", c: "#0d5eaf", flag: "🇬🇷" },
 };
 
-type League = { n: string; s: string; c: string; u?: string; w?: string };
+type League = { n: string; s: string; c: string; u?: string; w?: string; flag?: string };
 const L: Record<string, League> = {
   pl: { n: "Premier League", s: "PL", c: "#3d195b", u: fb("PL"), w: "Premier_League" },
   la: { n: "LaLiga", s: "LL", c: "#e5182a", u: fb("PD"), w: "La_Liga" },
@@ -447,6 +583,23 @@ const L: Record<string, League> = {
   atp: { n: "ATP Tour", s: "ATP", c: "#0b2a6b", w: "ATP_Tour" },
   wta: { n: "WTA", s: "WTA", c: "#8a2be2", w: "Women's_Tennis_Association" },
   motogp: { n: "MotoGP", s: "GP", c: "#111111", w: "Grand_Prix_motorcycle_racing" },
+  nfl: { n: "NFL", s: "NFL", c: "#013369", w: "National_Football_League" },
+  mlb: { n: "MLB", s: "MLB", c: "#041e42", w: "Major_League_Baseball" },
+  nhl: { n: "NHL", s: "NHL", c: "#111111", w: "National_Hockey_League" },
+  wnba: { n: "WNBA", s: "WNBA", c: "#e4572e", w: "Women's_National_Basketball_Association" },
+  ufc: { n: "UFC", s: "UFC", c: "#d20a0a", w: "Ultimate_Fighting_Championship" },
+  mls: { n: "MLS", s: "MLS", c: "#0a2a6b", w: "Major_League_Soccer" },
+  nascar: { n: "NASCAR", s: "NAS", c: "#d4a800", w: "NASCAR" },
+  pga: { n: "PGA Tour", s: "PGA", c: "#0a2a6b", w: "PGA_Tour" },
+  football: { n: "Football", s: "FB", c: "#0f5a3f", flag: "⚽" },
+  cricket: { n: "Cricket", s: "CRI", c: "#0a7a3a", flag: "🏏" },
+  volleyball: { n: "Volleyball", s: "VOL", c: "#f26b21", flag: "🏐" },
+  rugby: { n: "Rugby", s: "RUG", c: "#7a003c", flag: "🏉" },
+  boxing: { n: "Boxing", s: "BOX", c: "#c8102e", flag: "🥊" },
+  athletics: { n: "Athletics", s: "ATH", c: "#0b2a6b", flag: "🏃" },
+  badminton: { n: "Badminton", s: "BAD", c: "#0a7a3a", flag: "🏸" },
+  tabletennis: { n: "Table Tennis", s: "TT", c: "#c8102e", flag: "🏓" },
+  swimming: { n: "Swimming", s: "SWI", c: "#1c7ed6", flag: "🏊" },
 };
 
 const wikiCache: Record<string, Promise<string | null>> = {};
@@ -663,6 +816,24 @@ const SLIDES = [
 
 const LEAGUE_ROW = ["pl", "la", "sa", "bl", "l1", "ucl", "nba", "el", "f1", "atp", "wta", "motogp"];
 
+/* ---------- TOP MENU ----------
+   [logo anahtarı, menüde görünen isim]  (logo anahtarları yukarıdaki L listesinde) */
+const MENU: [string, string][] = [
+  ["pl", "Premier League"],
+  ["la", "LaLiga"],
+  ["sa", "Serie A"],
+  ["bl", "Bundesliga"],
+  ["l1", "Ligue 1"],
+  ["ucl", "Champions League"],
+  ["nba", "NBA"],
+  ["nfl", "NFL"],
+  ["el", "EuroLeague"],
+  ["f1", "Formula 1"],
+  ["atp", "Tennis"],
+];
+/* "More" açılır panelindeki diğer branş ve ligler */
+const MORE_MENU = ["cricket", "mlb", "nhl", "volleyball", "wnba", "ufc", "rugby", "pga", "boxing", "athletics", "badminton", "tabletennis", "nascar", "mls", "swimming", "motogp", "sl", "wta"];
+
 const FEATURED = [
   { tag: "LaLiga", title: "Madrid's Momentum Continues", desc: "Real Madrid remain on top of LaLiga as they secure another vital win in the race for the title.", time: "12 min ago", c: "24 comments", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/Screenshot_4", seed: 0 },
   { tag: "Premier League", title: "The Title Race Is Tightening", desc: "The gap between the top three is down to a single game.", time: "1 hour ago", c: "18 comments", kind: "football" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/636c05cf-guttjvwpc57ctkiezwc0n", seed: 1 },
@@ -714,56 +885,161 @@ const WORLD = [
   { tag: "MotoGP", title: "Championship Fight Goes Down to the Wire", time: "12 hours ago", kind: "f1" as Kind, src: "https://res.cloudinary.com/se9fzrfa/image/upload/f_auto/q_auto/Screenshot_8.png", seed: 1 },
 ];
 
-type Match = { t: string; lg: string; h: string; a: string; tv: string; live?: boolean };
-const MATCHES: Record<string, { icon: string; logo?: string; rows: Match[] }> = {
-  Football: {
-    icon: "⚽",
-    rows: [
-      { t: "17:30", lg: "pl", h: "mancity", a: "arsenal", tv: "Sky Sports" },
-      { t: "18:30", lg: "bl", h: "bayern", a: "dortmund", tv: "Sky Bundesliga" },
-      { t: "20:00", lg: "sl", h: "galatasaray", a: "fenerbahce", tv: "beIN Sports" },
-      { t: "20:45", lg: "sa", h: "inter", a: "milan", tv: "DAZN" },
-      { t: "21:00", lg: "la", h: "barcelona", a: "atletico", tv: "ESPN" },
-      { t: "21:00", lg: "l1", h: "psg", a: "monaco", tv: "Canal+" },
-    ],
-  },
-  NBA: {
-    icon: "🏀",
-    logo: "nba",
-    rows: [
-      { t: "01:00", lg: "nba", h: "celtics", a: "heat", tv: "ESPN" },
-      { t: "01:30", lg: "nba", h: "knicks", a: "sixers", tv: "NBA TV" },
-      { t: "02:00", lg: "nba", h: "bucks", a: "cavs", tv: "TNT" },
-      { t: "03:00", lg: "nba", h: "nuggets", a: "thunder", tv: "ESPN" },
-      { t: "04:30", lg: "nba", h: "lakers", a: "warriors", tv: "ABC" },
-      { t: "04:30", lg: "nba", h: "suns", a: "mavs", tv: "TNT" },
-    ],
-  },
-  EuroLeague: {
-    icon: "🏀",
-    logo: "el",
-    rows: [
-      { t: "19:00", lg: "el", h: "efes", a: "rmbasket", tv: "Euroleague TV" },
-      { t: "20:30", lg: "el", h: "fenerbasket", a: "olympiacos", tv: "S Sport Plus" },
-      { t: "21:00", lg: "el", h: "barcabasket", a: "panathinaikos", tv: "Movistar+" },
-      { t: "21:30", lg: "el", h: "monacobasket", a: "partizan", tv: "Euroleague TV" },
-      { t: "22:00", lg: "el", h: "zalgiris", a: "baskonia", tv: "Euroleague TV" },
-      { t: "22:30", lg: "el", h: "efes", a: "olympiacos", tv: "Euroleague TV" },
-    ],
-  },
-  Tennis: {
-    icon: "🎾",
-    logo: "atp",
-    rows: [
-      { t: "13:00", lg: "atp", h: "alcaraz", a: "sinner", tv: "Tennis Channel" },
-      { t: "14:30", lg: "wta", h: "swiatek", a: "sabalenka", tv: "Sky Sports" },
-      { t: "16:00", lg: "atp", h: "djokovic", a: "medvedev", tv: "Eurosport" },
-      { t: "17:30", lg: "wta", h: "gauff", a: "rybakina", tv: "ESPN" },
-      { t: "19:00", lg: "atp", h: "zverev", a: "fritz", tv: "Tennis Channel" },
-      { t: "20:30", lg: "atp", h: "ruud", a: "tsitsipas", tv: "Eurosport" },
-    ],
-  },
+/* ---------- TODAY'S MATCHES ----------
+   [saat, ev sahibi (T anahtarı), deplasman (T anahtarı)] */
+const TM_VISIBLE = ["ucl", "pl", "la", "sa", "bl", "nba"];
+const TM_MORE = ["l1", "sl", "el", "nfl", "mlb", "nhl", "atp", "wta"];
+const tmLabel = (k: string) => (k === "ucl" ? "UEFA Champions League" : L[k].n);
+const TM: Record<string, [string, string, string][]> = {
+  ucl: [["21:00", "realmadrid", "juventus"], ["21:00", "liverpool", "galatasaray"], ["21:00", "bayern", "arsenal"], ["22:00", "barcelona", "inter"], ["22:00", "psg", "mancity"], ["22:00", "atletico", "dortmund"]],
+  pl: [["17:30", "mancity", "arsenal"], ["20:00", "liverpool", "chelsea"], ["20:00", "manutd", "villa"], ["22:30", "spurs", "newcastle"]],
+  la: [["19:00", "barcelona", "atletico"], ["21:00", "realmadrid", "girona"], ["21:00", "athletic", "sevilla"], ["22:30", "villarreal", "atletico"]],
+  sa: [["18:00", "napoli", "juventus"], ["20:45", "inter", "milan"], ["20:45", "atalanta", "roma"], ["22:45", "lazio", "milan"]],
+  bl: [["18:30", "bayern", "dortmund"], ["18:30", "leverkusen", "leipzig"], ["20:30", "stuttgart", "frankfurt"], ["20:30", "dortmund", "leverkusen"]],
+  l1: [["20:00", "psg", "monaco"], ["21:00", "marseille", "lyon"], ["21:00", "lille", "monaco"], ["22:00", "lyon", "psg"]],
+  sl: [["17:00", "basaksehir", "galatasaray"], ["19:00", "besiktas", "trabzonspor"], ["20:00", "galatasaray", "fenerbahce"], ["20:00", "fenerbahce", "besiktas"]],
+  nba: [["01:00", "celtics", "heat"], ["01:30", "knicks", "sixers"], ["02:00", "bucks", "cavs"], ["03:00", "nuggets", "thunder"], ["04:30", "lakers", "warriors"], ["04:30", "suns", "mavs"]],
+  el: [["19:00", "efes", "rmbasket"], ["20:30", "fenerbasket", "olympiacos"], ["21:00", "barcabasket", "panathinaikos"], ["21:30", "monacobasket", "partizan"], ["22:00", "zalgiris", "baskonia"]],
+  nfl: [["19:00", "chiefs", "bills"], ["20:25", "eagles", "cowboys"], ["20:25", "ravens", "niners"], ["23:20", "packers", "lions"]],
+  mlb: [["01:10", "dodgers", "yankees"], ["01:40", "braves", "astros"], ["02:10", "mets", "redsox"], ["04:10", "dodgers", "braves"]],
+  nhl: [["02:00", "rangers", "bruins"], ["03:00", "oilers", "panthers"], ["04:00", "avalanche", "leafs"], ["04:30", "bruins", "oilers"]],
+  atp: [["13:00", "alcaraz", "sinner"], ["16:00", "djokovic", "medvedev"], ["19:00", "zverev", "fritz"], ["20:30", "ruud", "tsitsipas"]],
+  wta: [["14:30", "swiatek", "sabalenka"], ["17:30", "gauff", "rybakina"], ["19:30", "swiatek", "gauff"], ["21:00", "sabalenka", "rybakina"]],
 };
+
+/* =========================================================
+   SPORTS BLOCKS (sayfanın altındaki branş bölümleri)
+   Her branşta 5 haber var: 1. büyük görsel, 2-5. küçük görseller.
+   Büyük görsel bir blokta sağda, sonrakinde solda (otomatik dönüşümlü).
+   >>> ONUR: imgs içinde "ONUR" yazan yerlere görsel adresi yaz.
+   "ONUR" kalırsa çizilmiş arka plan görünür. <<<
+   ========================================================= */
+const cl = (p: string) => `https://res.cloudinary.com/se9fzrfa/image/upload/f_auto,q_auto/${p}`;
+const TIMES = ["2 hours ago", "3 hours ago", "5 hours ago", "7 hours ago", "9 hours ago"];
+
+type Sport = { k: string; name: string; tag: string; kind: Kind; chips: string[]; imgs: string[]; items: string[] };
+const SPORTS: Sport[] = [
+  {
+    k: "football", name: "Football", tag: "Soccer", kind: "football",
+    chips: ["Premier League", "LaLiga", "Transfers", "Champions League"],
+    imgs: [cl("Screenshot_4"), cl("636c05cf-guttjvwpc57ctkiezwc0n"), cl("images_8.jpg"), cl("osimhen.jpg"), cl("Screenshot_5.png")],
+    items: ["Madrid's Momentum Continues Into the Clásico", "The Title Race Is Tightening", "Young Star Shines in the Big Derby", "Transfer Window: The Deals Everyone Is Talking About", "Derby Day: Everything You Need to Know"],
+  },
+  {
+    k: "nba", name: "NBA", tag: "Basketball", kind: "basketball",
+    chips: ["Standings", "Trade Rumors", "Draft", "Injury Updates"],
+    imgs: [cl("bold.jpg"), cl("Screenshot_6.png"), cl("images"), cl("images_5"), cl("images_9")],
+    items: ["LeBron James Delivers a Historic Performance", "Playoff Race Heats Up in the East", "Player of the Night Revealed", "Buzzer Beaters You Might Have Missed", "Rookie of the Year Race Gets Tighter"],
+  },
+  {
+    k: "nfl", name: "NFL", tag: "American Football", kind: "arena",
+    chips: ["Standings", "Draft", "Fantasy", "Injury Report"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Sunday's Biggest Upsets and Surprises", "Quarterback Duel Headlines the Week", "The Playoff Picture Takes Shape", "Rookie Receiver Breaks a Franchise Record", "Defensive Player of the Year Race Heats Up"],
+  },
+  {
+    k: "cricket", name: "Cricket", tag: "Cricket", kind: "arena",
+    chips: ["Fixtures", "Rankings", "Series", "Squads"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Captain Leads the Side to a Last-Over Thriller", "Opening Pair Puts On a Record Stand", "Spin Attack Turns the Series Around", "Rising Pacer Earns a First Call-Up", "World Cup Squad Announcements Explained"],
+  },
+  {
+    k: "mlb", name: "MLB", tag: "Baseball", kind: "arena",
+    chips: ["Scores", "Standings", "Trades", "Free Agency"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Walk-Off Homer Sends the Crowd Wild", "Ace Throws a Gem in Game One", "Rookie Sensation Chasing History", "Trade Deadline Winners and Losers", "Bullpen Battles Define the Wild Card Race"],
+  },
+  {
+    k: "atp", name: "Tennis", tag: "ATP · WTA", kind: "tennis",
+    chips: ["ATP", "WTA", "Grand Slams", "Rankings"],
+    imgs: [cl("images_1"), cl("images_7"), cl("Screenshot_7.png"), cl("Screenshot_3"), "ONUR"],
+    items: ["Alcaraz Reaches the Final", "Świątek Storms Into the Semi-Finals", "Rising Star Stuns the World Number One", "A Blockbuster Final Awaits", "Epic Rallies From the Final"],
+  },
+  {
+    k: "nhl", name: "NHL", tag: "Ice Hockey", kind: "arena",
+    chips: ["Standings", "Trades", "Playoffs", "Rumors"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Overtime Winner Steals Game Seven", "Goalie Stands on His Head in a Shutout", "Power Play Clicks as Contenders Surge", "Young Defenseman Making Real Noise", "Rivalry Night Delivers Playoff Intensity"],
+  },
+  {
+    k: "volleyball", name: "Volleyball", tag: "Volleyball", kind: "arena",
+    chips: ["Nations League", "Rankings", "Transfers", "Highlights"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Five-Set Thriller Decides the Final", "Captain's Serve Turns the Match", "Nations League Standings Update", "Libero Wins Player of the Week", "Rising Spiker Signs a Landmark Deal"],
+  },
+  {
+    k: "f1", name: "Formula 1", tag: "Motorsport", kind: "f1",
+    chips: ["Calendar", "Drivers", "Teams", "Results"],
+    imgs: [cl("Screenshot_9.png"), cl("6900de479844e7d2d0f35e40.webp"), cl("DPPI_00125027_1287"), cl("2024-08-25_Motorsport__Formel_1__Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro__medium_crop"), cl("Screenshot_8.png")],
+    items: ["The Excitement Peaks in F1", "Hamilton Opens Up in an Emotional Interview", "Qualifying Springs a Surprise", "Daring Overtakes on Track", "Championship Fight Goes Down to the Wire"],
+  },
+  {
+    k: "wnba", name: "WNBA", tag: "Basketball", kind: "basketball",
+    chips: ["Standings", "Draft", "Rookies", "Schedule"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Rookie Guard Drops a Career-High", "Finals Rematch Set for Sunday", "MVP Race Comes Down to Three", "Defensive Masterclass Seals the Win", "Expansion Team Builds for the Future"],
+  },
+  {
+    k: "ufc", name: "UFC", tag: "MMA", kind: "arena",
+    chips: ["Fight Cards", "Rankings", "Results", "Interviews"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Title Fight Ends in a Stunning Finish", "Main Event Weigh-In Drama", "Rising Contender Earns a Title Shot", "Knockout of the Night, Replayed", "Fight Card Preview: What to Expect"],
+  },
+  {
+    k: "rugby", name: "Rugby", tag: "Rugby", kind: "football",
+    chips: ["Six Nations", "Rankings", "Fixtures", "Transfers"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Last-Minute Try Seals an Epic Comeback", "Six Nations Preview: The Key Battles", "Fly-Half Rewrites the Record Books", "Scrum Dominance Decides the Test", "Young Winger Bursts Onto the Scene"],
+  },
+  {
+    k: "pga", name: "Golf", tag: "PGA Tour", kind: "tennis",
+    chips: ["Leaderboard", "Majors", "Rankings", "Schedule"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Eagle at the Last Forces a Playoff", "Leaderboard Shake-Up on Moving Day", "Rookie Chases a First Major Title", "Course Preview: What Makes It So Hard", "Putting Masterclass Seals the Win"],
+  },
+  {
+    k: "boxing", name: "Boxing", tag: "Boxing", kind: "arena",
+    chips: ["Fight Schedule", "Rankings", "Results", "Interviews"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Heavyweight Showdown Confirmed for Winter", "Undefeated Champion Retains the Belt", "Fight Week: Press Conference Highlights", "Rising Prospect Scores a Spectacular KO", "Rematch Talk Heats Up After a Split Decision"],
+  },
+  {
+    k: "athletics", name: "Athletics", tag: "Track & Field", kind: "arena",
+    chips: ["Diamond League", "Records", "Results", "Schedule"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Sprinter Smashes the Season's Best", "Marathon Course Record Falls", "Diamond League Final: What to Watch", "High Jumper Clears a New National Mark", "Relay Team Takes a Dramatic Gold"],
+  },
+  {
+    k: "badminton", name: "Badminton", tag: "Badminton", kind: "tennis",
+    chips: ["BWF Tour", "Rankings", "Results", "Draws"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Top Seed Survives a Three-Game Battle", "Doubles Pair Dominates in Straight Games", "Rising Star Reaches Her First Final", "Smash of the Tournament Goes Viral", "Draw Revealed for the Season Finale"],
+  },
+  {
+    k: "tabletennis", name: "Table Tennis", tag: "Table Tennis", kind: "tennis",
+    chips: ["WTT", "Rankings", "Results", "Schedule"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Lightning Rally Steals the Show", "Top Seeds Advance in Straight Sets", "Teen Prodigy Upsets a Former Champion", "Team Event Final Goes to the Decider", "Serve Techniques Changing the Game"],
+  },
+  {
+    k: "nascar", name: "NASCAR", tag: "Motorsport", kind: "f1",
+    chips: ["Standings", "Schedule", "Results", "Drivers"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Last-Lap Pass Wins the Playoff Race", "Pit Stop Strategy Pays Off", "Rookie Takes Pole at the Superspeedway", "Championship Four Set for the Finale", "A Big Wreck Reshapes the Title Fight"],
+  },
+  {
+    k: "mls", name: "MLS", tag: "Soccer", kind: "football",
+    chips: ["Standings", "Playoffs", "Transfers", "Schedule"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["Late Winner Lifts the Home Side", "Playoff Race Heats Up in the West", "Designated Player Scores a Brace", "Expansion Side Surprises the League", "Cup Final Tickets: What You Need to Know"],
+  },
+  {
+    k: "swimming", name: "Swimming", tag: "Aquatics", kind: "arena",
+    chips: ["Records", "Results", "Schedule", "Athletes"],
+    imgs: ["ONUR", "ONUR", "ONUR", "ONUR", "ONUR"],
+    items: ["World Record Falls in the Pool", "Freestyle Final Decided by a Fingertip", "Relay Squad Storms to Gold", "Teen Sensation Breaks a National Mark", "Training Secrets Behind a Champion"],
+  },
+];
 
 const TICKER: { h: string; a: string; s: string; m: string }[] = [
   { h: "realmadrid", a: "barcelona", s: "2 - 0", m: "78'" },
@@ -905,44 +1181,67 @@ export default function SportsPage() {
     return () => window.removeEventListener("resize", syncShorts);
   }, []);
 
-  /* matches */
-  const [cat, setCat] = useState("Football");
-
-  /* countdown */
-  const [cd, setCd] = useState([0, 0, 0, 0]);
+/* header "More" panel + today's matches */
+  const [moreOpen, setMoreOpen] = useState(false);
+  const headRef = useRef<HTMLElement>(null);
+  const [mk, setMk] = useState("ucl");
+  const [tmMore, setTmMore] = useState(false);
+  const tmhRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const tick = () => {
-      let d = Math.max(0, new Date(RACE.date).getTime() - Date.now());
-      const D = Math.floor(d / 864e5); d %= 864e5;
-      const H = Math.floor(d / 36e5); d %= 36e5;
-      const M = Math.floor(d / 6e4);
-      const S = Math.floor((d % 6e4) / 1e3);
-      setCd([D, H, M, S]);
+    const h = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (headRef.current && !headRef.current.contains(t)) setMoreOpen(false);
+      if (tmhRef.current && !tmhRef.current.contains(t)) setTmMore(false);
     };
-    tick();
-    const i = setInterval(tick, 1000);
-    return () => clearInterval(i);
+    document.addEventListener("pointerdown", h);
+    return () => document.removeEventListener("pointerdown", h);
   }, []);
-  const pad = (n: number) => String(n).padStart(2, "0");
 
-  const st = STANDINGS[lg];
+  const tmRef = useRef<HTMLDivElement>(null);
+  const [tmEdge, setTmEdge] = useState({ l: false, r: true });
+  const syncTm = () => {
+    const el = tmRef.current;
+    if (!el) return;
+    setTmEdge({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  };
+  const slideTm = (dir: number) => {
+    const el = tmRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: "smooth" });
+  };
+  useEffect(() => {
+    const el = tmRef.current;
+    if (el) el.scrollLeft = 0;
+    syncTm();
+  }, [mk]);
+  useEffect(() => {
+    window.addEventListener("resize", syncTm);
+    return () => window.removeEventListener("resize", syncTm);
+  }, []);
+  const tmRows = TM[mk];
+  const tmInMore = TM_MORE.includes(mk);
+
+    const st = STANDINGS[lg];
 
   return (
     <div className="sp">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       {/* HEADER */}
-      <header className="sp-header">
+      <header className="sp-header" ref={headRef}>
         <div className="sp-wrap sp-bar">
           <a className="sp-logo-t" href="#">
             <img className="sp-logo-img" src={SITE_LOGO} alt="SPORTS" />
           </a>
           <nav className="sp-nav">
-            <a href="#" className="on">Football</a>
-            <a href="#">Basketball</a>
-            <a href="#">Tennis</a>
-            <a href="#">Formula 1</a>
-            <a href="#">More Sports</a>
-            <a href="#">Live Scores</a>
+            {MENU.map(([k, label]) => (
+              <a key={k} href="#">
+                <Logo item={L[k]} size={18} />
+                {label}
+              </a>
+            ))}
+            <button className={moreOpen ? "on" : ""} onClick={() => setMoreOpen(!moreOpen)} aria-expanded={moreOpen}>
+              More
+              <svg viewBox="0 0 24 24"><path d={moreOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg>
+            </button>
           </nav>
           <div className="sp-tools">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -950,6 +1249,21 @@ export default function SportsPage() {
             <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
           </div>
         </div>
+        {moreOpen && (
+          <div className="sp-more">
+            <div className="sp-wrap in">
+              <h6>More sports &amp; leagues</h6>
+              <div className="sp-mgrid">
+                {MORE_MENU.map((k) => (
+                  <a key={k} href="#" onClick={() => setMoreOpen(false)}>
+                    <Logo item={L[k]} size={26} />
+                    {L[k].n}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* HERO */}
@@ -959,10 +1273,11 @@ export default function SportsPage() {
             <HeroPhoto src={s.src} kind={s.kind} seed={i} />
             <div className="sp-wrap sp-in">
               <div>
-                <div className="sp-tag">{s.league}</div>
-                <h1>{s.title[0]}<br />{s.title[1]}</h1>
-                <p className="d">{s.desc}</p>
-                <a className="sp-btn" href="#">Read Story <span>→</span></a>
+                <a className="sp-hlink" href="#">
+                  <div className="sp-tag">{s.league}</div>
+                  <h1>{s.title[0]}<br />{s.title[1]}</h1>
+                  <p className="d">{s.desc}</p>
+                </a>
               </div>
               <div className="sp-hlogo">
                 {s.logo && s.logo !== "ONUR" ? (
@@ -987,16 +1302,63 @@ export default function SportsPage() {
         </div>
       </section>
 
-      {/* LEAGUES */}
-      <section className="sp-leagues">
+      {/* TODAY'S MATCHES */}
+      <section className="sp-tmwrap">
         <div className="sp-wrap">
-          <div className="row" style={{ padding: "16px 0", display: "flex", gap: 12, overflowX: "auto" }}>
-            {LEAGUE_ROW.map((k) => (
-              <a key={k} className="sp-lg" href="#">
-                <Logo item={L[k]} size={36} />
-                {L[k].n}
-              </a>
-            ))}
+          <div className="sp-tmbox">
+            <div className="sp-tmh" ref={tmhRef}>
+              <div className="sp-tmt">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M9 14.5h2V18" /></svg>
+                Today&apos;s Matches
+              </div>
+              <div className="sp-pills">
+                {TM_VISIBLE.map((k) => (
+                  <button key={k} className={k === mk ? "on" : ""} onClick={() => { setMk(k); setTmMore(false); }}>
+                    {tmLabel(k)}
+                  </button>
+                ))}
+                <button className={tmInMore ? "on" : ""} onClick={() => setTmMore(!tmMore)} aria-expanded={tmMore}>
+                  {tmInMore ? tmLabel(mk) : "More"}
+                  {tmInMore ? (
+                    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  )}
+                </button>
+              </div>
+              {tmMore && (
+                <div className="sp-tmmenu">
+                  {TM_MORE.map((k) => (
+                    <button key={k} className={k === mk ? "on" : ""} onClick={() => { setMk(k); setTmMore(false); }}>
+                      <Logo item={L[k]} size={20} />
+                      {tmLabel(k)}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="sp-tmrow">
+              <div className="sp-tmpad">
+                <button className="sp-tmarr" style={{ visibility: tmEdge.l ? "visible" : "hidden" }} onClick={() => slideTm(-1)} aria-label="Previous matches">
+                  <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+                </button>
+              </div>
+              <div className="sp-tmtrack" ref={tmRef} onScroll={syncTm}>
+                {tmRows.map((m, i) => (
+                  <a key={mk + i} className="sp-tmcard" href="#">
+                    <div className="side"><Logo item={T[m[1]]} size={38} /><span>{T[m[1]].n}</span></div>
+                    <div className="time"><small>Today</small><b>{m[0]}</b></div>
+                    <i className="dash">—</i>
+                    <div className="side"><Logo item={T[m[2]]} size={38} /><span>{T[m[2]].n}</span></div>
+                  </a>
+                ))}
+              </div>
+              <div className="sp-tmpad">
+                <button className="sp-tmarr" style={{ visibility: tmEdge.r ? "visible" : "hidden" }} onClick={() => slideTm(1)} aria-label="Next matches">
+                  <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1101,65 +1463,53 @@ export default function SportsPage() {
         )}
         </div>
 
-        {/* MIDDLE */}
-        <div className="sp-mid">
-          <div className="sp-left">
-            <div className="sp-f1">
-              <Photo src={F1_BANNER} kind="f1" seed={0} />
-              <div className="tx" style={{ position: "relative", zIndex: 2 }}>
-                <div className="sp-tag">Formula 1</div>
-                <h3>The Excitement Peaks in F1</h3>
-                <p>Next up: the {RACE.name}. Don't miss a single lap.</p>
-                <a className="sp-btn" href="#">View Details <span>→</span></a>
-              </div>
-              <div className="sp-cd">
-                {["Days", "Hours", "Min", "Sec"].map((l, i) => (
-                  <div key={l}><b>{pad(cd[i])}</b><span>{l}</span></div>
+        {/* SPORTS BLOCKS */}
+        <div className="sp-blks">
+          {SPORTS.map((sp, bi) => {
+            const bigRight = bi % 2 === 0;
+            const big = (
+              <a key="big" className="sp-bigt" href="#">
+                <Photo src={sp.imgs[0]} kind={sp.kind} seed={bi} />
+                <div className="cap">
+                  <div className="sp-tag">{sp.tag}</div>
+                  <h3>{sp.items[0]}</h3>
+                  <span>🕑 {TIMES[0]}</span>
+                </div>
+              </a>
+            );
+            const grid = (
+              <div key="grid" className="sp-mg">
+                {sp.items.slice(1).map((t, i) => (
+                  <a key={i} className="sp-mt" href="#">
+                    <div className="im"><Photo src={sp.imgs[i + 1]} kind={sp.kind} seed={bi + i + 1} /></div>
+                    <small>{sp.tag}</small>
+                    <h4>{t}</h4>
+                    <span>{TIMES[i + 1]}</span>
+                  </a>
                 ))}
               </div>
-            </div>
-
-            <h2 className="sp-sec" style={{ marginTop: 34, fontSize: 18 }}>Sports Around the World <a href="#">See all →</a></h2>
-            <div className="sp-world">
-              {WORLD.map((w, i) => (
-                <a key={i} className="sp-wc" href="#">
-                  <div className="im"><Photo src={w.src} kind={w.kind} seed={w.seed} /></div>
-                  <div className="tx"><h5>{w.title}</h5></div>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* TODAY'S MATCHES */}
-          <aside className="sp-match">
-            <div className="mh"><h4>Today&apos;s Matches</h4><a href="#">Full schedule →</a></div>
-            <div className="sp-cats">
-              {Object.keys(MATCHES).map((k) => (
-                <button key={k} className={k === cat ? "on" : ""} onClick={() => setCat(k)}>
-                  {MATCHES[k].logo ? <Logo item={L[MATCHES[k].logo!]} size={16} /> : <span className="ic">{MATCHES[k].icon}</span>}
-                  {k}
-                </button>
-              ))}
-            </div>
-            <div className="sp-mrows">
-              {MATCHES[cat].rows.map((m, i) => (
-                <div key={i} className="sp-mr">
-                  <div className="tm">
-                    <b>{m.t}</b>
-                    <Logo item={L[m.lg]} size={14} />
+            );
+            return (
+              <section key={sp.k} className="sp-blk">
+                <div className="sp-bh">
+                  <div className="sp-bt">
+                    <Logo item={L[sp.k]} size={44} />
+                    <div>
+                      <div className="sp-tag">{sp.tag}</div>
+                      <h2>{sp.name}</h2>
+                    </div>
                   </div>
-                  <div className="tt">
-                    <div><Logo item={T[m.h]} size={18} /><span>{T[m.h].n}</span></div>
-                    <div><Logo item={T[m.a]} size={18} /><span>{T[m.a].n}</span></div>
-                  </div>
-                  <div className="tv">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" /><path d="M8 21h8" /></svg>
-                    {m.tv}
-                  </div>
+                  <a href="#">See all →</a>
                 </div>
-              ))}
-            </div>
-          </aside>
+                <div className="sp-chips">
+                  {sp.chips.map((c) => (
+                    <a key={c} href="#">{c}</a>
+                  ))}
+                </div>
+                <div className="sp-bg">{bigRight ? [grid, big] : [big, grid]}</div>
+              </section>
+            );
+          })}
         </div>
       </main>
 
