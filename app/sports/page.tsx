@@ -347,7 +347,7 @@ const CSS = String.raw`
   .sp .sp-dots{left:16px;bottom:16px}
   .sp .sp-dots button{width:16px}
   /* oklar: alttaki manset gibi dikey ortada, iki yanda */
-  .sp .sp-harr{top:130px;bottom:auto;transform:translateY(-50%);width:32px;height:32px}
+  .sp .sp-harr{top:110px;bottom:auto;transform:translateY(-50%);width:32px;height:32px}
   .sp .sp-harr:hover{transform:translateY(-50%)}
   .sp .sp-harr.l{left:4px;right:auto}
   .sp .sp-harr.r{right:4px;left:auto}
