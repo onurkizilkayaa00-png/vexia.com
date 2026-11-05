@@ -99,7 +99,7 @@ const CSS = String.raw`
 .sp-fs.on{opacity:1}
 .sp-fs::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0006 45%,#0000 75%)}
 .sp-feat .cap{position:absolute;z-index:2;left:26px;right:80px;bottom:44px}
-.sp-feat h3{font-size:30px;line-height:1.3;margin:10px 0;font-weight:700}
+.sp-feat h3{font-size:30px;line-height:1.1;margin:10px 0;font-weight:700}
 .sp-feat .cap p{font-size:12px;color:#ffffffcc;max-width:380px;line-height:1.5}
 .sp-feat .meta{position:absolute;z-index:2;left:26px;bottom:20px;font-size:11px;color:#ffffffcc;display:flex;gap:18px}
 .sp-feat .ctr{position:absolute;z-index:3;right:22px;bottom:20px;font-size:11px}
@@ -112,7 +112,7 @@ const CSS = String.raw`
 .sp-li .tx{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .sp-li .th{position:relative;width:122px;height:100%;flex:none;overflow:hidden;border-radius:0}
 .sp-li small{font-size:9px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
-.sp-li h4{font-size:15px;line-height:1.3;font-weight:700;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sp-li h4{font-size:15px;line-height:1.25;font-weight:600;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .sp-li span{font-size:11px;color:var(--muted)}
 
 /* standings */
@@ -163,7 +163,7 @@ const CSS = String.raw`
 .sp-sh .dur{position:absolute;z-index:2;top:22px;left:16px;font-size:10px;font-weight:700;background:var(--red);padding:3px 8px;border-radius:5px}
 .sp-sh .cap{position:absolute;z-index:2;left:20px;right:20px;bottom:20px}
 .sp-sh small{font-size:12px;font-weight:700;letter-spacing:.08em;color:#ffffffdd}
-.sp-sh h4{font-size:22px;line-height:1.3;font-weight:700;margin:8px 0}
+.sp-sh h4{font-size:22px;line-height:1.25;font-weight:600;margin:8px 0}
 .sp-sh p{font-size:14px;color:#ffffffdd;line-height:1.45}
 
 /* ---------- middle ---------- */
@@ -172,7 +172,7 @@ const CSS = String.raw`
 .sp-f1{position:relative;border-radius:var(--radius);overflow:hidden;color:#fff;min-height:170px;display:flex;align-items:center;padding:0 30px;background:#0b0d12}
 .sp-f1::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000c 40%,#0000 85%)}
 .sp-f1 .tx{position:relative;z-index:2}
-.sp-f1 h3{font-size:28px;line-height:1.3;margin:8px 0 6px;font-weight:700}
+.sp-f1 h3{font-size:28px;line-height:1.25;margin:8px 0 6px;font-weight:600}
 .sp-f1 p{font-size:14px;color:#ffffffcc;margin-bottom:14px}
 .sp-f1 .sp-btn{padding:8px 14px;font-size:11px}
 .sp-cd{position:absolute;z-index:2;right:30px;top:50%;transform:translateY(-50%);display:flex;gap:10px;text-align:center}
@@ -184,7 +184,7 @@ const CSS = String.raw`
 .sp-wc:hover{transform:translateY(-3px)}
 .sp-wc .im{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;flex:none}
 .sp-wc .tx{padding:0}
-.sp-wc h5{font-size:15px;line-height:1.3;margin:0;font-weight:700}
+.sp-wc h5{font-size:15px;line-height:1.25;margin:0;font-weight:600}
 
 /* today's matches */
 .sp-match{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 6px;display:flex;flex-direction:column}
@@ -294,13 +294,13 @@ const CSS = String.raw`
 .sp-mt:hover{transform:translateY(-3px)}
 .sp-mt .im{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;flex:none}
 .sp-mt small,.sp-bigt .sp-lbl{font-size:10px;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
-.sp-mt h4{font-size:18px;line-height:1.3;font-weight:700}
+.sp-mt h4{font-size:18px;line-height:1.25;font-weight:600}
 .sp-mt span{font-size:11px;color:var(--muted)}
 .sp-bigt{display:flex;flex-direction:column;gap:12px;transition:.25s}
 .sp-bigt:hover{transform:translateY(-3px)}
 .sp-bigt .im{position:relative;flex:none;height:365px;min-height:0;border-radius:14px;overflow:hidden}
 .sp-bigt .tx{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
-.sp-bigt h3{font-size:clamp(28px,3.3vw,44px);line-height:1.3;font-weight:700;letter-spacing:0}
+.sp-bigt h3{font-size:clamp(28px,3.3vw,44px);line-height:1.25;font-weight:600;letter-spacing:0}
 .sp-bigt .tx span{font-size:11px;color:var(--muted);margin-top:auto}
 
 /* ---------- responsive ---------- */
@@ -480,9 +480,11 @@ const CSS = String.raw`
   .sp .sp-tmpad:last-child{display:block;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;z-index:4}
   .sp .sp-tmpad:last-child .sp-tmarr{width:28px;height:28px;background:#fff;box-shadow:0 2px 10px #0003}
   /* 4 cards under today's matches */
-  .sp .sp-world{gap:22px 12px}
-  .sp .sp-wc .im{aspect-ratio:4/3}
-  .sp .sp-wc h5{font-size:16px}
+  .sp .sp-world{grid-template-columns:minmax(0,1fr);gap:24px}
+  .sp .sp-wc .im{aspect-ratio:16/10}
+  .sp .sp-wc h5{font-size:17px}
+  /* hero: text starts after the left arrow, ends before the right arrow */
+  .sp .sp-in{padding:0 46px 36px 46px}
   /* shorts arrows */
   .sp .sp-sarr{display:grid;width:34px;height:34px;border-radius:50%;background:#000b;color:#fff;border:1px solid #fff4}
   .sp .sp-sarr:hover{background:#000b;color:#fff}
@@ -881,6 +883,39 @@ function wikiPhoto(title: string): Promise<string[]> {
   return wikiPhotoCache[title];
 }
 
+/* "cm:Isim" adresleri Wikimedia Commons'tan YATAY (landscape) sporcu fotolari ceker. Once kategoriye, bulamazsa aramaya bakar. */
+const cmCache: Record<string, Promise<string[]>> = {};
+const CM_BAD = /logo|flag|map|signature|autograph|stamp|banner|poster|cartoon|caricature|wax|statue|card|coat|crest|badge|icon|screenshot|stadium/i;
+type CmInfo = { thumburl?: string; thumbwidth?: number; thumbheight?: number; width?: number; height?: number; mime?: string };
+function cmQuery(extra: string): Promise<string[]> {
+  const url =
+    "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=960" +
+    extra;
+  return fetch(url)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      const pages = j && j.query && j.query.pages ? (Object.values(j.query.pages) as { title?: string; imageinfo?: CmInfo[] }[]) : [];
+      const list = pages
+        .map((p) => ({ title: p.title || "", ii: p.imageinfo && p.imageinfo[0] }))
+        .filter((x) => x.ii && x.ii.mime === "image/jpeg" && x.ii.thumburl && !CM_BAD.test(x.title))
+        .map((x) => ({ u: x.ii!.thumburl as string, w: x.ii!.width || 0, h: x.ii!.height || 1 }))
+        .filter((x) => x.w >= 1000 && x.w / x.h >= 1.4 && x.w / x.h <= 2.3)
+        .sort((a, b) => b.w - a.w);
+      return list.map((x) => x.u).slice(0, 4);
+    })
+    .catch(() => [] as string[]);
+}
+function commonsPhotos(name: string): Promise<string[]> {
+  if (!cmCache[name]) {
+    const enc = encodeURIComponent(name);
+    cmCache[name] = cmQuery(`&generator=categorymembers&gcmtype=file&gcmlimit=80&gcmtitle=${encodeURIComponent("Category:" + name)}`).then((r) =>
+      r.length ? r : cmQuery(`&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch=${encodeURIComponent("filetype:bitmap " + name)}`)
+    );
+    void enc;
+  }
+  return cmCache[name];
+}
+
 function Photo({ src, kind, seed = 0, alts, top }: { src?: string; kind: Kind; seed?: number; alts?: string[]; top?: boolean }) {
   const all = [src, ...(alts || [])].filter((u): u is string => Boolean(u) && u !== "ONUR");
   const [idx, setIdx] = useState(0);
@@ -1054,7 +1089,8 @@ const SPORTS: Sport[] = [
   {
     k: "football", name: "Football", kind: "football",
     chips: ["Premier League", "LaLiga", "Serie A", "Bundesliga", "Ligue 1", "Süper Lig", "Champions League"],
-    imgs: [cl("Screenshot_4"), cl("636c05cf-guttjvwpc57ctkiezwc0n"), cl("images_8.jpg"), cl("osimhen.jpg"), cl("Screenshot_5.png")],
+    imgs: [cl("Screenshot_4"), cl("636c05cf-guttjvwpc57ctkiezwc0n"), "cm:Lionel Messi", cl("osimhen.jpg"), cl("Screenshot_5.png")],
+    alt: ["cm:Kylian Mbappé", "cm:Erling Haaland", "cm:Cristiano Ronaldo", "cm:Lamine Yamal"],
     items: [
       ["LaLiga", "Madrid's Momentum Continues as Another Vital Win Keeps Them Clear in the Race for the Title"],
       ["Premier League", "The Title Race Is Tightening With Only a Single Game Now Separating the Top Three Sides"],
@@ -1066,7 +1102,8 @@ const SPORTS: Sport[] = [
   {
     k: "nba", name: "Basketball", kind: "basketball",
     chips: ["NBA", "WNBA", "EuroLeague", "FIBA", "BSL"],
-    imgs: [cl("bold.jpg"), cl("Screenshot_6.png"), cl("images"), cl("images_5"), cl("images_9")],
+    imgs: ["cm:LeBron James", cl("Screenshot_6.png"), cl("images"), cl("images_5"), "cm:Victor Wembanyama"],
+    alt: ["cm:Stephen Curry", "cm:Nikola Jokić", "cm:Giannis Antetokounmpo", "cm:Luka Dončić"],
     items: [
       ["NBA", "LeBron James Delivers a Historic Performance as the Lakers Survive a Wild Fourth Quarter"],
       ["NBA", "Playoff Race Heats Up in the East With Several Must-Win Games Left on the Schedule"],
@@ -1078,8 +1115,8 @@ const SPORTS: Sport[] = [
   {
     k: "nfl", name: "NFL", kind: "arena",
     chips: ["NFL", "College Football", "Super Bowl", "CFL", "UFL"],
-    imgs: ["wiki:Arrowhead_Stadium", "wiki:Patrick_Mahomes", "wiki:Lambeau_Field", "wiki:Josh_Allen_(quarterback)", "wiki:SoFi_Stadium"],
-    alt: ["Super_Bowl", "Tom_Brady", "Travis_Kelce", "MetLife_Stadium", "Soldier_Field"],
+    imgs: ["cm:Patrick Mahomes", "cm:Travis Kelce", "cm:Lamar Jackson", "cm:Jalen Hurts", "cm:Joe Burrow"],
+    alt: ["cm:Tom Brady", "cm:Aaron Rodgers", "cm:Justin Jefferson", "cm:Saquon Barkley", "cm:Christian McCaffrey"],
     items: [
       ["NFL", "Sunday's Biggest Upsets and Surprises Shake Up the Playoff Picture Across Both Conferences"],
       ["NFL", "Quarterback Duel Headlines the Week as Two Division Leaders Meet in Prime Time"],
@@ -1091,8 +1128,8 @@ const SPORTS: Sport[] = [
   {
     k: "cricket", name: "Cricket", kind: "arena",
     chips: ["IPL", "Test Cricket", "ODI", "T20 World Cup", "Big Bash", "The Hundred"],
-    imgs: ["wiki:Lord's", "wiki:Virat_Kohli", "wiki:Melbourne_Cricket_Ground", "wiki:Narendra_Modi_Stadium", "wiki:Joe_Root"],
-    alt: ["Cricket", "Sachin_Tendulkar", "Eden_Gardens", "Ben_Stokes"],
+    imgs: ["cm:Virat Kohli", "cm:Rohit Sharma", "cm:Joe Root", "cm:Ben Stokes", "cm:Babar Azam"],
+    alt: ["cm:Pat Cummins", "cm:Jasprit Bumrah", "cm:Kane Williamson", "cm:MS Dhoni"],
     items: [
       ["Test Cricket", "Captain Leads the Side to a Last-Over Thriller in Front of a Packed and Roaring Crowd"],
       ["T20 World Cup", "Opening Pair Puts On a Record Stand and Sets Up a Commanding Total on a Flat Pitch"],
@@ -1104,8 +1141,8 @@ const SPORTS: Sport[] = [
   {
     k: "esports", name: "E-Sports", kind: "arena",
     chips: ["League of Legends", "CS2", "Valorant", "Dota 2", "Rocket League", "Fortnite"],
-    imgs: ["wiki:Intel_Extreme_Masters", "wiki:Faker_(gamer)", "wiki:Esports", "wiki:League_of_Legends_World_Championship", "wiki:The_International_(Dota_2)"],
-    alt: ["Gamescom", "BlizzCon", "Spodek", "Dota_2", "Tokyo_Game_Show", "Twitch_(service)"],
+    imgs: ["cm:League of Legends World Championship", "cm:Lee Sang-hyeok Faker", "cm:Intel Extreme Masters Katowice", "cm:s1mple Counter-Strike", "cm:The International Dota 2"],
+    alt: ["cm:Gamescom esports", "cm:ZywOo", "cm:Chovy League of Legends", "cm:BLAST Premier"],
     items: [
       ["League of Legends", "Worlds Final Goes the Distance as a Dramatic Game Five Crowns a New World Champion"],
       ["League of Legends", "Veteran Mid Laner Turns Back the Clock With a Flawless Series and a Standing Ovation"],
@@ -1117,8 +1154,8 @@ const SPORTS: Sport[] = [
   {
     k: "atp", name: "Tennis", kind: "tennis",
     chips: ["ATP", "WTA", "Australian Open", "Roland Garros", "Wimbledon", "US Open"],
-    imgs: [cl("images_1"), cl("images_7"), cl("Screenshot_7.png"), cl("Screenshot_3"), "wiki:Centre_Court"],
-    alt: ["Wimbledon_Championships", "Novak_Djokovic", "Rafael_Nadal", "Arthur_Ashe_Stadium"],
+    imgs: [cl("images_1"), "cm:Iga Świątek", cl("Screenshot_7.png"), cl("Screenshot_3"), "cm:Aryna Sabalenka"],
+    alt: ["cm:Coco Gauff", "cm:Elena Rybakina", "cm:Novak Djokovic", "cm:Carlos Alcaraz"],
     items: [
       ["ATP Tour", "Alcaraz Reaches the Final With a Commanding Straight-Sets Performance Under the Lights"],
       ["WTA Tour", "Świątek Storms Into the Semi-Finals After Dismantling a Dangerous Opponent in Two Sets"],
@@ -1143,8 +1180,8 @@ const SPORTS: Sport[] = [
   {
     k: "volleyball", name: "Volleyball", kind: "arena",
     chips: ["Nations League", "Sultanlar Ligi", "Efeler Ligi", "CEV Champions League", "World Championship"],
-    imgs: ["wiki:Volleyball", "wiki:Beach_volleyball", "wiki:Spike_(volleyball)", "wiki:Serve_(volleyball)", "wiki:Block_(volleyball)"],
-    alt: ["Volleyball_at_the_Summer_Olympics", "Libero_(volleyball)", "Setter_(volleyball)", "Rally_scoring"],
+    imgs: ["cm:Ebrar Karakurt", "cm:Melissa Vargas", "cm:Paola Egonu", "cm:Wilfredo León", "cm:Earvin Ngapeth"],
+    alt: ["cm:Zehra Güneş", "cm:Eda Erdem", "cm:Tijana Bošković", "cm:Bruno Rezende"],
     items: [
       ["Nations League", "Five-Set Thriller Decides the Final After an Incredible Comeback From Two Sets Down"],
       ["Sultanlar Ligi", "Captain's Serve Turns the Match as the Hosts Run Off Seven Straight Points"],
@@ -1156,8 +1193,8 @@ const SPORTS: Sport[] = [
   {
     k: "f1", name: "Formula 1", kind: "f1",
     chips: ["Formula 1", "Formula 2", "Formula 3", "Formula E", "MotoGP"],
-    imgs: ["wiki:Formula_One_car", "wiki:Max_Verstappen", "wiki:Lewis_Hamilton", "wiki:Lando_Norris", "wiki:Charles_Leclerc"],
-    alt: ["Formula_One", "Monaco_Grand_Prix", "Silverstone_Circuit", "Circuit_de_Spa-Francorchamps", "Fernando_Alonso", "Ayrton_Senna"],
+    imgs: ["cm:Max Verstappen", "cm:Lewis Hamilton", "cm:Lando Norris", "cm:Charles Leclerc", "cm:Oscar Piastri"],
+    alt: ["cm:Fernando Alonso", "cm:George Russell", "cm:Carlos Sainz Jr.", "cm:Sergio Pérez"],
     items: [
       ["Formula 1", "The Excitement Peaks in F1 as the Championship Heads Into a Thrilling Final Stretch"],
       ["Formula 1", "Hamilton Opens Up in an Emotional Interview About Life, Pressure and His Next Chapter"],
@@ -1169,8 +1206,8 @@ const SPORTS: Sport[] = [
   {
     k: "wnba", name: "WNBA", kind: "basketball",
     chips: ["WNBA", "NCAA Women", "EuroLeague Women", "Unrivaled", "FIBA Women"],
-    imgs: ["wiki:Caitlin_Clark", "wiki:A'ja_Wilson", "wiki:Breanna_Stewart", "wiki:Sabrina_Ionescu", "wiki:Gainbridge_Fieldhouse"],
-    alt: ["Diana_Taurasi", "Candace_Parker", "Brittney_Griner", "Women's_National_Basketball_Association"],
+    imgs: ["cm:Caitlin Clark", "cm:A'ja Wilson", "cm:Breanna Stewart", "cm:Sabrina Ionescu", "cm:Angel Reese"],
+    alt: ["cm:Diana Taurasi", "cm:Candace Parker", "cm:Brittney Griner", "cm:Napheesa Collier"],
     items: [
       ["WNBA", "Rookie Guard Drops a Career-High and Leads Her Team to a Statement Win on the Road"],
       ["WNBA", "Finals Rematch Set for Sunday as Both Sides Look to Settle the Score Once and for All"],
@@ -1182,8 +1219,8 @@ const SPORTS: Sport[] = [
   {
     k: "ufc", name: "UFC", kind: "arena",
     chips: ["UFC", "MMA", "Bellator", "PFL", "ONE Championship"],
-    imgs: ["wiki:Conor_McGregor", "wiki:Jon_Jones", "wiki:Khabib_Nurmagomedov", "wiki:Israel_Adesanya", "wiki:Alex_Pereira"],
-    alt: ["Ultimate_Fighting_Championship", "Mixed_martial_arts", "Anderson_Silva", "Georges_St-Pierre"],
+    imgs: ["cm:Conor McGregor", "cm:Jon Jones", "cm:Khabib Nurmagomedov", "cm:Israel Adesanya", "cm:Alex Pereira"],
+    alt: ["cm:Islam Makhachev", "cm:Francis Ngannou", "cm:Georges St-Pierre", "cm:Anderson Silva"],
     items: [
       ["UFC", "Title Fight Ends in a Stunning Finish Just Seconds Before the End of the Opening Round"],
       ["UFC", "Main Event Weigh-In Drama Leaves the Fight Card in Doubt Less Than a Day Before the Bell"],
@@ -1195,8 +1232,8 @@ const SPORTS: Sport[] = [
   {
     k: "rugby", name: "Rugby", kind: "football",
     chips: ["Six Nations", "Rugby Championship", "Premiership", "Top 14", "Super Rugby", "Rugby World Cup"],
-    imgs: ["wiki:Rugby_union", "wiki:Twickenham_Stadium", "wiki:Stade_de_France", "wiki:Principality_Stadium", "wiki:Murrayfield_Stadium"],
-    alt: ["Rugby_World_Cup", "Rugby_league", "Eden_Park", "Aviva_Stadium"],
+    imgs: ["cm:Antoine Dupont", "cm:Siya Kolisi", "cm:Johnny Sexton", "cm:Maro Itoje", "cm:Ardie Savea"],
+    alt: ["cm:Richie Mo'unga", "cm:Owen Farrell", "cm:Jonny Wilkinson", "cm:Beauden Barrett"],
     items: [
       ["Six Nations", "Last-Minute Try Seals an Epic Comeback and Sends the Stadium Into Pure Celebration"],
       ["Six Nations", "Six Nations Preview: The Key Battles, the Players to Watch and the Title Favorites"],
@@ -1208,8 +1245,8 @@ const SPORTS: Sport[] = [
   {
     k: "pga", name: "Golf", kind: "tennis",
     chips: ["PGA Tour", "LPGA", "DP World Tour", "LIV Golf", "Majors"],
-    imgs: ["wiki:Golf", "wiki:Augusta_National_Golf_Club", "wiki:Tiger_Woods", "wiki:Rory_McIlroy", "wiki:Old_Course_at_St_Andrews"],
-    alt: ["Masters_Tournament", "The_Open_Championship", "Scottie_Scheffler", "Pebble_Beach_Golf_Links"],
+    imgs: ["cm:Tiger Woods", "cm:Rory McIlroy", "cm:Scottie Scheffler", "cm:Jon Rahm", "cm:Brooks Koepka"],
+    alt: ["cm:Phil Mickelson", "cm:Bryson DeChambeau", "cm:Xander Schauffele", "cm:Jordan Spieth"],
     items: [
       ["PGA Tour", "Eagle at the Last Forces a Playoff and Sets Up a Dramatic Sunday Finish for the Title"],
       ["Masters", "Leaderboard Shake-Up on Moving Day as the Overnight Leader Stumbles on the Back Nine"],
@@ -1221,8 +1258,8 @@ const SPORTS: Sport[] = [
   {
     k: "boxing", name: "Boxing", kind: "arena",
     chips: ["Boxing", "UFC", "MMA", "Kickboxing", "Muay Thai"],
-    imgs: ["wiki:Boxing", "wiki:Muhammad_Ali", "wiki:Mike_Tyson", "wiki:Tyson_Fury", "wiki:Oleksandr_Usyk"],
-    alt: ["Floyd_Mayweather_Jr.", "Canelo_Álvarez", "Manny_Pacquiao", "Anthony_Joshua"],
+    imgs: ["cm:Tyson Fury", "cm:Oleksandr Usyk", "cm:Canelo Álvarez", "cm:Anthony Joshua", "cm:Naoya Inoue"],
+    alt: ["cm:Mike Tyson", "cm:Floyd Mayweather Jr.", "cm:Manny Pacquiao", "cm:Terence Crawford"],
     items: [
       ["Heavyweight", "Heavyweight Showdown Confirmed for Winter as Both Camps Agree on Terms and a Date"],
       ["WBC", "Undefeated Champion Retains the Belt With a Dominant Performance Over Twelve Rounds"],
@@ -1234,8 +1271,8 @@ const SPORTS: Sport[] = [
   {
     k: "athletics", name: "Athletics", kind: "arena",
     chips: ["Diamond League", "Marathon", "World Athletics", "Olympics", "Indoor"],
-    imgs: ["wiki:Usain_Bolt", "wiki:Track_and_field", "wiki:Eliud_Kipchoge", "wiki:Mondo_Duplantis", "wiki:Marathon"],
-    alt: ["Allyson_Felix", "Sebastian_Coe", "Olympic_Stadium_(Berlin)", "Wanda_Diamond_League"],
+    imgs: ["cm:Usain Bolt", "cm:Mondo Duplantis", "cm:Eliud Kipchoge", "cm:Faith Kipyegon", "cm:Noah Lyles"],
+    alt: ["cm:Sydney McLaughlin-Levrone", "cm:Jakob Ingebrigtsen", "cm:Shelly-Ann Fraser-Pryce"],
     items: [
       ["Diamond League", "Sprinter Smashes the Season's Best on a Perfect Night for Fast Times in the Stadium"],
       ["Marathon Majors", "Marathon Course Record Falls as the Leaders Run an Astonishing Negative Split"],
@@ -1247,8 +1284,8 @@ const SPORTS: Sport[] = [
   {
     k: "badminton", name: "Badminton", kind: "tennis",
     chips: ["BWF World Tour", "All England", "Thomas Cup", "Uber Cup", "Olympics"],
-    imgs: ["wiki:Badminton", "wiki:Viktor_Axelsen", "wiki:Lin_Dan", "wiki:Carolina_Marín", "wiki:Tai_Tzu-ying"],
-    alt: ["Shuttlecock", "Lee_Chong_Wei", "Kento_Momota", "P._V._Sindhu"],
+    imgs: ["cm:Viktor Axelsen", "cm:Carolina Marín", "cm:Lin Dan", "cm:Tai Tzu-ying", "cm:Kento Momota"],
+    alt: ["cm:Lee Chong Wei", "cm:P. V. Sindhu", "cm:An Se-young", "cm:Anthony Sinisuka Ginting"],
     items: [
       ["BWF World Tour", "Top Seed Survives a Three-Game Battle and Moves Into the Final After Saving Match Points"],
       ["All England Open", "Doubles Pair Dominates in Straight Games and Barely Gives Up a Single Point"],
@@ -1273,8 +1310,8 @@ const SPORTS: Sport[] = [
   {
     k: "nascar", name: "NASCAR", kind: "f1",
     chips: ["Cup Series", "Xfinity Series", "Truck Series", "Daytona 500", "IndyCar"],
-    imgs: ["wiki:NASCAR", "wiki:Daytona_International_Speedway", "wiki:Dale_Earnhardt", "wiki:Jimmie_Johnson", "wiki:Talladega_Superspeedway"],
-    alt: ["Richard_Petty", "Kyle_Larson", "Charlotte_Motor_Speedway", "Bristol_Motor_Speedway"],
+    imgs: ["cm:Kyle Larson", "cm:Chase Elliott", "cm:Denny Hamlin", "cm:Dale Earnhardt Jr.", "cm:Jimmie Johnson"],
+    alt: ["cm:Joey Logano", "cm:Kyle Busch", "cm:Richard Petty", "cm:Ryan Blaney"],
     items: [
       ["NASCAR Cup Series", "Last-Lap Pass Wins the Playoff Race and Keeps the Championship Hopes Alive"],
       ["NASCAR Cup Series", "Pit Stop Strategy Pays Off as a Two-Tire Gamble Vaults the Leader Into Victory Lane"],
@@ -1286,8 +1323,8 @@ const SPORTS: Sport[] = [
   {
     k: "mls", name: "MLS", kind: "football",
     chips: ["MLS", "Leagues Cup", "US Open Cup", "NWSL", "USL"],
-    imgs: ["wiki:Lionel_Messi", "wiki:Lumen_Field", "wiki:Mercedes-Benz_Stadium", "wiki:Providence_Park", "wiki:Soccer-specific_stadium"],
-    alt: ["David_Beckham", "Zlatan_Ibrahimović", "Red_Bull_Arena_(Harrison,_New_Jersey)", "Soldier_Field"],
+    imgs: ["cm:Luis Suárez", "cm:Sergio Busquets", "cm:Son Heung-min", "cm:Thomas Müller", "cm:Lionel Messi"],
+    alt: ["cm:Zlatan Ibrahimović", "cm:David Beckham", "cm:Thierry Henry", "cm:Wayne Rooney"],
     items: [
       ["MLS", "Late Winner Lifts the Home Side and Keeps Their Unbeaten Run Alive in Front of a Sold-Out Crowd"],
       ["MLS Cup", "Playoff Race Heats Up in the West With Four Teams Separated by Just Two Points"],
@@ -1299,8 +1336,8 @@ const SPORTS: Sport[] = [
   {
     k: "swimming", name: "Swimming", kind: "arena",
     chips: ["World Aquatics", "Olympics", "European Aquatics", "World Cup Series"],
-    imgs: ["wiki:Swimming_(sport)", "wiki:Michael_Phelps", "wiki:Katie_Ledecky", "wiki:Léon_Marchand", "wiki:Freestyle_swimming"],
-    alt: ["Caeleb_Dressel", "Ian_Thorpe", "Summer_McIntosh", "Olympic-size_swimming_pool"],
+    imgs: ["cm:Katie Ledecky", "cm:Léon Marchand", "cm:Michael Phelps", "cm:Summer McIntosh", "cm:Caeleb Dressel"],
+    alt: ["cm:Adam Peaty", "cm:Sarah Sjöström", "cm:Ian Thorpe", "cm:Ryan Lochte"],
     items: [
       ["World Aquatics", "World Record Falls in the Pool as the Crowd Rises for an Unforgettable Swim"],
       ["World Aquatics", "Freestyle Final Decided by a Fingertip After an Extraordinary Race Down the Last Lap"],
@@ -1312,8 +1349,8 @@ const SPORTS: Sport[] = [
   {
     k: "mlb", name: "MLB", kind: "arena",
     chips: ["MLB", "World Series", "NPB", "KBO", "Minor League"],
-    imgs: ["wiki:Yankee_Stadium", "wiki:Shohei_Ohtani", "wiki:Fenway_Park", "wiki:Dodger_Stadium", "wiki:Aaron_Judge"],
-    alt: ["Wrigley_Field", "Babe_Ruth", "Mookie_Betts", "Oracle_Park"],
+    imgs: ["cm:Shohei Ohtani", "cm:Aaron Judge", "cm:Mookie Betts", "cm:Juan Soto", "cm:Bryce Harper"],
+    alt: ["cm:Mike Trout", "cm:Freddie Freeman", "cm:Clayton Kershaw", "cm:Ronald Acuña Jr."],
     items: [
       ["MLB", "Walk-Off Homer Sends the Crowd Wild and Completes an Unforgettable Comeback in the Ninth"],
       ["MLB", "Ace Throws a Gem in Game One and Gives His Team a Huge Early Series Advantage"],
@@ -1348,26 +1385,55 @@ const RACE = { name: "Las Vegas GP", date: "2026-11-22T06:00:00Z" };
    ========================================================= */
 
 /* Bloktaki 5 gorsel: wiki: ile baslayanlar Wikipedia'dan gelir, ayni blokta ayni foto tekrar etmez */
-function useBlockImages(sp: Sport): string[][] {
-  const isWk = (s: string) => s.startsWith("wiki:");
-  const [res, setRes] = useState<string[][]>(() => sp.imgs.map((s) => (isWk(s) || s === "ONUR" ? [] : [s])));
+const isRemote = (s: string) => s.startsWith("wiki:") || s.startsWith("cm:");
+const resolveImg = (s: string): Promise<string[]> =>
+  s.startsWith("cm:") ? commonsPhotos(s.slice(3)) : wikiPhoto(s.startsWith("wiki:") ? s.slice(5) : s);
+const imgKey = (u: string) => u.replace(/\/\d+px-/, "/");
+
+function useInView(ref: { current: HTMLElement | null }): boolean {
+  const [on, setOn] = useState(false);
   useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setOn(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          setOn(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return on;
+}
+
+function useBlockImages(sp: Sport, enabled: boolean): string[][] {
+  const [res, setRes] = useState<string[][]>(() => sp.imgs.map((s) => (isRemote(s) || s === "ONUR" ? [] : [s])));
+  useEffect(() => {
+    if (!enabled) return;
     let off = false;
     const pool = sp.alt || [];
     Promise.all([
-      ...sp.imgs.map((s) => (isWk(s) ? wikiPhoto(s.slice(5)) : Promise.resolve([] as string[]))),
-      ...pool.map((x) => wikiPhoto(x)),
+      ...sp.imgs.map((s) => (isRemote(s) ? resolveImg(s) : Promise.resolve([] as string[]))),
+      ...pool.map((x) => resolveImg(x)),
     ]).then((all) => {
       if (off) return;
       const own = all.slice(0, sp.imgs.length);
       const extra = all.slice(sp.imgs.length).filter((a) => a.length);
-      const used = new Set<string>(sp.imgs.filter((s) => !isWk(s) && s !== "ONUR"));
+      const used = new Set<string>(sp.imgs.filter((s) => !isRemote(s) && s !== "ONUR").map(imgKey));
       const out = sp.imgs.map((s, i) => {
-        if (!isWk(s)) return s === "ONUR" ? [] : [s];
+        if (!isRemote(s)) return s === "ONUR" ? [] : [s];
         for (const c of [own[i], ...extra]) {
-          if (c && c.length && !used.has(c[0])) {
-            used.add(c[0]);
-            return c;
+          const u = c && c.find((x) => !used.has(imgKey(x)));
+          if (u) {
+            used.add(imgKey(u));
+            return [u, ...c.filter((x) => x !== u)];
           }
         }
         return [] as string[];
@@ -1377,17 +1443,19 @@ function useBlockImages(sp: Sport): string[][] {
     return () => {
       off = true;
     };
-  }, [sp]);
+  }, [sp, enabled]);
   return res;
 }
 
 function SportBlock({ sp, bi }: { sp: Sport; bi: number }) {
-  const imgs = useBlockImages(sp);
+  const secRef = useRef<HTMLElement>(null);
+  const seen = useInView(secRef);
+  const imgs = useBlockImages(sp, seen);
   const bigRight = bi % 2 === 1;
   const [bl, bt] = sp.items[0];
   const pic = (i: number, seed: number) => {
     const l = imgs[i] || [];
-    return <Photo src={l[0]} alts={l.slice(1)} top={sp.imgs[i].startsWith("wiki:")} kind={sp.kind} seed={seed} />;
+    return <Photo src={l[0]} alts={l.slice(1)} top={isRemote(sp.imgs[i])} kind={sp.kind} seed={seed} />;
   };
   const big = (
     <a key="big" className="sp-bigt" href="#">
@@ -1412,7 +1480,7 @@ function SportBlock({ sp, bi }: { sp: Sport; bi: number }) {
     </div>
   );
   return (
-    <section className="sp-blk">
+    <section className="sp-blk" ref={secRef}>
       <div className="sp-bh">
         <h2>{sp.name}</h2>
         <a href="#">See all →</a>
