@@ -1111,7 +1111,7 @@ const SPORTS: Sport[] = [
   {
     k: "nba", name: "Basketball", kind: "basketball",
     chips: ["NBA", "WNBA", "EuroLeague", "FIBA", "BSL"],
-    imgs: ["cm:LeBron James", cl("Screenshot_6.png"), cl("images"), cl("images_5"), "cm:Victor Wembanyama"],
+    imgs: ["cm:LeBron James", cl("https://res.cloudinary.com/se9fzrfa/image/upload/f_auto/q_auto/indir.jpg"), cl("images"), cl("images_5"), "cm:Victor Wembanyama"],
     alt: ["cm:Stephen Curry", "cm:Nikola Jokić", "cm:Giannis Antetokounmpo", "cm:Luka Dončić"],
     items: [
       ["NBA", "LeBron James Delivers a Historic Performance as the Lakers Survive a Wild Fourth Quarter"],
