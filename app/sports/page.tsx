@@ -106,7 +106,7 @@ const CSS = String.raw`
 .sp-fdots{position:absolute;z-index:4;left:26px;bottom:16px;display:flex;gap:8px}
 .sp-fdots button{width:34px;height:3px;background:#ffffff55;border-radius:3px;overflow:hidden;position:relative}
 .sp-fdots button.on::after{content:"";position:absolute;inset:0;background:#fff;animation:spfill 7s linear forwards}
-.sp .sp-arr{position:absolute;z-index:3;top:var(top:100px);transform:translateY(-50%);width:38px;height:38px;border-radius:0;border:0;display:grid;place-items:center;background:none;transition:.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.sp .sp-arr{position:absolute;z-index:3;top:var(top:80px);transform:translateY(-50%);width:38px;height:38px;border-radius:0;border:0;display:grid;place-items:center;background:none;transition:.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 .sp .sp-arr.l{left:22px}.sp .sp-arr.r{right:22px}
 .sp .sp-arr:hover{transform:translateY(-50%) scale(1.18)}
 .sp .sp-arr svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -347,7 +347,7 @@ const CSS = String.raw`
   .sp .sp-dots{left:16px;bottom:16px}
   .sp .sp-dots button{width:16px}
   /* oklar: alttaki manset gibi dikey ortada, iki yanda */
-  .sp .sp-harr{top:var(top:190px);bottom:auto;transform:translateY(-50%);width:32px;height:32px}
+  .sp .sp-harr{top:var(top:130px);bottom:auto;transform:translateY(-50%);width:32px;height:32px}
   .sp .sp-harr:hover{transform:translateY(-50%)}
   .sp .sp-harr.l{left:4px;right:auto}
   .sp .sp-harr.r{right:4px;left:auto}
