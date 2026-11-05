@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element, @typescript-eslint/no-unused-vars */
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 
 const CSS = String.raw`
 /* All selectors are prefixed with "sp-" so they never clash with your global styles */
@@ -106,7 +106,7 @@ const CSS = String.raw`
 .sp-fdots{position:absolute;z-index:4;left:26px;bottom:16px;display:flex;gap:8px}
 .sp-fdots button{width:34px;height:3px;background:#ffffff55;border-radius:3px;overflow:hidden;position:relative}
 .sp-fdots button.on::after{content:"";position:absolute;inset:0;background:#fff;animation:spfill 7s linear forwards}
-.sp .sp-arr{position:absolute;z-index:3;top:34%;transform:translateY(-50%);width:38px;height:38px;border-radius:0;border:0;display:grid;place-items:center;background:none;transition:.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.sp .sp-arr{position:absolute;z-index:3;top:var(--arr-y,150px);transform:translateY(-50%);width:38px;height:38px;border-radius:0;border:0;display:grid;place-items:center;background:none;transition:.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 .sp .sp-arr.l{left:22px}.sp .sp-arr.r{right:22px}
 .sp .sp-arr:hover{transform:translateY(-50%) scale(1.18)}
 .sp .sp-arr svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -127,10 +127,10 @@ const CSS = String.raw`
 .sp-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;font-size:12px;font-weight:500;border-radius:7px}
 .sp-menu button:hover{background:var(--bg)}
 .sp-tabwrap{display:flex;align-items:stretch;gap:6px;margin:2px 0 6px}
-.sp .sp-tarr{flex:none;width:18px;display:grid;place-items:start center;padding-top:1px;border-bottom:1px solid var(--line);color:#111;transition:.2s}
+.sp .sp-tarr{flex:none;width:18px;display:grid;place-items:center;border-bottom:1px solid var(--line);color:#111;transition:.2s}
 .sp .sp-tarr:hover{color:var(--red)}
 .sp .sp-tarr:disabled{opacity:.2;cursor:default;color:#111}
-.sp .sp-tarr svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:0}
+.sp .sp-tarr svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
 .sp-tabs{flex:1;min-width:0;display:flex;gap:16px;margin:0;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:500;overflow-x:auto;scrollbar-width:none}
 .sp-tabs button{display:inline-flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .sp-tabs button.on{color:var(--red);border-color:var(--red);font-weight:700}
@@ -347,7 +347,7 @@ const CSS = String.raw`
   .sp .sp-dots{left:16px;bottom:16px}
   .sp .sp-dots button{width:16px}
   /* oklar: alttaki manset gibi dikey ortada, iki yanda */
-  .sp .sp-harr{top:50%;bottom:auto;transform:translateY(-50%);width:32px;height:32px}
+  .sp .sp-harr{top:var(--harr-y,118px);bottom:auto;transform:translateY(-50%);width:32px;height:32px}
   .sp .sp-harr:hover{transform:translateY(-50%)}
   .sp .sp-harr.l{left:4px;right:auto}
   .sp .sp-harr.r{right:4px;left:auto}
@@ -480,24 +480,20 @@ const CSS = String.raw`
   /* today's matches: scroll arrows */
   .sp .sp-tmh>button.sp-parr{padding:0;width:28px;height:28px;border-radius:50%;justify-content:center;gap:0}
   .sp .sp-tmrow{position:relative}
-  .sp .sp-tmpad:first-child{display:none}
+  .sp .sp-tmpad:first-child{display:block;position:absolute;left:6px;top:50%;transform:translateY(-50%);width:auto;z-index:4}
+  .sp .sp-tmpad:first-child .sp-tmarr{width:28px;height:28px;background:#fff;box-shadow:0 2px 10px #0003}
   .sp .sp-tmpad:last-child{display:block;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;z-index:4}
   .sp .sp-tmpad:last-child .sp-tmarr{width:28px;height:28px;background:#fff;box-shadow:0 2px 10px #0003}
   /* 4 cards under today's matches */
   .sp .sp-world{grid-template-columns:minmax(0,1fr);gap:24px}
   .sp .sp-wc .im{aspect-ratio:16/10}
   .sp .sp-wc h5{font-size:17px}
-  /* hero: text stays left; arrows sit above the tag line (NBA / TENNIS) */
-  .sp .sp-harr{top:14px;transform:none}
-  .sp .sp-harr:hover{transform:none}
   /* news list under today's matches: bigger titles, text starts at the top next to the thumbnail */
   .sp .sp-li{height:116px}
   .sp .sp-li .th{width:150px}
   .sp .sp-li .tx{justify-content:flex-start}
   .sp .sp-li small{font-size:12px;letter-spacing:.06em}
   .sp .sp-li h4{font-size:17px;line-height:1.25;margin:4px 0 0;-webkit-line-clamp:4}
-  /* standings tab arrows (mobile): aligned to the logo row */
-  .sp .sp-tarr{padding-top:2px}
   /* shorts arrows */
   .sp .sp-sarr{display:grid;width:34px;height:34px;border-radius:50%;background:#000b;color:#fff;border:1px solid #fff4}
   .sp .sp-sarr:hover{background:#000b;color:#fff}
@@ -1552,6 +1548,26 @@ export default function SportsPage() {
 
   /* featured story */
   const [feat, setFeat] = useState(0);
+  /* arrows follow the LaLiga tag (first slide) - measured, so it works on every screen size */
+  const heroRef = useRef<HTMLElement>(null);
+  const heroTagRef = useRef<HTMLDivElement | null>(null);
+  const featRef = useRef<HTMLDivElement>(null);
+  const featTagRef = useRef<HTMLDivElement | null>(null);
+  const [harrY, setHarrY] = useState<number | null>(null);
+  const [arrY, setArrY] = useState<number | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      const h = heroRef.current, ht = heroTagRef.current;
+      if (h && ht && h.offsetParent !== null) setHarrY(Math.round(ht.getBoundingClientRect().top - h.getBoundingClientRect().top - 4));
+      const f = featRef.current, ft = featTagRef.current;
+      if (f && ft && f.offsetParent !== null) setArrY(Math.round(ft.getBoundingClientRect().top - f.getBoundingClientRect().top - 4));
+    };
+    measure();
+    const t = setTimeout(measure, 400);
+    window.addEventListener("resize", measure);
+    if (typeof document !== "undefined" && (document as any).fonts?.ready) (document as any).fonts.ready.then(measure);
+    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
+  }, [isMobile]);
   useEffect(() => {
     const t = setTimeout(() => setFeat((s) => (s + 1) % FEATURED.length), 7000);
     return () => clearTimeout(t);
@@ -1674,9 +1690,9 @@ export default function SportsPage() {
     if (!el) return;
     setPEdge({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
   };
-  const slidePills = () => {
+  const slidePills = (dir: number) => {
     const el = pillsRef.current;
-    if (el) el.scrollBy({ left: el.clientWidth * 0.7, behavior: "smooth" });
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" });
   };
   useEffect(() => {
     syncPills();
@@ -1724,14 +1740,14 @@ export default function SportsPage() {
       </header>
 
       {/* HERO */}
-      <section className="sp-hero" {...swipeHero}>
+      <section className="sp-hero" ref={heroRef} style={harrY !== null ? ({ "--harr-y": harrY + "px" } as CSSProperties) : undefined} {...swipeHero}>
         {heroItems.map((s, i) => (
           <div key={i} className={"sp-slide" + (i === cur ? " on" : "")}>
             <HeroPhoto src={s.src} kind={s.kind} seed={i} />
             <div className="sp-wrap sp-in">
               <div>
                 <a className="sp-hlink" href="#">
-                  <div className="sp-tag">{s.league}</div>
+                  <div className="sp-tag" ref={i === 0 ? heroTagRef : undefined}>{s.league}</div>
                   <h1>{s.title[0]}<br />{s.title[1]}</h1>
                   <p className="d">{s.desc}</p>
                 </a>
@@ -1768,6 +1784,9 @@ export default function SportsPage() {
                 <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M9 14.5h2V18" /></svg>
                 Today&apos;s Matches
               </div>
+              <button className="sp-parr" style={{ visibility: pEdge.l ? "visible" : "hidden" }} onClick={() => slidePills(-1)} aria-label="Previous categories">
+                <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+              </button>
               <div className="sp-pills" ref={pillsRef} onScroll={syncPills}>
                 {[...TM_VISIBLE, ...TM_MORE].map((k) => (
                   <button key={k} className={k === mk ? "on" : ""} onClick={() => setMk(k)}>
@@ -1775,11 +1794,9 @@ export default function SportsPage() {
                   </button>
                 ))}
               </div>
-              {pEdge.r && (
-                <button className="sp-parr" onClick={slidePills} aria-label="More categories">
-                  <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
-                </button>
-              )}
+              <button className="sp-parr" style={{ visibility: pEdge.r ? "visible" : "hidden" }} onClick={() => slidePills(1)} aria-label="More categories">
+                <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+              </button>
             </div>
             <div className="sp-tmrow">
               <div className="sp-tmpad">
@@ -1809,12 +1826,12 @@ export default function SportsPage() {
       <main className="sp-wrap">
         {/* TOP STORIES */}
         <div className="sp-ts">
-          <div className="sp-feat" {...swipeFeat}>
+          <div className="sp-feat" ref={featRef} style={arrY !== null ? ({ "--arr-y": arrY + "px" } as CSSProperties) : undefined} {...swipeFeat}>
             {FEATURED.map((f, i) => (
               <div key={i} className={"sp-fs" + (i === feat ? " on" : "")}>
                 <Photo src={f.src} kind={f.kind} seed={f.seed} />
                 <div className="cap">
-                  <div className="sp-tag">{f.tag}</div>
+                  <div className="sp-tag" ref={i === 0 ? featTagRef : undefined}>{f.tag}</div>
                   <h3>{f.title}</h3>
                   <p>{f.desc}</p>
                 </div>
