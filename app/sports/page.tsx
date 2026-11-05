@@ -429,7 +429,7 @@ const CSS = String.raw`
 @media(max-width:768px){
   .sp .sp-narr{display:none}
   .sp .sp-tmwrap{margin-top:16px}
-  .sp .sp-tmh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;padding:10px 12px 0}
+  .sp .sp-tmh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 8px;padding:10px 12px 0}
   .sp .sp-tmt{font-size:13px;grid-column:1/-1;gap:8px}
   .sp .sp-tmt svg{width:18px;height:18px}
   .sp .sp-tmh>button{padding:6px 12px;font-size:11.5px}
