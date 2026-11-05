@@ -98,12 +98,15 @@ const CSS = String.raw`
 .sp-fs{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .sp-fs.on{opacity:1}
 .sp-fs::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0006 45%,#0000 75%)}
-.sp-feat .cap{position:absolute;z-index:2;left:26px;right:80px;bottom:44px}
+.sp-feat .cap{position:absolute;z-index:2;left:26px;right:80px;bottom:38px}
+.sp-feat .cap .sp-tag{margin-bottom:10px}
 .sp-feat h3{font-size:30px;line-height:1.1;margin:10px 0;font-weight:700}
 .sp-feat .cap p{font-size:12px;color:#ffffffcc;max-width:380px;line-height:1.5}
 .sp-feat .meta{position:absolute;z-index:2;left:26px;bottom:20px;font-size:11px;color:#ffffffcc;display:flex;gap:18px}
-.sp-feat .ctr{position:absolute;z-index:3;right:22px;bottom:20px;font-size:11px}
-.sp .sp-arr{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:0;border:0;display:grid;place-items:center;background:none;transition:.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.sp-fdots{position:absolute;z-index:4;left:26px;bottom:16px;display:flex;gap:8px}
+.sp-fdots button{width:34px;height:3px;background:#ffffff55;border-radius:3px;overflow:hidden;position:relative}
+.sp-fdots button.on::after{content:"";position:absolute;inset:0;background:#fff;animation:spfill 7s linear forwards}
+.sp .sp-arr{position:absolute;z-index:3;top:34%;transform:translateY(-50%);width:38px;height:38px;border-radius:0;border:0;display:grid;place-items:center;background:none;transition:.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 .sp .sp-arr.l{left:22px}.sp .sp-arr.r{right:22px}
 .sp .sp-arr:hover{transform:translateY(-50%) scale(1.18)}
 .sp .sp-arr svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -483,8 +486,15 @@ const CSS = String.raw`
   .sp .sp-world{grid-template-columns:minmax(0,1fr);gap:24px}
   .sp .sp-wc .im{aspect-ratio:16/10}
   .sp .sp-wc h5{font-size:17px}
-  /* hero: text starts after the left arrow, ends before the right arrow */
-  .sp .sp-in{padding:0 46px 36px 46px}
+  /* hero: text stays left; arrows sit above the tag line (NBA / TENNIS) */
+  .sp .sp-harr{top:14px;transform:none}
+  .sp .sp-harr:hover{transform:none}
+  /* news list under today's matches: bigger titles, text starts at the top next to the thumbnail */
+  .sp .sp-li{height:116px}
+  .sp .sp-li .th{width:150px}
+  .sp .sp-li .tx{justify-content:flex-start}
+  .sp .sp-li small{font-size:12px;letter-spacing:.06em}
+  .sp .sp-li h4{font-size:17px;line-height:1.25;margin:4px 0 0;-webkit-line-clamp:4}
   /* shorts arrows */
   .sp .sp-sarr{display:grid;width:34px;height:34px;border-radius:50%;background:#000b;color:#fff;border:1px solid #fff4}
   .sp .sp-sarr:hover{background:#000b;color:#fff}
@@ -1835,7 +1845,6 @@ export default function SportsPage() {
                   <h3>{f.title}</h3>
                   <p>{f.desc}</p>
                 </div>
-                <div className="meta"><span>🕑 {f.time}</span><span>💬 {f.c}</span></div>
               </div>
             ))}
             <button className="sp-arr l" onClick={() => setFeat((feat - 1 + FEATURED.length) % FEATURED.length)} aria-label="Previous story">
@@ -1844,7 +1853,11 @@ export default function SportsPage() {
             <button className="sp-arr r" onClick={() => setFeat((feat + 1) % FEATURED.length)} aria-label="Next story">
               <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
             </button>
-            <div className="ctr">{feat + 1} / {FEATURED.length}</div>
+            <div className="sp-fdots">
+              {FEATURED.map((_, i) => (
+                <button key={i} className={i === feat ? "on" : ""} onClick={() => setFeat(i)} aria-label={`Story ${i + 1}`} />
+              ))}
+            </div>
           </div>
 
           <div className="sp-list">
