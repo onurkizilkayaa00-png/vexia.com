@@ -127,10 +127,10 @@ const CSS = String.raw`
 .sp-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;font-size:12px;font-weight:500;border-radius:7px}
 .sp-menu button:hover{background:var(--bg)}
 .sp-tabwrap{display:flex;align-items:stretch;gap:6px;margin:2px 0 6px}
-.sp .sp-tarr{flex:none;width:18px;display:grid;place-items:center;border-bottom:1px solid var(--line);color:#111;transition:.2s}
+.sp .sp-tarr{flex:none;width:18px;display:grid;place-items:start center;padding-top:1px;border-bottom:1px solid var(--line);color:#111;transition:.2s}
 .sp .sp-tarr:hover{color:var(--red)}
 .sp .sp-tarr:disabled{opacity:.2;cursor:default;color:#111}
-.sp .sp-tarr svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.sp .sp-tarr svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:0}
 .sp-tabs{flex:1;min-width:0;display:flex;gap:16px;margin:0;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:500;overflow-x:auto;scrollbar-width:none}
 .sp-tabs button{display:inline-flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .sp-tabs button.on{color:var(--red);border-color:var(--red);font-weight:700}
@@ -256,6 +256,7 @@ const CSS = String.raw`
 .sp .sp-pills button,.sp .sp-tmh>button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#f3f4f6;font-size:12.5px;font-weight:600;color:#111;white-space:nowrap;transition:.2s}
 .sp .sp-pills button:hover,.sp .sp-tmh>button:hover{background:#e5e7eb}
 .sp .sp-pills button.on,.sp .sp-tmh>button.on{background:#0b0d12;color:#fff}
+.sp .sp-tmh>button.sp-parr{padding:0;width:28px;height:28px;border-radius:50%;justify-content:center;gap:0}
 .sp-pills svg,.sp-tmh>button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .sp-tmmenu{position:absolute;z-index:30;right:20px;top:calc(100% - 2px);min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 32px #0002;padding:6px;display:flex;flex-direction:column}
 .sp .sp-tmmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;font-size:12.5px;font-weight:600;border-radius:8px}
@@ -495,6 +496,8 @@ const CSS = String.raw`
   .sp .sp-li .tx{justify-content:flex-start}
   .sp .sp-li small{font-size:12px;letter-spacing:.06em}
   .sp .sp-li h4{font-size:17px;line-height:1.25;margin:4px 0 0;-webkit-line-clamp:4}
+  /* standings tab arrows (mobile): aligned to the logo row */
+  .sp .sp-tarr{padding-top:2px}
   /* shorts arrows */
   .sp .sp-sarr{display:grid;width:34px;height:34px;border-radius:50%;background:#000b;color:#fff;border:1px solid #fff4}
   .sp .sp-sarr:hover{background:#000b;color:#fff}
@@ -1642,16 +1645,7 @@ export default function SportsPage() {
 
   /* today's matches */
   const [mk, setMk] = useState("ucl");
-  const [tmMore, setTmMore] = useState(false);
   const tmhRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const h = (e: PointerEvent) => {
-      const t = e.target as Node;
-      if (tmhRef.current && !tmhRef.current.contains(t)) setTmMore(false);
-    };
-    document.addEventListener("pointerdown", h);
-    return () => document.removeEventListener("pointerdown", h);
-  }, []);
 
   const tmRef = useRef<HTMLDivElement>(null);
   const [tmEdge, setTmEdge] = useState({ l: false, r: true });
@@ -1690,7 +1684,6 @@ export default function SportsPage() {
     return () => window.removeEventListener("resize", syncPills);
   }, [isMobile]);
   const tmRows = TM[mk];
-  const tmInMore = TM_MORE.includes(mk);
 
     const st = STANDINGS[lg];
   const gt = `20px minmax(0,1fr) ${st.w.map((x) => x + "px").join(" ")}`;
@@ -1776,36 +1769,16 @@ export default function SportsPage() {
                 Today&apos;s Matches
               </div>
               <div className="sp-pills" ref={pillsRef} onScroll={syncPills}>
-                {(isMobile ? [...TM_VISIBLE, ...TM_MORE] : TM_VISIBLE).map((k) => (
-                  <button key={k} className={k === mk ? "on" : ""} onClick={() => { setMk(k); setTmMore(false); }}>
+                {[...TM_VISIBLE, ...TM_MORE].map((k) => (
+                  <button key={k} className={k === mk ? "on" : ""} onClick={() => setMk(k)}>
                     {tmLabel(k)}
                   </button>
                 ))}
               </div>
-              {isMobile && (
-                <button className="sp-parr" style={{ visibility: pEdge.r ? "visible" : "hidden" }} onClick={slidePills} aria-label="More categories">
+              {pEdge.r && (
+                <button className="sp-parr" onClick={slidePills} aria-label="More categories">
                   <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
                 </button>
-              )}
-              {!isMobile && (
-              <button className={tmInMore ? "on" : ""} onClick={() => setTmMore(!tmMore)} aria-expanded={tmMore}>
-                {tmInMore ? tmLabel(mk) : "More"}
-                {tmInMore ? (
-                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
-                ) : (
-                  <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                )}
-              </button>
-              )}
-              {!isMobile && tmMore && (
-                <div className="sp-tmmenu">
-                  {TM_MORE.map((k) => (
-                    <button key={k} className={k === mk ? "on" : ""} onClick={() => { setMk(k); setTmMore(false); }}>
-                      <Logo item={L[k]} size={20} />
-                      {tmLabel(k)}
-                    </button>
-                  ))}
-                </div>
               )}
             </div>
             <div className="sp-tmrow">
