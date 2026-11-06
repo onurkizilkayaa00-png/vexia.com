@@ -63,7 +63,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-play svg{display:block}
 .vx-hero-left{min-width:0;display:flex;flex-direction:column;gap:20px}
 .vx.vx-dark{--ink:#0a0a0b;--panel:#121214;--panel-2:#19191c;--line:#26262a;--line-2:#3b3b41;--fg:#f3f1ee;--fg-dim:#a6a4aa;--fg-mute:#74737a;--up:#3ddc97;--down:#ff5566;--amber:#f2b84b;--blue:#62aaff;color-scheme:dark}
-.vx-ticker{position:fixed;left:0;right:0;bottom:0;z-index:55;padding-bottom:env(safe-area-inset-bottom,0px);overflow:hidden;background:var(--panel);border-top:1px solid var(--line-2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.vx-ticker{position:fixed;left:0;right:0;bottom:0;z-index:55;padding-bottom:env(safe-area-inset-bottom,0px);overflow:hidden;--fg:#f3f1ee;--fg-dim:#a6a4aa;--fg-mute:#8f8e96;--line:#3d3f44;--line-2:#3d3f44;--up:#3ddc97;--down:#ff5566;color:#f3f1ee;background:#2b2d31;border-top:1px solid #3d3f44;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
 .vx-ticker-track{display:flex;width:max-content;animation:vx-tick 150s linear infinite}
 .vx-ticker:hover .vx-ticker-track{animation-play-state:paused}
 .vx-ticker-list{display:flex;list-style:none;margin:0;padding:0;flex:none}
@@ -74,6 +74,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-tk-chg{font-size:12px}
 @keyframes vx-tick{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.vx-ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.vx-ticker-track{animation:none}}
+.vx-dark .vx-ticker{--fg-mute:#74737a;--line:#26262a;--line-2:#3b3b41;background:#121214;border-top-color:#3b3b41}
 .vx-dark .vx-site-head{background:rgba(10,10,11,.94)}
 .vx-dark .vx-brand .vx-word{filter:none}
 .vx-dark .vx-pill:hover{background:#fff}
