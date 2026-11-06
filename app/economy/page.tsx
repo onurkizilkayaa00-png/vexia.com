@@ -57,7 +57,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:520px){.vx-login{display:none}.vx-brand .vx-word{height:11px}.vx-brand .vx-mark{height:28px}}
 .vx-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;padding-block:34px 18px}
 .vx-sect-title{font:500 clamp(3rem,7vw,5.6rem)/.92 var(--serif);letter-spacing:-.03em;margin-top:12px}
-.vx-subnav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.vx-subnav{margin-top:24px;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
 .vx-subnav::-webkit-scrollbar{display:none}
 .vx-subnav a{font:500 12px/1 var(--tech);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-dim);padding:15px 0;white-space:nowrap}
 .vx-subnav a:hover{color:var(--red)}
@@ -1284,9 +1284,11 @@ function noiseTile(): HTMLCanvasElement {
 /* Gercek fotograf kullanmak icin: PHOTOS["podium"] = "/img/x.jpg" ya da PHOTOS["podium-41"] = "..." (tur-seed).
    Fotograf siyah-beyaza cevrilir, ayni kirmizi sis efekti uygulanir. */
 const PHOTOS: Record<string, string> = {};
+/* TASLAK: true iken her kutuya picsum.photos'tan rastgele (konuyla ilgisiz) foto gelir. Gercek fotolari PHOTOS'a yazinca onlar kullanilir. Internet yoksa cizim gorsel gosterilir. */
+const PLACEHOLDER_PHOTOS = true;
 
 function paintArt(cv: HTMLCanvasElement, kind: string, key: string, seed: number, w: number, h: number) {
-  const photo = PHOTOS[kind + "-" + seed] || PHOTOS[kind];
+  const photo = PHOTOS[kind + "-" + seed] || PHOTOS[kind] || (PLACEHOLDER_PHOTOS ? "https://picsum.photos/seed/" + kind + "-" + seed + "/" + w + "/" + h : "");
   if (!S[kind] && !photo) return;
   cv.width = w;
   cv.height = h;
@@ -1994,7 +1996,6 @@ export default function EconomyPage() {
       </header>
 
       <main>
-        
         <div className="vx-wrap">
           <nav className="vx-subnav" aria-label="Economy sections">
             {SUBNAV.map((s) => (
