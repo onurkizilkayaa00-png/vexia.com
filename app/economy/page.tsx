@@ -65,6 +65,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-dek{font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:#d8d6d2;max-width:52ch}
 .vx-play{display:inline-flex;color:var(--fg)}
 .vx-play svg{display:block}
+.vx-hero-left{min-width:0;display:flex;flex-direction:column;gap:20px}
 .vx-hs{position:relative;min-width:0}
 .vx-hs-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .vx-hs-track::-webkit-scrollbar{display:none}
@@ -85,7 +86,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-hs-strip canvas{position:absolute;inset:0}
 .vx-hs-dots{position:absolute;right:22px;bottom:18px;display:flex;gap:5px;pointer-events:auto}
 .vx-hs-ui{position:absolute;left:0;right:0;top:0;aspect-ratio:909/494;pointer-events:none;z-index:3}
-.vx-hs-ui .vx-arrow{top:auto;bottom:-17px;pointer-events:auto}
+.vx-hs-ui .vx-arrow{top:50%;bottom:auto;margin-top:-17px;pointer-events:auto}
 .vx-hs-dots button{width:18px;height:15px;padding:6px 0;background:var(--line-2);background-clip:content-box}
 .vx-hs-dots button[aria-current="true"]{background:var(--red);background-clip:content-box}
 .vx-rail{display:flex;flex-direction:column}
@@ -106,7 +107,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
   .vx-hs-copy{padding:0 16px 20px}
   .vx-hs-dek,.vx-hs-dots{display:none}
   .vx-hs-card h2{font-size:1.5rem}
-  .vx-hs-ui .vx-arrow{display:grid;width:30px;height:30px;bottom:-15px}
+  .vx-hs-ui .vx-arrow{display:grid;width:30px;height:30px;margin-top:-15px}
   .vx-hs-ui .vx-arrow.vx-prev{left:0}.vx-hs-ui .vx-arrow.vx-next{right:0}
   .vx-rail-item{grid-template-columns:minmax(0,1fr) 110px}
 }
@@ -1818,19 +1819,19 @@ const RAIL: Story[] = [
   ["gold", "L", 33, "Commodities", "Gold's long climb meets its first real test", "5 min read"],
 ];
 
-/* Ana manset slider: [gorsel, sis, seed, kategori, baslik, aciklama, sure, tarih, alt-serit gorsel, sis, seed] */
-type Hero = [string, string, number, string, string, string, string, string, string, string, number];
+/* Ana manset slider: [gorsel, sis, seed, kategori, baslik, aciklama, sure, tarih] */
+type Hero = [string, string, number, string, string, string, string, string];
 const HERO: Hero[] = [
-  ["podium", "TL", 3, "Politics & economy", "Tariff threats from Washington rattle global supply chains", "Allies weigh retaliation while importers rush to stockpile goods ahead of the deadline.", "7 min read", "Nov 6th 2026", "floor", "L", 103],
-  ["bankfront", "BL", 4, "Central banks", "Central banks run into a wall of sticky prices", "Rate cuts are still on the table, but stubborn inflation leaves few easy moves.", "7 min read", "Nov 6th 2026", "skyline", "TL", 104],
-  ["capitol", "LB", 5, "Fiscal policy", "A budget standoff on Capitol Hill puts the bond market on edge", "Lawmakers trade blame as investors demand a higher premium to hold government debt.", "6 min read", "Nov 5th 2026", "columns", "BL", 105],
-  ["bull", "LT", 6, "Markets", "Wall Street's rally leans on a handful of AI giants", "Index gains look broad on the surface, but a few firms are doing most of the lifting.", "6 min read", "Nov 5th 2026", "screens", "LB", 106],
-  ["summit", "XL", 7, "Trade", "Leaders gather for a summit as the trade truce nears its deadline", "Negotiators say a deal is within reach. Markets are not yet convinced.", "8 min read", "Nov 4th 2026", "press", "L", 107],
-  ["press", "TL", 8, "Central banks", "At the podium, the Fed chair keeps markets guessing", "A cautious press conference leaves traders split on whether the next move is a cut.", "5 min read", "Nov 4th 2026", "capitol", "BL", 108],
-  ["floor", "L", 9, "Markets", "Traders brace for a volatile close as yields climb", "A sharp move in Treasuries is spilling into equities, currencies and credit.", "4 min read", "Nov 3rd 2026", "bull", "TL", 109],
-  ["bankfront", "BL", 10, "Banking", "Wall Street's biggest banks brace for tougher capital rules", "Lenders warn that higher buffers could squeeze lending just as growth slows.", "6 min read", "Nov 3rd 2026", "bankfront", "LT", 110],
-  ["coin", "LB", 11, "Crypto", "Bitcoin holds its range as fund inflows return", "Spot funds have pulled in fresh money for a second week, but the breakout is still missing.", "4 min read", "Nov 2nd 2026", "floor", "XL", 111],
-  ["ship", "LT", 12, "Trade", "Freight rates ease as shipping lines add capacity", "Cheaper container rates are good news for retailers and a worry for carriers.", "5 min read", "Nov 2nd 2026", "summit", "BL", 112],
+  ["podium", "TL", 3, "Politics & economy", "Tariff threats from Washington rattle global supply chains", "Allies weigh retaliation while importers rush to stockpile goods ahead of the deadline.", "7 min read", "Nov 6th 2026"],
+  ["bankfront", "BL", 4, "Central banks", "Central banks run into a wall of sticky prices", "Rate cuts are still on the table, but stubborn inflation leaves few easy moves.", "7 min read", "Nov 6th 2026"],
+  ["capitol", "LB", 5, "Fiscal policy", "A budget standoff on Capitol Hill puts the bond market on edge", "Lawmakers trade blame as investors demand a higher premium to hold government debt.", "6 min read", "Nov 5th 2026"],
+  ["bull", "LT", 6, "Markets", "Wall Street's rally leans on a handful of AI giants", "Index gains look broad on the surface, but a few firms are doing most of the lifting.", "6 min read", "Nov 5th 2026"],
+  ["summit", "XL", 7, "Trade", "Leaders gather for a summit as the trade truce nears its deadline", "Negotiators say a deal is within reach. Markets are not yet convinced.", "8 min read", "Nov 4th 2026"],
+  ["press", "TL", 8, "Central banks", "At the podium, the Fed chair keeps markets guessing", "A cautious press conference leaves traders split on whether the next move is a cut.", "5 min read", "Nov 4th 2026"],
+  ["floor", "L", 9, "Markets", "Traders brace for a volatile close as yields climb", "A sharp move in Treasuries is spilling into equities, currencies and credit.", "4 min read", "Nov 3rd 2026"],
+  ["bankfront", "BL", 10, "Banking", "Wall Street's biggest banks brace for tougher capital rules", "Lenders warn that higher buffers could squeeze lending just as growth slows.", "6 min read", "Nov 3rd 2026"],
+  ["coin", "LB", 11, "Crypto", "Bitcoin holds its range as fund inflows return", "Spot funds have pulled in fresh money for a second week, but the breakout is still missing.", "4 min read", "Nov 2nd 2026"],
+  ["ship", "LT", 12, "Trade", "Freight rates ease as shipping lines add capacity", "Cheaper container rates are good news for retailers and a worry for carriers.", "5 min read", "Nov 2nd 2026"],
 ];
 
 const ST: Story[] = [
@@ -2036,6 +2037,7 @@ export default function EconomyPage() {
 
         {/* ---------- HERO (slider) ---------- */}
         <section className="vx-wrap vx-hero-grid" aria-label="Top stories">
+          <div className="vx-hero-left">
           <div className="vx-hs" role="region" aria-roledescription="carousel" aria-label="Top stories slider">
             <div className="vx-hs-track" ref={heroRef} onScroll={onHeroScroll}>
               {HERO.map((s, i) => (
@@ -2059,9 +2061,6 @@ export default function EconomyPage() {
                         </div>
                       </div>
                     </div>
-                    <div className="vx-hs-strip">
-                      <Art kind={s[8]} paint={s[9]} seed={s[10]} w={909} h={170} />
-                    </div>
                   </a>
                 </article>
               ))}
@@ -2083,6 +2082,10 @@ export default function EconomyPage() {
               ))}
             </div>
             </div>
+          </div>
+          <div className="vx-hs-strip">
+            <Art kind="bankfront" paint="BL" seed={120} w={909} h={170} label="Banking and finance" />
+          </div>
           </div>
           <aside className="vx-rail" aria-label="More top stories">
             {RAIL.map((s) => (
