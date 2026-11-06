@@ -63,6 +63,17 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-play svg{display:block}
 .vx-hero-left{min-width:0;display:flex;flex-direction:column;gap:20px}
 .vx.vx-dark{--ink:#0a0a0b;--panel:#121214;--panel-2:#19191c;--line:#26262a;--line-2:#3b3b41;--fg:#f3f1ee;--fg-dim:#a6a4aa;--fg-mute:#74737a;--up:#3ddc97;--down:#ff5566;--amber:#f2b84b;--blue:#62aaff;color-scheme:dark}
+.vx-ticker{overflow:hidden;background:var(--panel);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.vx-ticker-track{display:flex;width:max-content;animation:vx-tick 150s linear infinite}
+.vx-ticker:hover .vx-ticker-track{animation-play-state:paused}
+.vx-ticker-list{display:flex;list-style:none;margin:0;padding:0;flex:none}
+.vx-tk{display:flex;align-items:baseline;gap:8px;padding:11px 22px;white-space:nowrap;border-right:1px solid var(--line);font:500 13px/1 var(--tech)}
+.vx-tk-tag{font-style:normal;font:600 10px/1 var(--tech);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-mute)}
+.vx-tk-name{font-weight:600;letter-spacing:.03em}
+.vx-tk-val{color:var(--fg)}
+.vx-tk-chg{font-size:12px}
+@keyframes vx-tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.vx-ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.vx-ticker-track{animation:none}}
 .vx-dark .vx-site-head{background:rgba(10,10,11,.94)}
 .vx-dark .vx-brand .vx-word{filter:none}
 .vx-dark .vx-pill:hover{background:#fff}
@@ -1953,6 +1964,40 @@ const SEC: [string, number][] = [
 ];
 const HEAT_CLS = ["vx-h1", "", "", "vx-h4", "", "", "", ""];
 
+/* Kayan ekonomi bandi: sayfadaki tum veriler (piyasalar, kripto, doviz, emtia, faiz, enflasyon, sektorler, YTD) */
+type Tick = { tag: string; name: string; val: string; chg?: string; up?: boolean };
+const pctTxt = (v: number, d = 2) => (v >= 0 ? "▲ " : "▼ ") + Math.abs(v).toFixed(d) + "%";
+const MK_TAG: Record<string, string> = { btc: "Crypto", spx: "Equities", ndx: "Equities", xau: "Commodities", brent: "Commodities", eur: "Currencies", try: "Currencies", us10: "Rates" };
+const TICKER: Tick[] = [
+  ...MK.map((a) => ({ tag: MK_TAG[a.id] || "Markets", name: a.name, val: valText(a), chg: chgText(a), up: dir(a) })),
+  ...CR.filter((r) => r[0] !== "BTC").map((r) => ({ tag: "Crypto", name: r[1], val: r[2], chg: pctTxt(r[3]), up: r[3] >= 0 })),
+  ...([["Fed", 3.75], ["ECB", 2.0], ["BoE", 3.75], ["BoJ", 0.75], ["CBRT", 31.0]] as [string, number][]).map((r) => ({ tag: "Policy rate", name: r[0], val: r[1].toFixed(2) + "%" })),
+  ...([["US", 3.0], ["Euro area", 2.1], ["Britain", 3.4], ["Japan", 2.6]] as [string, number][]).map((r) => ({ tag: "Inflation", name: r[0], val: r[1].toFixed(1) + "%" })),
+  ...SEC.map((r) => ({ tag: "US sector", name: r[0], val: "", chg: pctTxt(r[1], 1), up: r[1] >= 0 })),
+  ...YTD.map((r) => ({ tag: "Year to date", name: r.name, val: "", chg: pctTxt(r.v, 1), up: r.v >= 0 })),
+];
+
+function EcoTicker() {
+  return (
+    <div className="vx-ticker" role="region" aria-label="Economy ticker">
+      <div className="vx-ticker-track">
+        {[0, 1].map((k) => (
+          <ul className="vx-ticker-list" key={k} aria-hidden={k === 1 ? true : undefined}>
+            {TICKER.map((t, i) => (
+              <li className="vx-tk" key={i}>
+                <i className="vx-tk-tag">{t.tag}</i>
+                <b className="vx-tk-name">{t.name}</b>
+                {t.val ? <span className="vx-num vx-tk-val">{t.val}</span> : null}
+                {t.chg ? <span className={"vx-num vx-tk-chg " + (t.up ? "vx-up" : "vx-down")}>{t.chg}</span> : null}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const MONTHS = ["Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26"];
 const TEN = ["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "20Y", "30Y"];
 
@@ -2083,6 +2128,8 @@ export default function EconomyPage() {
           </div>
         </div>
       </header>
+
+      <EcoTicker />
 
       <main key={dark ? "dark" : "light"}>
         {/* ---------- HERO (slider) ---------- */}
