@@ -86,13 +86,15 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-hs-card .vx-rec{font:500 11px/1.3 var(--tech);letter-spacing:.04em;color:#d8d6d2}
 .vx-hs-card .vx-read{color:var(--fg)}
 .vx-hs-card:hover h2{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
-.vx-hs-strip{position:relative;width:100%;aspect-ratio:909/170;background:#000;overflow:hidden;flex:none}
-.vx-hs-strip canvas{position:absolute;inset:0}
+.vx-hs-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;flex:none}
+.vx-hs-strip-item{position:relative;aspect-ratio:454/170;background:#000;overflow:hidden;min-width:0}
+.vx-hs-strip-item canvas{position:absolute;inset:0}
 .vx-hs-strip-link{position:absolute;inset:0;display:flex;align-items:flex-end;z-index:2;background:linear-gradient(90deg,rgba(10,10,11,.82) 0%,rgba(10,10,11,.5) 55%,rgba(10,10,11,.1) 100%)}
-.vx-hs-strip-copy{padding:0 30px 20px;display:flex;flex-direction:column;gap:7px;max-width:62ch}
-.vx-hs-strip-copy h3{font:500 clamp(1.15rem,2.1vw,1.8rem)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.vx-hs-strip-copy{padding:0 18px 14px;display:flex;flex-direction:column;gap:6px}
+.vx-hs-strip-copy h3{font:500 clamp(1rem,1.55vw,1.4rem)/1.12 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 .vx-hs-strip-link:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
-@media(max-width:700px){.vx-hs-strip-copy{padding:0 16px 12px}.vx-hs-strip-copy .vx-eyebrow{display:none}.vx-hs-strip-copy h3{font-size:1rem}}
+@media(max-width:700px){.vx-hs-strip-copy{padding:0 12px 10px}.vx-hs-strip-copy .vx-eyebrow{display:none}.vx-hs-strip-copy h3{font-size:.9rem}}
+@media(max-width:480px){.vx-hs-strip{grid-template-columns:minmax(0,1fr)}.vx-hs-strip-item{aspect-ratio:909/300}.vx-hs-strip-copy h3{font-size:1rem}}
 .vx-hs-dots{position:absolute;right:22px;bottom:18px;display:flex;gap:5px;pointer-events:auto}
 .vx-hs-ui{position:absolute;left:0;right:0;top:0;aspect-ratio:909/494;pointer-events:none;z-index:3}
 .vx-hs-ui .vx-arrow{top:50%;bottom:auto;margin-top:-20px;width:40px;height:40px;pointer-events:auto;background:none;color:#fff;border-radius:0;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55));transition:transform .15s,opacity .15s}
@@ -137,7 +139,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-t-spark{grid-area:spark;height:44px;width:92px}
 @media(max-width:1100px){.vx-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.vx-t-val{font-size:20px}.vx-tile{grid-template-columns:minmax(0,1fr) 70px}.vx-t-spark{width:70px}}
-.vx-sec{padding-top:64px}
+.vx-sec{padding-top:48px}
 .vx-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:20px;margin-bottom:24px}
 .vx-sec-title{font:500 clamp(2rem,3.6vw,3rem)/1 var(--serif);letter-spacing:-.02em;margin-top:10px}
 .vx-sec-sub{max-width:56ch;color:var(--fg-dim);margin-top:10px}
@@ -145,7 +147,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-c8{grid-column:span 8}.vx-c4{grid-column:span 4}.vx-c7{grid-column:span 7}.vx-c5{grid-column:span 5}.vx-c3{grid-column:span 3}
 .vx-gap-top{margin-top:20px}
 @media(max-width:1000px){.vx-c8,.vx-c4,.vx-c7,.vx-c5,.vx-c3{grid-column:1/-1}}
-.vx-panel{background:var(--panel);border:1px solid var(--line);padding:22px;min-width:0}
+.vx-panel{background:var(--panel);border:1px solid var(--line);padding:18px;min-width:0}
 .vx-panel-title{font:600 11px/1.2 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-dim);margin-bottom:16px}
 .vx-stack{display:flex;flex-direction:column;gap:20px;min-width:0}
 .vx-chart{position:relative;width:100%;min-width:0}
@@ -163,7 +165,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-tip-row b{font-weight:600;margin-left:auto;padding-left:10px}
 .vx-chart-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .vx-px{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.vx-btc-px{font:600 clamp(2rem,4vw,3rem)/1 var(--tech);font-variant-numeric:tabular-nums}
+.vx-btc-px{font:600 clamp(1.5rem,2.6vw,2rem)/1 var(--tech);font-variant-numeric:tabular-nums}
 .vx-chg{font:600 15px/1 var(--tech);font-variant-numeric:tabular-nums}
 .vx-sub{font:500 12px/1.4 var(--tech);letter-spacing:.05em;color:var(--fg-dim);margin-top:8px}
 .vx-tabs{display:flex;border:1px solid var(--line-2)}
@@ -177,6 +179,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-kv dt{color:var(--fg-dim);font-size:13px}
 .vx-kv dd{font:600 14px var(--tech);font-variant-numeric:tabular-nums;text-align:right}
 .vx-gauge{display:flex;justify-content:center}
+.vx-gauge svg{width:190px;height:auto}
 .vx-gauge-read{text-align:center;font:500 13px var(--tech);letter-spacing:.06em;color:var(--fg-dim);margin-top:-6px}
 .vx-gauge-read b{display:block;font:600 34px/1.1 var(--tech);color:var(--fg)}
 .vx-tbl-wrap{overflow-x:auto}
@@ -205,7 +208,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-card-val span{display:block;font-size:12px;margin-top:5px}
 .vx-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;font:500 12px var(--tech);color:var(--fg-dim)}
 .vx-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
-.vx-heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:92px;gap:3px}
+.vx-heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:70px;gap:3px}
 .vx-heat div{padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;font:600 12px/1.2 var(--tech);letter-spacing:.04em}
 .vx-heat div b{font:600 18px/1 var(--tech);font-variant-numeric:tabular-nums}
 .vx-heat .vx-h1{grid-column:1/3;grid-row:1/3}
@@ -1962,7 +1965,7 @@ const pctCell = (v: number) => (
   </td>
 );
 
-const H_BTC = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 300 : typeof window !== "undefined" && window.innerWidth < 1000 ? 400 : 470);
+const H_BTC = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 210 : typeof window !== "undefined" && window.innerWidth < 1000 ? 250 : 290);
 
 /* ------------------------------------------------------------------ */
 /* SAYFA                                                                */
@@ -2131,13 +2134,24 @@ export default function EconomyPage() {
             </div>
           </div>
           <div className="vx-hs-strip">
-            <Art kind="bankfront" paint="BL" seed={120} w={909} h={170} label="Banking and finance" />
-            <a className="vx-hs-strip-link" href="#vx-latest">
-              <div className="vx-hs-strip-copy">
-                <p className="vx-eyebrow">Banking &amp; finance</p>
-                <h3>Lenders weigh thinner margins as credit conditions tighten</h3>
-              </div>
-            </a>
+            <div className="vx-hs-strip-item">
+              <Art kind="bankfront" paint="BL" seed={120} w={454} h={170} label="Banking and finance" />
+              <a className="vx-hs-strip-link" href="#vx-latest">
+                <div className="vx-hs-strip-copy">
+                  <p className="vx-eyebrow">Banking &amp; finance</p>
+                  <h3>Lenders weigh thinner margins as credit conditions tighten</h3>
+                </div>
+              </a>
+            </div>
+            <div className="vx-hs-strip-item">
+              <Art kind="chip" paint="LT" seed={121} w={454} h={170} label="Technology" />
+              <a className="vx-hs-strip-link" href="#vx-latest">
+                <div className="vx-hs-strip-copy">
+                  <p className="vx-eyebrow">Technology</p>
+                  <h3>Chipmakers ride the AI boom as export curbs loom</h3>
+                </div>
+              </a>
+            </div>
           </div>
           </div>
           <aside className="vx-rail" aria-label="More top stories">
@@ -2317,7 +2331,7 @@ export default function EconomyPage() {
                     className="vx-chart"
                     draw={(host) =>
                       lineChart(host, {
-                        h: 190,
+                        h: 140,
                         label: a.name + " 30-day chart",
                         x: stamps(30, 86400000).map((d) => F_DM.format(d)),
                         series: [{ name: a.name, color: dir(a) ? C.up : C.down, data: s30(a), area: true }],
@@ -2404,7 +2418,7 @@ export default function EconomyPage() {
                 className="vx-chart"
                 draw={(host) =>
                   lineChart(host, {
-                    h: 270,
+                    h: 200,
                     label: "Consumer price inflation",
                     x: MONTHS,
                     suf: "%",
@@ -2436,7 +2450,7 @@ export default function EconomyPage() {
                       { name: "BoJ", v: 0.75 },
                       { name: "CBRT", v: 31.0 },
                     ].map((r) => ({ ...r, color: C.grey })),
-                    { fmt: (v) => v.toFixed(2), label: "Central bank policy rates", labW: 52, valW: 50, rh: 44 }
+                    { fmt: (v) => v.toFixed(2), label: "Central bank policy rates", labW: 52, valW: 50, rh: 32 }
                   )
                 }
               />
@@ -2457,7 +2471,7 @@ export default function EconomyPage() {
                 className="vx-chart"
                 draw={(host) =>
                   lineChart(host, {
-                    h: 270,
+                    h: 200,
                     label: "US Treasury yield curve",
                     x: TEN,
                     suf: "%",
