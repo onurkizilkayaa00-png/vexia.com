@@ -74,7 +74,6 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-tk-chg{font-size:12px}
 @keyframes vx-tick{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.vx-ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.vx-ticker-track{animation:none}}
-.vx-dark .vx-ticker{--fg-mute:#74737a;--line:#26262a;--line-2:#3b3b41;background:#121214;border-top-color:#3b3b41}
 .vx-dark .vx-site-head{background:rgba(10,10,11,.94)}
 .vx-dark .vx-brand .vx-word{filter:none}
 .vx-dark .vx-pill:hover{background:#fff}
