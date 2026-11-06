@@ -1291,7 +1291,27 @@ function noiseTile(): HTMLCanvasElement {
 
 /* Gercek fotograf kullanmak icin: PHOTOS["podium"] = "/img/x.jpg" ya da PHOTOS["podium-41"] = "..." (tur-seed).
    Fotograf siyah-beyaza cevrilir, ayni kirmizi sis efekti uygulanir. */
-const PHOTOS: Record<string, string> = {};
+const PHOTOS: Record<string, string> = {
+  /* Trump / siyaset */
+  podium: "https://imageio.forbes.com/specials-images/imageserve/69cdc567d25e0de685a4b3b2/0x0.jpg?crop=1898%2C1266%2Cx0%2Cy0%2Csafe&fit=bounds&format=jpg&height=900&width=1600",
+  capitol: "https://chronicle.brightspotcdn.com/dims4/default/b4343c2/2147483647/strip/true/crop/2294x1529%2B327%2B0/resize/840x560%21/quality/90/?url=http%3A%2F%2Fchronicle-brightspot.s3.us-east-1.amazonaws.com%2F52%2F6f%2Fda52b931441bab4cf5245e56646d%2Fcapitol052820.jpg",
+  summit: "https://static.euronews.com/articles/stories/03/99/02/34/1440x810_cmsv2_5fcde12a-554b-5b85-9c3d-27db36ac60ed-3990234.jpg",
+  press: "https://imageio.forbes.com/specials-images/imageserve/69cdc567d25e0de685a4b3b2/0x0.jpg?crop=1898%2C1266%2Cx0%2Cy0%2Csafe&fit=bounds&format=jpg&height=900&width=1600",
+
+  /* Bankalar ve merkez bankalari */
+  bankfront: "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iJOa4oKkMmRQ/v0/-1x-1.webp",
+  columns: "https://static.euronews.com/articles/stories/08/10/91/10/1200x675_cmsv2_286828e8-8c1e-50b0-a5cf-fde90c9a2ca6-8109110.jpg",
+
+  /* Piyasalar ve kripto */
+  floor: "https://cdn.imweb.me/upload/S20190804d9792b26dca27/bf1da33260889.png",
+  screens: "https://cdn.imweb.me/upload/S20190804d9792b26dca27/bf1da33260889.png",
+  bull: "https://media.tacdn.com/media/attractions-splice-spp-674x446/07/0b/77/de.jpg",
+  coin: "https://g.foolcdn.com/editorial/images/655346/bitcoin-cryptocurrency-digital-ethereum-dollar-gold-investment-getty.jpg",
+};
+
+/* Fotoğraflar uzaktaki yayıncı/CDN adreslerinden yüklenir. Kaynakların kullanım
+   koşullarını yayına almadan önce kontrol edin; editoryal görseller ticari
+   kullanım için ayrıca lisans gerektirebilir. */
 /* TASLAK: true iken her kutuya picsum.photos'tan rastgele (konuyla ilgisiz) foto gelir. Gercek fotolari PHOTOS'a yazinca onlar kullanilir. Internet yoksa cizim gorsel gosterilir. */
 const PLACEHOLDER_PHOTOS = true;
 /* Konuya gore etiketli foto (loremflickr). Etiketler sahne turune gore. Gercek foto icin PHOTOS'u kullan. */
@@ -1366,7 +1386,6 @@ function paintArt(cv: HTMLCanvasElement, kind: string, key: string, seed: number
   };
   if (photo) {
     const im = new Image();
-    im.crossOrigin = "anonymous";
     im.onload = () => {
       const k = Math.max(w / im.width, h / im.height),
         iw = im.width * k,
