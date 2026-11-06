@@ -1302,7 +1302,7 @@ function noiseTile(): HTMLCanvasElement {
 }
 
 /* Gercek fotograf kullanmak icin: PHOTOS["podium"] = "/img/x.jpg" ya da PHOTOS["podium-41"] = "..." (tur-seed).
-   Fotograf siyah-beyaza cevrilir, ayni kirmizi sis efekti uygulanir. */
+   Fotograf renkli kalir, kirmizi sis efekti uygulanir. */
 const PHOTOS: Record<string, string> = {
   /* Trump / siyaset */
   podium: "https://imageio.forbes.com/specials-images/imageserve/69cdc567d25e0de685a4b3b2/0x0.jpg?crop=1898%2C1266%2Cx0%2Cy0%2Csafe&fit=bounds&format=jpg&height=900&width=1600",
@@ -1404,9 +1404,7 @@ function paintArt(cv: HTMLCanvasElement, kind: string, key: string, seed: number
         ih = im.height * k;
       c.fillStyle = "#000";
       c.fillRect(0, 0, w, h);
-      c.filter = "grayscale(1) contrast(1.25)";
       c.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih);
-      c.filter = "none";
       finish();
     };
     im.onerror = () => {
