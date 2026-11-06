@@ -63,7 +63,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-play svg{display:block}
 .vx-hero-left{min-width:0;display:flex;flex-direction:column;gap:20px}
 .vx.vx-dark{--ink:#0a0a0b;--panel:#121214;--panel-2:#19191c;--line:#26262a;--line-2:#3b3b41;--fg:#f3f1ee;--fg-dim:#a6a4aa;--fg-mute:#74737a;--up:#3ddc97;--down:#ff5566;--amber:#f2b84b;--blue:#62aaff;color-scheme:dark}
-.vx-ticker{overflow:hidden;background:var(--panel);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.vx-ticker{position:fixed;left:0;right:0;bottom:0;z-index:55;padding-bottom:env(safe-area-inset-bottom,0px);overflow:hidden;background:var(--panel);border-top:1px solid var(--line-2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
 .vx-ticker-track{display:flex;width:max-content;animation:vx-tick 150s linear infinite}
 .vx-ticker:hover .vx-ticker-track{animation-play-state:paused}
 .vx-ticker-list{display:flex;list-style:none;margin:0;padding:0;flex:none}
@@ -155,9 +155,9 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-sec-title{font:500 clamp(2rem,3.6vw,3rem)/1 var(--serif);letter-spacing:-.02em;margin-top:10px}
 .vx-sec-sub{max-width:56ch;color:var(--fg-dim);margin-top:10px}
 .vx-grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.vx-c8{grid-column:span 8}.vx-c4{grid-column:span 4}.vx-c7{grid-column:span 7}.vx-c5{grid-column:span 5}.vx-c3{grid-column:span 3}
+.vx-c6{grid-column:span 6}.vx-c8{grid-column:span 8}.vx-c4{grid-column:span 4}.vx-c7{grid-column:span 7}.vx-c5{grid-column:span 5}.vx-c3{grid-column:span 3}
 .vx-gap-top{margin-top:20px}
-@media(max-width:1000px){.vx-c8,.vx-c4,.vx-c7,.vx-c5,.vx-c3{grid-column:1/-1}}
+@media(max-width:1000px){.vx-c8,.vx-c6,.vx-c4,.vx-c7,.vx-c5,.vx-c3{grid-column:1/-1}}
 .vx-panel{background:var(--panel);border:1px solid var(--line);padding:18px;min-width:0}
 .vx-panel-title{font:600 11px/1.2 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-dim);margin-bottom:16px}
 .vx-stack{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -174,6 +174,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-tip-row{display:flex;align-items:center;gap:7px;white-space:nowrap}
 .vx-tip-row i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .vx-tip-row b{font-weight:600;margin-left:auto;padding-left:10px}
+.vx-c4.vx-feature .vx-thumb,.vx-feature.vx-c4 .vx-thumb{aspect-ratio:16/9}
 .vx-chart-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .vx-px{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .vx-btc-px{font:600 clamp(1.5rem,2.6vw,2rem)/1 var(--tech);font-variant-numeric:tabular-nums}
@@ -194,10 +195,10 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-gauge-read{text-align:center;font:500 13px var(--tech);letter-spacing:.06em;color:var(--fg-dim);margin-top:-6px}
 .vx-gauge-read b{display:block;font:600 34px/1.1 var(--tech);color:var(--fg)}
 .vx-tbl-wrap{overflow-x:auto}
-:where(.vx) table{width:100%;border-collapse:collapse;min-width:620px}
+:where(.vx) table{width:100%;border-collapse:collapse;min-width:560px}
 :where(.vx) th{font:600 11px/1 var(--tech);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-mute);text-align:right;padding:0 10px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap}
 :where(.vx) :is(th,td):first-child{text-align:left;padding-left:0}
-:where(.vx) td{padding:17px 10px;border-bottom:1px solid var(--line);text-align:right;font:500 14px var(--tech);font-variant-numeric:tabular-nums;white-space:nowrap}
+:where(.vx) td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;font:500 14px var(--tech);font-variant-numeric:tabular-nums;white-space:nowrap}
 :where(.vx) tr:last-child td{border-bottom:0}
 .vx-coin{display:flex;align-items:center;gap:12px;font-family:var(--sans);text-align:left}
 .vx-coin b{font-weight:600}
@@ -255,7 +256,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-news button{background:var(--red);color:#fff;font:600 13px/1 var(--tech);letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;border-radius:2px}
 .vx-news button:hover{background:#ff2338}
 .vx-news-msg{margin-top:12px;font:500 12px var(--tech);letter-spacing:.04em;color:var(--fg-dim);min-height:18px}
-:where(.vx) footer{margin-top:72px;border-top:1px solid var(--line-2);padding-block:44px 56px}
+:where(.vx) footer{margin-top:72px;border-top:1px solid var(--line-2);padding-block:44px 104px}
 .vx-foot{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
 .vx-foot .vx-brand{padding:0 0 18px}
 .vx-foot p.vx-fine{font-size:12.5px;color:var(--fg-mute);max-width:46ch}
@@ -2010,7 +2011,7 @@ const pctCell = (v: number) => (
   </td>
 );
 
-const H_BTC = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 210 : typeof window !== "undefined" && window.innerWidth < 1000 ? 250 : 290);
+const H_BTC = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 190 : typeof window !== "undefined" && window.innerWidth < 1000 ? 230 : 230);
 
 /* ------------------------------------------------------------------ */
 /* SAYFA                                                                */
@@ -2128,8 +2129,6 @@ export default function EconomyPage() {
           </div>
         </div>
       </header>
-
-      <EcoTicker />
 
       <main key={dark ? "dark" : "light"}>
         {/* ---------- HERO (slider) ---------- */}
@@ -2255,7 +2254,7 @@ export default function EconomyPage() {
             </a>
           </div>
           <div className="vx-grid12">
-            <div className="vx-c8 vx-panel">
+            <div className="vx-c6 vx-panel">
               <div className="vx-chart-top">
                 <div>
                   <div className="vx-px">
@@ -2274,29 +2273,7 @@ export default function EconomyPage() {
               </div>
               <Mount className="vx-chart" sig={range} draw={drawBtc} />
             </div>
-            <aside className="vx-c4 vx-stack">
-              <div className="vx-panel">
-                <h3 className="vx-panel-title">Key figures</h3>
-                <dl className="vx-kv">
-                  {BTC_KV.map((r) => (
-                    <div key={r[0]}>
-                      <dt>{r[0]}</dt>
-                      <dd>{r[1]}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <div className="vx-panel">
-                <h3 className="vx-panel-title">Fear &amp; Greed index</h3>
-                <Mount className="vx-gauge" draw={(h) => gauge(h, 61)} />
-                <p className="vx-gauge-read">
-                  <b>61</b>Greed
-                </p>
-              </div>
-            </aside>
-          </div>
-          <div className="vx-grid12 vx-gap-top">
-            <div className="vx-c8 vx-panel">
+            <div className="vx-c6 vx-panel">
               <h3 className="vx-panel-title">Top assets by market value</h3>
               <div className="vx-tbl-wrap">
                 <table>
@@ -2336,6 +2313,26 @@ export default function EconomyPage() {
                 </table>
               </div>
             </div>
+          </div>
+          <div className="vx-grid12 vx-gap-top">
+              <div className="vx-c4 vx-panel">
+                <h3 className="vx-panel-title">Key figures</h3>
+                <dl className="vx-kv">
+                  {BTC_KV.map((r) => (
+                    <div key={r[0]}>
+                      <dt>{r[0]}</dt>
+                      <dd>{r[1]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="vx-c4 vx-panel">
+                <h3 className="vx-panel-title">Fear &amp; Greed index</h3>
+                <Mount className="vx-gauge" draw={(h) => gauge(h, 61)} />
+                <p className="vx-gauge-read">
+                  <b>61</b>Greed
+                </p>
+              </div>
             <a className="vx-c4 vx-feature" href="#vx-crypto">
               <Thumb kind="coin" paint="BL" seed={8} w={800} h={600} label="Coins with painted red strokes" />
               <p className="vx-eyebrow vx-red" style={{ marginTop: 16 }}>
@@ -2668,6 +2665,8 @@ export default function EconomyPage() {
           </div>
         </div>
       </footer>
+
+      <EcoTicker />
     </div>
   );
 }
