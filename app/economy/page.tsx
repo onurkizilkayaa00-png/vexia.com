@@ -1994,13 +1994,7 @@ export default function EconomyPage() {
       </header>
 
       <main>
-        {/* ---------- SECTION HEAD ---------- */}
-        <section className="vx-wrap vx-section-head">
-          <div>
-            <p className="vx-eyebrow vx-red">The Vexia</p>
-            <h1 className="vx-sect-title">Economy</h1>
-          </div>
-        </section>
+        
         <div className="vx-wrap">
           <nav className="vx-subnav" aria-label="Economy sections">
             {SUBNAV.map((s) => (
