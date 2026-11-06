@@ -62,7 +62,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-play{display:inline-flex;color:var(--fg)}
 .vx-play svg{display:block}
 .vx-hero-left{min-width:0;display:flex;flex-direction:column;gap:20px}
-.vx-hs,.vx-news{--ink:#0a0a0b;--fg:#f3f1ee;--fg-dim:#a6a4aa;--fg-mute:#74737a;--line:#26262a;--line-2:#3b3b41;color:#f3f1ee}
+.vx-hs,.vx-hs-strip,.vx-news{--ink:#0a0a0b;--fg:#f3f1ee;--fg-dim:#a6a4aa;--fg-mute:#74737a;--line:#26262a;--line-2:#3b3b41;color:#f3f1ee}
 .vx-hs{position:relative;min-width:0}
 .vx-hs-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .vx-hs-track::-webkit-scrollbar{display:none}
@@ -81,16 +81,24 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-hs-card:hover h2{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
 .vx-hs-strip{position:relative;width:100%;aspect-ratio:909/170;background:#000;overflow:hidden;flex:none}
 .vx-hs-strip canvas{position:absolute;inset:0}
+.vx-hs-strip-link{position:absolute;inset:0;display:flex;align-items:flex-end;z-index:2;background:linear-gradient(90deg,rgba(10,10,11,.82) 0%,rgba(10,10,11,.5) 55%,rgba(10,10,11,.1) 100%)}
+.vx-hs-strip-copy{padding:0 30px 20px;display:flex;flex-direction:column;gap:7px;max-width:62ch}
+.vx-hs-strip-copy h3{font:500 clamp(1.15rem,2.1vw,1.8rem)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.vx-hs-strip-link:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:700px){.vx-hs-strip-copy{padding:0 16px 12px}.vx-hs-strip-copy .vx-eyebrow{display:none}.vx-hs-strip-copy h3{font-size:1rem}}
 .vx-hs-dots{position:absolute;right:22px;bottom:18px;display:flex;gap:5px;pointer-events:auto}
 .vx-hs-ui{position:absolute;left:0;right:0;top:0;aspect-ratio:909/494;pointer-events:none;z-index:3}
-.vx-hs-ui .vx-arrow{top:50%;bottom:auto;margin-top:-17px;pointer-events:auto}
+.vx-hs-ui .vx-arrow{top:50%;bottom:auto;margin-top:-20px;width:40px;height:40px;pointer-events:auto;background:none;color:#fff;border-radius:0;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55));transition:transform .15s,opacity .15s}
+.vx-hs-ui .vx-arrow:hover{background:none;transform:scale(1.15)}
+.vx-hs-ui .vx-arrow svg{width:24px;height:24px}
+.vx-hs-ui .vx-arrow.vx-prev{left:8px}.vx-hs-ui .vx-arrow.vx-next{right:8px}
 .vx-hs-dots button{width:18px;height:15px;padding:6px 0;background:var(--line-2);background-clip:content-box}
 .vx-hs-dots button[aria-current="true"]{background:var(--red);background-clip:content-box}
 .vx-rail{display:flex;flex-direction:column}
-.vx-rail-item{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.vx-rail-item{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:6px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .vx-rail-item:first-child{padding-top:0}
 .vx-rail-item:last-child{border-bottom:0;padding-bottom:0}
-.vx-rail-item h3{font:500 clamp(19px,1.7vw,23px)/1.15 var(--serif);letter-spacing:-.01em;margin:8px 0 12px;text-wrap:balance}
+.vx-rail-item h3{font:500 clamp(18px,1.5vw,21px)/1.18 var(--serif);letter-spacing:-.01em;margin:8px 0 12px;text-wrap:balance}
 .vx-rail-item:hover h3,.vx-story:hover h3,.vx-ep:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
 .vx-thumb{position:relative;overflow:hidden;background:#000;aspect-ratio:16/10}
 .vx-thumb canvas{position:absolute;inset:0}
@@ -106,7 +114,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
   .vx-hs-card h2{font-size:1.5rem}
   .vx-hs-ui .vx-arrow{display:grid;width:30px;height:30px;margin-top:-15px}
   .vx-hs-ui .vx-arrow.vx-prev{left:0}.vx-hs-ui .vx-arrow.vx-next{right:0}
-  .vx-rail-item{grid-template-columns:minmax(0,1fr) 110px}
+  .vx-rail-item{grid-template-columns:minmax(0,1fr) 150px}
 }
 .vx-strip-wrap{margin-top:34px}
 .vx-strip-head{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-bottom:12px}
@@ -1961,6 +1969,7 @@ export default function EconomyPage() {
   const trackRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
+  const heroPause = useRef(false);
   const onHeroScroll = () => {
     const el = heroRef.current;
     if (el && el.clientWidth) setSlide(Math.round(el.scrollLeft / el.clientWidth));
@@ -1971,6 +1980,17 @@ export default function EconomyPage() {
     const n = (i + HERO.length) % HERO.length;
     el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
   };
+  useEffect(() => {
+    if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      const el = heroRef.current;
+      if (heroPause.current || !el || !el.clientWidth) return;
+      const cur = Math.round(el.scrollLeft / el.clientWidth);
+      const last = cur >= HERO.length - 1;
+      el.scrollTo({ left: last ? 0 : (cur + 1) * el.clientWidth, behavior: last ? "auto" : "smooth" });
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, []);
   const R = RANGES[range];
 
   const drawBtc = (host: HTMLDivElement) => {
@@ -2033,7 +2053,7 @@ export default function EconomyPage() {
         {/* ---------- HERO (slider) ---------- */}
         <section className="vx-wrap vx-hero-grid" aria-label="Top stories">
           <div className="vx-hero-left">
-          <div className="vx-hs" role="region" aria-roledescription="carousel" aria-label="Top stories slider">
+          <div className="vx-hs" role="region" aria-roledescription="carousel" aria-label="Top stories slider" onMouseEnter={() => { heroPause.current = true; }} onMouseLeave={() => { heroPause.current = false; }} onFocus={() => { heroPause.current = true; }} onBlur={() => { heroPause.current = false; }}>
             <div className="vx-hs-track" ref={heroRef} onScroll={onHeroScroll}>
               {HERO.map((s, i) => (
                 <article className="vx-hs-card" key={s[4]} role="group" aria-roledescription="slide" aria-label={i + 1 + " of " + HERO.length}>
@@ -2062,12 +2082,12 @@ export default function EconomyPage() {
             </div>
             <div className="vx-hs-ui">
               <button className="vx-arrow vx-prev" type="button" aria-label="Previous story" onClick={() => goHero(slide - 1)}>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.4">
                   <path d="M9 2 4 7l5 5" />
                 </svg>
               </button>
               <button className="vx-arrow vx-next" type="button" aria-label="Next story" onClick={() => goHero(slide + 1)}>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.4">
                   <path d="m5 2 5 5-5 5" />
                 </svg>
               </button>
@@ -2080,6 +2100,12 @@ export default function EconomyPage() {
           </div>
           <div className="vx-hs-strip">
             <Art kind="bankfront" paint="BL" seed={120} w={909} h={170} label="Banking and finance" />
+            <a className="vx-hs-strip-link" href="#vx-latest">
+              <div className="vx-hs-strip-copy">
+                <p className="vx-eyebrow">Banking &amp; finance</p>
+                <h3>Lenders weigh thinner margins as credit conditions tighten</h3>
+              </div>
+            </a>
           </div>
           </div>
           <aside className="vx-rail" aria-label="More top stories">
