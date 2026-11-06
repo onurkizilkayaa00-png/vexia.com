@@ -72,16 +72,20 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-hs-link{display:flex;flex-direction:column;width:100%}
 .vx-hs-img{position:relative;width:100%;aspect-ratio:909/494;background:#000;overflow:hidden;flex:none}
 .vx-hs-img canvas{position:absolute;inset:0}
-.vx-hs-body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:9px;flex:1;min-height:176px}
-.vx-hs-eyebrow{font:600 10px/1.2 var(--tech);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
-.vx-hs-card h2{font:500 clamp(1.5rem,2.5vw,2.25rem)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance;max-width:26ch}
-.vx-hs-dek{font-size:15px;line-height:1.45;color:#d8d6d2;max-width:62ch}
-.vx-hs-card .vx-rec{font:500 11px/1.3 var(--tech);letter-spacing:.04em;color:var(--fg-dim)}
-.vx-hs-card .vx-read{color:var(--fg);margin-top:auto;padding-top:6px}
-.vx-hs-card:hover h2{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
+.vx-hs-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.9) 0%,rgba(10,10,11,.5) 36%,rgba(10,10,11,0) 66%)}
+.vx-hs-copy{position:absolute;left:0;right:0;bottom:0;padding:0 30px 26px;display:flex;flex-direction:column;gap:9px;z-index:2}
+.vx-hs-eyebrow{font:600 11px/1.2 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+.vx-hs-card h2{font:500 clamp(1.7rem,3.3vw,3rem)/1.05 var(--serif);letter-spacing:-.02em;text-wrap:balance;max-width:20ch}
+.vx-hs-dek{font-size:15px;line-height:1.45;color:#e6e4e0;max-width:56ch}
+.vx-hs-meta{display:flex;align-items:center;gap:16px;margin-top:4px}
+.vx-hs-card .vx-rec{font:500 11px/1.3 var(--tech);letter-spacing:.04em;color:#d8d6d2}
+.vx-hs-card .vx-read{color:var(--fg)}
+.vx-hs-card:hover h2{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
+.vx-hs-strip{position:relative;width:100%;aspect-ratio:909/170;background:#000;overflow:hidden;flex:none}
+.vx-hs-strip canvas{position:absolute;inset:0}
+.vx-hs-dots{position:absolute;right:22px;bottom:18px;display:flex;gap:5px;pointer-events:auto}
 .vx-hs-ui{position:absolute;left:0;right:0;top:0;aspect-ratio:909/494;pointer-events:none;z-index:3}
 .vx-hs-ui .vx-arrow{top:auto;bottom:-17px;pointer-events:auto}
-.vx-hs-dots{position:absolute;right:22px;bottom:22px;display:flex;gap:5px;z-index:3}
 .vx-hs-dots button{width:18px;height:15px;padding:6px 0;background:var(--line-2);background-clip:content-box}
 .vx-hs-dots button[aria-current="true"]{background:var(--red);background-clip:content-box}
 .vx-rail{display:flex;flex-direction:column}
@@ -99,8 +103,9 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
   .vx-rail-item:first-child{padding-top:16px;border-top:1px solid var(--line)}
 }
 @media(max-width:700px){
-  .vx-hs-body{padding:18px 18px 22px}
-  .vx-hs-dots{display:none}
+  .vx-hs-copy{padding:0 16px 20px}
+  .vx-hs-dek,.vx-hs-dots{display:none}
+  .vx-hs-card h2{font-size:1.5rem}
   .vx-hs-ui .vx-arrow{display:grid;width:30px;height:30px;bottom:-15px}
   .vx-hs-ui .vx-arrow.vx-prev{left:0}.vx-hs-ui .vx-arrow.vx-next{right:0}
   .vx-rail-item{grid-template-columns:minmax(0,1fr) 110px}
@@ -1207,6 +1212,8 @@ S.floor = (c, w, h, r) => {
 
 /* ---- kirmizi sis efekti (sol koseden, her kutu icin farkli) ---- */
 /* [x, y, erisim, yogunluk]  x=0 hep sol kenar; y koseyi/yuksekligi belirler */
+S.bankfront = S.columns;
+
 const FOG: Record<string, number[]> = {
   TL: [0, 0, 0.82, 1],
   BL: [0, 1, 0.8, 1],
@@ -1286,9 +1293,30 @@ function noiseTile(): HTMLCanvasElement {
 const PHOTOS: Record<string, string> = {};
 /* TASLAK: true iken her kutuya picsum.photos'tan rastgele (konuyla ilgisiz) foto gelir. Gercek fotolari PHOTOS'a yazinca onlar kullanilir. Internet yoksa cizim gorsel gosterilir. */
 const PLACEHOLDER_PHOTOS = true;
+/* Konuya gore etiketli foto (loremflickr). Etiketler sahne turune gore. Gercek foto icin PHOTOS'u kullan. */
+const PHOTO_TAGS: Record<string, string> = {
+  podium: "politician,podium,speech",
+  capitol: "capitol,congress,government",
+  summit: "summit,world leaders,meeting",
+  press: "press conference,microphones",
+  columns: "bank,building,columns",
+  bankfront: "jpmorgan,bank,headquarters",
+  bull: "wall street,bull,new york",
+  floor: "stock exchange,trading floor",
+  skyline: "financial district,skyscrapers",
+  screens: "stock market,trading screens",
+  coin: "bitcoin,cryptocurrency",
+  gold: "gold bars,vault",
+  ship: "container ship,port",
+  chip: "microchip,semiconductor",
+  pump: "oil,refinery",
+  currency: "dollar,banknotes",
+  turbines: "wind turbines,energy",
+  crowd: "protest,crowd,workers",
+};
 
 function paintArt(cv: HTMLCanvasElement, kind: string, key: string, seed: number, w: number, h: number) {
-  const photo = PHOTOS[kind + "-" + seed] || PHOTOS[kind] || (PLACEHOLDER_PHOTOS ? "https://picsum.photos/seed/" + kind + "-" + seed + "/" + w + "/" + h : "");
+  const photo = PHOTOS[kind + "-" + seed] || PHOTOS[kind] || (PLACEHOLDER_PHOTOS && PHOTO_TAGS[kind] ? "https://loremflickr.com/" + w + "/" + h + "/" + encodeURIComponent(PHOTO_TAGS[kind]) + "?lock=" + seed : "");
   if (!S[kind] && !photo) return;
   cv.width = w;
   cv.height = h;
@@ -1790,24 +1818,24 @@ const RAIL: Story[] = [
   ["gold", "L", 33, "Commodities", "Gold's long climb meets its first real test", "5 min read"],
 ];
 
-/* Ana manset slider: [gorsel, sis, seed, kategori, baslik, aciklama, sure, tarih] */
-type Hero = [string, string, number, string, string, string, string, string];
+/* Ana manset slider: [gorsel, sis, seed, kategori, baslik, aciklama, sure, tarih, alt-serit gorsel, sis, seed] */
+type Hero = [string, string, number, string, string, string, string, string, string, string, number];
 const HERO: Hero[] = [
-  ["podium", "TL", 3, "Politics & economy", "Tariff threats from Washington rattle global supply chains", "Allies weigh retaliation while importers rush to stockpile goods ahead of the deadline.", "7 min read", "Nov 6th 2026"],
-  ["columns", "BL", 4, "Central banks", "Central banks run into a wall of sticky prices", "Rate cuts are still on the table, but stubborn inflation and a softening jobs market leave few easy moves.", "7 min read", "Nov 6th 2026"],
-  ["capitol", "LB", 5, "Fiscal policy", "A budget standoff on Capitol Hill puts the bond market on edge", "Lawmakers trade blame as investors demand a higher premium to hold government debt.", "6 min read", "Nov 5th 2026"],
-  ["bull", "LT", 6, "Markets", "Wall Street's rally leans on a handful of AI giants", "Index gains look broad on the surface, but a few firms are doing most of the lifting.", "6 min read", "Nov 5th 2026"],
-  ["summit", "XL", 7, "Trade", "Leaders gather for a summit as the trade truce nears its deadline", "Negotiators say a deal is within reach. Markets are not yet convinced.", "8 min read", "Nov 4th 2026"],
-  ["press", "TL", 8, "Central banks", "At the podium, the Fed chair keeps markets guessing", "A cautious press conference leaves traders split on whether the next move is a cut.", "5 min read", "Nov 4th 2026"],
-  ["floor", "L", 9, "Markets", "Traders brace for a volatile close as yields climb", "A sharp move in Treasuries is spilling into equities, currencies and credit.", "4 min read", "Nov 3rd 2026"],
-  ["skyline", "BL", 10, "Business", "Office towers sit half-empty as lenders tighten", "Banks with heavy property exposure are quietly setting aside more for losses.", "6 min read", "Nov 3rd 2026"],
-  ["coin", "LB", 11, "Crypto", "Bitcoin holds its range as fund inflows return", "Spot funds have pulled in fresh money for a second week, but the breakout is still missing.", "4 min read", "Nov 2nd 2026"],
-  ["ship", "LT", 12, "Trade", "Freight rates ease as shipping lines add capacity", "Cheaper container rates are good news for retailers and a worry for carriers.", "5 min read", "Nov 2nd 2026"],
+  ["podium", "TL", 3, "Politics & economy", "Tariff threats from Washington rattle global supply chains", "Allies weigh retaliation while importers rush to stockpile goods ahead of the deadline.", "7 min read", "Nov 6th 2026", "floor", "L", 103],
+  ["bankfront", "BL", 4, "Central banks", "Central banks run into a wall of sticky prices", "Rate cuts are still on the table, but stubborn inflation leaves few easy moves.", "7 min read", "Nov 6th 2026", "skyline", "TL", 104],
+  ["capitol", "LB", 5, "Fiscal policy", "A budget standoff on Capitol Hill puts the bond market on edge", "Lawmakers trade blame as investors demand a higher premium to hold government debt.", "6 min read", "Nov 5th 2026", "columns", "BL", 105],
+  ["bull", "LT", 6, "Markets", "Wall Street's rally leans on a handful of AI giants", "Index gains look broad on the surface, but a few firms are doing most of the lifting.", "6 min read", "Nov 5th 2026", "screens", "LB", 106],
+  ["summit", "XL", 7, "Trade", "Leaders gather for a summit as the trade truce nears its deadline", "Negotiators say a deal is within reach. Markets are not yet convinced.", "8 min read", "Nov 4th 2026", "press", "L", 107],
+  ["press", "TL", 8, "Central banks", "At the podium, the Fed chair keeps markets guessing", "A cautious press conference leaves traders split on whether the next move is a cut.", "5 min read", "Nov 4th 2026", "capitol", "BL", 108],
+  ["floor", "L", 9, "Markets", "Traders brace for a volatile close as yields climb", "A sharp move in Treasuries is spilling into equities, currencies and credit.", "4 min read", "Nov 3rd 2026", "bull", "TL", 109],
+  ["bankfront", "BL", 10, "Banking", "Wall Street's biggest banks brace for tougher capital rules", "Lenders warn that higher buffers could squeeze lending just as growth slows.", "6 min read", "Nov 3rd 2026", "bankfront", "LT", 110],
+  ["coin", "LB", 11, "Crypto", "Bitcoin holds its range as fund inflows return", "Spot funds have pulled in fresh money for a second week, but the breakout is still missing.", "4 min read", "Nov 2nd 2026", "floor", "XL", 111],
+  ["ship", "LT", 12, "Trade", "Freight rates ease as shipping lines add capacity", "Cheaper container rates are good news for retailers and a worry for carriers.", "5 min read", "Nov 2nd 2026", "summit", "BL", 112],
 ];
 
 const ST: Story[] = [
   ["podium", "BL", 41, "Politics", "Campaign promises meet the arithmetic of a ballooning deficit", "6 min read"],
-  ["columns", "TL", 42, "Banking", "Regional lenders face a reckoning over commercial property", "6 min read"],
+  ["bankfront", "TL", 42, "Banking", "Regional lenders face a reckoning over commercial property", "6 min read"],
   ["capitol", "LB", 43, "Fiscal policy", "Congress edges toward another shutdown deadline", "5 min read"],
   ["chip", "LT", 44, "Technology", "AI spending is propping up growth. For how long?", "7 min read"],
   ["bull", "L", 45, "Markets", "Retail investors pile back into stocks as valuations stretch", "5 min read"],
@@ -2015,18 +2043,24 @@ export default function EconomyPage() {
                   <a className="vx-hs-link" href="#vx-latest">
                     <div className="vx-hs-img">
                       <Art kind={s[0]} paint={s[1]} seed={s[2]} w={909} h={494} label={s[4]} />
+                      <div className="vx-hs-shade" />
+                      <div className="vx-hs-copy">
+                        <p className="vx-hs-eyebrow">{s[3]}</p>
+                        <h2>{s[4]}</h2>
+                        <p className="vx-hs-dek">{s[5]}</p>
+                        <div className="vx-hs-meta">
+                          <span className="vx-read">
+                            <span className="vx-play">
+                              <PlayIcon />
+                            </span>
+                            {s[6]}
+                          </span>
+                          <span className="vx-rec">Published on {s[7]}</span>
+                        </div>
+                      </div>
                     </div>
-                    <div className="vx-hs-body">
-                      <p className="vx-hs-eyebrow">{s[3]}</p>
-                      <h2>{s[4]}</h2>
-                      <p className="vx-hs-dek">{s[5]}</p>
-                      <p className="vx-rec">Published on {s[7]}</p>
-                      <span className="vx-read">
-                        <span className="vx-play">
-                          <PlayIcon />
-                        </span>
-                        {s[6]}
-                      </span>
+                    <div className="vx-hs-strip">
+                      <Art kind={s[8]} paint={s[9]} seed={s[10]} w={909} h={170} />
                     </div>
                   </a>
                 </article>
@@ -2043,11 +2077,11 @@ export default function EconomyPage() {
                   <path d="m5 2 5 5-5 5" />
                 </svg>
               </button>
-            </div>
-            <div className="vx-hs-dots">
+              <div className="vx-hs-dots">
               {HERO.map((s, i) => (
                 <button key={s[4]} type="button" aria-label={"Go to story " + (i + 1)} aria-current={i === slide} onClick={() => goHero(i)} />
               ))}
+            </div>
             </div>
           </div>
           <aside className="vx-rail" aria-label="More top stories">
