@@ -62,6 +62,13 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-play{display:inline-flex;color:var(--fg)}
 .vx-play svg{display:block}
 .vx-hero-left{min-width:0;display:flex;flex-direction:column;gap:20px}
+.vx.vx-dark{--ink:#0a0a0b;--panel:#121214;--panel-2:#19191c;--line:#26262a;--line-2:#3b3b41;--fg:#f3f1ee;--fg-dim:#a6a4aa;--fg-mute:#74737a;--up:#3ddc97;--down:#ff5566;--amber:#f2b84b;--blue:#62aaff;color-scheme:dark}
+.vx-dark .vx-site-head{background:rgba(10,10,11,.94)}
+.vx-dark .vx-brand .vx-word{filter:none}
+.vx-dark .vx-pill:hover{background:#fff}
+.vx-dark .vx-rowbox .vx-arrow:hover{background:#fff}
+.vx-dark .vx-dek{color:#d8d6d2}
+.vx-dark .vx-tip{background:#000;box-shadow:none}
 .vx-hs,.vx-hs-strip,.vx-news{--ink:#0a0a0b;--fg:#f3f1ee;--fg-dim:#a6a4aa;--fg-mute:#74737a;--line:#26262a;--line-2:#3b3b41;color:#f3f1ee}
 .vx-hs{position:relative;min-width:0}
 .vx-hs-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -258,9 +265,9 @@ type Rnd = () => number;
 type Scene = (c: Ctx, w: number, h: number, r: Rnd) => void;
 
 const NS = "http://www.w3.org/2000/svg";
-const UP = "#0f9d62";
-const DOWN = "#e0283c";
-const WHITE = "#0a0a0b";
+const THEME_LIGHT = { up: "#0f9d62", down: "#e0283c", white: "#0a0a0b", dot: "#ffffff", bar: "rgba(10,10,11,.07)", grey: "#aab0bb", blue: "#2f7fe0", amber: "#d99a1c", heatUp: "rgba(15,157,98,", heatDown: "rgba(224,40,60," };
+const THEME_DARK = { up: "#3ddc97", down: "#ff5566", white: "#f3f1ee", dot: "#0a0a0b", bar: "rgba(255,255,255,.2)", grey: "#c9ced6", blue: "#62aaff", amber: "#f2b84b", heatUp: "rgba(61,220,151,", heatDown: "rgba(255,85,102," };
+const C = { ...THEME_LIGHT };
 const MUTE = "#74737a";
 
 function svgEl(tag: string, attrs?: Record<string, string | number>, parent?: Element): SVGElement {
@@ -1529,7 +1536,7 @@ function lineChart(host: HTMLElement, cfg: LineCfg) {
       bw = Math.max(1, (pw / n) * 0.7);
     cfg.vol.forEach((v, i) => {
       const bh = (v / vmax) * (vB - vT);
-      svgEl("rect", { x: X(i) - bw / 2, y: vB - bh, width: bw, height: bh, fill: "rgba(10,10,11,.07)" }, svg);
+      svgEl("rect", { x: X(i) - bw / 2, y: vB - bh, width: bw, height: bh, fill: C.bar }, svg);
     });
   }
   const defs = svgEl("defs", undefined, svg);
@@ -1557,7 +1564,7 @@ function lineChart(host: HTMLElement, cfg: LineCfg) {
     if (s.dash) p.setAttribute("stroke-dasharray", s.dash);
     if (cfg.dots)
       s.data.forEach((v, i) => {
-        svgEl("circle", { cx: X(i), cy: Y(v), r: 3, fill: "#ffffff", stroke: s.color, "stroke-width": 1.6 }, svg);
+        svgEl("circle", { cx: X(i), cy: Y(v), r: 3, fill: C.dot, stroke: s.color, "stroke-width": 1.6 }, svg);
       });
   });
   if (cfg.endDot) {
@@ -1567,7 +1574,7 @@ function lineChart(host: HTMLElement, cfg: LineCfg) {
   }
   const cross = svgEl("line", { y1: m.t, y2: m.t + ph, class: "vx-cross", visibility: "hidden" }, svg);
   const dots = cfg.series.map((s) =>
-    svgEl("circle", { r: 4.2, fill: s.color, stroke: "#ffffff", "stroke-width": 2, visibility: "hidden" }, svg)
+    svgEl("circle", { r: 4.2, fill: s.color, stroke: C.dot, "stroke-width": 2, visibility: "hidden" }, svg)
   );
   const tip = document.createElement("div");
   tip.className = "vx-tip";
@@ -1666,7 +1673,7 @@ function bars(host: HTMLElement, rows: BarRow[], opts: { rh?: number; label?: st
     t.textContent = r.name;
     const bx = r.v >= 0 ? zx : zx + r.v * sc,
       bw = Math.max(1.5, Math.abs(r.v) * sc);
-    svgEl("rect", { x: bx, y: y + (rh - bh) / 2, width: bw, height: bh, fill: r.color || (r.v >= 0 ? UP : DOWN) }, svg);
+    svgEl("rect", { x: bx, y: y + (rh - bh) / 2, width: bw, height: bh, fill: r.color || (r.v >= 0 ? C.up : C.down) }, svg);
     const vt = svgEl(
       "text",
       { x: r.v >= 0 ? bx + bw + 7 : bx - 7, y: y + rh / 2 + 4, "text-anchor": r.v >= 0 ? "start" : "end", class: "vx-valt" },
@@ -1710,8 +1717,8 @@ function gauge(host: HTMLElement, val: number) {
     );
   });
   const n = pt(val, R - 20);
-  svgEl("line", { x1: cx, y1: cy, x2: n[0].toFixed(1), y2: n[1].toFixed(1), stroke: WHITE, "stroke-width": 3, "stroke-linecap": "round" }, svg);
-  svgEl("circle", { cx: cx, cy: cy, r: 7, fill: WHITE }, svg);
+  svgEl("line", { x1: cx, y1: cy, x2: n[0].toFixed(1), y2: n[1].toFixed(1), stroke: C.white, "stroke-width": 3, "stroke-linecap": "round" }, svg);
+  svgEl("circle", { cx: cx, cy: cy, r: 7, fill: C.white }, svg);
   const l = svgEl("text", { x: cx - R, y: cy + 16, class: "vx-ytick", "text-anchor": "middle" }, svg);
   l.textContent = "Fear";
   const rr = svgEl("text", { x: cx + R, y: cy + 16, class: "vx-ytick", "text-anchor": "middle" }, svg);
@@ -1970,6 +1977,21 @@ export default function EconomyPage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
   const heroPause = useRef(false);
+  const [dark, setDark] = useState(false);
+  Object.assign(C, dark ? THEME_DARK : THEME_LIGHT);
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("vx-theme") === "dark") setDark(true);
+    } catch (e) {}
+  }, []);
+  const toggleDark = () => {
+    const n = !dark;
+    setDark(n);
+    setSlide(0);
+    try {
+      window.localStorage.setItem("vx-theme", n ? "dark" : "light");
+    } catch (e) {}
+  };
   const onHeroScroll = () => {
     const el = heroRef.current;
     if (el && el.clientWidth) setSlide(Math.round(el.scrollLeft / el.clientWidth));
@@ -2001,7 +2023,7 @@ export default function EconomyPage() {
       x: d.x,
       xs: d.xs,
       vol: d.vol,
-      series: [{ name: "BTC/USD", color: UP, data: d.data, area: true, w: 2.2 }],
+      series: [{ name: "BTC/USD", color: C.up, data: d.data, area: true, w: 2.2 }],
       pre: "$",
       dec: 0,
       ticks: 5,
@@ -2018,7 +2040,7 @@ export default function EconomyPage() {
   const scrollTrack = (dx: number) => trackRef.current?.scrollBy({ left: dx, behavior: "smooth" });
 
   return (
-    <div className="vx" id="vx-top">
+    <div className={"vx" + (dark ? " vx-dark" : "")} id="vx-top">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       {/* ---------- HEADER ---------- */}
@@ -2033,6 +2055,18 @@ export default function EconomyPage() {
             ))}
           </nav>
           <div className="vx-head-actions">
+            <button className="vx-icon-btn" type="button" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark} onClick={toggleDark}>
+              {dark ? (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="10" cy="10" r="3.6" />
+                  <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" />
+                </svg>
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M16.5 11.6A7 7 0 0 1 8.4 3.5a7 7 0 1 0 8.1 8.1z" />
+                </svg>
+              )}
+            </button>
             <button className="vx-icon-btn" type="button" aria-label="Search">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
                 <circle cx="8.6" cy="8.6" r="6" />
@@ -2049,7 +2083,7 @@ export default function EconomyPage() {
         </div>
       </header>
 
-      <main>
+      <main key={dark ? "dark" : "light"}>
         {/* ---------- HERO (slider) ---------- */}
         <section className="vx-wrap vx-hero-grid" aria-label="Top stories">
           <div className="vx-hero-left">
@@ -2144,7 +2178,7 @@ export default function EconomyPage() {
                 </div>
                 <div className="vx-t-val">{valText(a)}</div>
                 <div className={"vx-t-chg " + (dir(a) ? "vx-up" : "vx-down")}>{chgText(a)}</div>
-                <Mount className="vx-t-spark" draw={(h) => spark(h, s30(a), dir(a) ? UP : DOWN)} />
+                <Mount className="vx-t-spark" draw={(h) => spark(h, s30(a), dir(a) ? C.up : C.down)} />
               </div>
             ))}
           </div>
@@ -2235,7 +2269,7 @@ export default function EconomyPage() {
                         {pctCell(r[4])}
                         <td>{r[5]}</td>
                         <td>
-                          <Mount className="vx-row-spark" draw={(h) => spark(h, walk(r[6], 28, 100, 100 * (1 + r[4] / 100), 0.012), r[4] >= 0 ? UP : DOWN)} />
+                          <Mount className="vx-row-spark" draw={(h) => spark(h, walk(r[6], 28, 100, 100 * (1 + r[4] / 100), 0.012), r[4] >= 0 ? C.up : C.down)} />
                         </td>
                       </tr>
                     ))}
@@ -2288,7 +2322,7 @@ export default function EconomyPage() {
                         h: 190,
                         label: a.name + " 30-day chart",
                         x: stamps(30, 86400000).map((d) => F_DM.format(d)),
-                        series: [{ name: a.name, color: dir(a) ? UP : DOWN, data: s30(a), area: true }],
+                        series: [{ name: a.name, color: dir(a) ? C.up : C.down, data: s30(a), area: true }],
                         pre: a.pre,
                         suf: a.suf,
                         dec: a.dec,
@@ -2322,7 +2356,7 @@ export default function EconomyPage() {
                 {SEC.map((s, i) => {
                   const v = s[1],
                     al = (0.16 + Math.min(1, Math.abs(v) / 1.3) * 0.5).toFixed(2),
-                    bg = v >= 0 ? "rgba(15,157,98," + al + ")" : "rgba(224,40,60," + al + ")";
+                    bg = v >= 0 ? C.heatUp + al + ")" : C.heatDown + al + ")";
                   return (
                     <div key={s[0]} className={HEAT_CLS[i]} style={{ background: bg }}>
                       <span>{s[0]}</span>
@@ -2352,15 +2386,15 @@ export default function EconomyPage() {
               <h3 className="vx-panel-title">Consumer prices, % change on a year earlier</h3>
               <div className="vx-legend">
                 <span>
-                  <i style={{ background: "#0a0a0b" }} />
+                  <i style={{ background: C.white }} />
                   United States
                 </span>
                 <span>
-                  <i style={{ background: "#2f7fe0" }} />
+                  <i style={{ background: C.blue }} />
                   Euro area
                 </span>
                 <span>
-                  <i style={{ background: "#d99a1c" }} />
+                  <i style={{ background: C.amber }} />
                   Britain
                 </span>
                 <span>
@@ -2381,9 +2415,9 @@ export default function EconomyPage() {
                     min: 1,
                     max: 4,
                     series: [
-                      { name: "United States", color: "#0a0a0b", data: [3.0, 3.0, 2.9, 2.8, 2.9, 3.1, 3.0, 2.9, 2.9, 3.0, 3.1, 3.0] },
-                      { name: "Euro area", color: "#2f7fe0", data: [2.2, 2.1, 2.0, 2.1, 2.0, 1.9, 2.0, 2.1, 2.2, 2.1, 2.0, 2.1] },
-                      { name: "Britain", color: "#d99a1c", data: [3.6, 3.5, 3.4, 3.5, 3.4, 3.3, 3.4, 3.5, 3.6, 3.5, 3.4, 3.4] },
+                      { name: "United States", color: C.white, data: [3.0, 3.0, 2.9, 2.8, 2.9, 3.1, 3.0, 2.9, 2.9, 3.0, 3.1, 3.0] },
+                      { name: "Euro area", color: C.blue, data: [2.2, 2.1, 2.0, 2.1, 2.0, 1.9, 2.0, 2.1, 2.2, 2.1, 2.0, 2.1] },
+                      { name: "Britain", color: C.amber, data: [3.6, 3.5, 3.4, 3.5, 3.4, 3.3, 3.4, 3.5, 3.6, 3.5, 3.4, 3.4] },
                       { name: "Japan", color: "#f7071f", data: [2.9, 3.0, 2.8, 2.7, 2.7, 2.6, 2.5, 2.6, 2.7, 2.8, 2.7, 2.6] },
                     ],
                   })
@@ -2403,7 +2437,7 @@ export default function EconomyPage() {
                       { name: "BoE", v: 3.75 },
                       { name: "BoJ", v: 0.75 },
                       { name: "CBRT", v: 31.0 },
-                    ].map((r) => ({ ...r, color: "#aab0bb" })),
+                    ].map((r) => ({ ...r, color: C.grey })),
                     { fmt: (v) => v.toFixed(2), label: "Central bank policy rates", labW: 52, valW: 50, rh: 44 }
                   )
                 }
@@ -2413,7 +2447,7 @@ export default function EconomyPage() {
               <h3 className="vx-panel-title">US Treasury yield curve</h3>
               <div className="vx-legend">
                 <span>
-                  <i style={{ background: "#0a0a0b" }} />
+                  <i style={{ background: C.white }} />
                   Today
                 </span>
                 <span>
@@ -2435,7 +2469,7 @@ export default function EconomyPage() {
                     dots: true,
                     series: [
                       { name: "One month ago", color: MUTE, dash: "5 4", data: [3.92, 3.88, 3.8, 3.72, 3.66, 3.7, 3.86, 4.04, 4.2, 4.74, 4.8], w: 1.6 },
-                      { name: "Today", color: "#0a0a0b", data: [3.78, 3.74, 3.66, 3.58, 3.52, 3.55, 3.7, 3.88, 4.08, 4.62, 4.7] },
+                      { name: "Today", color: C.white, data: [3.78, 3.74, 3.66, 3.58, 3.52, 3.55, 3.7, 3.88, 4.08, 4.62, 4.7] },
                     ],
                   })
                 }
