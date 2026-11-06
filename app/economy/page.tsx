@@ -57,25 +57,35 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:520px){.vx-login{display:none}.vx-brand .vx-word{height:11px}.vx-brand .vx-mark{height:28px}}
 .vx-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;padding-block:34px 18px}
 .vx-sect-title{font:500 clamp(3rem,7vw,5.6rem)/.92 var(--serif);letter-spacing:-.03em;margin-top:12px}
-.vx-sect-meta{font:500 12px/1.5 var(--tech);letter-spacing:.06em;color:var(--fg-dim);text-align:right}
 .vx-subnav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
 .vx-subnav::-webkit-scrollbar{display:none}
 .vx-subnav a{font:500 12px/1 var(--tech);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-dim);padding:15px 0;white-space:nowrap}
 .vx-subnav a:hover{color:var(--red)}
-@media(max-width:700px){.vx-sect-meta{text-align:left}}
-.vx-hero-grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:0 30px}
-.vx-hero{position:relative;min-height:clamp(480px,50vw,660px);overflow:hidden;background:#000;display:flex;align-items:flex-end}
-.vx-hero canvas{position:absolute;inset:0}
-.vx-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9) 0%,rgba(10,10,11,.55) 38%,rgba(10,10,11,0) 72%),linear-gradient(0deg,rgba(10,10,11,.72),rgba(10,10,11,0) 46%)}
-.vx-hero-copy{position:relative;padding:clamp(20px,3.2vw,46px);max-width:min(640px,100%)}
-.vx-hero h2{font:500 clamp(2.3rem,4.8vw,4.3rem)/1.02 var(--serif);letter-spacing:-.022em;margin:14px 0 16px;text-wrap:balance}
+.vx-hero-grid{display:grid;grid-template-columns:minmax(0,909px) minmax(0,1fr);gap:0 30px;align-items:stretch}
 .vx-dek{font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:#d8d6d2;max-width:52ch}
-.vx-hero .vx-meta{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);max-width:230px}
 .vx-play{display:inline-flex;color:var(--fg)}
 .vx-play svg{display:block}
-.vx-hero a.vx-cover{position:absolute;inset:0;z-index:2}
+.vx-hs{position:relative;min-width:0}
+.vx-hs-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.vx-hs-track::-webkit-scrollbar{display:none}
+.vx-hs-card{flex:0 0 100%;scroll-snap-align:start;min-width:0;background:#171717;display:flex}
+.vx-hs-link{display:flex;flex-direction:column;width:100%}
+.vx-hs-img{position:relative;width:100%;aspect-ratio:909/494;background:#000;overflow:hidden;flex:none}
+.vx-hs-img canvas{position:absolute;inset:0}
+.vx-hs-body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:9px;flex:1;min-height:176px}
+.vx-hs-eyebrow{font:600 10px/1.2 var(--tech);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
+.vx-hs-card h2{font:500 clamp(1.5rem,2.5vw,2.25rem)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance;max-width:26ch}
+.vx-hs-dek{font-size:15px;line-height:1.45;color:#d8d6d2;max-width:62ch}
+.vx-hs-card .vx-rec{font:500 11px/1.3 var(--tech);letter-spacing:.04em;color:var(--fg-dim)}
+.vx-hs-card .vx-read{color:var(--fg);margin-top:auto;padding-top:6px}
+.vx-hs-card:hover h2{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
+.vx-hs-ui{position:absolute;left:0;right:0;top:0;aspect-ratio:909/494;pointer-events:none;z-index:3}
+.vx-hs-ui .vx-arrow{top:auto;bottom:-17px;pointer-events:auto}
+.vx-hs-dots{position:absolute;right:22px;bottom:22px;display:flex;gap:5px;z-index:3}
+.vx-hs-dots button{width:18px;height:15px;padding:6px 0;background:var(--line-2);background-clip:content-box}
+.vx-hs-dots button[aria-current="true"]{background:var(--red);background-clip:content-box}
 .vx-rail{display:flex;flex-direction:column}
-.vx-rail-item{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:6px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.vx-rail-item{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .vx-rail-item:first-child{padding-top:0}
 .vx-rail-item:last-child{border-bottom:0;padding-bottom:0}
 .vx-rail-item h3{font:500 clamp(19px,1.7vw,23px)/1.15 var(--serif);letter-spacing:-.01em;margin:8px 0 12px;text-wrap:balance}
@@ -85,15 +95,15 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-rail-item .vx-thumb{aspect-ratio:4/3}
 @media(max-width:1000px){
   .vx-hero-grid{grid-template-columns:minmax(0,1fr)}
-  .vx-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
-  .vx-rail-item:nth-last-child(2){border-bottom:0;padding-bottom:0}
-  .vx-rail-item:nth-child(2){padding-top:0}
+  .vx-rail{margin-top:28px}
+  .vx-rail-item:first-child{padding-top:16px;border-top:1px solid var(--line)}
 }
 @media(max-width:700px){
-  .vx-hero-shade{background:linear-gradient(0deg,rgba(10,10,11,.94) 0%,rgba(10,10,11,.5) 58%,rgba(10,10,11,.05) 100%)}
-  .vx-rail{grid-template-columns:minmax(0,1fr)}
-  .vx-rail-item:nth-child(2){padding-top:16px}
-  .vx-rail-item:nth-last-child(2){border-bottom:1px solid var(--line);padding-bottom:16px}
+  .vx-hs-body{padding:18px 18px 22px}
+  .vx-hs-dots{display:none}
+  .vx-hs-ui .vx-arrow{display:grid;width:30px;height:30px;bottom:-15px}
+  .vx-hs-ui .vx-arrow.vx-prev{left:0}.vx-hs-ui .vx-arrow.vx-next{right:0}
+  .vx-rail-item{grid-template-columns:minmax(0,1fr) 110px}
 }
 .vx-strip-wrap{margin-top:34px}
 .vx-strip-head{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-bottom:12px}
@@ -785,113 +795,471 @@ S.currency = (c, w, h) => {
   }
 };
 
-/* kirmizi firca darbeleri */
-const PAINT: Record<string, number[][]> = {
-  L: [
-    [-0.08, 0.2, 0.5, 0.16, 0.3],
-    [-0.08, 0.56, 0.4, 0.6, 0.34],
-    [-0.08, 0.92, 0.55, 0.86, 0.28],
-  ],
-  R: [
-    [1.08, 0.18, 0.52, 0.24, 0.3],
-    [1.08, 0.58, 0.6, 0.54, 0.34],
-    [1.08, 0.94, 0.46, 0.9, 0.26],
-  ],
-  T: [
-    [0.1, -0.08, 0.14, 0.62, 0.26],
-    [0.52, -0.08, 0.46, 0.46, 0.2],
-    [0.9, -0.08, 0.84, 0.7, 0.28],
-  ],
-  D: [[0.02, 0.98, 0.98, 0.02, 0.3]],
-};
-
-function brush(x: Ctx, r: Rnd, x0: number, y0: number, x1: number, y1: number, wd: number, u: number) {
-  const dx = x1 - x0,
-    dy = y1 - y0,
-    L = Math.hypot(dx, dy) || 1,
-    nx = -dy / L,
-    ny = dx / L,
-    B = Math.round(wd * 0.55);
-  for (let i = 0; i < B; i++) {
-    const off = (r() - 0.5) * wd,
-      a = 0.6 + r() * 0.4,
-      s = r() * 0.06,
-      e = 1 - (r() < 0.55 ? r() * 0.22 : r() * 0.04);
-    const ax = x0 + dx * s + nx * off,
-      ay = y0 + dy * s + ny * off,
-      bx = x0 + dx * e + nx * off,
-      by = y0 + dy * e + ny * off;
-    x.strokeStyle = "rgba(255,255,255," + a.toFixed(2) + ")";
-    x.lineWidth = 2 + (r() * wd) / 16;
-    x.beginPath();
-    x.moveTo(ax, ay);
-    x.quadraticCurveTo((ax + bx) / 2 + (r() - 0.5) * wd * 0.08, (ay + by) / 2 + (r() - 0.5) * wd * 0.08, bx, by);
-    x.stroke();
-  }
-  x.globalCompositeOperation = "destination-out";
-  for (let i = 0; i < Math.round(wd * 0.12); i++) {
-    const o2 = (r() - 0.5) * wd * 0.9,
-      s2 = r() * 0.5,
-      e2 = Math.min(1, s2 + 0.1 + r() * 0.4);
-    x.strokeStyle = "rgba(0,0,0," + (0.35 + r() * 0.5).toFixed(2) + ")";
-    x.lineWidth = 0.8 + r() * 2.2;
-    x.beginPath();
-    x.moveTo(x0 + dx * s2 + nx * o2, y0 + dy * s2 + ny * o2);
-    x.lineTo(x0 + dx * e2 + nx * o2, y0 + dy * e2 + ny * o2);
-    x.stroke();
-  }
-  x.globalCompositeOperation = "source-over";
-  x.fillStyle = "#fff";
-  for (let i = 0; i < 36; i++) {
-    const t = r(),
-      of = (r() < 0.5 ? -1 : 1) * (wd * 0.5 + r() * wd * 0.9),
-      px = x0 + dx * t + nx * of,
-      py = y0 + dy * t + ny * of,
-      rad = 0.8 + Math.pow(r(), 3) * wd * 0.05;
-    x.beginPath();
-    x.arc(px, py, rad, 0, 7);
-    x.fill();
-  }
-  const sy = ny >= 0 ? 1 : -1;
-  for (let i = 0; i < 5; i++) {
-    const t2 = 0.12 + r() * 0.76,
-      dxp = x0 + dx * t2 + nx * sy * wd * 0.42,
-      dyp = y0 + dy * t2 + ny * sy * wd * 0.42,
-      len = u * (0.04 + r() * 0.17),
-      lw = 2 + r() * 4;
-    x.strokeStyle = "#fff";
-    x.lineWidth = lw;
-    x.lineCap = "round";
-    x.beginPath();
-    x.moveTo(dxp, dyp);
-    x.lineTo(dxp, dyp + len);
-    x.stroke();
-    x.beginPath();
-    x.arc(dxp, dyp + len, lw * 0.9, 0, 7);
-    x.fill();
-  }
+/* ---- siyasi / finans sahneleri ---- */
+function person(c: Ctx, x: number, y: number, s: number, tone: number, hair: number) {
+  const sh = c.createLinearGradient(x - s * 3.4, 0, x + s * 3.4, 0);
+  sh.addColorStop(0, g(tone * 0.42));
+  sh.addColorStop(0.55, g(tone * 0.2));
+  sh.addColorStop(1, g(tone * 0.07));
+  c.fillStyle = sh;
+  c.beginPath();
+  c.moveTo(x - s * 3.5, y + s * 8);
+  c.lineTo(x - s * 3.3, y + s * 2.8);
+  c.quadraticCurveTo(x - s * 2.9, y + s * 1.8, x - s * 1.1, y + s * 1.5);
+  c.lineTo(x + s * 1.1, y + s * 1.5);
+  c.quadraticCurveTo(x + s * 2.9, y + s * 1.8, x + s * 3.3, y + s * 2.8);
+  c.lineTo(x + s * 3.5, y + s * 8);
+  c.closePath();
+  c.fill();
+  c.fillStyle = g(228);
+  c.beginPath();
+  c.moveTo(x - s * 0.8, y + s * 1.45);
+  c.lineTo(x + s * 0.8, y + s * 1.45);
+  c.lineTo(x, y + s * 3.9);
+  c.closePath();
+  c.fill();
+  c.fillStyle = g(30 + tone * 0.12);
+  c.beginPath();
+  c.moveTo(x - s * 0.2, y + s * 1.75);
+  c.lineTo(x + s * 0.2, y + s * 1.75);
+  c.lineTo(x + s * 0.32, y + s * 4.9);
+  c.lineTo(x, y + s * 5.3);
+  c.lineTo(x - s * 0.32, y + s * 4.9);
+  c.closePath();
+  c.fill();
+  c.fillStyle = g(tone * 0.62);
+  c.fillRect(x - s * 0.45, y + s * 0.6, s * 0.9, s * 1.1);
+  const hg = c.createLinearGradient(x - s, 0, x + s, 0);
+  hg.addColorStop(0, g(tone * 0.5));
+  hg.addColorStop(0.5, g(tone));
+  hg.addColorStop(1, g(tone * 0.42));
+  c.fillStyle = hg;
+  c.beginPath();
+  c.ellipse(x, y, s * 0.82, s * 1.05, 0, 0, 7);
+  c.fill();
+  c.fillStyle = g(hair);
+  c.beginPath();
+  c.ellipse(x, y - s * 0.35, s * 0.9, s * 0.78, 0, Math.PI, Math.PI * 2);
+  c.fill();
 }
 
-function paintMask(w: number, h: number, r: Rnd, key: string): HTMLCanvasElement {
+/* Kursude konusan siyasetci + bayrak */
+S.podium = (c, w, h, r) => {
+  const bg = c.createLinearGradient(0, 0, w, 0);
+  bg.addColorStop(0, g(70));
+  bg.addColorStop(0.55, g(34));
+  bg.addColorStop(1, g(10));
+  c.fillStyle = bg;
+  c.fillRect(0, 0, w, h);
+  c.save();
+  c.transform(1, -0.05, 0, 1, 0, h * 0.07);
+  const fw = w * 0.56,
+    st = h * 0.066;
+  for (let i = 0; i < 13; i++) {
+    c.fillStyle = i % 2 ? g(120) : g(236);
+    c.fillRect(0, h * 0.04 + i * st, fw, st * 0.9);
+  }
+  c.fillStyle = g(52);
+  c.fillRect(0, h * 0.04, fw * 0.42, st * 7);
+  c.fillStyle = g(215);
+  for (let a = 0; a < 5; a++) for (let b = 0; b < 6; b++) c.fillRect(fw * 0.03 + b * fw * 0.065 + (a % 2) * fw * 0.03, h * 0.07 + a * st * 1.35, 3, 3);
+  c.restore();
+  const fs = c.createLinearGradient(0, 0, w * 0.62, 0);
+  fs.addColorStop(0, "rgba(0,0,0,0)");
+  fs.addColorStop(1, "rgba(0,0,0,.8)");
+  c.fillStyle = fs;
+  c.fillRect(0, 0, w * 0.62, h);
+  person(c, w * 0.7, h * 0.3, h * 0.085, 175, 38);
+  const lg = c.createLinearGradient(0, h * 0.72, 0, h);
+  lg.addColorStop(0, g(54));
+  lg.addColorStop(1, g(10));
+  c.fillStyle = lg;
+  c.beginPath();
+  c.moveTo(w * 0.5, h * 0.74);
+  c.lineTo(w * 0.96, h * 0.74);
+  c.lineTo(w, h);
+  c.lineTo(w * 0.46, h);
+  c.closePath();
+  c.fill();
+  c.fillStyle = g(125);
+  c.fillRect(w * 0.5, h * 0.74, w * 0.46, h * 0.008);
+  c.fillStyle = g(85);
+  c.beginPath();
+  c.arc(w * 0.73, h * 0.88, h * 0.07, 0, 7);
+  c.fill();
+  c.strokeStyle = g(150);
+  c.lineWidth = 2;
+  c.beginPath();
+  c.arc(w * 0.73, h * 0.88, h * 0.055, 0, 7);
+  c.stroke();
+  c.strokeStyle = g(16);
+  c.lineWidth = Math.max(2, w * 0.004);
+  [-1, 1].forEach((k) => {
+    c.beginPath();
+    c.moveTo(w * 0.7 + k * w * 0.035, h * 0.74);
+    c.lineTo(w * 0.7 + k * w * 0.014, h * 0.55);
+    c.stroke();
+    c.fillStyle = g(30);
+    c.beginPath();
+    c.ellipse(w * 0.7 + k * w * 0.012, h * 0.545, w * 0.011, h * 0.026, 0.3 * k, 0, 7);
+    c.fill();
+  });
+  void r;
+};
+
+/* Kongre / hukumet binasi */
+S.capitol = (c, w, h, r) => {
+  const sk = c.createLinearGradient(0, 0, 0, h * 0.8);
+  sk.addColorStop(0, g(60));
+  sk.addColorStop(1, g(212));
+  c.fillStyle = sk;
+  c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6; i++) {
+    const cx = r() * w,
+      cy = h * (0.1 + r() * 0.35),
+      rd = w * (0.1 + r() * 0.12),
+      cg = c.createRadialGradient(cx, cy, 0, cx, cy, rd);
+    cg.addColorStop(0, "rgba(255,255,255,.28)");
+    cg.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = cg;
+    c.fillRect(cx - rd, cy - rd, rd * 2, rd * 2);
+  }
+  const y0 = h * 0.8;
+  const wall = (x0: number, x1: number, y1: number) => {
+    const gr = c.createLinearGradient(x0, 0, x1, 0);
+    gr.addColorStop(0, g(150));
+    gr.addColorStop(0.5, g(228));
+    gr.addColorStop(1, g(105));
+    c.fillStyle = gr;
+    c.fillRect(x0, y1, x1 - x0, y0 - y1);
+  };
+  const dg = c.createLinearGradient(w * 0.4, 0, w * 0.6, 0);
+  dg.addColorStop(0, g(170));
+  dg.addColorStop(0.5, g(240));
+  dg.addColorStop(1, g(100));
+  c.fillStyle = dg;
+  c.fillRect(w * 0.41, h * 0.3, w * 0.18, h * 0.22);
+  c.beginPath();
+  c.ellipse(w * 0.5, h * 0.3, w * 0.1, h * 0.17, 0, Math.PI, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = "rgba(0,0,0,.28)";
+  c.lineWidth = 1.5;
+  for (let i = -3; i <= 3; i++) {
+    c.beginPath();
+    c.moveTo(w * 0.5 + i * w * 0.013, h * 0.31);
+    c.quadraticCurveTo(w * 0.5 + i * w * 0.008, h * 0.19, w * 0.5 + i * w * 0.002, h * 0.135);
+    c.stroke();
+  }
+  c.fillStyle = g(235);
+  c.fillRect(w * 0.485, h * 0.1, w * 0.03, h * 0.04);
+  c.fillRect(w * 0.4985, h * 0.04, w * 0.003, h * 0.07);
+  wall(w * 0.04, w * 0.96, h * 0.62);
+  wall(w * 0.34, w * 0.66, h * 0.5);
+  c.fillStyle = g(206);
+  c.beginPath();
+  c.moveTo(w * 0.33, h * 0.5);
+  c.lineTo(w * 0.5, h * 0.4);
+  c.lineTo(w * 0.67, h * 0.5);
+  c.closePath();
+  c.fill();
+  c.fillStyle = g(245);
+  c.fillRect(w * 0.33, h * 0.495, w * 0.34, h * 0.018);
+  c.fillRect(w * 0.03, h * 0.6, w * 0.94, h * 0.02);
+  for (let x = w * 0.06; x < w * 0.94; x += w * 0.026) {
+    if (x > w * 0.33 && x < w * 0.67) continue;
+    c.fillStyle = g(248);
+    c.fillRect(x, h * 0.64, w * 0.012, h * 0.14);
+    c.fillStyle = "rgba(0,0,0,.35)";
+    c.fillRect(x + w * 0.009, h * 0.64, w * 0.003, h * 0.14);
+  }
+  for (let x = w * 0.35; x < w * 0.66; x += w * 0.032) {
+    c.fillStyle = g(250);
+    c.fillRect(x, h * 0.52, w * 0.015, h * 0.26);
+    c.fillStyle = "rgba(0,0,0,.4)";
+    c.fillRect(x + w * 0.011, h * 0.52, w * 0.004, h * 0.26);
+  }
+  for (let s = 0; s < 6; s++) {
+    c.fillStyle = g(238 - s * 30);
+    c.fillRect(w * (0.28 - s * 0.02), y0 + s * h * 0.035, w * (0.44 + s * 0.04), h * 0.036);
+  }
+  c.fillStyle = g(200);
+  c.fillRect(w * 0.06, h * 0.12, 3, h * 0.5);
+  for (let i = 0; i < 5; i++) {
+    c.fillStyle = i % 2 ? g(120) : g(240);
+    c.fillRect(w * 0.06 + 3, h * 0.12 + i * h * 0.02, w * 0.09, h * 0.017);
+  }
+};
+
+/* Zirve: bayraklar ve masada liderler */
+S.summit = (c, w, h, r) => {
+  const bg = c.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, g(110));
+  bg.addColorStop(1, g(14));
+  c.fillStyle = bg;
+  c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 7; i++) {
+    const x = w * (0.04 + i * 0.145);
+    c.fillStyle = g(170);
+    c.fillRect(x, h * 0.08, 3, h * 0.66);
+    c.fillStyle = g(70 + r() * 140);
+    c.fillRect(x + 3, h * 0.08, w * 0.1, h * 0.22);
+    c.fillStyle = g(236);
+    c.fillRect(x + 3, h * 0.08 + h * 0.07, w * 0.1, h * 0.05);
+    c.fillStyle = g(30);
+    c.fillRect(x + 3, h * 0.08, w * 0.035, h * 0.11);
+  }
+  const dk = c.createLinearGradient(0, 0, 0, h);
+  dk.addColorStop(0, "rgba(0,0,0,0)");
+  dk.addColorStop(0.5, "rgba(0,0,0,.35)");
+  dk.addColorStop(1, "rgba(0,0,0,.7)");
+  c.fillStyle = dk;
+  c.fillRect(0, 0, w, h);
+  [0.16, 0.39, 0.62, 0.85].forEach((fx) => {
+    person(c, w * fx, h * 0.4, h * (0.058 + r() * 0.01), 130 + r() * 90, 15 + r() * 190);
+  });
+  const tb = c.createLinearGradient(0, h * 0.76, 0, h);
+  tb.addColorStop(0, g(60));
+  tb.addColorStop(1, g(8));
+  c.fillStyle = tb;
+  c.fillRect(0, h * 0.76, w, h * 0.24);
+  c.fillStyle = g(150);
+  c.fillRect(0, h * 0.76, w, h * 0.01);
+  for (let i = 0; i < 6; i++) {
+    c.fillStyle = g(190 + r() * 40);
+    c.fillRect(w * (0.08 + i * 0.16), h * 0.82, w * 0.07, h * 0.035);
+  }
+};
+
+/* Basin toplantisi: mikrofonlar ve isiklar */
+S.press = (c, w, h, r) => {
+  const bg = c.createRadialGradient(w * 0.6, h * 0.35, 10, w * 0.6, h * 0.35, w * 0.8);
+  bg.addColorStop(0, g(88));
+  bg.addColorStop(1, g(6));
+  c.fillStyle = bg;
+  c.fillRect(0, 0, w, h);
+  c.globalAlpha = 0.55;
+  person(c, w * 0.66, h * 0.28, h * 0.1, 160, 34);
+  c.globalAlpha = 1;
+  for (let i = 0; i < 36; i++) {
+    const x = r() * w,
+      y = r() * h * 0.8,
+      rd = h * (0.025 + r() * 0.08),
+      q = c.createRadialGradient(x, y, 0, x, y, rd);
+    q.addColorStop(0, "rgba(255,255,255," + (0.1 + r() * 0.38).toFixed(2) + ")");
+    q.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = q;
+    c.fillRect(x - rd, y - rd, rd * 2, rd * 2);
+  }
+  for (let k = 0; k < 5; k++) {
+    c.save();
+    c.translate(w * (0.3 + k * 0.075), h * (0.6 - k * 0.025 + (k % 2) * 0.04));
+    c.rotate(-0.28 + k * 0.1);
+    const bw = w * 0.024;
+    c.fillStyle = g(14);
+    c.fillRect(-bw / 2, 0, bw, h * 0.7);
+    c.fillStyle = g(150);
+    c.fillRect(-bw / 2, h * 0.06, bw, h * 0.012);
+    c.fillStyle = g(38);
+    c.beginPath();
+    c.ellipse(0, 0, bw * 1.05, bw * 1.5, 0, 0, 7);
+    c.fill();
+    c.fillStyle = "rgba(255,255,255,.35)";
+    c.beginPath();
+    c.ellipse(-bw * 0.35, -bw * 0.35, bw * 0.3, bw * 0.6, 0, 0, 7);
+    c.fill();
+    c.restore();
+  }
+};
+
+/* Wall Street boga heykeli */
+S.bull = (c, w, h, r) => {
+  const sk = c.createLinearGradient(0, 0, 0, h);
+  sk.addColorStop(0, g(38));
+  sk.addColorStop(1, g(150));
+  c.fillStyle = sk;
+  c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 11; i++) {
+    const bx = w * (i / 11) - w * 0.01,
+      bh = h * (0.28 + r() * 0.4);
+    c.fillStyle = g(52 + r() * 55);
+    c.fillRect(bx, h * 0.8 - bh, w * 0.1, bh);
+    c.fillStyle = "rgba(255,255,255,.22)";
+    for (let wy = h * 0.8 - bh + 8; wy < h * 0.78; wy += h * 0.045) for (let wx = bx + 5; wx < bx + w * 0.095; wx += w * 0.02) if (r() < 0.55) c.fillRect(wx, wy, 3, 4);
+  }
+  const gg = c.createLinearGradient(0, h * 0.78, 0, h);
+  gg.addColorStop(0, g(130));
+  gg.addColorStop(1, g(20));
+  c.fillStyle = gg;
+  c.fillRect(0, h * 0.78, w, h * 0.22);
+  c.strokeStyle = "rgba(0,0,0,.35)";
+  c.lineWidth = 1;
+  for (let i = 0; i < 90; i++) {
+    const cx = r() * w,
+      cy = h * 0.79 + r() * h * 0.21;
+    c.beginPath();
+    c.ellipse(cx, cy, 10 + r() * 14, 5 + r() * 6, 0, 0, 7);
+    c.stroke();
+  }
+  const bx = w * 0.2,
+    by = h * 0.2,
+    bw = w * 0.66,
+    bh = h * 0.7;
+  const X = (u: number) => bx + u * bw,
+    Y = (v: number) => by + v * bh;
+  c.fillStyle = "rgba(0,0,0,.45)";
+  c.beginPath();
+  c.ellipse(X(0.55), Y(0.96), bw * 0.42, bh * 0.045, 0, 0, 7);
+  c.fill();
+  const mg = c.createLinearGradient(bx, by, bx + bw * 0.8, by + bh);
+  mg.addColorStop(0, g(250));
+  mg.addColorStop(0.45, g(125));
+  mg.addColorStop(1, g(16));
+  c.fillStyle = mg;
+  c.beginPath();
+  c.moveTo(X(0.28), Y(0.3));
+  c.quadraticCurveTo(X(0.42), Y(0.16), X(0.55), Y(0.28));
+  c.quadraticCurveTo(X(0.78), Y(0.3), X(0.9), Y(0.4));
+  c.lineTo(X(0.87), Y(0.62));
+  c.lineTo(X(0.85), Y(0.95));
+  c.lineTo(X(0.76), Y(0.95));
+  c.lineTo(X(0.74), Y(0.66));
+  c.quadraticCurveTo(X(0.56), Y(0.74), X(0.4), Y(0.66));
+  c.lineTo(X(0.38), Y(0.95));
+  c.lineTo(X(0.29), Y(0.95));
+  c.lineTo(X(0.27), Y(0.63));
+  c.lineTo(X(0.18), Y(0.63));
+  c.lineTo(X(0.08), Y(0.68));
+  c.lineTo(X(0.05), Y(0.57));
+  c.lineTo(X(0.1), Y(0.46));
+  c.lineTo(X(0.2), Y(0.38));
+  c.closePath();
+  c.fill();
+  c.strokeStyle = g(250);
+  c.lineCap = "round";
+  c.lineWidth = bw * 0.022;
+  c.beginPath();
+  c.moveTo(X(0.14), Y(0.42));
+  c.quadraticCurveTo(X(0.05), Y(0.38), X(0.07), Y(0.2));
+  c.stroke();
+  c.lineWidth = 2;
+  c.strokeStyle = "rgba(255,255,255,.65)";
+  c.beginPath();
+  c.moveTo(X(0.3), Y(0.29));
+  c.quadraticCurveTo(X(0.42), Y(0.18), X(0.55), Y(0.28));
+  c.stroke();
+};
+
+/* Borsa salonu: ekranlar ve kalabalik */
+S.floor = (c, w, h, r) => {
+  c.fillStyle = g(8);
+  c.fillRect(0, 0, w, h);
+  const cols = 9,
+    rows = 3,
+    pw = w / cols,
+    ph = (h * 0.5) / rows;
+  for (let i = 0; i < cols; i++)
+    for (let j = 0; j < rows; j++) {
+      const x = i * pw + 3,
+        y = j * ph + 3;
+      c.fillStyle = g(30 + r() * 45);
+      c.fillRect(x, y, pw - 6, ph - 6);
+      c.strokeStyle = "rgba(255,255,255,.4)";
+      c.strokeRect(x, y, pw - 6, ph - 6);
+      for (let k = 0; k < 6; k++) {
+        c.fillStyle = g(150 + r() * 100);
+        c.fillRect(x + 6, y + 6 + k * ((ph - 18) / 6), (pw - 20) * (0.25 + r() * 0.6), 2.5);
+      }
+    }
+  const gl = c.createLinearGradient(0, 0, 0, h * 0.6);
+  gl.addColorStop(0, "rgba(255,255,255,.24)");
+  gl.addColorStop(1, "rgba(255,255,255,0)");
+  c.fillStyle = gl;
+  c.fillRect(0, 0, w, h * 0.6);
+  for (let row = 0; row < 4; row++) {
+    const s = h * (0.032 + row * 0.014),
+      y = h * (0.52 + row * 0.13);
+    for (let x = -s; x < w + s; x += s * (2.5 + r() * 0.8)) {
+      c.fillStyle = g(16 + row * 5);
+      c.beginPath();
+      c.ellipse(x, y + s * 1.7, s * 1.6, s * 1.3, 0, Math.PI, Math.PI * 2);
+      c.rect(x - s * 1.6, y + s * 1.7, s * 3.2, h);
+      c.fill();
+      c.beginPath();
+      c.arc(x, y, s * 0.58, 0, 7);
+      c.fill();
+      c.strokeStyle = "rgba(255,255,255,.28)";
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.arc(x, y, s * 0.58, -2.4, -0.7);
+      c.stroke();
+      if (r() < 0.22) {
+        c.strokeStyle = g(16 + row * 5);
+        c.lineWidth = s * 0.5;
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(x + s * 1.1, y + s * 1.2);
+        c.lineTo(x + s * 1.6, y - s * 1.1);
+        c.stroke();
+      }
+    }
+  }
+};
+
+/* ---- kirmizi sis efekti (sol koseden, her kutu icin farkli) ---- */
+/* [x, y, erisim, yogunluk]  x=0 hep sol kenar; y koseyi/yuksekligi belirler */
+const FOG: Record<string, number[]> = {
+  TL: [0, 0, 0.82, 1],
+  BL: [0, 1, 0.8, 1],
+  L: [0, 0.5, 0.66, 1.05],
+  LT: [0, 0.3, 0.7, 1],
+  LB: [0, 0.75, 0.7, 1],
+  XL: [0, 0.5, 1.05, 1.3],
+};
+
+function fogMask(w: number, h: number, r: Rnd, key: string): HTMLCanvasElement {
   const m = document.createElement("canvas");
   m.width = w;
   m.height = h;
   const x = m.getContext("2d") as Ctx;
-  x.lineCap = "round";
-  x.lineJoin = "round";
-  const u = Math.min(w, h);
-  (PAINT[key] || PAINT.L).forEach((s) => {
-    brush(
-      x,
-      r,
-      s[0] * w + (r() - 0.5) * w * 0.04,
-      s[1] * h + (r() - 0.5) * h * 0.05,
-      s[2] * w + (r() - 0.5) * w * 0.06,
-      s[3] * h + (r() - 0.5) * h * 0.06,
-      s[4] * u,
-      u
-    );
-  });
+  const f = FOG[key] || FOG.L,
+    ax = f[0] * w,
+    ay = f[1] * h,
+    reach = f[2] * w,
+    pw = f[3],
+    vr = reach * (0.55 + r() * 0.35);
+  const lo = ay <= 1 ? 0 : ay >= h - 1 ? -Math.PI / 2 : -Math.PI / 2;
+  const hi = ay <= 1 ? Math.PI / 2 : ay >= h - 1 ? 0 : Math.PI / 2;
+  const blob = (cx: number, cy: number, rad: number, a: number) => {
+    const A = Math.min(1, a),
+      q = x.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    q.addColorStop(0, "rgba(255,255,255," + A.toFixed(3) + ")");
+    q.addColorStop(0.45, "rgba(255,255,255," + (A * 0.5).toFixed(3) + ")");
+    q.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = q;
+    x.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+  };
+  blob(ax, ay, reach * 0.55, 0.95 * pw);
+  for (let i = 0; i < 46; i++) {
+    const d = Math.pow(r(), 1.25),
+      ang = lo + (hi - lo) * r(),
+      cx = ax + Math.cos(ang) * d * reach,
+      cy = ay + Math.sin(ang) * d * vr,
+      rad = w * (0.07 + r() * 0.2) * (1.15 - d * 0.6),
+      a = (0.62 * (1 - d) + 0.06) * pw * (0.45 + r() * 0.55);
+    blob(cx, cy, rad, a);
+  }
+  for (let i = 0; i < 9; i++) {
+    const d = 0.15 + r() * 0.75,
+      ang = lo + (hi - lo) * r(),
+      cx = ax + Math.cos(ang) * d * reach,
+      cy = ay + Math.sin(ang) * d * vr;
+    x.save();
+    x.translate(cx, cy);
+    x.rotate((r() - 0.5) * 1.4);
+    x.scale(1, 0.28 + r() * 0.25);
+    blob(0, 0, w * (0.12 + r() * 0.2), (0.5 * (1 - d) + 0.08) * pw);
+    x.restore();
+  }
   return m;
 }
 
@@ -913,41 +1281,83 @@ function noiseTile(): HTMLCanvasElement {
   return c;
 }
 
+/* Gercek fotograf kullanmak icin: PHOTOS["podium"] = "/img/x.jpg" ya da PHOTOS["podium-41"] = "..." (tur-seed).
+   Fotograf siyah-beyaza cevrilir, ayni kirmizi sis efekti uygulanir. */
+const PHOTOS: Record<string, string> = {};
+
 function paintArt(cv: HTMLCanvasElement, kind: string, key: string, seed: number, w: number, h: number) {
-  if (!S[kind]) return;
+  const photo = PHOTOS[kind + "-" + seed] || PHOTOS[kind];
+  if (!S[kind] && !photo) return;
   cv.width = w;
   cv.height = h;
   const c = cv.getContext("2d");
   if (!c) return;
   const r = rng(seed * 7919 + 13);
-  S[kind](c, w, h, r);
-  const m = paintMask(w, h, r, key),
-    t = document.createElement("canvas");
-  t.width = w;
-  t.height = h;
-  const tc = t.getContext("2d") as Ctx;
-  tc.drawImage(cv, 0, 0);
-  tc.fillStyle = "rgba(255,255,255,.12)";
-  tc.fillRect(0, 0, w, h);
-  tc.globalCompositeOperation = "multiply";
-  tc.fillStyle = "#ff1228";
-  tc.fillRect(0, 0, w, h);
-  tc.globalCompositeOperation = "destination-in";
-  tc.drawImage(m, 0, 0);
-  c.drawImage(t, 0, 0);
-  c.fillStyle = "rgba(0,0,0,.16)";
-  c.fillRect(0, 0, w, h);
-  c.save();
-  c.globalAlpha = 0.1;
-  c.globalCompositeOperation = "overlay";
-  c.fillStyle = c.createPattern(noiseTile(), "repeat") as CanvasPattern;
-  c.fillRect(0, 0, w, h);
-  c.restore();
-  const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.75);
-  v.addColorStop(0, "rgba(0,0,0,0)");
-  v.addColorStop(1, "rgba(0,0,0,.55)");
-  c.fillStyle = v;
-  c.fillRect(0, 0, w, h);
+  const finish = () => {
+    const m = fogMask(w, h, r, key),
+      t = document.createElement("canvas");
+    t.width = w;
+    t.height = h;
+    const tc = t.getContext("2d") as Ctx;
+    tc.drawImage(cv, 0, 0);
+    tc.fillStyle = "rgba(255,255,255,.1)";
+    tc.fillRect(0, 0, w, h);
+    tc.globalCompositeOperation = "multiply";
+    tc.fillStyle = "#ff1228";
+    tc.fillRect(0, 0, w, h);
+    tc.globalCompositeOperation = "destination-in";
+    tc.drawImage(m, 0, 0);
+    c.drawImage(t, 0, 0);
+    const hz = document.createElement("canvas");
+    hz.width = w;
+    hz.height = h;
+    const hc = hz.getContext("2d") as Ctx;
+    hc.fillStyle = "#f7071f";
+    hc.fillRect(0, 0, w, h);
+    hc.globalCompositeOperation = "destination-in";
+    hc.drawImage(m, 0, 0);
+    c.globalAlpha = 0.38;
+    c.drawImage(hz, 0, 0);
+    c.globalAlpha = 1;
+    c.fillStyle = "rgba(0,0,0,.14)";
+    c.fillRect(0, 0, w, h);
+    c.save();
+    c.globalAlpha = 0.1;
+    c.globalCompositeOperation = "overlay";
+    c.fillStyle = c.createPattern(noiseTile(), "repeat") as CanvasPattern;
+    c.fillRect(0, 0, w, h);
+    c.restore();
+    const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.75);
+    v.addColorStop(0, "rgba(0,0,0,0)");
+    v.addColorStop(1, "rgba(0,0,0,.5)");
+    c.fillStyle = v;
+    c.fillRect(0, 0, w, h);
+  };
+  if (photo) {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => {
+      const k = Math.max(w / im.width, h / im.height),
+        iw = im.width * k,
+        ih = im.height * k;
+      c.fillStyle = "#000";
+      c.fillRect(0, 0, w, h);
+      c.filter = "grayscale(1) contrast(1.25)";
+      c.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih);
+      c.filter = "none";
+      finish();
+    };
+    im.onerror = () => {
+      if (S[kind]) {
+        S[kind](c, w, h, r);
+        finish();
+      }
+    };
+    im.src = photo;
+  } else {
+    S[kind](c, w, h, r);
+    finish();
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1371,31 +1781,46 @@ const chgText = (a: Asset) => {
 };
 
 type Story = [string, string, number, string, string, string];
+/* [gorsel, sis, seed, kategori, baslik, sure] */
 const RAIL: Story[] = [
-  ["screens", "T", 31, "Markets", "Tech earnings lift the Nasdaq to a fresh record", "4 min read"],
-  ["coin", "R", 32, "Crypto", "Bitcoin holds its range as fund inflows return", "4 min read"],
+  ["bull", "BL", 31, "Markets", "Wall Street's rally leans on a handful of AI giants", "5 min read"],
+  ["summit", "LT", 32, "Diplomacy", "Finance ministers hunt for common ground on a global tax", "6 min read"],
   ["gold", "L", 33, "Commodities", "Gold's long climb meets its first real test", "5 min read"],
-  ["ship", "R", 34, "Trade", "Freight rates ease as shipping lines add capacity", "5 min read"],
+];
+
+/* Ana manset slider: [gorsel, sis, seed, kategori, baslik, aciklama, sure, tarih] */
+type Hero = [string, string, number, string, string, string, string, string];
+const HERO: Hero[] = [
+  ["podium", "TL", 3, "Politics & economy", "Tariff threats from Washington rattle global supply chains", "Allies weigh retaliation while importers rush to stockpile goods ahead of the deadline.", "7 min read", "Nov 6th 2026"],
+  ["columns", "BL", 4, "Central banks", "Central banks run into a wall of sticky prices", "Rate cuts are still on the table, but stubborn inflation and a softening jobs market leave few easy moves.", "7 min read", "Nov 6th 2026"],
+  ["capitol", "LB", 5, "Fiscal policy", "A budget standoff on Capitol Hill puts the bond market on edge", "Lawmakers trade blame as investors demand a higher premium to hold government debt.", "6 min read", "Nov 5th 2026"],
+  ["bull", "LT", 6, "Markets", "Wall Street's rally leans on a handful of AI giants", "Index gains look broad on the surface, but a few firms are doing most of the lifting.", "6 min read", "Nov 5th 2026"],
+  ["summit", "XL", 7, "Trade", "Leaders gather for a summit as the trade truce nears its deadline", "Negotiators say a deal is within reach. Markets are not yet convinced.", "8 min read", "Nov 4th 2026"],
+  ["press", "TL", 8, "Central banks", "At the podium, the Fed chair keeps markets guessing", "A cautious press conference leaves traders split on whether the next move is a cut.", "5 min read", "Nov 4th 2026"],
+  ["floor", "L", 9, "Markets", "Traders brace for a volatile close as yields climb", "A sharp move in Treasuries is spilling into equities, currencies and credit.", "4 min read", "Nov 3rd 2026"],
+  ["skyline", "BL", 10, "Business", "Office towers sit half-empty as lenders tighten", "Banks with heavy property exposure are quietly setting aside more for losses.", "6 min read", "Nov 3rd 2026"],
+  ["coin", "LB", 11, "Crypto", "Bitcoin holds its range as fund inflows return", "Spot funds have pulled in fresh money for a second week, but the breakout is still missing.", "4 min read", "Nov 2nd 2026"],
+  ["ship", "LT", 12, "Trade", "Freight rates ease as shipping lines add capacity", "Cheaper container rates are good news for retailers and a worry for carriers.", "5 min read", "Nov 2nd 2026"],
 ];
 
 const ST: Story[] = [
-  ["skyline", "L", 41, "Business", "Office towers sit half-empty as lenders tighten", "6 min read"],
-  ["chip", "T", 42, "Technology", "AI spending is propping up growth. For how long?", "7 min read"],
-  ["crowd", "R", 43, "Labour", "The future of work is automated, one task at a time", "6 min read"],
-  ["turbines", "L", 44, "Energy", "Clean power keeps its momentum as oil gets cheaper", "5 min read"],
-  ["pump", "R", 45, "Commodities", "Oil slips as supply outruns forecasts", "4 min read"],
-  ["currency", "T", 46, "Currencies", "The dollar's grip on global reserves loosens, slowly", "6 min read"],
-  ["ship", "L", 47, "Trade", "Ports brace for a quieter peak season", "5 min read"],
-  ["screens", "R", 48, "Markets", "Why traders are watching the yield curve again", "5 min read"],
+  ["podium", "BL", 41, "Politics", "Campaign promises meet the arithmetic of a ballooning deficit", "6 min read"],
+  ["columns", "TL", 42, "Banking", "Regional lenders face a reckoning over commercial property", "6 min read"],
+  ["capitol", "LB", 43, "Fiscal policy", "Congress edges toward another shutdown deadline", "5 min read"],
+  ["chip", "LT", 44, "Technology", "AI spending is propping up growth. For how long?", "7 min read"],
+  ["bull", "L", 45, "Markets", "Retail investors pile back into stocks as valuations stretch", "5 min read"],
+  ["summit", "XL", 46, "Diplomacy", "Finance ministers seek common ground on a minimum tax", "6 min read"],
+  ["press", "BL", 47, "Central banks", "Rate-cut hopes fade after a hawkish press conference", "4 min read"],
+  ["floor", "TL", 48, "Markets", "Why traders are watching the yield curve again", "5 min read"],
 ];
 
 type Episode = [string, string, number, string, string, string, string];
 const EP: Episode[] = [
-  ["currency", "R", 51, "Will the dollar lose its safe-haven shine?", "Our editors weigh what a weaker greenback means for the world economy", "Oct 30th 2026", "41 min"],
-  ["coin", "L", 52, "Bitcoin's long road to the mainstream", "Funds, regulators and a stubborn price range. Where does the asset go next?", "Oct 23rd 2026", "38 min"],
-  ["pump", "T", 53, "Why oil keeps surprising forecasters", "Supply is growing faster than demand. Who blinks first?", "Oct 16th 2026", "44 min"],
-  ["columns", "R", 54, "Can Europe grow again?", "Cheaper energy, tighter budgets and a patient central bank", "Oct 9th 2026", "36 min"],
-  ["skyline", "L", 55, "Is commercial property the next shoe to drop?", "Lenders, landlords and the long hangover from cheap money", "Oct 2nd 2026", "39 min"],
+  ["podium", "TL", 51, "Will tariffs reshape the world economy?", "Our editors weigh what a new wave of trade barriers means for growth and prices", "Oct 30th 2026", "41 min"],
+  ["columns", "BL", 52, "Can central banks stick the landing?", "Inflation, jobs and the long road back to normal interest rates", "Oct 23rd 2026", "38 min"],
+  ["bull", "LT", 53, "Is the AI rally a bubble?", "A handful of firms now carry the market. Who blinks first?", "Oct 16th 2026", "44 min"],
+  ["summit", "XL", 54, "Can Europe grow again?", "Cheaper energy, tighter budgets and a patient central bank", "Oct 9th 2026", "36 min"],
+  ["capitol", "L", 55, "Who pays for the deficit?", "Politicians, bond investors and the arithmetic nobody wants to face", "Oct 2nd 2026", "39 min"],
 ];
 
 const BTC = 98440;
@@ -1498,6 +1923,18 @@ export default function EconomyPage() {
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState("");
   const trackRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const [slide, setSlide] = useState(0);
+  const onHeroScroll = () => {
+    const el = heroRef.current;
+    if (el && el.clientWidth) setSlide(Math.round(el.scrollLeft / el.clientWidth));
+  };
+  const goHero = (i: number) => {
+    const el = heroRef.current;
+    if (!el) return;
+    const n = (i + HERO.length) % HERO.length;
+    el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
+  };
   const R = RANGES[range];
 
   const drawBtc = (host: HTMLDivElement) => {
@@ -1563,11 +2000,6 @@ export default function EconomyPage() {
             <p className="vx-eyebrow vx-red">The Vexia</p>
             <h1 className="vx-sect-title">Economy</h1>
           </div>
-          <p className="vx-sect-meta">
-            Friday, 6 November 2026
-            <br />
-            Prices and charts are illustrative sample data
-          </p>
         </section>
         <div className="vx-wrap">
           <nav className="vx-subnav" aria-label="Economy sections">
@@ -1579,24 +2011,50 @@ export default function EconomyPage() {
           </nav>
         </div>
 
-        {/* ---------- HERO ---------- */}
+        {/* ---------- HERO (slider) ---------- */}
         <section className="vx-wrap vx-hero-grid" aria-label="Top stories">
-          <article className="vx-hero vx-cut">
-            <Art kind="columns" paint="L" seed={3} w={1400} h={840} label="Neoclassical bank building with painted red strokes" />
-            <div className="vx-hero-shade" />
-            <div className="vx-hero-copy">
-              <p className="vx-eyebrow vx-red">Global economy</p>
-              <h2>Central banks run into a wall of sticky prices</h2>
-              <p className="vx-dek">Rate cuts are still on the table, but inflation that refuses to settle and a softening jobs market leave policymakers with few easy moves.</p>
-              <div className="vx-meta">
-                <span className="vx-play">
-                  <PlayIcon />
-                </span>
-                <span className="vx-read">7 min read</span>
-              </div>
+          <div className="vx-hs" role="region" aria-roledescription="carousel" aria-label="Top stories slider">
+            <div className="vx-hs-track" ref={heroRef} onScroll={onHeroScroll}>
+              {HERO.map((s, i) => (
+                <article className="vx-hs-card" key={s[4]} role="group" aria-roledescription="slide" aria-label={i + 1 + " of " + HERO.length}>
+                  <a className="vx-hs-link" href="#vx-latest">
+                    <div className="vx-hs-img">
+                      <Art kind={s[0]} paint={s[1]} seed={s[2]} w={909} h={494} label={s[4]} />
+                    </div>
+                    <div className="vx-hs-body">
+                      <p className="vx-hs-eyebrow">{s[3]}</p>
+                      <h2>{s[4]}</h2>
+                      <p className="vx-hs-dek">{s[5]}</p>
+                      <p className="vx-rec">Published on {s[7]}</p>
+                      <span className="vx-read">
+                        <span className="vx-play">
+                          <PlayIcon />
+                        </span>
+                        {s[6]}
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              ))}
             </div>
-            <a className="vx-cover" href="#vx-macro" aria-label="Read: Central banks run into a wall of sticky prices" />
-          </article>
+            <div className="vx-hs-ui">
+              <button className="vx-arrow vx-prev" type="button" aria-label="Previous story" onClick={() => goHero(slide - 1)}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M9 2 4 7l5 5" />
+                </svg>
+              </button>
+              <button className="vx-arrow vx-next" type="button" aria-label="Next story" onClick={() => goHero(slide + 1)}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="m5 2 5 5-5 5" />
+                </svg>
+              </button>
+            </div>
+            <div className="vx-hs-dots">
+              {HERO.map((s, i) => (
+                <button key={s[4]} type="button" aria-label={"Go to story " + (i + 1)} aria-current={i === slide} onClick={() => goHero(i)} />
+              ))}
+            </div>
+          </div>
           <aside className="vx-rail" aria-label="More top stories">
             {RAIL.map((s) => (
               <article className="vx-rail-item" key={s[4]}>
@@ -1614,6 +2072,7 @@ export default function EconomyPage() {
           </aside>
         </section>
 
+        
         {/* ---------- MARKETS STRIP ---------- */}
         <section className="vx-wrap vx-strip-wrap" id="vx-markets">
           <div className="vx-strip-head">
@@ -1732,7 +2191,7 @@ export default function EconomyPage() {
               </div>
             </div>
             <a className="vx-c4 vx-feature" href="#vx-crypto">
-              <Thumb kind="coin" paint="R" seed={8} w={800} h={600} label="Coins with painted red strokes" />
+              <Thumb kind="coin" paint="BL" seed={8} w={800} h={600} label="Coins with painted red strokes" />
               <p className="vx-eyebrow vx-red" style={{ marginTop: 16 }}>
                 Crypto
               </p>
@@ -2006,7 +2465,7 @@ export default function EconomyPage() {
         {/* ---------- NEWSLETTER ---------- */}
         <section className="vx-wrap" id="vx-newsletter">
           <div className="vx-news vx-cut">
-            <Art kind="screens" paint="D" seed={21} w={1400} h={520} />
+            <Art kind="screens" paint="L" seed={21} w={1400} h={520} />
             <div className="vx-news-shade" />
             <div className="vx-news-in">
               <p className="vx-eyebrow vx-red">Newsletter</p>
