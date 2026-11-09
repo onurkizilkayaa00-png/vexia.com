@@ -129,15 +129,12 @@ export default function MoviesPage() {
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* SOL KISIM */}
-            <div className="flex items-center space-x-5 pr-4 py-1 z-10 font-sans">
-              <div
-                className={`transition-all duration-300 flex items-center overflow-hidden ${
-                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
-                }`}
-              >
-                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
-              </div>
+            {/* SOL KISIM: LOGO VE MENÜ İKONLARI */}
+            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              <Link href="/" className="flex items-center space-x-2">
+                <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
+                <img src="/logo-text.png" alt="Vexia Text" className={`h-4 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
+              </Link>
 
               <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -150,13 +147,6 @@ export default function MoviesPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
-            </div>
-
-            {/* ORTA KISIM: IMDB RANKINGS */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center z-20">
-              <Link href="/imdb" className="text-red-600 font-bold tracking-wider uppercase text-sm sm:text-base hover:opacity-80 transition-opacity">
-                IMDb Rankings
-              </Link>
             </div>
 
             {/* SAĞ KISIM */}
@@ -288,7 +278,7 @@ export default function MoviesPage() {
 
         </div>
 
-        {/* SHORTS VIDEO SECTION (Ana sayfadaki ile birebir aynı renk efektleri ve yapıda) */}
+        {/* SHORTS VIDEO SECTION */}
         <section className="pt-8 border-t border-gray-300 space-y-6">
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
@@ -360,7 +350,7 @@ export default function MoviesPage() {
           </div>
         </section>
 
-        {/* TOP 3 CARDS ROW (IMDB TOP 5 MOVIES + TRENDING MOVIES + ACTOR OF THE WEEK) */}
+        {/* TOP 3 CARDS ROW */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
           {/* CARD 1: IMDb Top 5 List */}
