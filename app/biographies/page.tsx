@@ -1,65 +1,7 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-
-// Video veritabanı (Shorts videoları - Biografi / Portre odaklı)
-const videoExplainers = [
-  {
-    id: 1,
-    title: "Behind the Lens: How Iconic Actors Prepare for Complex Roles",
-    duration: "02:29",
-    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-    badge: "ACTING",
-    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 2,
-    title: "The Visionary Minds: Directing Styles That Changed Cinema Forever",
-    duration: "02:42",
-    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
-    badge: "DIRECTOR",
-    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 3,
-    title: "Voice Legends: The Untold Stories Behind Legendary Singers",
-    duration: "02:36",
-    img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
-    badge: "MUSIC",
-    bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 4,
-    title: "From Pitch to Glory: The Hardest Training Routines of World-Class Athletes",
-    duration: "02:14",
-    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-    badge: "SPORTS",
-    bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 5,
-    title: "Talk Show Giants: Evolution of Late-Night Interviews",
-    duration: "02:43",
-    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
-    badge: "HOST",
-    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 6,
-    title: "Artistic Pioneers Who Defied Conventional Standards",
-    duration: "03:10",
-    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    badge: "LEGACY",
-    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  }
-];
 
 // Biografi verileri (Görseldeki tasarımı birebir yansıtacak şekilde)
 const biographiesData = [
@@ -80,8 +22,6 @@ const biographiesData = [
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 export default function BiographyPage() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -103,17 +43,6 @@ export default function BiographyPage() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const scroll = (ref: React.RefObject<HTMLDivElement | null>, direction: 'left' | 'right') => {
-    if (ref.current) {
-      const { scrollLeft, clientWidth } = ref.current;
-      const scrollAmount = clientWidth * 0.75;
-      ref.current.scrollTo({
-        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   // Filtreleme mantığı
   const filteredBiographies = biographiesData.filter(item => {
@@ -185,82 +114,10 @@ export default function BiographyPage() {
       {/* Header sabitleme boşluğu */}
       {scrollStage === 2 ? <div className="h-[50px]" /> : <div className="h-2" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-4 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-8">
 
-        {/* SHORTS VIDEO SECTION */}
-        <section className="pt-2 border-t border-gray-300 space-y-6">
-          <div className="flex items-center space-x-2">
-            <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-white" : "text-gray-900"}`}>
-              Shorts Video
-            </h2>
-          </div>
-
-          <div className="relative group">
-            <button
-              type="button"
-              onClick={() => scroll(scrollRef, 'left')}
-              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-
-            <div 
-              ref={scrollRef}
-              className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {videoExplainers.map((video) => (
-                <div 
-                  key={video.id} 
-                  onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
-                >
-                  <img 
-                    src={video.img} 
-                    alt={video.title} 
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
-                  />
-                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-
-                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">
-                    <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                      {video.badge}
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
-                      {video.title}
-                    </p>
-                    <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                        <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => scroll(scrollRef, 'right')}
-              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </section>
-
-        {/* BIANCA / FİLTRELEME VE KATEGORİ ÇUBUĞU (Görseldeki Üst Kısım) */}
-        <section className="space-y-6 pt-4">
+        {/* BIANCA / FİLTRELEME VE KATEGORİ ÇUBUĞU */}
+        <section className="space-y-6">
           {/* Kategoriler */}
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
             {[
@@ -501,33 +358,6 @@ export default function BiographyPage() {
 
         </div>
       </footer>
-
-      {/* YOUTUBE SHORTS MODAL PLAYER */}
-      {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
-            <button 
-              type="button" 
-              onClick={() => setActiveVideo(null)}
-              className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
-            >
-              ✕
-            </button>
-            <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
-              {activeVideo.title}
-            </div>
-            <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
-              <iframe
-                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
-                title={activeVideo.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );
