@@ -1,7 +1,65 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
+
+// Video veritabanı (Shorts videoları)
+const videoExplainers = [
+  {
+    id: 1,
+    title: "European Security Council: New idea or a repackaged hybrid toolbox?",
+    duration: "02:29",
+    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 2,
+    title: "The EU agrees on new Return Order, longer detention and return hubs",
+    duration: "02:42",
+    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 3,
+    title: "What does it mean to be an ‘associate member’ of the EU?",
+    duration: "02:36",
+    img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 4,
+    title: "The 'EU Kids Act' targets addictive apps to protect children online",
+    duration: "02:14",
+    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 5,
+    title: "EU digital wallet: 24 members will miss deadline",
+    duration: "02:43",
+    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 6,
+    title: "Quantum computing breakthrough in European research centers",
+    duration: "03:10",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    badge: "TECH",
+    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  }
+];
 
 // IMDb Top Movies Data
 const imdbMoviesList = [
@@ -20,28 +78,45 @@ const trendingMovies = [
 ];
 
 export default function MoviesPage() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      if (y < 30) setScrollStage(0);
-      else if (y >= 30 && y < 100) setScrollStage(1);
-      else setScrollStage(2);
+      if (y < 30) {
+        setScrollStage(0);
+      } else if (y >= 30 && y < 100) {
+        setScrollStage(1);
+      } else {
+        setScrollStage(2);
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const scroll = (ref: React.RefObject<HTMLDivElement | null>, direction: 'left' | 'right') => {
+    if (ref.current) {
+      const { scrollLeft, clientWidth } = ref.current;
+      const scrollAmount = clientWidth * 0.75;
+      ref.current.scrollTo({
+        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
-    <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-[#f9f9fb] text-gray-900"}`}>
+    <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-white text-gray-900"}`}>
       
-      {/* 1. TOP BLACK BAR */}
+      {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER WITH CENTERED IMDB RANKINGS */}
+      {/* 2. HEADER */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b]/94 border-neutral-800" : "bg-white/94 border-gray-200"
@@ -54,22 +129,37 @@ export default function MoviesPage() {
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* LEFT LOGO */}
+            {/* SOL KISIM */}
             <div className="flex items-center space-x-5 pr-4 py-1 z-10 font-sans">
-              <Link href="/" className="flex items-center space-x-2">
-                <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
-                <img src="/logo-text.png" alt="Vexia Text" className={`h-4 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
-              </Link>
+              <div
+                className={`transition-all duration-300 flex items-center overflow-hidden ${
+                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
+                }`}
+              >
+                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+              </div>
+
+              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+
+              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
             </div>
 
-            {/* CENTERED RED IMDB RANKINGS LINK */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 z-20">
+            {/* ORTA KISIM: IMDB RANKINGS */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center z-20">
               <Link href="/imdb" className="text-red-600 font-bold tracking-wider uppercase text-sm sm:text-base hover:opacity-80 transition-opacity">
                 IMDb Rankings
               </Link>
             </div>
 
-            {/* RIGHT ACTIONS */}
+            {/* SAĞ KISIM */}
             <div className="flex items-center space-x-4 pl-4 py-1 z-10 font-sans">
               <button
                 type="button"
@@ -81,30 +171,28 @@ export default function MoviesPage() {
               >
                 {darkMode ? "☀️" : "🌙"}
               </button>
-              <Link href="/" className="text-xs font-mono font-bold uppercase hover:text-red-600 transition-colors hidden sm:inline">
-                &larr; Home
-              </Link>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow Us</a>
+              <Link href="/" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Home</Link>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
             </div>
 
           </div>
         </div>
       </header>
 
-      {/* Header spacer */}
-      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-4" />}
+      {/* Header sabitleme boşluğu */}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
 
-        {/* 1. TOP NEWS GRID (Celebs & Movie Covers) */}
+        {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
           <div className={`order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r ${darkMode ? "border-neutral-800" : "border-gray-200"} pr-0 lg:pr-6`}>
             <Link className="block group" href="#">
               <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                <div className={`mb-2.5 overflow-hidden rounded-xl ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="Dune Messiah Scene" className="w-full h-44 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                  <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="Dune Messiah Scene" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Denis Villeneuve Reveals Behind-the-Scenes Secrets of Dune: Part Two
@@ -119,8 +207,8 @@ export default function MoviesPage() {
 
             <Link className="block group" href="#">
               <article className="space-y-2 cursor-pointer pb-6">
-                <div className={`mb-2.5 overflow-hidden rounded-xl ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Cillian Murphy" className="w-full h-44 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Cillian Murphy" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Cillian Murphy Discusses His Iconic Journey to Academy Award Success
@@ -135,16 +223,16 @@ export default function MoviesPage() {
           </div>
 
           {/* CENTER MAIN ARTICLE */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4">
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
             <Link className="block group" href="#">
               <article className="space-y-3 cursor-pointer">
-                <div className={`overflow-hidden rounded-xl relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img 
                     src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1200&q=80" 
                     alt="Oppenheimer Masterpiece" 
-                    className="w-full h-[340px] sm:h-[400px] object-cover rounded-xl group-hover:opacity-95 transition-opacity" 
+                    className="w-full h-[340px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
                   />
-                  <div className="absolute inset-0 bg-black/10 rounded-xl"></div>
+                  <div className="absolute inset-0 bg-black/10"></div>
                 </div>
                 <div className="text-center space-y-3 pt-2 px-2">
                   <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-white" : "text-gray-900"}`}>
@@ -167,8 +255,8 @@ export default function MoviesPage() {
           <div className={`order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l ${darkMode ? "border-neutral-800" : "border-gray-200"} pl-0 lg:pl-6`}>
             <Link className="block group" href="#">
               <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                <div className={`mb-2.5 overflow-hidden rounded-xl ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80" alt="Florence Pugh" className="w-full h-44 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80" alt="Florence Pugh" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Florence Pugh Talks About Taking on Powerful Dramatic Cinema Roles
@@ -183,8 +271,8 @@ export default function MoviesPage() {
 
             <Link className="block group" href="#">
               <article className="space-y-2 cursor-pointer pb-6">
-                <div className={`mb-2.5 overflow-hidden rounded-xl ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Interstellar Space Epic" className="w-full h-44 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Interstellar Space Epic" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Zendaya &amp; Timothée Chalamet Begin Preparation for Dune Messiah
@@ -200,10 +288,82 @@ export default function MoviesPage() {
 
         </div>
 
-        {/* 2. TOP 3 CARDS ROW (IMDB TOP 5 MOVIES + TRENDING MOVIES + ACTOR OF THE WEEK) */}
+        {/* SHORTS VIDEO SECTION (Ana sayfadaki ile birebir aynı renk efektleri ve yapıda) */}
+        <section className="pt-8 border-t border-gray-300 space-y-6">
+          <div className="flex items-center space-x-2">
+            <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+            <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-white" : "text-gray-900"}`}>
+              Shorts Video
+            </h2>
+          </div>
+
+          <div className="relative group">
+            <button
+              type="button"
+              onClick={() => scroll(scrollRef, 'left')}
+              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+            >
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <div 
+              ref={scrollRef}
+              className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {videoExplainers.map((video) => (
+                <div 
+                  key={video.id} 
+                  onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
+                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+                >
+                  <img 
+                    src={video.img} 
+                    alt={video.title} 
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
+                  />
+                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
+
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">
+                    <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                      {video.badge}
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
+                      {video.title}
+                    </p>
+                    <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scroll(scrollRef, 'right')}
+              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+            >
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        {/* TOP 3 CARDS ROW (IMDB TOP 5 MOVIES + TRENDING MOVIES + ACTOR OF THE WEEK) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
-          {/* CARD 1: IMDb Top 5 List (Only Movies) */}
+          {/* CARD 1: IMDb Top 5 List */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div className="space-y-4">
               <div className="flex justify-between items-center border-b pb-3 border-gray-200 dark:border-neutral-800">
@@ -286,7 +446,7 @@ export default function MoviesPage() {
 
         </div>
 
-        {/* 3. BLOCKBUSTER & HOLLYWOOD STARS SECTION (Entertainment Stili) */}
+        {/* BLOCKBUSTER & HOLLYWOOD STARS SECTION */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4 font-serif">
           
           {/* Blockbuster Cinema Section */}
@@ -302,7 +462,6 @@ export default function MoviesPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              {/* Sol: Büyük Görsel */}
               <div className="sm:col-span-7 group cursor-pointer space-y-2.5">
                 <div className={`overflow-hidden rounded-xl h-44 sm:h-56 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Blockbuster Sci-Fi" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
@@ -313,7 +472,6 @@ export default function MoviesPage() {
                 </h3>
               </div>
 
-              {/* Sağ: 3 Satır, Üst Hizalı Başlıklar */}
               <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
                 {[
                   { title: "Marvel Studios Unveils Phase 6 Production Schedule Details", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80" },
@@ -342,7 +500,6 @@ export default function MoviesPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              {/* Sol: Büyük Görsel */}
               <div className="sm:col-span-7 group cursor-pointer space-y-2.5">
                 <div className={`overflow-hidden rounded-xl h-44 sm:h-56 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Hollywood Stars" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
@@ -353,7 +510,6 @@ export default function MoviesPage() {
                 </h3>
               </div>
 
-              {/* Sağ: 3 Satır, Üst Hizalı Başlıklar */}
               <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
                 {[
                   { title: "Margot Robbie Announces Production on Original Movie Drama", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=300&q=80" },
@@ -365,124 +521,6 @@ export default function MoviesPage() {
                     <h4 className={`text-[13px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   </div>
                 ))}
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* 4. BOTTOM ROW (Indie & Art House, Movie Trends, Stay in the Loop) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pt-4 font-serif">
-          
-          {/* Indie & Art House (lg:col-span-6) */}
-          <div className={`lg:col-span-6 p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="flex justify-between items-center pb-2 border-b border-red-600">
-              <div className="flex items-center space-x-2">
-                <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
-                <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Indie &amp; Art House
-                </h2>
-              </div>
-              <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>View All &rarr;</a>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              <div className="sm:col-span-7 group cursor-pointer space-y-2.5">
-                <div className={`overflow-hidden rounded-xl h-44 sm:h-56 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                  <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" alt="Cannes Film Festival" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute bottom-2.5 left-2.5 bg-amber-500 text-black text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">FESTIVAL WINNER</span>
-                </div>
-                <h3 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Cannes Film Festival Announces Groundbreaking Independent Selection
-                </h3>
-              </div>
-
-              <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
-                {[
-                  { title: "A24 Announces New Psychological Thriller Directed by Rising Talent", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" },
-                  { title: "100 Years of World Cinema: Most Influential Independent Releases", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Sundance Film Festival Audience Choice Winners Revealed", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80" }
-                ].map((item, idx) => (
-                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-start">
-                    <img src={item.img} alt={item.title} className="w-24 h-18 object-cover rounded-xl flex-shrink-0 shadow-xs" />
-                    <h4 className={`text-[13px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Movie Trends (lg:col-span-3) */}
-          <div className={`lg:col-span-3 p-6 rounded-2xl border space-y-6 flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div>
-              <div className="flex justify-between items-center pb-2 border-b border-red-600 mb-4">
-                <div className="flex items-center space-x-2">
-                  <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
-                  <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                    Movie Trends
-                  </h2>
-                </div>
-                <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>View All &rarr;</a>
-              </div>
-
-              <div className="relative rounded-2xl overflow-hidden h-56 flex flex-col justify-end p-5 text-white shadow-md group cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" 
-                  alt="Trends Background" 
-                  className="absolute inset-0 w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent rounded-2xl"></div>
-                
-                <div className="relative z-10 space-y-2">
-                  <div className="inline-flex items-center space-x-1.5 bg-red-600 text-white px-2.5 py-1 rounded-full text-xs font-bold font-mono">
-                    <span>🔥</span>
-                    <span>#OppenheimerIMAX</span>
-                  </div>
-                  <p className="text-xs font-mono text-gray-300">3.1M posts</p>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {['#TheBatman2', '#DuneMessiah', '#CillianMurphy', '#Oscar2027'].map((tag) => (
-                      <span key={tag} className="bg-white/20 backdrop-blur-xs text-white px-2 py-0.5 rounded text-[11px] font-mono">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Stay in the Loop! (lg:col-span-3 - Slim) */}
-          <div className={`lg:col-span-3 p-6 rounded-2xl border flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-gradient-to-b from-purple-950/40 to-neutral-900 border-neutral-800" : "bg-gradient-to-b from-red-50/80 to-pink-50/40 border-red-100 shadow-xs"}`}>
-            <div className="space-y-3 relative z-10">
-              <h3 className={`text-2xl font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>
-                Stay in the loop!
-              </h3>
-              <p className={`text-xs leading-relaxed ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-                Get the latest movie releases, actor interviews &amp; cinema news in your inbox.
-              </p>
-
-              <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed successfully!'); }} className="space-y-3 pt-2">
-                <input 
-                  type="email" 
-                  placeholder="Your email address" 
-                  required 
-                  className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none ${
-                    darkMode ? "bg-neutral-900 border-neutral-700 text-white placeholder-neutral-500" : "bg-white border-gray-300 text-gray-900 shadow-2xs"
-                  }`}
-                />
-                <button 
-                  type="submit" 
-                  className="w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-md"
-                >
-                  Subscribe
-                </button>
-              </form>
-            </div>
-
-            <div className="pt-4 mt-2 relative flex justify-center overflow-hidden">
-              <div className="w-32 h-16 bg-gradient-to-r from-gray-400 to-gray-600 rounded-t-full opacity-30 flex items-center justify-center border-t border-white/40">
-                <span className="text-xl">🎬</span>
               </div>
             </div>
           </div>
@@ -567,6 +605,33 @@ export default function MoviesPage() {
 
         </div>
       </footer>
+
+      {/* YOUTUBE SHORTS MODAL PLAYER */}
+      {activeVideo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
+            <button 
+              type="button" 
+              onClick={() => setActiveVideo(null)}
+              className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
+            >
+              ✕
+            </button>
+            <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
+              {activeVideo.title}
+            </div>
+            <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
+              <iframe
+                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
+                title={activeVideo.title}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
