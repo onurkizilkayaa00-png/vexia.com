@@ -1,67 +1,9 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-// Video database
-const videoExplainers = [
-  {
-    id: 1,
-    title: "GTA VI New Gameplay Trailer Breaks All Records on YouTube",
-    duration: "02:29",
-    img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80",
-    badge: "GAMING",
-    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 2,
-    title: "Christopher Nolan's Next Epic Sci-Fi Confirmed for 2027",
-    duration: "02:42",
-    img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80",
-    badge: "MOVIES",
-    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 3,
-    title: "Pedro Pascal Breaks Down His Character Arc in The Last of Us",
-    duration: "02:36",
-    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-    badge: "ACTORS",
-    bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 4,
-    title: "Marvel Studios Announces Surprise Cast for Fantastic Four Sequel",
-    duration: "02:14",
-    img: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80",
-    badge: "CINEMA",
-    bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 5,
-    title: "Unreal Engine 5.6 Photorealism Breakthrough Changes Game Dev",
-    duration: "02:43",
-    img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
-    badge: "TECH",
-    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 6,
-    title: "Zendaya and Timothée Chalamet Return for Dune Messiah",
-    duration: "03:10",
-    img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
-    badge: "STARS",
-    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  }
-];
-
-// IMDB Top 5 Movies & TV Series Data
+// IMDB Top 5 Movies & Series Data
 const imdbMovies = [
   { id: 1, rank: 1, title: "Oppenheimer", rating: "8.9", year: "2023", img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=200&q=80" },
   { id: 2, rank: 2, title: "Dune: Part Two", rating: "8.8", year: "2024", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80" },
@@ -80,53 +22,15 @@ const imdbSeries = [
 
 // Gündemdekiler (Trends) 3 featured items
 const trendsFeatured = [
-  { id: "tr-1", title: "The Batman Sequel Gets Exciting Script Update", tag: "CINEMA", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" },
-  { id: "tr-2", title: "Gladiator II Trailer Drops With Epic Arena Battles", tag: "BLOCKBUSTER", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" },
-  { id: "tr-3", title: "Inside the Making of Dune: Part Two FX Secrets", tag: "BEHIND THE SCENES", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" }
-];
-
-// Layout components data (1 big visual + 3 visual side articles)
-const filmTvMain = {
-  title: "Loki Season 2: What Awaits Us in the Epic New Chapters?",
-  tag: "TV SERIES",
-  img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
-};
-
-const filmTvSub = [
-  { id: "ft-1", title: "First Official Teaser Released for Fallout TV Adaptation", tag: "PREVIEW", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80" },
-  { id: "ft-2", title: "The Last of Us Season 2 Filming Officially Begins", tag: "PRODUCTION", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
-  { id: "ft-3", title: "Squid Game 2 Confirms Final Global Release Date Window", tag: "NETFLIX", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" }
-];
-
-const gamingMain = {
-  title: "PlayStation 5 Pro: Full Technical Specifications and Release Timeline",
-  tag: "GAMING HARDWARE",
-  img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80"
-};
-
-const gamingSub = [
-  { id: "gm-1", title: "Xbox Showcase Event Highlights and Game Reveals", tag: "SHOWCASE", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80" },
-  { id: "gm-2", title: "Call of Duty: Modern Warfare III In-Depth Campaign Review", tag: "REVIEWS", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=80" },
-  { id: "gm-3", title: "Massive Expansion Update Announced for Starfield Universe", tag: "UPDATES", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=80" }
-];
-
-const artCultureMain = {
-  title: "Van Gogh Universe Comes Alive in Immersive Digital Gallery",
-  tag: "EXHIBITION",
-  img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80"
-};
-
-const artCultureSub = [
-  { id: "ac-1", title: "Minimalist Sculpture Exhibitions Taking Over European Capitals", tag: "FINE ARTS", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" },
-  { id: "ac-2", title: "How Contemporary Writers Are Redefining Modern Storytelling", tag: "LITERATURE", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=400&q=80" },
-  { id: "ac-3", title: "Architectural Heritage Preservation in Coastal Historic Towns", tag: "HERITAGE", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" }
+  { id: "tr-1", title: "The Batman Sequel Gets Exciting Script Update", tag: "CINEMA", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80", time: "3 min read", views: "1.1M reads" },
+  { id: "tr-2", title: "Gladiator II Trailer Drops With Epic Arena Battles", tag: "BLOCKBUSTER", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80", time: "2 min read", views: "845K reads" },
+  { id: "tr-3", title: "Inside the Making of Dune: Part Two FX Secrets", tag: "BEHIND THE SCENES", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80", time: "4 min read", views: "620K reads" }
 ];
 
 export default function Home() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
+  const [imdbTab, setImdbTab] = useState<'movies' | 'series'>('movies');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -144,19 +48,8 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scroll = (ref: React.RefObject<HTMLDivElement | null>, direction: 'left' | 'right') => {
-    if (ref.current) {
-      const { scrollLeft, clientWidth } = ref.current;
-      const scrollAmount = clientWidth * 0.75;
-      ref.current.scrollTo({
-        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   return (
-    <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-white text-gray-900"}`}>
+    <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-[#f9f9fb] text-gray-900"}`}>
       
       {/* 1. TOP BLACK BAR */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
@@ -194,7 +87,7 @@ export default function Home() {
               </button>
             </div>
 
-            {/* NAVIGATION MENUS (EXACT REQUESTED ENGLISH LIST) */}
+            {/* NAVIGATION MENUS */}
             <nav className="hidden lg:flex items-center space-x-6 text-[13px] font-medium tracking-wide uppercase font-mono">
               <a href="#imdb" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>IMDB</a>
               <a href="#movies" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>Movies</a>
@@ -228,9 +121,9 @@ export default function Home() {
       {/* Header spacer */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-4" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-8 pb-16 space-y-16">
+      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-12">
 
-        {/* 1. TOP NEWS GRID (Oyun, Film, Dizi & Oyuncular Manşeti - 29 Ekim Tipografisi) */}
+        {/* 1. TOP NEWS GRID (Oyun, Film, Dizi & Oyuncular Manşeti) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
@@ -334,85 +227,7 @@ export default function Home() {
 
         </div>
 
-        {/* 2. SHORTS VIDEO SECTION */}
-        <section className={`pt-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-300"} space-y-6`}>
-          <div className="flex items-center space-x-2">
-            <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-white" : "text-gray-900"}`}>
-              Shorts Video &amp; Trailers
-            </h2>
-          </div>
-
-          <div className="relative group">
-            <button
-              type="button"
-              onClick={() => scroll(scrollRef, 'left')}
-              className={`absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center border transition-all cursor-pointer ${
-                darkMode ? "bg-neutral-900 border-neutral-700 text-white hover:bg-neutral-800" : "bg-white/90 border-gray-200 text-black hover:bg-white"
-              }`}
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-
-            <div 
-              ref={scrollRef}
-              className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {videoExplainers.map((video) => (
-                <div 
-                  key={video.id} 
-                  onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border ${
-                    darkMode ? "border-neutral-800" : "border-gray-200"
-                  } ${video.bg}`}
-                >
-                  <img 
-                    src={video.img} 
-                    alt={video.title} 
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
-                  />
-                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-
-                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">
-                    <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                      {video.badge}
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
-                      {video.title}
-                    </p>
-                    <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                        <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => scroll(scrollRef, 'right')}
-              className={`absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center border transition-all cursor-pointer ${
-                darkMode ? "bg-neutral-900 border-neutral-700 text-white hover:bg-neutral-800" : "bg-white/90 border-gray-200 text-black hover:bg-white"
-              }`}
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </section>
-
-        {/* 3. ORIGINAL IMAGE LAYOUT: TOP 3 CARDS (IMDB TOP 5 + TRENDS + ACTOR OF THE WEEK) */}
+        {/* 2. TOP 3 CARDS ROW (IMDB TOP 5 + TRENDING NOW + ACTOR OF THE WEEK) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
           {/* CARD 1: IMDb Top 5 Listesi */}
@@ -424,14 +239,14 @@ export default function Home() {
                   <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Top 5 List</h3>
                 </div>
                 <div className="flex bg-gray-100 dark:bg-neutral-800 p-0.5 rounded-lg text-xs font-mono">
-                  <button className="px-2.5 py-1 bg-red-600 text-white rounded-md font-bold">Movies</button>
-                  <button className={`px-2.5 py-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>Series</button>
+                  <button onClick={() => setImdbTab('movies')} className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${imdbTab === 'movies' ? 'bg-red-600 text-white' : darkMode ? 'text-neutral-400' : 'text-gray-600'}`}>Movies</button>
+                  <button onClick={() => setImdbTab('series')} className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${imdbTab === 'series' ? 'bg-red-600 text-white' : darkMode ? 'text-neutral-400' : 'text-gray-600'}`}>Series</button>
                 </div>
               </div>
 
-              {/* Movie List with Ince Çizgi Separators */}
+              {/* Movie/Series List with Separator */}
               <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
-                {imdbMovies.map((item) => (
+                {(imdbTab === 'movies' ? imdbMovies : imdbSeries).map((item) => (
                   <div key={item.id} className="py-2.5 flex items-center justify-between group cursor-pointer">
                     <div className="flex items-center space-x-3">
                       <span className={`text-base font-bold font-mono w-4 text-center ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{item.rank}</span>
@@ -447,7 +262,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* CARD 2: Gündemdekiler (Trends) */}
+          {/* CARD 2: Gündemdekiler (Trending Now) - Büyük görseller */}
           <div className={`lg:col-span-5 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div>
               <div className="flex justify-between items-center border-b pb-3 border-gray-200 dark:border-neutral-800 mb-4">
@@ -455,19 +270,23 @@ export default function Home() {
                   <span className="w-[4px] h-4 bg-red-600 inline-block -skew-x-12"></span>
                   <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Trending Now</h3>
                 </div>
-                <a href="#" className="text-xs font-mono text-red-600 font-bold hover:underline">View All &rarr;</a>
+                <a href="#" className="text-xs font-mono text-red-600 font-bold hover:underline">View all &rarr;</a>
               </div>
 
-              {/* 3 Featured Trend News with Big Images */}
+              {/* 3 Featured Trend News with Büyütülmüş Görseller (Görsel 9 referansı) */}
               <div className="space-y-4">
                 {trendsFeatured.map((item) => (
                   <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
-                    <img src={item.img} alt={item.title} className="w-24 h-16 object-cover rounded-lg flex-shrink-0" />
+                    <img src={item.img} alt={item.title} className="w-28 h-20 object-cover rounded-lg flex-shrink-0 shadow-sm" />
                     <div className="space-y-1">
                       <h4 className={`text-sm font-semibold leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                         {item.title}
                       </h4>
-                      <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-wider block">{item.tag}</span>
+                      <p className={`text-xs font-mono flex items-center space-x-2 ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
+                        <span>🕒 {item.time}</span>
+                        <span>•</span>
+                        <span>👁 {item.views}</span>
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -503,159 +322,231 @@ export default function Home() {
 
         </div>
 
-        {/* 4. ORIGINAL IMAGE LAYOUT: FILM & TV & GAMING SIDE BY SIDE */}
+        {/* 3. FILM & TV & GAMING SECTION (Görsel 9'daki birebir düzen: Solda 1 büyük görsel, sağda 3 küçük görselli haber) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4 font-serif">
           
           {/* Film & TV Section */}
-          <section id="movies" className="space-y-4">
+          <div className={`p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div className="flex justify-between items-center pb-2 border-b border-red-600">
               <div className="flex items-center space-x-2">
                 <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
                 <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  FILM &amp; TV
+                  Film &amp; TV
                 </h2>
               </div>
-              <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>View All &rarr;</a>
+              <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>View all &rarr;</a>
             </div>
 
-            <div className="space-y-4">
-              <div className="group cursor-pointer space-y-2">
-                <div className={`overflow-hidden rounded-xl h-64 border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                  <img src={filmTvMain.img} alt={filmTvMain.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <h3 className={`text-xl font-normal leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  {filmTvMain.title}
-                </h3>
+            {/* Büyük Sol Kart */}
+            <div className="group cursor-pointer space-y-3">
+              <div className={`overflow-hidden rounded-xl h-64 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Loki Season 2" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span className="absolute bottom-3 left-3 bg-blue-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase">TV SERIES</span>
               </div>
+              <h3 className={`text-xl font-normal leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                Loki Season 2: What to Expect from the Next Chapter
+              </h3>
+              <p className={`text-xs font-mono flex items-center space-x-2 ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
+                <span>🕒 3 min read</span>
+                <span>•</span>
+                <span>👁 1.9M views</span>
+              </p>
+            </div>
 
-              <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
-                {filmTvSub.map((item) => (
-                  <div key={item.id} className="py-3 group cursor-pointer flex justify-between items-center">
-                    <h4 className={`text-sm font-normal group-hover:underline ${darkMode ? "text-neutral-200" : "text-gray-800"}`}>{item.title}</h4>
-                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest pl-2 flex-shrink-0">{item.tag}</span>
+            {/* Sağdaki 3 Küçük Görselli Haber (Görsel 9'daki yapı) */}
+            <div className={`space-y-4 pt-2 border-t ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
+              {[
+                { title: "Fallout Series Gets Official Trailer", time: "2 min read", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80" },
+                { title: "The Last of Us Season 2 Updates", time: "3 min read", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" },
+                { title: "Squid Game Season 2 Release Date Set", time: "2 min read", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=80" }
+              ].map((item, idx) => (
+                <div key={idx} className="group cursor-pointer flex gap-3 items-center">
+                  <img src={item.img} alt={item.title} className="w-20 h-14 object-cover rounded-lg flex-shrink-0" />
+                  <div className="space-y-0.5">
+                    <h4 className={`text-xs font-semibold leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                    <p className={`text-[11px] font-mono ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>🕒 {item.time}</p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
-          </section>
+          </div>
 
           {/* Gaming Section */}
-          <section id="gaming" className="space-y-4">
-            <div className="flex justify-between items-center pb-2 border-b border-blue-600">
+          <div className={`p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
+            <div className="flex justify-between items-center pb-2 border-b border-red-600">
               <div className="flex items-center space-x-2">
-                <span className="w-[4.5px] h-5 bg-blue-600 inline-block -skew-x-12"></span>
+                <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
                 <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  GAMING
+                  Gaming
                 </h2>
               </div>
-              <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>View All &rarr;</a>
-            </div>
-
-            <div className="space-y-4">
-              <div className="group cursor-pointer space-y-2">
-                <div className={`overflow-hidden rounded-xl h-64 border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                  <img src={gamingMain.img} alt={gamingMain.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div className="flex items-center space-x-3">
+                {/* Sosyal ikonlar (Görsel 9 sağ üst köşedeki gibi) */}
+                <div className="hidden sm:flex items-center space-x-2 text-xs text-gray-400">
+                  <span>📷</span><span>𝕏</span><span>▶</span><span>🎵</span>
                 </div>
-                <h3 className={`text-xl font-normal leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  {gamingMain.title}
-                </h3>
-              </div>
-
-              <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
-                {gamingSub.map((item) => (
-                  <div key={item.id} className="py-3 group cursor-pointer flex justify-between items-center">
-                    <h4 className={`text-sm font-normal group-hover:underline ${darkMode ? "text-neutral-200" : "text-gray-800"}`}>{item.title}</h4>
-                    <span className="text-[10px] font-mono font-bold text-blue-600 uppercase tracking-widest pl-2 flex-shrink-0">{item.tag}</span>
-                  </div>
-                ))}
               </div>
             </div>
-          </section>
+
+            {/* Büyük Sol Kart */}
+            <div className="group cursor-pointer space-y-3">
+              <div className={`overflow-hidden rounded-xl h-64 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="PlayStation 5 Pro" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span className="absolute bottom-3 left-3 bg-purple-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase">GAMING</span>
+              </div>
+              <h3 className={`text-xl font-normal leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                PlayStation 5 Pro: What We Know So Far
+              </h3>
+              <p className={`text-xs font-mono flex items-center space-x-2 ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
+                <span>🕒 3 min read</span>
+                <span>•</span>
+                <span>👁 1.8M views</span>
+              </p>
+            </div>
+
+            {/* Sağdaki 3 Küçük Görselli Haber (Görsel 9'daki yapı) */}
+            <div className={`space-y-4 pt-2 border-t ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
+              {[
+                { title: "Xbox Games Showcase Highlights", time: "2 min read", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=300&q=80" },
+                { title: "Call of Duty: Modern Warfare III Review", time: "4 min read", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=300&q=80" },
+                { title: "Starfield Gets New Update", time: "3 min read", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=300&q=80" }
+              ].map((item, idx) => (
+                <div key={idx} className="group cursor-pointer flex gap-3 items-center">
+                  <img src={item.img} alt={item.title} className="w-20 h-14 object-cover rounded-lg flex-shrink-0" />
+                  <div className="space-y-0.5">
+                    <h4 className={`text-xs font-semibold leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                    <p className={`text-[11px] font-mono ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>🕒 {item.time}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
         </div>
 
-        {/* 5. ORIGINAL IMAGE LAYOUT: ART & CULTURE, TRENDING HASHTAGS & NEWSLETTER */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 font-serif">
+        {/* 4. BOTTOM ROW (Görsel 10'daki birebir düzen: Arts & Culture, Trends ve Stay in the loop!) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pt-4 font-serif">
           
-          {/* Art & Culture (1 Big visual layout) */}
-          <section id="art-culture" className="lg:col-span-5 space-y-4">
-            <div className="flex justify-between items-center pb-2 border-b border-emerald-600">
+          {/* Arts & Culture (Solda büyük görsel, sağda 3 küçük haber - Görsel 10) */}
+          <div className={`lg:col-span-5 p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
+            <div className="flex justify-between items-center pb-2 border-b border-red-600">
               <div className="flex items-center space-x-2">
-                <span className="w-[4.5px] h-5 bg-emerald-600 inline-block -skew-x-12"></span>
+                <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
                 <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  ART &amp; CULTURE
+                  Arts &amp; Culture
                 </h2>
               </div>
+              <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>View all &rarr;</a>
             </div>
 
-            <div className="group cursor-pointer space-y-2">
-              <div className={`overflow-hidden rounded-xl h-64 border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                <img src={artCultureMain.img} alt={artCultureMain.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div className="group cursor-pointer space-y-3">
+              <div className={`overflow-hidden rounded-xl h-52 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
+                <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" alt="Van Gogh" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span className="absolute bottom-3 left-3 bg-amber-500 text-black text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase">ART</span>
               </div>
-              <h3 className={`text-xl font-normal leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                {artCultureMain.title}
+              <h3 className={`text-lg font-normal leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                Van Gogh&apos;s World Comes to Life in New Exhibit
               </h3>
-            </div>
-          </section>
-
-          {/* Trend Hashtags */}
-          <section className="lg:col-span-3 space-y-4">
-            <div className="flex justify-between items-center pb-2 border-b border-amber-500">
-              <div className="flex items-center space-x-2">
-                <span className="w-[4.5px] h-5 bg-amber-500 inline-block -skew-x-12"></span>
-                <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  TRENDING TAGS
-                </h2>
-              </div>
+              <p className={`text-xs font-mono flex items-center space-x-2 ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
+                <span>🕒 3 min read</span>
+                <span>•</span>
+                <span>👁 720K views</span>
+              </p>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-2">
-              {['#DunePartTwo', '#TheBatman', '#GamingNews', '#HouseOfTheDragon', '#Marvel', '#TimotheeChalamet', '#GTA6', '#Oscar2026'].map((tag) => (
-                <span 
-                  key={tag}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer transition-colors ${
-                    darkMode ? "bg-neutral-800 text-neutral-300 hover:bg-neutral-700" : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                  }`}
-                >
-                  {tag}
-                </span>
+            <div className={`space-y-3 pt-2 border-t ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
+              {[
+                { title: "Modern Sanat&apos;ta Yeni Dönem Başlıyor", time: "2 min read", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" },
+                { title: "Sinemanın 100 Yılı: En Etkili Filmler", time: "4 min read", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=300&q=80" },
+                { title: "Müzelerde Bu Ay Sizi Neler Bekliyor?", time: "2 min read", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80" }
+              ].map((item, idx) => (
+                <div key={idx} className="group cursor-pointer flex gap-3 items-center">
+                  <img src={item.img} alt={item.title} className="w-16 h-12 object-cover rounded-lg flex-shrink-0" />
+                  <div>
+                    <h4 className={`text-xs font-semibold leading-snug group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                    <p className={`text-[11px] font-mono ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>🕒 {item.time}</p>
+                  </div>
+                </div>
               ))}
             </div>
-          </section>
+          </div>
 
-          {/* Modern Üye Ol Kutusu (Görseldeki tasarımıyla birebir uyumlu) */}
-          <section className="lg:col-span-4 space-y-4">
-            <div className={`p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-red-950/20 border-red-900/40" : "bg-red-50/50 border-red-100 shadow-xs"}`}>
-              <div className="space-y-3">
-                <h3 className={`text-xl font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Join The Vexia Community
-                </h3>
-                <p className={`text-xs leading-relaxed ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-                  Get the latest cinema reviews, gaming scoops, and celebrity interviews delivered weekly directly to your inbox.
-                </p>
+          {/* Trends (Görsel 10'daki tasarım: Büyük turuncu arka planlı tag card) */}
+          <div className={`lg:col-span-3 p-6 rounded-2xl border space-y-6 flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
+            <div>
+              <div className="flex justify-between items-center pb-2 border-b border-red-600 mb-4">
+                <div className="flex items-center space-x-2">
+                  <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
+                  <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
+                    Trends
+                  </h2>
+                </div>
+                <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>View all &rarr;</a>
               </div>
 
-              <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed successfully!'); }} className="pt-6 space-y-3">
-                <div className="flex gap-2">
-                  <input 
-                    type="email" 
-                    placeholder="Enter your email..." 
-                    required 
-                    className={`flex-1 px-3.5 py-2 text-xs rounded-xl border focus:outline-none ${
-                      darkMode ? "bg-neutral-900 border-neutral-700 text-white placeholder-neutral-500" : "bg-white border-gray-300 text-gray-900"
-                    }`}
-                  />
-                  <button 
-                    type="submit" 
-                    className="bg-red-600 hover:bg-red-700 text-white w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 cursor-pointer transition-colors"
-                    aria-label="Submit"
-                  >
-                    ➔
-                  </button>
+              {/* Arka plan görseli ve üzerinde hashtagler olan Trend Kutusu (Görsel 10 birebir) */}
+              <div className="relative rounded-xl overflow-hidden h-64 flex flex-col justify-end p-5 text-white shadow-md group cursor-pointer">
+                <img 
+                  src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" 
+                  alt="Trends Background" 
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                
+                <div className="relative z-10 space-y-2">
+                  <div className="inline-flex items-center space-x-1.5 bg-red-600 text-white px-2.5 py-1 rounded-full text-xs font-bold font-mono">
+                    <span>🔥</span>
+                    <span>#DunePartTwo</span>
+                  </div>
+                  <p className="text-xs font-mono text-gray-300">2.4M posts</p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {['#TheBatman', '#GamingNews', '#HouseOfTheDragon', '#Marvel', '#TimotheeChalamet'].map((tag) => (
+                      <span key={tag} className="bg-white/20 backdrop-blur-xs text-white px-2 py-0.5 rounded text-[11px] font-mono">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Stay in the loop! (Görsel 10'daki özel tasarım bülten kutusu) */}
+          <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-gradient-to-b from-purple-950/40 to-neutral-900 border-neutral-800" : "bg-gradient-to-b from-red-50/80 to-pink-50/40 border-red-100 shadow-xs"}`}>
+            <div className="space-y-3 relative z-10">
+              <h3 className={`text-2xl font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>
+                Stay in the loop!
+              </h3>
+              <p className={`text-xs leading-relaxed ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+                Get the latest entertainment news delivered to your inbox.
+              </p>
+
+              <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed successfully!'); }} className="space-y-3 pt-2">
+                <input 
+                  type="email" 
+                  placeholder="Your email address" 
+                  required 
+                  className={`w-full px-4 py-2.5 text-xs rounded-xl border focus:outline-none ${
+                    darkMode ? "bg-neutral-900 border-neutral-700 text-white placeholder-neutral-500" : "bg-white border-gray-300 text-gray-900 shadow-2xs"
+                  }`}
+                />
+                <button 
+                  type="submit" 
+                  className="w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-md"
+                >
+                  Subscribe
+                </button>
               </form>
             </div>
-          </section>
+
+            {/* Alt dekoratif film şeridi illüstrasyonu (Görsel 10'daki gibi) */}
+            <div className="pt-6 mt-4 relative flex justify-center overflow-hidden">
+              <div className="w-36 h-20 bg-gradient-to-r from-gray-400 to-gray-600 rounded-t-full opacity-30 flex items-center justify-center border-t border-white/40">
+                <span className="text-2xl">🎬</span>
+              </div>
+            </div>
+          </div>
 
         </div>
 
@@ -683,7 +574,6 @@ export default function Home() {
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Trailers</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Shorts Video</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Interviews</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Red Carpet</a></li>
               </ul>
@@ -742,33 +632,6 @@ export default function Home() {
 
         </div>
       </footer>
-
-      {/* YOUTUBE SHORTS MODAL PLAYER */}
-      {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-neutral-800 flex flex-col">
-            <button 
-              type="button" 
-              onClick={() => setActiveVideo(null)}
-              className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
-            >
-              ✕
-            </button>
-            <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
-              {activeVideo.title}
-            </div>
-            <div className="w-full h-full relative bg-neutral-900 flex items-center justify-center">
-              <iframe
-                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
-                title={activeVideo.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );
