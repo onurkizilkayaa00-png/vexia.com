@@ -1,27 +1,49 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  Sun,
-  Moon,
-  Star,
-  Search,
-  User,
-  Clock,
-  Eye,
-  ArrowRight,
-  Flame,
-  Clapperboard,
-  Gamepad2,
-  Palette,
-  Send,
-} from "lucide-react";
+
+// In-line SVG İkonlar (Harici paket gerektirmez)
+const IconSun = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+);
+const IconMoon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+);
+const IconStar = ({ fill = false }: { fill?: boolean }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+);
+const IconSearch = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+);
+const IconClock = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+);
+const IconEye = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+);
+const IconArrowRight = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+);
+const IconFlame = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></svg>
+);
+const IconClapperboard = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4Z"/><path d="m4 11 2.4-4.8a2 2 0 0 1 1.8-1.2h9.6a2 2 0 0 1 1.8 1.2L20 11H4Z"/><path d="m8.5 5 1.5 6"/><path d="m14 5 1.5 6"/></svg>
+);
+const IconGamepad = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="6"/></svg>
+);
+const IconPalette = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.75 1.7-1.7 0-.42-.17-.82-.44-1.12-.26-.31-.4-.71-.4-1.18 0-.93.77-1.7 1.7-1.7h2.44C19.5 16.3 22 13.8 22 10.8 22 5.9 17.5 2 12 2Z"/></svg>
+);
+const IconSend = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+);
 
 export default function EntertainmentPage() {
   const [darkMode, setDarkMode] = useState(true);
   const [imdbTab, setImdbTab] = useState<"movies" | "series">("movies");
 
-  // IMDb Dummy Data
   const imdbMovies = [
     { rank: 1, title: "Oppenheimer", score: "8.9", year: "2023", img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=150&q=80" },
     { rank: 2, title: "Dune: Part Two", score: "8.8", year: "2024", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=150&q=80" },
@@ -59,13 +81,13 @@ export default function EntertainmentPage() {
 
           <div className="flex items-center gap-4">
             <button className="p-2 rounded-full hover:bg-zinc-800/50 transition">
-              <Search size={18} />
+              <IconSearch />
             </button>
             <button
               onClick={() => setDarkMode(!darkMode)}
               className={`p-2 rounded-full transition ${darkMode ? "bg-zinc-800 text-yellow-400" : "bg-gray-200 text-gray-700"}`}
             >
-              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              {darkMode ? <IconSun /> : <IconMoon />}
             </button>
             <button className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold uppercase px-4 py-2 rounded-full transition">
               ABONE OL
@@ -75,9 +97,9 @@ export default function EntertainmentPage() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 py-8 space-y-12">
-        {/* SECTION 1: MAIN HERO (5 HABER - GÖRSEL ÜSTÜ METİN YOK, BAŞLIKLAR GÖRSEL ALTINDA) */}
+        {/* SECTION 1: MANŞET (5 HABER - BAŞLIKLAR GÖRSEL ALTINDA) */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Column (2 Small Cards) */}
+          {/* Sol Kolon (2 Küçük Kart) */}
           <div className="lg:col-span-3 space-y-6 flex flex-col justify-between">
             <div className="group cursor-pointer">
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-zinc-800 mb-3">
@@ -86,8 +108,8 @@ export default function EntertainmentPage() {
               </div>
               <h3 className="font-bold text-base group-hover:text-red-500 transition leading-snug">House of the Dragon 2. Sezon Resmi Fragmanı Yayınlandı</h3>
               <div className="flex items-center gap-3 text-xs text-zinc-400 mt-2">
-                <span className="flex items-center gap-1"><Clock size={12} /> 2 dk okuma</span>
-                <span className="flex items-center gap-1"><Eye size={12} /> 1.8M</span>
+                <span className="flex items-center gap-1"><IconClock /> 2 dk okuma</span>
+                <span className="flex items-center gap-1"><IconEye /> 1.8M</span>
               </div>
             </div>
 
@@ -98,13 +120,13 @@ export default function EntertainmentPage() {
               </div>
               <h3 className="font-bold text-base group-hover:text-red-500 transition leading-snug">Marvel's Spider-Man 2 PS5 Rekorlarını Alt Üst Etti</h3>
               <div className="flex items-center gap-3 text-xs text-zinc-400 mt-2">
-                <span className="flex items-center gap-1"><Clock size={12} /> 3 dk okuma</span>
-                <span className="flex items-center gap-1"><Eye size={12} /> 1.2M</span>
+                <span className="flex items-center gap-1"><IconClock /> 3 dk okuma</span>
+                <span className="flex items-center gap-1"><IconEye /> 1.2M</span>
               </div>
             </div>
           </div>
 
-          {/* Center Column (1 Big Featured Card) */}
+          {/* Orta Kolon (1 Büyük Ana Manşet Kartı) */}
           <div className="lg:col-span-6 group cursor-pointer">
             <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-zinc-800 mb-4">
               <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1000&q=80" alt="Dune 2" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
@@ -117,12 +139,12 @@ export default function EntertainmentPage() {
               Denis Villeneuve'ün destansı devam filmi globaldeki başarısını $700M seviyesini aşarak sürdürüyor. Eleştirmenlerden tam not alan yapım sinema tarihine geçmeye aday.
             </p>
             <div className="flex items-center gap-4 text-xs text-zinc-400 font-medium">
-              <span className="flex items-center gap-1"><Clock size={14} /> 3 dk okuma</span>
-              <span className="flex items-center gap-1"><Eye size={14} /> 2.4M Görüntülenme</span>
+              <span className="flex items-center gap-1"><IconClock /> 3 dk okuma</span>
+              <span className="flex items-center gap-1"><IconEye /> 2.4M Görüntülenme</span>
             </div>
           </div>
 
-          {/* Right Column (2 Small Cards) */}
+          {/* Sağ Kolon (2 Küçük Kart) */}
           <div className="lg:col-span-3 space-y-6 flex flex-col justify-between">
             <div className="group cursor-pointer">
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-zinc-800 mb-3">
@@ -131,8 +153,8 @@ export default function EntertainmentPage() {
               </div>
               <h3 className="font-bold text-base group-hover:text-red-500 transition leading-snug">John Wick 5 İçin Resmi Çalışmalar Başladı</h3>
               <div className="flex items-center gap-3 text-xs text-zinc-400 mt-2">
-                <span className="flex items-center gap-1"><Clock size={12} /> 2 dk okuma</span>
-                <span className="flex items-center gap-1"><Eye size={12} /> 980K</span>
+                <span className="flex items-center gap-1"><IconClock /> 2 dk okuma</span>
+                <span className="flex items-center gap-1"><IconEye /> 980K</span>
               </div>
             </div>
 
@@ -143,16 +165,16 @@ export default function EntertainmentPage() {
               </div>
               <h3 className="font-bold text-base group-hover:text-red-500 transition leading-snug">Emma Myers Yeni Fantastik Dizi Kadrosuna Katıldı</h3>
               <div className="flex items-center gap-3 text-xs text-zinc-400 mt-2">
-                <span className="flex items-center gap-1"><Clock size={12} /> 2 dk okuma</span>
-                <span className="flex items-center gap-1"><Eye size={12} /> 765K</span>
+                <span className="flex items-center gap-1"><IconClock /> 2 dk okuma</span>
+                <span className="flex items-center gap-1"><IconEye /> 765K</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION 2: IMDB TOP 5 (FILM & DİZİ YANYANA SEKMELİ/YANYANA), TOP NEWS & ACTOR SPOTLIGHT */}
+        {/* SECTION 2: IMDB TOP 5, TOP NEWS & ACTOR SPOTLIGHT */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* IMDb Top 5 Widget (Yan Yana Film/Dizi Seçimi ile) */}
+          {/* IMDb Top 5 Widget */}
           <div className={`lg:col-span-4 p-5 rounded-2xl border ${darkMode ? "bg-zinc-900/50 border-zinc-800" : "bg-white border-gray-200"}`}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -184,7 +206,7 @@ export default function EntertainmentPage() {
                     <h4 className="font-semibold text-sm truncate group-hover:text-red-500 transition">{item.title}</h4>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="flex items-center gap-1 text-xs text-yellow-500 font-bold">
-                        <Star size={12} fill="currentColor" /> {item.score}
+                        <IconStar fill /> {item.score}
                       </span>
                       <span className="text-xs text-zinc-500">({item.year})</span>
                     </div>
@@ -199,7 +221,7 @@ export default function EntertainmentPage() {
             <div className="flex items-center justify-between mb-4 border-l-4 border-red-600 pl-3">
               <h2 className="font-bold text-lg">Gündemdekiler</h2>
               <a href="#" className="text-xs text-red-500 font-semibold flex items-center gap-1 hover:underline">
-                Hepsini Gör <ArrowRight size={12} />
+                Hepsini Gör <IconArrowRight />
               </a>
             </div>
 
@@ -228,7 +250,7 @@ export default function EntertainmentPage() {
           <div className={`lg:col-span-3 p-5 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-gradient-to-b from-purple-950/20 to-zinc-900/50 border-purple-900/30" : "bg-purple-50/50 border-purple-200"}`}>
             <div>
               <div className="flex items-center gap-2 text-purple-500 mb-3">
-                <Star size={16} fill="currentColor" />
+                <IconStar fill />
                 <span className="text-xs font-bold uppercase tracking-wider">Haftanın Oyuncusu</span>
               </div>
               <div className="relative aspect-square overflow-hidden rounded-xl mb-3 bg-zinc-800">
@@ -246,13 +268,13 @@ export default function EntertainmentPage() {
           </div>
         </section>
 
-        {/* SECTION 3: CATEGORY GRID (FILM & TV / GAMING) */}
+        {/* SECTION 3: KATEGORİ GRID (FILM & TV / GAMING) */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Film & TV Block */}
           <div className="space-y-4">
             <div className="flex items-center justify-between border-l-4 border-red-600 pl-3">
               <h2 className="font-bold text-xl flex items-center gap-2">
-                <Clapperboard className="text-red-600" size={20} /> Film & TV
+                <IconClapperboard /> Film & TV
               </h2>
               <a href="#" className="text-xs text-zinc-400 hover:text-white">Tümünü Gör →</a>
             </div>
@@ -285,7 +307,7 @@ export default function EntertainmentPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between border-l-4 border-blue-600 pl-3">
               <h2 className="font-bold text-xl flex items-center gap-2">
-                <Gamepad2 className="text-blue-600" size={20} /> Gaming
+                <IconGamepad /> Gaming
               </h2>
               <a href="#" className="text-xs text-zinc-400 hover:text-white">Tümünü Gör →</a>
             </div>
@@ -315,13 +337,13 @@ export default function EntertainmentPage() {
           </div>
         </section>
 
-        {/* SECTION 4: ARTS & CULTURE, TRENDS & NEWSLETTER */}
+        {/* SECTION 4: KÜLTÜR & SANAT, TRENDLER & BÜLTEN */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Arts & Culture */}
+          {/* Kültür & Sanat */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center justify-between border-l-4 border-emerald-600 pl-3">
               <h2 className="font-bold text-lg flex items-center gap-2">
-                <Palette className="text-emerald-500" size={18} /> Kültür & Sanat
+                <IconPalette /> Kültür & Sanat
               </h2>
             </div>
             <div className="group cursor-pointer">
@@ -332,11 +354,11 @@ export default function EntertainmentPage() {
             </div>
           </div>
 
-          {/* Trends (Hashtags) */}
+          {/* Trend Etiketler */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center justify-between border-l-4 border-amber-500 pl-3">
               <h2 className="font-bold text-lg flex items-center gap-2">
-                <Flame className="text-amber-500" size={18} /> Trend Başlıklar
+                <IconFlame /> Trend Başlıklar
               </h2>
             </div>
             <div className={`p-4 rounded-xl border flex flex-wrap gap-2 ${darkMode ? "bg-zinc-900/40 border-zinc-800" : "bg-gray-100 border-gray-200"}`}>
@@ -348,7 +370,7 @@ export default function EntertainmentPage() {
             </div>
           </div>
 
-          {/* Newsletter Box */}
+          {/* Bülten Kayıt */}
           <div className={`lg:col-span-4 p-5 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-red-950/20 border-red-900/30" : "bg-red-50 border-red-200"}`}>
             <div>
               <h3 className="font-bold text-lg mb-1">Eğlence Dünyasını Kaçırma!</h3>
@@ -361,7 +383,7 @@ export default function EntertainmentPage() {
                 className={`w-full text-xs px-3 py-2.5 rounded-xl outline-none border ${darkMode ? "bg-zinc-900 border-zinc-700 text-white" : "bg-white border-gray-300"}`}
               />
               <button className="bg-red-600 hover:bg-red-700 text-white p-2.5 rounded-xl transition flex-shrink-0">
-                <Send size={16} />
+                <IconSend />
               </button>
             </div>
           </div>
