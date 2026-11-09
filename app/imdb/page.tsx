@@ -49,9 +49,11 @@ export default function ImdbFullListPage() {
       {/* Top Black Bar */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* Header */}
+      {/* Header - IMDb Rankings menüye ortalandı */}
       <header className={`w-full border-b ${darkMode ? "bg-[#0a0a0b]/94 border-neutral-800" : "bg-white/94 border-gray-200"} backdrop-blur-md py-4 sticky top-[3px] z-40`}>
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between relative">
+          
+          {/* Sol Logo */}
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2">
               <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
@@ -59,28 +61,28 @@ export default function ImdbFullListPage() {
             </Link>
           </div>
 
+          {/* Menüye Ortalanmış Kırmızı IMDb Rankings Yazısı */}
+          <div className="absolute left-1/2 transform -translate-x-1/2">
+            <Link href="/imdb" className="text-red-600 font-bold tracking-wider uppercase text-sm sm:text-base hover:opacity-80 transition-opacity">
+              IMDb Rankings
+            </Link>
+          </div>
+
+          {/* Sağ Butonlar */}
           <div className="flex items-center space-x-4">
             <button onClick={() => setDarkMode(!darkMode)} className={`w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${darkMode ? "border-neutral-700 bg-neutral-900 text-yellow-400" : "border-gray-300 bg-gray-50 text-gray-700"}`}>
               {darkMode ? "☀️" : "🌙"}
             </button>
-            <Link href="/" className="text-xs font-mono font-bold uppercase hover:text-red-600 transition-colors">
+            <Link href="/" className="text-xs font-mono font-bold uppercase hover:text-red-600 transition-colors hidden sm:inline">
               &larr; Back to Home
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Main Content: Left 100 Movies, Right 100 Series */}
+      {/* Main Content: Sayfa geneli scroll yapacak şekilde ayarlandı */}
       <main className="max-w-7xl mx-auto px-4 py-12 space-y-12">
         
-        {/* IMDB RANKINGS ORTADA VE KIRMIZI VURGULU */}
-        <div className="text-center space-y-3">
-          <h1 className="text-4xl font-bold font-serif tracking-tight uppercase text-red-600">IMDb Rankings</h1>
-          <p className={`text-sm max-w-xl mx-auto font-serif ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-            Explore the definitive collection of the top 100 movies and top 100 TV series ranked by IMDb, complete with summaries and ratings.
-          </p>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           
           {/* LEFT COLUMN: 100 MOVIES */}
@@ -90,10 +92,9 @@ export default function ImdbFullListPage() {
                 <span className="w-1.5 h-5 bg-red-600 inline-block -skew-x-12"></span>
                 <h2 className="text-xl font-bold font-sans uppercase tracking-wider">Top 100 Movies</h2>
               </div>
-              <span className="text-xs font-mono text-red-600 font-bold">100 Items</span>
             </div>
 
-            <div className="space-y-6 max-h-[1200px] overflow-y-auto pr-2">
+            <div className="space-y-6">
               {fullImdbMovies.map((movie) => (
                 <div key={movie.id} className={`flex gap-4 items-start p-3 rounded-xl border transition-colors ${darkMode ? "bg-neutral-900/80 border-neutral-800 hover:border-neutral-700" : "bg-gray-50 border-gray-100 hover:border-gray-200"}`}>
                   <span className="text-lg font-mono font-bold w-8 text-center text-red-600">{movie.rank}</span>
@@ -121,10 +122,9 @@ export default function ImdbFullListPage() {
                 <span className="w-1.5 h-5 bg-red-600 inline-block -skew-x-12"></span>
                 <h2 className="text-xl font-bold font-sans uppercase tracking-wider">Top 100 TV Series</h2>
               </div>
-              <span className="text-xs font-mono text-red-600 font-bold">100 Items</span>
             </div>
 
-            <div className="space-y-6 max-h-[1200px] overflow-y-auto pr-2">
+            <div className="space-y-6">
               {fullImdbSeries.map((series) => (
                 <div key={series.id} className={`flex gap-4 items-start p-3 rounded-xl border transition-colors ${darkMode ? "bg-neutral-900/80 border-neutral-800 hover:border-neutral-700" : "bg-gray-50 border-gray-100 hover:border-gray-200"}`}>
                   <span className="text-lg font-mono font-bold w-8 text-center text-red-600">{series.rank}</span>
