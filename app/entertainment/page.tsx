@@ -317,7 +317,7 @@ export default function Home() {
 
         </div>
 
-        {/* 3. FILM & TV & GAMING SECTION (Küçük başlıklar ile optimize edildi) */}
+        {/* 3. FILM & TV & GAMING SECTION (3 satırlık, tam üst hizalı başlıklar) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4 font-serif">
           
           {/* Film & TV Section */}
@@ -344,16 +344,16 @@ export default function Home() {
                 </h3>
               </div>
 
-              {/* Sağ Taraf: Küçük Başlıklı 3 Küçük Haber Widget'ı */}
+              {/* Sağ Taraf: Tam Üst Hizalı ve 3 Satırlık Başlık Yapısı */}
               <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
                 {[
-                  { title: "Fallout Series Gets Official Trailer", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80" },
-                  { title: "The Last of Us Season 2 Updates", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Squid Game Season 2 Release Date Set", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=80" }
+                  { title: "Fallout Series Gets Official Trailer for Upcoming Season", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80" },
+                  { title: "The Last of Us Season 2 Major Production Updates", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" },
+                  { title: "Squid Game Season 2 Official Release Date Set", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=80" }
                 ].map((item, idx) => (
-                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-center">
+                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-start">
                     <img src={item.img} alt={item.title} className="w-24 h-18 object-cover rounded-xl flex-shrink-0 shadow-xs" />
-                    <h4 className={`text-[14px] font-normal leading-[1.2] group-hover:underline line-clamp-2 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                    <h4 className={`text-[13px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   </div>
                 ))}
               </div>
@@ -384,16 +384,16 @@ export default function Home() {
                 </h3>
               </div>
 
-              {/* Sağ Taraf: Küçük Başlıklı 3 Küçük Haber Widget'ı */}
+              {/* Sağ Taraf: Tam Üst Hizalı ve 3 Satırlık Başlık Yapısı */}
               <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
                 {[
-                  { title: "Xbox Games Showcase Highlights", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Call of Duty: Modern Warfare III Review", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Starfield Gets New Update", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=300&q=80" }
+                  { title: "Xbox Games Showcase Major Highlights Revealed", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=300&q=80" },
+                  { title: "Call of Duty: Modern Warfare III In-Depth Review", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=300&q=80" },
+                  { title: "Starfield Gets Massive New Gameplay Update Patch", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=300&q=80" }
                 ].map((item, idx) => (
-                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-center">
+                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-start">
                     <img src={item.img} alt={item.title} className="w-24 h-18 object-cover rounded-xl flex-shrink-0 shadow-xs" />
-                    <h4 className={`text-[14px] font-normal leading-[1.2] group-hover:underline line-clamp-2 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                    <h4 className={`text-[13px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   </div>
                 ))}
               </div>
@@ -402,10 +402,10 @@ export default function Home() {
 
         </div>
 
-        {/* 4. BOTTOM ROW (Arts & Culture Genişletilmiş Kutu ve Küçük Başlıklar) */}
+        {/* 4. BOTTOM ROW (Arts & Culture Genişletilmiş Kutu ve Tam Üst Hizalı 3 Satırlık Başlıklar) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pt-4 font-serif">
           
-          {/* Arts & Culture (lg:col-span-6 yapılarak Film&TV ile aynı genişlikte) */}
+          {/* Arts & Culture (lg:col-span-6) */}
           <div className={`lg:col-span-6 p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div className="flex justify-between items-center pb-2 border-b border-red-600">
               <div className="flex items-center space-x-2">
@@ -428,15 +428,16 @@ export default function Home() {
                 </h3>
               </div>
 
+              {/* Sağ Taraf: Tam Üst Hizalı ve 3 Satırlık Başlık Yapısı */}
               <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
                 {[
-                  { title: "Modern Sanat&apos;ta Yeni Dönem Başlıyor", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Sinemanın 100 Yılı: En Etkili Filmler", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Müzelerde Bu Ay Sizi Neler Bekliyor?", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80" }
+                  { title: "Modern Sanatta Yepyeni Bir Dönem Başlıyor", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" },
+                  { title: "Sinemanın 100 Yılı ve Tüm Zamanların En Etkili Filmleri", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=300&q=80" },
+                  { title: "Dünya Müzelerinde Bu Ay Sizi Hangi Eserler Bekliyor?", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80" }
                 ].map((item, idx) => (
-                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-center">
+                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-start">
                     <img src={item.img} alt={item.title} className="w-24 h-18 object-cover rounded-xl flex-shrink-0 shadow-xs" />
-                    <h4 className={`text-[14px] font-normal leading-[1.2] group-hover:underline line-clamp-2 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                    <h4 className={`text-[13px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   </div>
                 ))}
               </div>
@@ -483,7 +484,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Stay in the loop! (lg:col-span-3 - Inceltilmiş kutu) */}
+          {/* Stay in the loop! (lg:col-span-3) */}
           <div className={`lg:col-span-3 p-6 rounded-2xl border flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-gradient-to-b from-purple-950/40 to-neutral-900 border-neutral-800" : "bg-gradient-to-b from-red-50/80 to-pink-50/40 border-red-100 shadow-xs"}`}>
             <div className="space-y-3 relative z-10">
               <h3 className={`text-2xl font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>
