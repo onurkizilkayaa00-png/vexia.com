@@ -129,7 +129,7 @@ export default function MoviesPage() {
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* SOL KISIM: SADECE LOGO */}
+            {/* SOL KISIM: LOGO */}
             <div className={`flex items-center space-x-2 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <Link href="/" className="flex items-center space-x-2">
                 <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
@@ -170,7 +170,7 @@ export default function MoviesPage() {
         </div>
       </header>
 
-      {/* Header sabitleme boşluğu (sıfırlandı) */}
+      {/* Header sabitleme boşluğu */}
       {scrollStage === 2 ? <div className="h-[50px]" /> : <div className="h-2" />}
 
       <main className="max-w-7xl mx-auto px-4 pt-4 pb-16 space-y-12">
@@ -530,7 +530,7 @@ export default function MoviesPage() {
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><Link href="/imdb" className="hover:text-red-600 transition-colors">IMDb Rankings</Link></li>
                 <li><Link href="/movies" className="hover:text-red-600 transition-colors">Movies</Link></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Tv Series</a></li>
+                <li><Link href="/tv-series" className="hover:text-red-600 transition-colors">Tv Series</Link></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Games</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Art &amp; Culture</a></li>
               </ul>
