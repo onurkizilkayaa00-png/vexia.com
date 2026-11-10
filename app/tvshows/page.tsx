@@ -63,18 +63,19 @@ const videoExplainers = [
 
 // TV Shows Spotlight List
 const tvSpotlightList = [
-  { id: 1, rank: 1, title: "Late Night Live Monologues Return to Form", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=80" },
-  { id: 2, rank: 2, title: "Morning Talk Shows Battle for Prime Ratings", rating: "4.8/5", year: "2026", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" },
-  { id: 3, rank: 3, title: "Global Reality TV Franchises Expanding to Europe", rating: "4.7/5", year: "2026", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=400&q=80" },
-  { id: 4, rank: 4, title: "The Evolution of Weekend Variety Specials", rating: "4.6/5", year: "2026", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" },
-  { id: 5, rank: 5, title: "Documentary Series Dominating Network Slots", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80" }
+  { id: 1, rank: 1, title: "Late Night Live Monologues Return to Form", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" },
+  { id: 2, rank: 2, title: "Morning Talk Shows Battle for Prime Ratings", rating: "4.8/5", year: "2026", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" },
+  { id: 3, rank: 3, title: "Global Reality TV Franchises Expanding to Europe", rating: "4.7/5", year: "2026", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
+  { id: 4, rank: 4, title: "The Evolution of Weekend Variety Specials", rating: "4.6/5", year: "2026", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
+  { id: 5, rank: 5, title: "Documentary Series Dominating Network Slots", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" }
 ];
 
 // Trending TV Shows Items
 const trendingShows = [
   { id: "ts-1", title: "Global Talent Shows Reach Record-Breaking Audience Share", tag: "RATINGS", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" },
   { id: "ts-2", title: "Late Night Hosts Announce Joint Charity Television Event", tag: "SPECIAL", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
-  { id: "ts-3", title: "Studio Audience Formats Re-invented for Digital Era", tag: "INNOVATION", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" }
+  { id: "ts-3", title: "Studio Audience Formats Re-invented for Digital Era", tag: "INNOVATION", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
+  { id: "ts-4", title: "Streaming Platforms Revive Classic Game Show Formats", tag: "REVIVAL", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" }
 ];
 
 // Footer: Explore listesi (3 sütuna bölünerek gösterilir)
@@ -213,10 +214,8 @@ export default function TvShowsPage() {
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
-                className={`w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
-                  darkMode 
-                    ? "border-neutral-700 bg-neutral-900 text-neutral-200 hover:border-neutral-500" 
-                    : "border-gray-300 bg-gray-100 text-gray-700 hover:border-gray-400"
+                className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
                 aria-label="Toggle Dark/Light Mode"
               >
@@ -428,17 +427,12 @@ export default function TvShowsPage() {
           
           {/* CARD 1: TV listesi */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
-              {tvSpotlightList.map((item) => (
-                <div key={item.id} className="py-3.5 flex items-center justify-between group cursor-pointer first:pt-0 last:pb-0">
-                  <div className="flex items-center space-x-4">
-                    <span className={`text-lg font-bold font-mono w-4 text-center ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{item.rank}</span>
-                    <img src={item.img} alt={item.title} className="w-24 h-24 object-cover rounded-lg flex-shrink-0" />
-                    <div>
-                      <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                      <span className={`text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>Score: <strong className={darkMode ? "text-red-400" : "text-red-600"}>{item.rating}</strong> ({item.year})</span>
-                    </div>
-                  </div>
+            <div className="flex flex-col justify-between h-full space-y-6">
+              {tvSpotlightList.slice(0, 2).map((item) => (
+                <div key={item.id} className="group cursor-pointer space-y-3">
+                  <img src={item.img} alt={item.title} className="w-full h-56 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                  <h4 className={`text-[22px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                  <span className={`block text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>Score: <strong className={darkMode ? "text-red-400" : "text-red-600"}>{item.rating}</strong> ({item.year})</span>
                 </div>
               ))}
             </div>
@@ -446,12 +440,12 @@ export default function TvShowsPage() {
 
           {/* CARD 2: Trend yayınlar */}
           <div className={`lg:col-span-5 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="space-y-6">
+            <div className="flex flex-col justify-between h-full space-y-5">
               {trendingShows.map((item) => (
-                <div key={item.id} className="group cursor-pointer flex gap-5 items-center">
-                  <img src={item.img} alt={item.title} className="w-48 h-36 object-cover rounded-xl flex-shrink-0 shadow-sm" />
+                <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
+                  <img src={item.img} alt={item.title} className="w-40 h-28 object-cover rounded-xl flex-shrink-0 shadow-sm" />
                   <div className="space-y-1.5">
-                    <h4 className={`text-[22px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                    <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
                     <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
@@ -491,62 +485,52 @@ export default function TvShowsPage() {
 
         </div>
 
-        {/* TALK SHOWS & REALITY BÖLÜMLERİ (başlıksız, büyütülmüş görseller) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4 font-serif">
-          
-          {/* Talk Shows & Late Night */}
-          <div className={`p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="group cursor-pointer space-y-3">
-              <div className={`overflow-hidden rounded-xl h-64 sm:h-80 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80" alt="Talk Show Stage" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
-                <span className="absolute bottom-3 left-3 bg-red-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">EXCLUSIVE</span>
+        {/* TALK SHOWS & REALITY: 2 satır, büyük görsel + 3 küçük görsel (satır 2 ters) */}
+        {[
+          {
+            key: "talk",
+            reverse: false,
+            big: { title: "Behind the Monologue: How Writers Rooms Shape Daily Cultural Discourse", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80", alt: "Talk Show Stage", badge: "EXCLUSIVE" },
+            small: [
+              { title: "Late Night Musical Performances Breaking YouTube Records", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80" },
+              { title: "Celebrity Interview Formats Shifting Toward Casual Chats", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" },
+              { title: "Weekly Comedy Sketches That Defined the Season", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" }
+            ]
+          },
+          {
+            key: "reality",
+            reverse: true,
+            big: { title: "Global Talent Competitions Return With International All-Star Formats", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=80", alt: "Reality Show", badge: "HIT SERIES" },
+            small: [
+              { title: "Cooking Reality Shows Inspire New Culinary Trends", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80" },
+              { title: "Survival Challenge Programs Reach Peak Ratings", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" },
+              { title: "Studio Game Shows Experience Major Weekend Revival", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80" }
+            ]
+          }
+        ].map((row) => (
+          <div key={row.key} className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch font-serif pt-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+            {/* Büyük görsel */}
+            <div className={`lg:col-span-7 group cursor-pointer space-y-3 ${row.reverse ? "lg:order-2" : "lg:order-1"}`}>
+              <div className={`overflow-hidden rounded-xl h-72 sm:h-[440px] relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                <img src={row.big.img} alt={row.big.alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span className="absolute bottom-3 left-3 bg-red-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">{row.big.badge}</span>
               </div>
-              <h3 className={`text-[26px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                Behind the Monologue: How Writers Rooms Shape Daily Cultural Discourse
+              <h3 className={`text-[28px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                {row.big.title}
               </h3>
             </div>
 
-            <div className={`grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
-              {[
-                { title: "Late Night Musical Performances Breaking YouTube Records", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=500&q=80" },
-                { title: "Celebrity Interview Formats Shifting Toward Casual Chats", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=500&q=80" },
-                { title: "Weekly Comedy Sketches That Defined the Season", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=500&q=80" }
-              ].map((item, idx) => (
-                <div key={idx} className="group cursor-pointer space-y-2">
-                  <img src={item.img} alt={item.title} className="w-full h-32 object-cover rounded-xl shadow-xs" />
-                  <h4 className={`text-[16px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+            {/* 3 küçük görsel */}
+            <div className={`lg:col-span-5 flex flex-col justify-between gap-5 ${row.reverse ? "lg:order-1" : "lg:order-2"}`}>
+              {row.small.map((item, idx) => (
+                <div key={idx} className="group cursor-pointer flex gap-4 items-center">
+                  <img src={item.img} alt={item.title} className="w-36 sm:w-52 h-24 sm:h-36 object-cover rounded-xl flex-shrink-0" />
+                  <h4 className={`text-[18px] font-normal leading-[1.25] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                 </div>
               ))}
             </div>
           </div>
-
-          {/* Reality & Competitions */}
-          <div className={`p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="group cursor-pointer space-y-3">
-              <div className={`overflow-hidden rounded-xl h-64 sm:h-80 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80" alt="Reality Show" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
-                <span className="absolute bottom-3 left-3 bg-red-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">HIT SERIES</span>
-              </div>
-              <h3 className={`text-[26px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                Global Talent Competitions Return With International All-Star Formats
-              </h3>
-            </div>
-
-            <div className={`grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
-              {[
-                { title: "Cooking Reality Shows Inspire New Culinary Trends", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=500&q=80" },
-                { title: "Survival Challenge Programs Reach Peak Ratings", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=500&q=80" },
-                { title: "Studio Game Shows Experience Major Weekend Revival", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=500&q=80" }
-              ].map((item, idx) => (
-                <div key={idx} className="group cursor-pointer space-y-2">
-                  <img src={item.img} alt={item.title} className="w-full h-32 object-cover rounded-xl shadow-xs" />
-                  <h4 className={`text-[16px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                </div>
-              ))}
-            </div>
-          </div>
-
-        </div>
+        ))}
 
       </main>
 
@@ -554,12 +538,12 @@ export default function TvShowsPage() {
       <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
         <div className="max-w-7xl mx-auto px-4 space-y-10">
           
-          <div className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.7fr)] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
+          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
             
-            {/* EXPLORE (3 sütuna bölünmüş) */}
-            <div className="col-span-2 md:col-span-3 lg:col-span-1 space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Explore</h4>
-              <ul className={`grid grid-flow-col grid-rows-5 grid-cols-3 gap-x-4 gap-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+            {/* EXPLORE (2 sütun, başlık ortalı) */}
+            <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
+              <ul className={`grid grid-flow-col grid-rows-8 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 {exploreLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="hover:text-red-600 transition-colors">{link.label}</Link>
@@ -598,11 +582,11 @@ export default function TvShowsPage() {
               </ul>
             </div>
 
-            {/* MARKA KARTI */}
-            <div className={`col-span-2 md:col-span-3 lg:col-span-1 flex flex-col justify-between p-6 border shadow-2xs space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
+            {/* MARKA KARTI (yatay) */}
+            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
               <div className="space-y-4">
                 <div className="flex flex-col items-center space-y-2">
-                  <img src="/logo-v.png" alt="V Logo" className="w-12 h-auto object-contain" />
+                  <img src="/logo-v.png" alt="V Logo" className="w-14 h-auto object-contain" />
                   <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
                 </div>
                 <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
