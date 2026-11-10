@@ -460,7 +460,7 @@ export default function TvShowsPage() {
               <span className={`text-xs font-mono font-bold uppercase tracking-widest block text-left ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                 ★ HOST OF THE WEEK
               </span>
-              <div className="overflow-hidden h-44 w-full mx-auto shadow-md">
+              <div className="overflow-hidden h-[260px] w-full mx-auto shadow-md">
                 <img 
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
                   alt="Late Night Host" 
@@ -468,14 +468,14 @@ export default function TvShowsPage() {
                 />
               </div>
               <div className="space-y-1">
-                <h3 className={`text-[24px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Jonathan Vance</h3>
+                <h3 className={`text-[20px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Jonathan Vance</h3>
                 <p className="text-xs font-mono text-red-600 font-semibold">Prime Time Host</p>
-                <p className={`text-xs line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+                <p className={`text-xs line-clamp-3 pt-3 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                   Reinventing late night television engagement through groundbreaking digital segments and live interviews...
                 </p>
               </div>
             </div>
-            <button className={`mt-4 w-full py-2 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+            <button className={`mt-5 self-center px-5 py-1.5 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
               darkMode ? "bg-neutral-800 text-white hover:bg-neutral-700" : "bg-black text-white hover:bg-gray-800"
             }`}>
               Read Profile
