@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 type Item = {
@@ -52,7 +52,24 @@ const baseSeries: BaseItem[] = [
 const fullImdbMovies = generateFullList(baseMovies, 'Movie');
 const fullImdbSeries = generateFullList(baseSeries, 'Series');
 
-const PREVIEW_COUNT = 8;
+// Footer: Explore listesi (3 sütuna bölünerek gösterilir)
+const exploreLinks = [
+  { label: 'World', href: '#' },
+  { label: 'Politics', href: '#' },
+  { label: 'Tech', href: '#' },
+  { label: 'Sports', href: '#' },
+  { label: 'Lifestyle', href: '#' },
+  { label: 'Art-Culture', href: '#' },
+  { label: 'Biographies', href: '#' },
+  { label: 'Economy', href: '#' },
+  { label: 'Games', href: '#' },
+  { label: 'Tv-series', href: '#' },
+  { label: 'Tv-shows', href: '/tvshows' },
+  { label: 'Poetry', href: '#' },
+  { label: 'Gastronomy', href: '#' },
+  { label: 'Travel', href: '#' },
+  { label: 'The Feed', href: '#' },
+];
 
 /* ---------- Küçük ikonlar ---------- */
 
@@ -126,23 +143,17 @@ function RankingRow({ item, darkMode, last }: { item: Item; darkMode: boolean; l
 
 function RankingCard({
   title,
-  seeAllLabel,
+  countLabel,
   icon,
   items,
-  expanded,
-  onToggle,
   darkMode,
 }: {
   title: string;
-  seeAllLabel: string;
+  countLabel: string;
   icon: React.ReactNode;
   items: Item[];
-  expanded: boolean;
-  onToggle: () => void;
   darkMode: boolean;
 }) {
-  const visible = expanded ? items : items.slice(0, PREVIEW_COUNT);
-
   return (
     <section
       className={`rounded-2xl border px-6 pt-6 pb-3 ${
@@ -154,20 +165,12 @@ function RankingCard({
           {icon}
           <h2 className="text-xl font-bold tracking-tight">{title}</h2>
         </div>
-        <button
-          onClick={onToggle}
-          className={`inline-flex items-center gap-1 text-xs font-medium cursor-pointer transition-colors ${
-            darkMode ? 'text-neutral-300 hover:text-white' : 'text-gray-800 hover:text-black'
-          }`}
-        >
-          {expanded ? 'Show Less' : seeAllLabel}
-          <ChevronRight className={`w-3.5 h-3.5 transition-transform ${expanded ? '-rotate-90' : ''}`} />
-        </button>
+        <span className={`text-xs font-medium ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>{countLabel}</span>
       </div>
 
       <ul>
-        {visible.map((item, idx) => (
-          <RankingRow key={item.id} item={item} darkMode={darkMode} last={idx === visible.length - 1} />
+        {items.map((item, idx) => (
+          <RankingRow key={item.id} item={item} darkMode={darkMode} last={idx === items.length - 1} />
         ))}
       </ul>
     </section>
@@ -177,58 +180,145 @@ function RankingCard({
 /* ---------- Sayfa ---------- */
 
 export default function ImdbFullListPage() {
+  const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
-  const [showAllMovies, setShowAllMovies] = useState(false);
-  const [showAllSeries, setShowAllSeries] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      if (y < 30) {
+        setScrollStage(0);
+      } else if (y >= 30 && y < 100) {
+        setScrollStage(1);
+      } else {
+        setScrollStage(2);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <div
-      className={`min-h-screen font-sans transition-colors duration-300 ${
-        darkMode ? 'dark bg-[#0a0a0b] text-[#f3f1ee]' : 'bg-[#f7f7f9] text-gray-900'
-      }`}
-    >
-      {/* Üst ince çubuk */}
-      <div className="w-full bg-black h-[3px] fixed top-0 left-0 z-50"></div>
+    <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? 'dark bg-[#0a0a0b] text-[#f3f1ee]' : 'bg-white text-gray-900'}`}>
 
-      {/* Header */}
+      {/* 1. ÜST SİYAH ŞERİT */}
+      <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
+
+      {/* 2. HEADER (TV SHOWS SAYFASI İLE BİREBİR AYNI) */}
       <header
-        className={`w-full border-b backdrop-blur-md py-4 sticky top-[3px] z-40 ${
-          darkMode ? 'bg-[#0a0a0b]/90 border-neutral-800' : 'bg-white/90 border-gray-200'
+        className={`w-full transition-all duration-300 z-40 border-b ${
+          darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'
+        } ${
+          scrollStage === 2
+            ? 'fixed top-[3px] left-0 shadow-sm py-2'
+            : 'relative pt-4 pb-4 mt-[3px]'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2">
-            <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
-            <img
-              src="/logo-text.png"
-              alt="Vexia Text"
-              className={`h-4 w-auto object-contain ${darkMode ? 'brightness-200 invert' : 'brightness-0'}`}
-            />
-          </Link>
+        <div className="w-full px-4 sm:px-8 relative">
+          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
 
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              aria-label="Toggle dark mode"
-              className={`w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
-                darkMode ? 'border-neutral-700 bg-neutral-900 text-yellow-400' : 'border-gray-300 bg-gray-50 text-gray-700'
-              }`}
-            >
-              {darkMode ? '☀️' : '🌙'}
-            </button>
-            <Link href="/" className="text-xs font-medium hover:text-red-600 transition-colors hidden sm:inline">
-              &larr; Back to Home
-            </Link>
+            {/* SOL KISIM */}
+            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? 'bg-[#0a0a0b]' : 'bg-white'}`}>
+              <div
+                className={`transition-all duration-300 flex items-center overflow-hidden ${
+                  scrollStage === 2 ? 'w-6 opacity-100 mr-2' : 'w-0 opacity-0 pointer-events-none'
+                }`}
+              >
+                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+              </div>
+
+              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'}`}>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+
+              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'}`}>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
+
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? 'text-gray-300' : 'text-gray-900'}`}>Popular</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? 'text-gray-300' : 'text-gray-900'}`}>Latest</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? 'text-gray-300' : 'text-gray-900'}`}>Games</span>
+            </div>
+
+            {/* ORTA KISIM: LOGO */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
+              <div
+                className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
+                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                } ${
+                  scrollStage === 0
+                    ? 'h-20 md:h-36 opacity-100'
+                    : scrollStage === 1
+                    ? 'h-10 opacity-50 -translate-y-1'
+                    : 'h-0 opacity-0 overflow-hidden hidden'
+                }`}
+              >
+                {/* Dark modda kırmızı-beyaz logo, light modda normal logo */}
+                <img
+                  src={darkMode ? '/kırmızı_beyaz_logo.png' : '/logo.png'}
+                  alt="The Vexia Logo"
+                  className="h-full w-auto object-contain"
+                />
+              </div>
+
+              <div
+                className={`transition-all duration-300 px-4 pointer-events-auto ${
+                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                } ${
+                  scrollStage === 2 ? 'h-6 opacity-100 block -mt-11 sm:-mt-15' : 'h-0 opacity-0 overflow-hidden hidden'
+                }`}
+              >
+                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? 'brightness-200 invert' : ''}`} />
+              </div>
+            </div>
+
+            {/* SAĞ KISIM */}
+            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? 'bg-[#0a0a0b]' : 'bg-white'}`}>
+              {/* Renksiz (tek renk) Dark / Light Mode Butonu */}
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? (
+                  /* Güneş ikonu */
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  /* Ay ikonu */
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
+              </button>
+
+              <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'}`}>Sign In</a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+            </div>
+
           </div>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 pt-10 pb-16">
+      {/* Header sabitleme boşluğu */}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
+
+      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16">
         {/* Başlık alanı */}
         <div className="text-center mb-10">
-          <div className="relative flex items-center justify-center mb-5">
+          <div className="relative flex items-center justify-center mb-5 max-w-3xl mx-auto">
             <span className={`absolute left-0 right-0 top-1/2 h-px ${darkMode ? 'bg-neutral-800' : 'bg-gray-200'}`}></span>
-            <span className="relative rounded-md bg-[#f5c518] px-3 py-1 text-sm font-black tracking-tight text-black">
+            <span className={`relative rounded-md bg-[#f5c518] px-3 py-1 text-sm font-black tracking-tight text-black ring-8 ${darkMode ? 'ring-[#0a0a0b]' : 'ring-white'}`}>
               IMDb
             </span>
           </div>
@@ -238,27 +328,109 @@ export default function ImdbFullListPage() {
           </p>
         </div>
 
+        {/* 100 FİLM + 100 DİZİ */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <RankingCard
             title="Top 100 Movies"
-            seeAllLabel="See All Movies"
+            countLabel="100 titles"
             icon={<ClapperIcon />}
             items={fullImdbMovies}
-            expanded={showAllMovies}
-            onToggle={() => setShowAllMovies(!showAllMovies)}
             darkMode={darkMode}
           />
           <RankingCard
             title="Top 100 TV Series"
-            seeAllLabel="See All TV Series"
+            countLabel="100 titles"
             icon={<TvIcon />}
             items={fullImdbSeries}
-            expanded={showAllSeries}
-            onToggle={() => setShowAllSeries(!showAllSeries)}
             darkMode={darkMode}
           />
         </div>
       </main>
+
+      {/* FOOTER (TV SHOWS SAYFASI İLE BİREBİR AYNI) */}
+      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? 'bg-neutral-950 text-neutral-200' : 'bg-neutral-100 text-neutral-900'}`}>
+        <div className="max-w-7xl mx-auto px-4 space-y-10">
+
+          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? 'border-neutral-800' : 'border-neutral-300'}`}>
+
+            {/* EXPLORE (2 sütun, başlık ortalı) */}
+            <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
+              <ul className={`grid grid-flow-col grid-rows-8 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                {exploreLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="hover:text-red-600 transition-colors">{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* WATCH & LISTEN */}
+            <div className="space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Shorts Video</a></li>
+              </ul>
+            </div>
+
+            {/* ABOUT */}
+            <div className="space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                <li><a href="#" className="hover:text-red-600 transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Editorial Standards</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Contact Us</a></li>
+              </ul>
+            </div>
+
+            {/* FOLLOW */}
+            <div className="space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                <li><a href="#" className="hover:text-red-600 transition-colors">X (Twitter)</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Instagram</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">YouTube</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Facebook</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Tiktok</a></li>
+              </ul>
+            </div>
+
+            {/* MARKA KARTI (yatay) */}
+            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-300'}`}>
+              <div className="space-y-4">
+                <div className="flex flex-col items-center space-y-2">
+                  <img src="/logo-v.png" alt="V Logo" className="w-14 h-auto object-contain" />
+                  <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? 'brightness-200 invert' : 'brightness-0'}`} />
+                </div>
+                <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? 'text-neutral-400' : 'text-neutral-700'}`}>
+                  &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
+                </p>
+              </div>
+              <div className={`pt-3 border-t ${darkMode ? 'border-neutral-800' : 'border-neutral-200'}`}>
+                <span className={`text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? 'text-neutral-400' : 'text-gray-900'}`}>
+                  ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
+                </span>
+              </div>
+            </div>
+
+          </div>
+
+          <div className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? 'text-neutral-400' : 'text-neutral-700'}`}>
+            <div className="flex items-center space-x-3">
+              <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
+              <span>&copy; {new Date().getFullYear()} The VEXIA Entertainment Group. All Rights Reserved.</span>
+            </div>
+
+            <div className="flex space-x-6 text-xs font-bold">
+              <a href="#" className="hover:text-red-600 transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-red-600 transition-colors">Terms of Service</a>
+              <a href="#" className="hover:text-red-600 transition-colors">Cookie Preferences</a>
+            </div>
+          </div>
+
+        </div>
+      </footer>
+
     </div>
   );
 }
