@@ -461,20 +461,11 @@ export default function TvShowsPage() {
                 <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
                   ★ HOST OF THE WEEK
                 </span>
-                {/* Görsel kutusu: arkada bulanık dolgu, önde görselin tamamı (uzaklaştırılmış) */}
-                <div className="relative overflow-hidden w-full h-[190px] bg-neutral-700">
-                  <img 
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
-                    alt="" 
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover object-top blur-xl scale-110 opacity-80" 
-                  />
-                  <img 
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
-                    alt="Late Night Host" 
-                    className="relative z-10 h-full w-auto mx-auto object-contain" 
-                  />
-                </div>
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                  alt="Late Night Host" 
+                  className="w-full h-[190px] object-cover object-[center_35%]" 
+                />
               </div>
 
               <div className="text-center space-y-1.5">
