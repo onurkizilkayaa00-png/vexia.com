@@ -528,20 +528,20 @@ export default function GamesPage() {
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Explore</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+                <li><Link href="/imdb" className="hover:text-red-600 transition-colors">IMDb Rankings</Link></li>
                 <li><Link href="/movies" className="hover:text-red-600 transition-colors">Movies</Link></li>
-                <li><Link href="/tvshows" className="hover:text-red-600 transition-colors">TV Shows</Link></li>
-                <li><Link href="/games" className="hover:text-red-600 transition-colors">Games</Link></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Esports</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Hardware</a></li>
+                <li><Link href="/tv-series" className="hover:text-red-600 transition-colors">Tv Series</Link></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Games</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Art &amp; Culture</a></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Game Trailers</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Reviews</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Gameplay Showcase</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Trailers</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Interviews</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Red Carpet</a></li>
               </ul>
             </div>
 
@@ -570,7 +570,7 @@ export default function GamesPage() {
                   <img src="/logo-text.png" alt="The VEXIA Text" className={`h-5 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
                 </div>
                 <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
-                  &ldquo;Your ultimate destination for cinema, gaming, TV shows, and entertainment culture.&rdquo;
+                  &ldquo;Your ultimate destination for cinema, gaming, TV series, and entertainment culture.&rdquo;
                 </p>
               </div>
               <div className={`pt-2 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
