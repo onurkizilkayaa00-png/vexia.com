@@ -426,11 +426,11 @@ export default function TvShowsPage() {
           
           {/* CARD 1: TV listesi */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="flex flex-col justify-between h-full space-y-5">
-              {tvSpotlightList.slice(0, 2).map((item) => (
-                <div key={item.id} className="group cursor-pointer space-y-3">
-                  <img src={item.img} alt={item.title} className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
-                  <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+            <div className="flex flex-col flex-1">
+              {tvSpotlightList.slice(0, 1).map((item) => (
+                <div key={item.id} className="group cursor-pointer flex flex-col flex-1 gap-3">
+                  <img src={item.img} alt={item.title} className="w-full flex-1 min-h-[200px] object-cover group-hover:opacity-90 transition-opacity" />
+                  <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                 </div>
               ))}
@@ -442,7 +442,7 @@ export default function TvShowsPage() {
             <div className="flex flex-col justify-between h-full space-y-4">
               {trendingShows.map((item) => (
                 <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
-                  <img src={item.img} alt={item.title} className="w-28 sm:w-32 h-32 sm:h-36 object-cover flex-shrink-0 shadow-sm" />
+                  <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-24 sm:h-28 object-cover flex-shrink-0 shadow-sm" />
                   <div className="space-y-1.5">
                     <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                       {item.title}
@@ -484,53 +484,67 @@ export default function TvShowsPage() {
 
         </div>
 
-        {/* TALK SHOWS & REALITY: 2 satır, büyük görsel + 3 küçük görsel (satır 2 ters) */}
+        {/* KATEGORİ BLOKLARI: 2 dikey görsel + yanında 2 sütun x 4 küçük haber (2 satır) */}
         {[
           {
             key: "talk",
-            reverse: false,
-            big: { title: "Behind the Monologue: How Writers Rooms Shape Daily Cultural Discourse", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80", alt: "Talk Show Stage", badge: "EXCLUSIVE" },
+            big: [
+              { tag: "LATE NIGHT", title: "Behind the Monologue: How Writers Rooms Shape Daily Cultural Discourse", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
+              { tag: "TALK SHOWS", title: "Morning Television Panels Shift Focus Toward Cultural Debates", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" }
+            ],
             small: [
-              { title: "Late Night Musical Performances Breaking YouTube Records", tag: "MUSIC", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80" },
-              { title: "Celebrity Interview Formats Shifting Toward Casual Chats", tag: "INTERVIEWS", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" },
-              { title: "Weekly Comedy Sketches That Defined the Season", tag: "COMEDY", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" }
+              { tag: "MUSIC", title: "Late Night Musical Performances Breaking YouTube Records", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=80" },
+              { tag: "INTERVIEWS", title: "Celebrity Interview Formats Shifting Toward Casual Chats", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" },
+              { tag: "COMEDY", title: "Weekly Comedy Sketches That Defined the Season", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=400&q=80" },
+              { tag: "WRITING", title: "Writers Rooms Turn to Short-Form Video for Fresh Ideas", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80" },
+              { tag: "LIVE MUSIC", title: "Studio Bands Make a Comeback on Late Night Stages", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=400&q=80" },
+              { tag: "TALK SHOWS", title: "Guest Host Experiments Reshape Weekend Talk Slots", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" },
+              { tag: "DIGITAL", title: "Audience Participation Segments Go Viral Overnight", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+              { tag: "BACKSTAGE", title: "Behind the Curtain: A Day in a Morning Show Studio", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=80" }
             ]
           },
           {
             key: "reality",
-            reverse: true,
-            big: { title: "Global Talent Competitions Return With International All-Star Formats", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=80", alt: "Reality Show", badge: "HIT SERIES" },
+            big: [
+              { tag: "REALITY TV", title: "Global Talent Competitions Return With International All-Star Formats", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
+              { tag: "COMPETITION", title: "Cooking Competitions Turn Home Cooks Into Household Names", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" }
+            ],
             small: [
-              { title: "Cooking Reality Shows Inspire New Culinary Trends", tag: "FOOD", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80" },
-              { title: "Survival Challenge Programs Reach Peak Ratings", tag: "SURVIVAL", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" },
-              { title: "Studio Game Shows Experience Major Weekend Revival", tag: "GAME SHOWS", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80" }
+              { tag: "FOOD", title: "Cooking Reality Shows Inspire New Culinary Trends", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80" },
+              { tag: "SURVIVAL", title: "Survival Challenge Programs Reach Peak Ratings", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=400&q=80" },
+              { tag: "GAME SHOWS", title: "Studio Game Shows Experience Major Weekend Revival", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=80" },
+              { tag: "DATING", title: "Dating Formats Rethink Romance for a New Generation", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=400&q=80" },
+              { tag: "MUSIC", title: "Singing Contests Discover Stars Through Social Media", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" },
+              { tag: "DANCE", title: "Dance Competitions Draw Record Live Audiences", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" },
+              { tag: "LIFESTYLE", title: "Home Renovation Series Dominate Streaming Charts", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+              { tag: "FORMATS", title: "International Remakes Give Local Flavor to Hit Formats", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80" }
             ]
           }
-        ].map((row) => (
-          <div key={row.key} className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch font-serif pt-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-            {/* Büyük görsel */}
-            <div className={`lg:col-span-7 group cursor-pointer space-y-3 ${row.reverse ? "lg:order-2" : "lg:order-1"}`}>
-              <div className={`overflow-hidden h-56 sm:h-[300px] relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                <img src={row.big.img} alt={row.big.alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <span className="absolute bottom-3 left-3 bg-red-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">{row.big.badge}</span>
-              </div>
-              <h3 className={`text-[26px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                {row.big.title}
-              </h3>
-            </div>
+        ].map((block) => (
+          <div key={block.key} className={`grid grid-cols-2 lg:grid-cols-4 gap-6 font-serif pt-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+            {/* 2 dikey büyük görsel */}
+            {block.big.map((item, idx) => (
+              <Link key={idx} href="#" className="group block">
+                <img src={item.img} alt={item.title} className={`w-full h-64 lg:h-[420px] object-cover group-hover:opacity-90 transition-opacity ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`} />
+                <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-widest text-red-600">{item.tag}</p>
+                <h3 className={`mt-2 text-[24px] font-normal leading-[1.25] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h3>
+              </Link>
+            ))}
 
-            {/* 3 küçük görsel */}
-            <div className={`lg:col-span-5 flex flex-col justify-between gap-5 ${row.reverse ? "lg:order-1" : "lg:order-2"}`}>
-              {row.small.map((item, idx) => (
-                <div key={idx} className="group cursor-pointer flex gap-4 items-center">
-                  <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-20 sm:h-28 object-cover flex-shrink-0" />
-                  <div className="space-y-2">
-                    <h4 className={`text-[17px] sm:text-[22px] font-normal leading-[1.2] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                    <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            {/* 8 küçük haber: 2 sütun x 4 */}
+            {[block.small.slice(0, 4), block.small.slice(4, 8)].map((col, cIdx) => (
+              <div key={cIdx} className={`col-span-2 lg:col-span-1 lg:border-l lg:pl-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+                {col.map((item, idx) => (
+                  <Link key={idx} href="#" className={`group flex gap-4 items-center py-4 first:pt-0 last:pb-0 ${idx < col.length - 1 ? `border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}` : ""}`}>
+                    <img src={item.img} alt={item.title} className="w-28 h-28 object-cover flex-shrink-0" />
+                    <div className="space-y-1.5">
+                      <h4 className={`text-[18px] font-normal leading-[1.3] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-red-600">{item.tag}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
         ))}
 
