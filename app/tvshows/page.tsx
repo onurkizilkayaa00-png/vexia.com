@@ -63,7 +63,7 @@ const videoExplainers = [
 
 // TV Shows Spotlight List
 const tvSpotlightList = [
-  { id: 1, rank: 1, tag: "LATE NIGHT", title: "Late Night Live Monologues Return to Form", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" },
+  { id: 1, rank: 1, tag: "LATE NIGHT", title: "Late Night Live Monologues Return to Form as Hosts, Writers and Studio Audiences Rediscover the Energy of Live Television", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" },
   { id: 2, rank: 2, tag: "TALK SHOWS", title: "Morning Talk Shows Battle for Prime Ratings", rating: "4.8/5", year: "2026", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" },
   { id: 3, rank: 3, tag: "REALITY TV", title: "Global Reality TV Franchises Expanding to Europe", rating: "4.7/5", year: "2026", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
   { id: 4, rank: 4, tag: "VARIETY", title: "The Evolution of Weekend Variety Specials", rating: "4.6/5", year: "2026", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
@@ -429,7 +429,7 @@ export default function TvShowsPage() {
             <div className="flex flex-col flex-1">
               {tvSpotlightList.slice(0, 1).map((item) => (
                 <div key={item.id} className="group cursor-pointer flex flex-col flex-1 gap-3">
-                  <img src={item.img} alt={item.title} className="w-full flex-1 min-h-[200px] object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src={item.img} alt={item.title} className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                   <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                 </div>
@@ -488,6 +488,7 @@ export default function TvShowsPage() {
         {[
           {
             key: "talk",
+            reverse: false,
             big: [
               { tag: "LATE NIGHT", title: "Behind the Monologue: How Writers Rooms Shape Daily Cultural Discourse", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
               { tag: "TALK SHOWS", title: "Morning Television Panels Shift Focus Toward Cultural Debates", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" }
@@ -505,6 +506,7 @@ export default function TvShowsPage() {
           },
           {
             key: "reality",
+            reverse: true,
             big: [
               { tag: "REALITY TV", title: "Global Talent Competitions Return With International All-Star Formats", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
               { tag: "COMPETITION", title: "Cooking Competitions Turn Home Cooks Into Household Names", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" }
@@ -524,7 +526,7 @@ export default function TvShowsPage() {
           <div key={block.key} className={`grid grid-cols-2 lg:grid-cols-4 gap-6 font-serif pt-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
             {/* 2 dikey büyük görsel */}
             {block.big.map((item, idx) => (
-              <Link key={idx} href="#" className="group block">
+              <Link key={idx} href="#" className={`group block ${block.reverse ? (idx === 0 ? "lg:order-3" : "lg:order-4") : (idx === 0 ? "lg:order-1" : "lg:order-2")}`}>
                 <img src={item.img} alt={item.title} className={`w-full h-64 lg:h-[420px] object-cover group-hover:opacity-90 transition-opacity ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`} />
                 <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-widest text-red-600">{item.tag}</p>
                 <h3 className={`mt-2 text-[24px] font-normal leading-[1.25] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h3>
@@ -533,7 +535,7 @@ export default function TvShowsPage() {
 
             {/* 8 küçük haber: 2 sütun x 4 */}
             {[block.small.slice(0, 4), block.small.slice(4, 8)].map((col, cIdx) => (
-              <div key={cIdx} className={`col-span-2 lg:col-span-1 lg:border-l lg:pl-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+              <div key={cIdx} className={`col-span-2 lg:col-span-1 ${block.reverse ? `lg:border-r lg:pr-6 ${cIdx === 0 ? "lg:order-1" : "lg:order-2"}` : `lg:border-l lg:pl-6 ${cIdx === 0 ? "lg:order-3" : "lg:order-4"}`} ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 {col.map((item, idx) => (
                   <Link key={idx} href="#" className={`group flex gap-4 items-center py-4 first:pt-0 last:pb-0 ${idx < col.length - 1 ? `border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}` : ""}`}>
                     <img src={item.img} alt={item.title} className="w-28 h-28 object-cover flex-shrink-0" />
