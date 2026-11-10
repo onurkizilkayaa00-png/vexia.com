@@ -63,11 +63,11 @@ const videoExplainers = [
 
 // TV Shows Spotlight List
 const tvSpotlightList = [
-  { id: 1, rank: 1, title: "Late Night Live Monologues Return to Form", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" },
-  { id: 2, rank: 2, title: "Morning Talk Shows Battle for Prime Ratings", rating: "4.8/5", year: "2026", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" },
-  { id: 3, rank: 3, title: "Global Reality TV Franchises Expanding to Europe", rating: "4.7/5", year: "2026", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
-  { id: 4, rank: 4, title: "The Evolution of Weekend Variety Specials", rating: "4.6/5", year: "2026", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
-  { id: 5, rank: 5, title: "Documentary Series Dominating Network Slots", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" }
+  { id: 1, rank: 1, tag: "LATE NIGHT", title: "Late Night Live Monologues Return to Form", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" },
+  { id: 2, rank: 2, tag: "TALK SHOWS", title: "Morning Talk Shows Battle for Prime Ratings", rating: "4.8/5", year: "2026", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" },
+  { id: 3, rank: 3, tag: "REALITY TV", title: "Global Reality TV Franchises Expanding to Europe", rating: "4.7/5", year: "2026", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
+  { id: 4, rank: 4, tag: "VARIETY", title: "The Evolution of Weekend Variety Specials", rating: "4.6/5", year: "2026", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
+  { id: 5, rank: 5, tag: "DOCUMENTARY", title: "Documentary Series Dominating Network Slots", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" }
 ];
 
 // Trending TV Shows Items
@@ -426,12 +426,12 @@ export default function TvShowsPage() {
           
           {/* CARD 1: TV listesi */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="flex flex-col justify-between h-full space-y-6">
+            <div className="flex flex-col justify-between h-full space-y-5">
               {tvSpotlightList.slice(0, 2).map((item) => (
                 <div key={item.id} className="group cursor-pointer space-y-3">
-                  <img src={item.img} alt={item.title} className="w-full h-56 object-cover group-hover:opacity-90 transition-opacity" />
-                  <h4 className={`text-[22px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                  <span className={`block text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>Score: <strong className={darkMode ? "text-red-400" : "text-red-600"}>{item.rating}</strong> ({item.year})</span>
+                  <img src={item.img} alt={item.title} className="w-full h-40 object-cover group-hover:opacity-90 transition-opacity" />
+                  <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                  <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                 </div>
               ))}
             </div>
@@ -439,12 +439,12 @@ export default function TvShowsPage() {
 
           {/* CARD 2: Trend yayınlar */}
           <div className={`lg:col-span-5 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="flex flex-col justify-between h-full space-y-5">
+            <div className="flex flex-col justify-between h-full space-y-4">
               {trendingShows.map((item) => (
                 <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
-                  <img src={item.img} alt={item.title} className="w-36 sm:w-40 h-44 sm:h-52 object-cover flex-shrink-0 shadow-sm" />
+                  <img src={item.img} alt={item.title} className="w-28 sm:w-32 h-32 sm:h-36 object-cover flex-shrink-0 shadow-sm" />
                   <div className="space-y-1.5">
-                    <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                    <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
                     <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
@@ -460,7 +460,7 @@ export default function TvShowsPage() {
               <span className={`text-xs font-mono font-bold uppercase tracking-widest block text-left ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                 ★ HOST OF THE WEEK
               </span>
-              <div className="overflow-hidden h-64 w-full mx-auto shadow-md">
+              <div className="overflow-hidden h-44 w-full mx-auto shadow-md">
                 <img 
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
                   alt="Late Night Host" 
@@ -510,11 +510,11 @@ export default function TvShowsPage() {
           <div key={row.key} className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch font-serif pt-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
             {/* Büyük görsel */}
             <div className={`lg:col-span-7 group cursor-pointer space-y-3 ${row.reverse ? "lg:order-2" : "lg:order-1"}`}>
-              <div className={`overflow-hidden h-72 sm:h-[440px] relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+              <div className={`overflow-hidden h-56 sm:h-[300px] relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                 <img src={row.big.img} alt={row.big.alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <span className="absolute bottom-3 left-3 bg-red-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">{row.big.badge}</span>
               </div>
-              <h3 className={`text-[28px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+              <h3 className={`text-[26px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                 {row.big.title}
               </h3>
             </div>
@@ -523,9 +523,9 @@ export default function TvShowsPage() {
             <div className={`lg:col-span-5 flex flex-col justify-between gap-5 ${row.reverse ? "lg:order-1" : "lg:order-2"}`}>
               {row.small.map((item, idx) => (
                 <div key={idx} className="group cursor-pointer flex gap-4 items-center">
-                  <img src={item.img} alt={item.title} className="w-36 sm:w-52 h-24 sm:h-36 object-cover flex-shrink-0" />
+                  <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-20 sm:h-28 object-cover flex-shrink-0" />
                   <div className="space-y-2">
-                    <h4 className={`text-[19px] sm:text-[26px] font-normal leading-[1.2] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                    <h4 className={`text-[17px] sm:text-[22px] font-normal leading-[1.2] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                     <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                   </div>
                 </div>
