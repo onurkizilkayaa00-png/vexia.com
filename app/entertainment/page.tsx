@@ -27,6 +27,25 @@ const trendsFeatured = [
   { id: "tr-3", title: "Inside the Making of Dune: Part Two FX Secrets", tag: "BEHIND THE SCENES", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" }
 ];
 
+// Footer: Explore listesi (3 sütuna bölünerek gösterilir)
+const exploreLinks = [
+  { label: "World", href: "#" },
+  { label: "Politics", href: "#" },
+  { label: "Tech", href: "#" },
+  { label: "Sports", href: "#" },
+  { label: "Lifestyle", href: "#" },
+  { label: "Art-Culture", href: "#" },
+  { label: "Biographies", href: "#" },
+  { label: "Economy", href: "#" },
+  { label: "Games", href: "#" },
+  { label: "Tv-series", href: "#" },
+  { label: "Tv-shows", href: "/tvshows" },
+  { label: "Poetry", href: "#" },
+  { label: "Gastronomy", href: "#" },
+  { label: "Travel", href: "#" },
+  { label: "The Feed", href: "#" }
+];
+
 export default function Home() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
@@ -49,16 +68,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-[#f9f9fb] text-gray-900"}`}>
+    <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-white text-gray-900"}`}>
       
-      {/* 1. TOP BLACK BAR */}
+      {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER */}
+      {/* 2. HEADER (ANASAYFA 29EKİM2029 İLE BİREBİR AYNI YAPI) */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
-          darkMode ? "bg-[#0a0a0b]/94 border-neutral-800" : "bg-white/94 border-gray-200"
-        } backdrop-blur-md ${
+          darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
+        } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
             : "relative pt-4 pb-4 mt-[3px]"
@@ -67,49 +86,90 @@ export default function Home() {
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* LEFT SECTION WITH LOGO-V & LOGO-TEXT SIDE BY SIDE */}
-            <div className="flex items-center space-x-5 pr-4 py-1 z-10 font-sans">
-              <div className="flex items-center space-x-2">
-                <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
-                <img src="/logo-text.png" alt="Vexia Text" className={`h-4 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
+            {/* SOL KISIM */}
+            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              <div
+                className={`transition-all duration-300 flex items-center overflow-hidden ${
+                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
+                }`}
+              >
+                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
               </div>
 
-              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
 
-              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
+
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Games</span>
             </div>
 
-            {/* NAVIGATION MENUS */}
-            <nav className="hidden lg:flex items-center space-x-6 text-[13px] font-medium tracking-wide uppercase font-mono">
-              <a href="#imdb" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>IMDB</a>
-              <a href="#movies" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>Movies</a>
-              <a href="#tv-series" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>Tv Series</a>
-              <a href="#tv-shows" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>Tv Shows</a>
-              <a href="#gaming" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>Games</a>
-              <a href="#art-culture" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>Art&amp;Culture</a>
-              <a href="#biographies" className={`hover:opacity-75 transition-opacity ${darkMode ? "text-gray-300" : "text-gray-800"}`}>Biographies</a>
-            </nav>
+            {/* ORTA KISIM: LOGO */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
+              <div
+                className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                } ${
+                  scrollStage === 0
+                    ? "h-20 md:h-36 opacity-100"
+                    : scrollStage === 1
+                    ? "h-10 opacity-50 -translate-y-1"
+                    : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
+                {/* Dark modda kırmızı-beyaz logo, light modda normal logo */}
+                <img
+                  src={darkMode ? "/kırmızı_beyaz_logo.png" : "/logo.png"}
+                  alt="The Vexia Logo"
+                  className="h-full w-auto object-contain"
+                />
+              </div>
 
-            {/* RIGHT SECTION: DARK/LIGHT TOGGLE & SIGN IN */}
-            <div className="flex items-center space-x-4 pl-4 py-1 z-10 font-sans">
+              <div
+                className={`transition-all duration-300 px-4 pointer-events-auto ${
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                } ${
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
+                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
+              </div>
+            </div>
+
+            {/* SAĞ KISIM */}
+            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              {/* Renksiz (tek renk) Dark / Light Mode Butonu */}
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
-                className={`w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
-                  darkMode ? "border-neutral-700 bg-neutral-900 text-yellow-400" : "border-gray-300 bg-gray-50 text-gray-700"
+                className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
                 aria-label="Toggle Dark/Light Mode"
               >
-                {darkMode ? "☀️" : "🌙"}
+                {darkMode ? (
+                  /* Güneş ikonu */
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  /* Ay ikonu */
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
               </button>
+
               <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
               <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
             </div>
@@ -118,10 +178,10 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Header spacer */}
-      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-4" />}
+      {/* Header sabitleme boşluğu */}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
 
         {/* 1. TOP NEWS GRID (Gerçek Film ve Ünlü Oyuncu Görselleri + Kırmızı Kategoriler) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -130,8 +190,8 @@ export default function Home() {
           <div className={`order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r ${darkMode ? "border-neutral-800" : "border-gray-200"} pr-0 lg:pr-6`}>
             <Link className="block group" href="/article/game-1">
               <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                <div className={`mb-2.5 overflow-hidden rounded-xl ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="Dune Movie Scene" className="w-full h-44 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                  <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="Dune Movie Scene" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Denis Villeneuve Reveals Behind-the-Scenes Secrets of Dune: Part Two
@@ -146,8 +206,8 @@ export default function Home() {
 
             <Link className="block group" href="/article/actor-1">
               <article className="space-y-2 cursor-pointer pb-6">
-                <div className={`mb-2.5 overflow-hidden rounded-xl ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Cillian Murphy" className="w-full h-44 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Cillian Murphy" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Cillian Murphy Discusses His Iconic Journey to Academy Award Success
@@ -162,16 +222,16 @@ export default function Home() {
           </div>
 
           {/* CENTER MAIN ARTICLE */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4">
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 mt-0">
             <Link className="block group" href="/article/main-movie">
               <article className="space-y-3 cursor-pointer">
-                <div className={`overflow-hidden rounded-xl relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img 
                     src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1200&q=80" 
                     alt="Oppenheimer Masterpiece" 
-                    className="w-full h-[340px] sm:h-[400px] object-cover rounded-xl group-hover:opacity-95 transition-opacity" 
+                    className="w-full h-[340px] sm:h-[400px] object-cover object-top group-hover:opacity-95 transition-opacity" 
                   />
-                  <div className="absolute inset-0 bg-black/10 rounded-xl"></div>
+                  <div className="absolute inset-0 bg-black/10"></div>
                 </div>
                 <div className="text-center space-y-3 pt-2 px-2">
                   <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-white" : "text-gray-900"}`}>
@@ -194,8 +254,8 @@ export default function Home() {
           <div className={`order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l ${darkMode ? "border-neutral-800" : "border-gray-200"} pl-0 lg:pl-6`}>
             <Link className="block group" href="/article/tv-1">
               <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                <div className={`mb-2.5 overflow-hidden rounded-xl ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80" alt="Florence Pugh" className="w-full h-44 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80" alt="Florence Pugh" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Florence Pugh Talks About Taking on Powerful Dramatic Roles
@@ -210,8 +270,8 @@ export default function Home() {
 
             <Link className="block group" href="/article/dune-messiah">
               <article className="space-y-2 cursor-pointer pb-6">
-                <div className={`mb-2.5 overflow-hidden rounded-xl ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Interstellar Space Epic" className="w-full h-44 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Interstellar Space Epic" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Zendaya &amp; Timothée Chalamet Begin Dune Messiah Prep
@@ -317,135 +377,75 @@ export default function Home() {
 
         </div>
 
-        {/* 3. FILM & TV & GAMING SECTION (3 satırlık, tam üst hizalı başlıklar) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4 font-serif">
-          
-          {/* Film & TV Section */}
-          <div className={`p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="flex justify-between items-center pb-2 border-b border-red-600">
-              <div className="flex items-center space-x-2">
-                <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
-                <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Film &amp; TV
-                </h2>
-              </div>
-              <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>View all &rarr;</a>
-            </div>
+        {/* KATEGORİ BLOKLARI: 2 dikey görsel + yanında 2 sütun x 4 küçük haber (2 satır) */}
+        {[
+          {
+            key: "film-tv",
+            reverse: false,
+            big: [
+              { tag: "TV SERIES", title: "Loki Season 2: What to Expect from the Next Chapter", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" },
+              { tag: "CINEMA", title: "Prestige Cinema Returns to Theaters With Limited IMAX Runs", img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80" }
+            ],
+            small: [
+              { tag: "TRAILER", title: "Fallout Series Gets Official Trailer for Upcoming Season", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80" },
+              { tag: "PRODUCTION", title: "The Last of Us Season 2 Major Production Updates", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+              { tag: "RELEASE DATE", title: "Squid Game Season 2 Official Release Date Set", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" },
+              { tag: "STREAMING", title: "Streaming Platforms Weigh Weekly Releases Against Binge Drops", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80" },
+              { tag: "CASTING", title: "Casting Calls Open for the Next Sci-Fi Franchise Entry", img: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=400&q=80" },
+              { tag: "FESTIVALS", title: "Festival Favorites Head to Wide Release This Month", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" },
+              { tag: "BEHIND THE SCENES", title: "Directors Revisit Practical Effects for Big Franchise Films", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80" },
+              { tag: "MUSIC", title: "Soundtrack Composers Take Center Stage This Awards Season", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80" }
+            ]
+          },
+          {
+            key: "gaming-culture",
+            reverse: true,
+            big: [
+              { tag: "GAMING", title: "PlayStation 5 Pro: What We Know So Far", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" },
+              { tag: "ART", title: "Van Gogh's World Comes to Life in New Exhibit", img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" }
+            ],
+            small: [
+              { tag: "XBOX", title: "Xbox Games Showcase Major Highlights Revealed", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80" },
+              { tag: "REVIEW", title: "Call of Duty: Modern Warfare III In-Depth Review", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=80" },
+              { tag: "UPDATE", title: "Starfield Gets Massive New Gameplay Update Patch", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=80" },
+              { tag: "SANAT", title: "Modern Sanatta Yepyeni Bir Dönem Başlıyor", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" },
+              { tag: "S\u0130NEMA", title: "Sinemanın 100 Yılı ve Tüm Zamanların En Etkili Filmleri", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=400&q=80" },
+              { tag: "M\u00dcZE", title: "Dünya Müzelerinde Bu Ay Sizi Hangi Eserler Bekliyor?", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
+              { tag: "ESPORTS", title: "Esports Finals Sell Out Arenas Across Three Continents", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
+              { tag: "INDIE", title: "Indie Game Festival Spotlights Hand-Drawn Worlds", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" }
+            ]
+          }
+        ].map((block) => (
+          <div key={block.key} className={`grid grid-cols-2 lg:grid-cols-4 gap-6 font-serif pt-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+            {/* 2 dikey büyük görsel */}
+            {block.big.map((item, idx) => (
+              <Link key={idx} href="#" className={`group block ${block.reverse ? (idx === 0 ? "lg:order-3" : "lg:order-4") : (idx === 0 ? "lg:order-1" : "lg:order-2")}`}>
+                <img src={item.img} alt={item.title} className={`w-full h-64 lg:h-[420px] object-cover object-top group-hover:opacity-90 transition-opacity ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`} />
+                <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-widest text-red-600">{item.tag}</p>
+                <h3 className={`mt-2 text-[24px] font-normal leading-[1.25] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h3>
+              </Link>
+            ))}
 
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              {/* Sol Taraf: Büyük Görsel */}
-              <div className="sm:col-span-7 group cursor-pointer space-y-2.5">
-                <div className={`overflow-hidden rounded-xl h-44 sm:h-56 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Loki Season 2" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute bottom-2.5 left-2.5 bg-blue-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">TV SERIES</span>
-                </div>
-                <h3 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Loki Season 2: What to Expect from the Next Chapter
-                </h3>
-              </div>
-
-              {/* Sağ Taraf: Tam Üst Hizalı ve 3 Satırlık Başlık Yapısı */}
-              <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
-                {[
-                  { title: "Fallout Series Gets Official Trailer for Upcoming Season", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80" },
-                  { title: "The Last of Us Season 2 Major Production Updates", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Squid Game Season 2 Official Release Date Set", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=80" }
-                ].map((item, idx) => (
-                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-start">
-                    <img src={item.img} alt={item.title} className="w-24 h-18 object-cover rounded-xl flex-shrink-0 shadow-xs" />
-                    <h4 className={`text-[13px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                  </div>
+            {/* 8 küçük haber: 2 sütun x 4 */}
+            {[block.small.slice(0, 4), block.small.slice(4, 8)].map((col, cIdx) => (
+              <div key={cIdx} className={`col-span-2 lg:col-span-1 ${block.reverse ? `lg:border-r lg:pr-6 ${cIdx === 0 ? "lg:order-1" : "lg:order-2"}` : `lg:border-l lg:pl-6 ${cIdx === 0 ? "lg:order-3" : "lg:order-4"}`} ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+                {col.map((item, idx) => (
+                  <Link key={idx} href="#" className={`group flex gap-4 items-center py-4 first:pt-0 last:pb-0 ${idx < col.length - 1 ? `border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}` : ""}`}>
+                    <img src={item.img} alt={item.title} className="w-28 h-28 object-cover object-top flex-shrink-0" />
+                    <div className="space-y-1.5">
+                      <h4 className={`text-[18px] font-normal leading-[1.3] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-red-600">{item.tag}</p>
+                    </div>
+                  </Link>
                 ))}
               </div>
-            </div>
+            ))}
           </div>
+        ))}
 
-          {/* Gaming Section */}
-          <div className={`p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="flex justify-between items-center pb-2 border-b border-red-600">
-              <div className="flex items-center space-x-2">
-                <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
-                <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Gaming
-                </h2>
-              </div>
-              <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>View all &rarr;</a>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              {/* Sol Taraf: Büyük Görsel */}
-              <div className="sm:col-span-7 group cursor-pointer space-y-2.5">
-                <div className={`overflow-hidden rounded-xl h-44 sm:h-56 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                  <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="PlayStation 5 Pro" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute bottom-2.5 left-2.5 bg-purple-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">GAMING</span>
-                </div>
-                <h3 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  PlayStation 5 Pro: What We Know So Far
-                </h3>
-              </div>
-
-              {/* Sağ Taraf: Tam Üst Hizalı ve 3 Satırlık Başlık Yapısı */}
-              <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
-                {[
-                  { title: "Xbox Games Showcase Major Highlights Revealed", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Call of Duty: Modern Warfare III In-Depth Review", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Starfield Gets Massive New Gameplay Update Patch", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=300&q=80" }
-                ].map((item, idx) => (
-                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-start">
-                    <img src={item.img} alt={item.title} className="w-24 h-18 object-cover rounded-xl flex-shrink-0 shadow-xs" />
-                    <h4 className={`text-[13px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* 4. BOTTOM ROW (Arts & Culture Genişletilmiş Kutu ve Tam Üst Hizalı 3 Satırlık Başlıklar) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pt-4 font-serif">
-          
-          {/* Arts & Culture (lg:col-span-6) */}
-          <div className={`lg:col-span-6 p-6 rounded-2xl border space-y-6 ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="flex justify-between items-center pb-2 border-b border-red-600">
-              <div className="flex items-center space-x-2">
-                <span className="w-[4.5px] h-5 bg-red-600 inline-block -skew-x-12"></span>
-                <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Arts &amp; Culture
-                </h2>
-              </div>
-              <a href="#" className={`text-xs font-mono font-bold uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>View all &rarr;</a>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-              <div className="sm:col-span-7 group cursor-pointer space-y-2.5">
-                <div className={`overflow-hidden rounded-xl h-44 sm:h-56 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                  <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" alt="Van Gogh Exhibit" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute bottom-2.5 left-2.5 bg-amber-500 text-black text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">ART</span>
-                </div>
-                <h3 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Van Gogh&apos;s World Comes to Life in New Exhibit
-                </h3>
-              </div>
-
-              {/* Sağ Taraf: Tam Üst Hizalı ve 3 Satırlık Başlık Yapısı */}
-              <div className={`sm:col-span-5 space-y-4 sm:border-l sm:pl-5 ${darkMode ? "border-neutral-800" : "border-gray-100"}`}>
-                {[
-                  { title: "Modern Sanatta Yepyeni Bir Dönem Başlıyor", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Sinemanın 100 Yılı ve Tüm Zamanların En Etkili Filmleri", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=300&q=80" },
-                  { title: "Dünya Müzelerinde Bu Ay Sizi Hangi Eserler Bekliyor?", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80" }
-                ].map((item, idx) => (
-                  <div key={idx} className="group cursor-pointer flex gap-3.5 items-start">
-                    <img src={item.img} alt={item.title} className="w-24 h-18 object-cover rounded-xl flex-shrink-0 shadow-xs" />
-                    <h4 className={`text-[13px] font-normal leading-[1.3] group-hover:underline line-clamp-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Trends (lg:col-span-3) */}
-          <div className={`lg:col-span-3 p-6 rounded-2xl border space-y-6 flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
+          {/* Trends (lg:col-span-6) */}
+          <div className={`lg:col-span-6 p-6 rounded-2xl border space-y-6 flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-neutral-900/50 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div>
               <div className="flex justify-between items-center pb-2 border-b border-red-600 mb-4">
                 <div className="flex items-center space-x-2">
@@ -484,8 +484,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Stay in the loop! (lg:col-span-3) */}
-          <div className={`lg:col-span-3 p-6 rounded-2xl border flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-gradient-to-b from-purple-950/40 to-neutral-900 border-neutral-800" : "bg-gradient-to-b from-red-50/80 to-pink-50/40 border-red-100 shadow-xs"}`}>
+          {/* Stay in the loop! (lg:col-span-6) */}
+          <div className={`lg:col-span-6 p-6 rounded-2xl border flex flex-col justify-between relative overflow-hidden ${darkMode ? "bg-gradient-to-b from-purple-950/40 to-neutral-900 border-neutral-800" : "bg-gradient-to-b from-red-50/80 to-pink-50/40 border-red-100 shadow-xs"}`}>
             <div className="space-y-3 relative z-10">
               <h3 className={`text-2xl font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>
                 Stay in the loop!
@@ -524,71 +524,74 @@ export default function Home() {
       </main>
 
       {/* FOOTER */}
-      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-16 pb-12 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
-        <div className="max-w-7xl mx-auto px-4 space-y-12">
+      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
+        <div className="max-w-7xl mx-auto px-4 space-y-10">
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-neutral-300 dark:border-neutral-800">
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Explore</h4>
-              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><a href="#imdb" className="hover:text-red-600 transition-colors">IMDB</a></li>
-                <li><a href="#movies" className="hover:text-red-600 transition-colors">Movies</a></li>
-                <li><a href="#tv-series" className="hover:text-red-600 transition-colors">Tv Series</a></li>
-                <li><a href="#tv-shows" className="hover:text-red-600 transition-colors">Tv Shows</a></li>
-                <li><a href="#gaming" className="hover:text-red-600 transition-colors">Games</a></li>
-                <li><a href="#art-culture" className="hover:text-red-600 transition-colors">Art&amp;Culture</a></li>
-                <li><a href="#biographies" className="hover:text-red-600 transition-colors">Biographies</a></li>
+          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
+            
+            {/* EXPLORE (2 sütun, başlık ortalı) */}
+            <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
+              <ul className={`grid grid-flow-col grid-rows-8 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+                {exploreLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="hover:text-red-600 transition-colors">{link.label}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
+            {/* WATCH & LISTEN */}
             <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch</h4>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Trailers</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Interviews</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Red Carpet</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Shorts Video</a></li>
               </ul>
             </div>
 
+            {/* ABOUT */}
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><a href="#" className="hover:text-red-600 transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Editorial Guidelines</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Editorial Standards</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Careers</a></li>
               </ul>
             </div>
 
+            {/* FOLLOW */}
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><a href="#" className="hover:text-red-600 transition-colors">X (Twitter)</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Instagram</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">YouTube</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">TikTok</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Facebook</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Tiktok</a></li>
               </ul>
             </div>
 
-            <div className={`lg:col-span-2 flex flex-col justify-between p-6 border rounded-xl shadow-2xs space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
-              <div className="space-y-3">
-                <div className="flex items-center space-x-2">
-                  <img src="/logo-v.png" alt="V Logo" className="w-8 h-auto object-contain" />
-                  <img src="/logo-text.png" alt="The VEXIA Text" className={`h-5 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
+            {/* MARKA KARTI (yatay) */}
+            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
+              <div className="space-y-4">
+                <div className="flex flex-col items-center space-y-2">
+                  <img src="/logo-v.png" alt="V Logo" className="w-14 h-auto object-contain" />
+                  <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
                 </div>
                 <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
-                  &ldquo;Your ultimate destination for cinema, gaming, TV series, and entertainment culture.&rdquo;
+                  &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
                 </p>
               </div>
-              <div className={`pt-2 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
+              <div className={`pt-3 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
                 <span className={`text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
-                  ESTABLISHED 2026 &bull; ENTERTAINMENT NETWORK
+                  ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
                 </span>
               </div>
             </div>
+
           </div>
 
-          <div className={`flex flex-col md:flex-row items-center justify-between pt-2 text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
+          <div className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
             <div className="flex items-center space-x-3">
               <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
               <span>&copy; {new Date().getFullYear()} The VEXIA Entertainment Group. All Rights Reserved.</span>
