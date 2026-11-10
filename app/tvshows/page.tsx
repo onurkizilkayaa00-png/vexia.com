@@ -61,7 +61,7 @@ const videoExplainers = [
   }
 ];
 
-// TV Shows Spotlight List (IMDb kutusu yerine geçen özel TV shows listesi)
+// TV Shows Spotlight List
 const tvSpotlightList = [
   { id: 1, rank: 1, title: "Late Night Live Monologues Return to Form", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=200&q=80" },
   { id: 2, rank: 2, title: "Morning Talk Shows Battle for Prime Ratings", rating: "4.8/5", year: "2026", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=200&q=80" },
@@ -116,7 +116,7 @@ export default function TvShowsPage() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER */}
+      {/* 2. HEADER (ANASAYFA 29EKİM2029 İLE BİREBİR AYNI YAPI) */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b]/94 border-neutral-800" : "bg-white/94 border-gray-200"
@@ -129,25 +129,20 @@ export default function TvShowsPage() {
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* SOL KISIM: LOGO */}
-            <div className={`flex items-center space-x-2 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
-              <Link href="/" className="flex items-center space-x-2">
-                <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
-                <img src="/logo-text.png" alt="Vexia Text" className={`h-4 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
-              </Link>
-            </div>
-
-            {/* SAĞ KISIM: DARK MODE, ARAMA, MENÜ, HOME VE FOLLOW US */}
-            <div className="flex items-center space-x-4 pl-4 py-1 z-10 font-sans">
-              <button
-                type="button"
-                onClick={() => setDarkMode(!darkMode)}
-                className={`w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
-                  darkMode ? "border-neutral-700 bg-neutral-900 text-yellow-400" : "border-gray-300 bg-gray-50 text-gray-700"
+            {/* SOL KISIM */}
+            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              <div
+                className={`transition-all duration-300 flex items-center overflow-hidden ${
+                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
                 }`}
-                aria-label="Toggle Dark/Light Mode"
               >
-                {darkMode ? "☀️" : "🌙"}
+                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+              </div>
+
+              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
               </button>
 
               <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
@@ -156,13 +151,55 @@ export default function TvShowsPage() {
                 </svg>
               </button>
 
-              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>TV SHOWS</span>
+            </div>
+
+            {/* ORTA KISIM: LOGO */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
+              <div
+                className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                } ${
+                  scrollStage === 0
+                    ? "h-20 md:h-36 opacity-100"
+                    : scrollStage === 1
+                    ? "h-10 opacity-50 -translate-y-1"
+                    : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
+                <img src="/logo.png" alt="The Vexia Logo" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
+              </div>
+
+              <div
+                className={`transition-all duration-300 px-4 pointer-events-auto ${
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                } ${
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
+                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
+              </div>
+            </div>
+
+            {/* SAĞ KISIM (NÖTR/RENKSİZ DARK MODE BUTONU DAHİL) */}
+            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              {/* Siyah/Beyaz Nötr Dark Mode Butonu */}
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+                  darkMode 
+                    ? "border-neutral-700 bg-neutral-900 text-neutral-200 hover:border-neutral-500" 
+                    : "border-gray-300 bg-gray-100 text-gray-700 hover:border-gray-400"
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? "☀️" : "🌙"}
               </button>
 
-              <Link href="/" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Home</Link>
+              <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
               <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
             </div>
 
@@ -171,11 +208,11 @@ export default function TvShowsPage() {
       </header>
 
       {/* Header sabitleme boşluğu */}
-      {scrollStage === 2 ? <div className="h-[50px]" /> : <div className="h-2" />}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-4 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
 
-        {/* TOP NEWS GRID (TV Shows / Broadcast Focus) */}
+        {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
@@ -280,7 +317,7 @@ export default function TvShowsPage() {
         </div>
 
         {/* SHORTS VIDEO SECTION */}
-        <section className="pt-8 border-t border-gray-300 space-y-6">
+        <section className={`pt-8 border-t space-y-6 ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
             <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-white" : "text-gray-900"}`}>
@@ -351,7 +388,7 @@ export default function TvShowsPage() {
           </div>
         </section>
 
-        {/* TOP 3 CARDS ROW (IMDb kutusu kaldırıldı, yerine TV Shows Spotlight listesi getirildi) */}
+        {/* TOP 3 CARDS ROW */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
           {/* CARD 1: TV Shows Spotlight List */}
@@ -410,9 +447,9 @@ export default function TvShowsPage() {
           </div>
 
           {/* CARD 3: TV Personality of the Week */}
-          <div className={`lg:col-span-3 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-purple-950/20 border-purple-900/50" : "bg-purple-50/60 border-purple-100 shadow-xs"}`}>
+          <div className={`lg:col-span-3 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-gray-50/60 border-gray-200 shadow-xs"}`}>
             <div className="space-y-4 text-center">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400 block text-left">
+              <span className={`text-xs font-mono font-bold uppercase tracking-widest block text-left ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                 ★ HOST OF THE WEEK
               </span>
               <div className="overflow-hidden rounded-xl h-48 w-full mx-auto shadow-md">
@@ -424,13 +461,15 @@ export default function TvShowsPage() {
               </div>
               <div className="space-y-1">
                 <h3 className={`text-[24px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Jonathan Vance</h3>
-                <p className="text-xs font-mono text-purple-600 dark:text-purple-400 font-semibold">Prime Time Host</p>
+                <p className="text-xs font-mono text-red-600 font-semibold">Prime Time Host</p>
                 <p className={`text-xs line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                   Reinventing late night television engagement through groundbreaking digital segments and live interviews...
                 </p>
               </div>
             </div>
-            <button className="mt-4 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
+            <button className={`mt-4 w-full py-2 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+              darkMode ? "bg-neutral-800 text-white hover:bg-neutral-700" : "bg-black text-white hover:bg-gray-800"
+            }`}>
               Read Profile
             </button>
           </div>
@@ -456,7 +495,7 @@ export default function TvShowsPage() {
               <div className="sm:col-span-7 group cursor-pointer space-y-2.5">
                 <div className={`overflow-hidden rounded-xl h-44 sm:h-56 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Talk Show Stage" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute bottom-2.5 left-2.5 bg-blue-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">EXCLUSIVE</span>
+                  <span className="absolute bottom-2.5 left-2.5 bg-red-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">EXCLUSIVE</span>
                 </div>
                 <h3 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Behind the Monologue: How Writers Rooms Shape Daily Cultural Discourse
@@ -494,7 +533,7 @@ export default function TvShowsPage() {
               <div className="sm:col-span-7 group cursor-pointer space-y-2.5">
                 <div className={`overflow-hidden rounded-xl h-44 sm:h-56 border relative ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" alt="Reality Show" className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute bottom-2.5 left-2.5 bg-purple-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">HIT SERIES</span>
+                  <span className="absolute bottom-2.5 left-2.5 bg-red-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">HIT SERIES</span>
                 </div>
                 <h3 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Global Talent Competitions Return With International All-Star Formats
