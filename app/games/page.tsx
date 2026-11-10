@@ -422,14 +422,14 @@ export default function GamesPage() {
         </section>
 
         {/* TOP 3 CARDS ROW (başlıksız, büyütülmüş görseller) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch lg:min-h-[480px] font-serif">
           
           {/* CARD 1: TV listesi */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div className="flex flex-col flex-1">
               {topGamesList.slice(0, 1).map((item) => (
                 <div key={item.id} className="group cursor-pointer flex flex-col flex-1 gap-3">
-                  <img src={item.img} alt={item.title} className="w-full h-[235px] object-cover object-top group-hover:opacity-90 transition-opacity" />
+                  <img src={item.img} alt={item.title} className="w-full min-h-[235px] flex-1 object-cover object-top group-hover:opacity-90 transition-opacity" />
                   <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                 </div>
@@ -501,7 +501,7 @@ export default function GamesPage() {
               { tag: "REMAKES", title: "Remasters and Remakes Dominate the Release Calendar", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" },
               { tag: "STORY", title: "Cinematic Storytelling Raises the Bar for Narrative Games", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=80" },
               { tag: "LIVE SERVICE", title: "Live Service Games Rethink Seasonal Content Models", img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=400&q=80" },
-              { tag: "CO-OP", title: "Co-op Adventures Bring Friends Back to the Couch", img: "https://images.unsplash.com/photo-1552824728-8b138132f58e?auto=format&fit=crop&w=400&q=80" }
+              { tag: "CO-OP", title: "Co-op Adventures Bring Friends Back to the Couch", img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=400&q=80" }
             ]
           },
           {
