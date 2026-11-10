@@ -421,88 +421,65 @@ export default function MoviesPage() {
           </div>
         </section>
 
-        {/* TOP 3 CARDS ROW */}
+        {/* TOP 3 CARDS ROW (başlıksız, büyütülmüş görseller) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
-          {/* CARD 1: IMDb Top 5 List */}
+          {/* CARD 1: Liste */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center border-b pb-3 border-gray-200 dark:border-neutral-800">
-                <div className="flex items-center space-x-2">
-                  <span className="bg-yellow-400 text-black text-xs font-black px-1.5 py-0.5 rounded">IMDb</span>
-                  <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Top Movies</h3>
+            <div className="flex flex-col flex-1">
+              {imdbMoviesList.slice(0, 1).map((item) => (
+                <div key={item.id} className="group cursor-pointer flex flex-col flex-1 gap-3">
+                  <img src={item.img.replace('w=200', 'w=800')} alt={item.title} className="w-full h-[235px] object-cover object-top group-hover:opacity-90 transition-opacity" />
+                  <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                  <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">★ {item.rating} · {item.year}</p>
                 </div>
-                <Link href="/imdb" className="text-xs font-mono text-red-600 font-bold hover:underline">View All &rarr;</Link>
-              </div>
-
-              <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
-                {imdbMoviesList.map((item) => (
-                  <div key={item.id} className="py-2.5 flex items-center justify-between group cursor-pointer">
-                    <div className="flex items-center space-x-3">
-                      <span className={`text-base font-bold font-mono w-4 text-center ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{item.rank}</span>
-                      <img src={item.img} alt={item.title} className="w-10 h-10 object-cover rounded-md" />
-                      <div>
-                        <h4 className={`text-[18px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                        <span className={`text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>★ <strong className={darkMode ? "text-yellow-400" : "text-yellow-600"}>{item.rating}</strong> ({item.year})</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* CARD 2: Trending Movies */}
+          {/* CARD 2: Trend haberler */}
           <div className={`lg:col-span-5 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div>
-              <div className="flex justify-between items-center border-b pb-3 border-gray-200 dark:border-neutral-800 mb-4">
-                <div className="flex items-center space-x-2">
-                  <span className="w-[4px] h-4 bg-red-600 inline-block -skew-x-12"></span>
-                  <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Trending Movies</h3>
-                </div>
-                <a href="#" className="text-xs font-mono text-red-600 font-bold hover:underline">View All &rarr;</a>
-              </div>
-
-              <div className="space-y-4">
-                {trendingMovies.map((item) => (
-                  <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
-                    <img src={item.img} alt={item.title} className="w-32 h-24 object-cover rounded-xl flex-shrink-0 shadow-sm" />
-                    <div className="space-y-1">
-                      <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                        {item.title}
-                      </h4>
-                      <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
-                    </div>
+            <div className="flex flex-col justify-between h-full space-y-4">
+              {trendingMovies.map((item) => (
+                <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
+                  <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-24 sm:h-28 object-cover object-top flex-shrink-0 shadow-sm" />
+                  <div className="space-y-1.5">
+                    <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                      {item.title}
+                    </h4>
+                    <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* CARD 3: Actor of the Week */}
-          <div className={`lg:col-span-3 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-purple-950/20 border-purple-900/50" : "bg-purple-50/60 border-purple-100 shadow-xs"}`}>
-            <div className="space-y-4 text-center">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400 block text-left">
-                ★ ACTOR OF THE WEEK
-              </span>
-              <div className="overflow-hidden rounded-xl h-48 w-full mx-auto shadow-md">
+          {/* CARD 3: Haftanın ismi (satır yüksekliğini etkilemez, diğer kartların yüksekliğine uyar) */}
+          <div className={`lg:col-span-3 relative rounded-2xl border ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}>
+            <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
+                  ★ ACTOR OF THE WEEK
+                </span>
                 <img 
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
                   alt="Timothée Chalamet" 
-                  className="w-full h-full object-cover" 
+                  className="w-full h-[190px] object-cover object-[center_35%]" 
                 />
               </div>
-              <div className="space-y-1">
+
+              <div className="text-center space-y-1.5">
                 <h3 className={`text-[24px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Timothée Chalamet</h3>
-                <p className="text-xs font-mono text-purple-600 dark:text-purple-400 font-semibold">Actor &amp; Producer</p>
-                <p className={`text-xs line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+                <p className="text-xs font-mono text-[#a100ff] font-semibold">Actor &amp; Producer</p>
+                <p className={`text-[13px] leading-snug line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                   Rising to fame with Call Me by Your Name, the star has solidified his lead status in Hollywood with Wonka and Dune: Part Two...
                 </p>
               </div>
+
+              <button className="w-full py-2.5 rounded-lg bg-[#a100ff] hover:bg-[#8a00dd] text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                Read Biography
+              </button>
             </div>
-            <button className="mt-4 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
-              Read Biography
-            </button>
           </div>
 
         </div>
