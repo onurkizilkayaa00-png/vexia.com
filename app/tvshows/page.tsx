@@ -461,26 +461,25 @@ export default function TvShowsPage() {
                 <span className={`text-[10px] font-mono font-bold uppercase tracking-widest block text-left ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                   ★ HOST OF THE WEEK
                 </span>
-                <div className="overflow-hidden h-[200px] w-40 mx-auto shadow-md">
+                <div className="overflow-hidden h-[240px] w-52 mx-auto shadow-md">
                   <img 
                     src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
                     alt="Late Night Host" 
                     className="w-full h-full object-cover object-top" 
                   />
                 </div>
-                <div className="space-y-1">
-                  <h3 className={`text-[18px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Jonathan Vance</h3>
-                  <p className="text-[10px] font-mono text-red-600 font-semibold">Prime Time Host</p>
-                  <p className={`text-[11px] leading-snug line-clamp-2 pt-2 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-                    Reinventing late night television engagement through groundbreaking digital segments and live interviews...
-                  </p>
-                </div>
+                <h3 className="text-[18px] font-normal text-red-600">Jonathan Vance</h3>
               </div>
+              <div className="flex flex-col items-center text-center">
+              <p className={`text-[11px] leading-snug line-clamp-2 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+                Reinventing late night television engagement through groundbreaking digital segments and live interviews...
+              </p>
               <button className={`mt-3 self-center px-4 py-1 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                 darkMode ? "bg-neutral-800 text-white hover:bg-neutral-700" : "bg-black text-white hover:bg-gray-800"
               }`}>
                 Read Profile
               </button>
+              </div>
             </div>
           </div>
 
