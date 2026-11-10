@@ -454,32 +454,34 @@ export default function TvShowsPage() {
             </div>
           </div>
 
-          {/* CARD 3: TV Personality of the Week */}
-          <div className={`lg:col-span-3 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-gray-50/60 border-gray-200 shadow-xs"}`}>
-            <div className="space-y-4 text-center">
-              <span className={`text-xs font-mono font-bold uppercase tracking-widest block text-left ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-                ★ HOST OF THE WEEK
-              </span>
-              <div className="overflow-hidden h-[260px] w-full mx-auto shadow-md">
-                <img 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
-                  alt="Late Night Host" 
-                  className="w-full h-full object-cover object-top" 
-                />
+          {/* CARD 3: TV Personality of the Week (satır yüksekliğini etkilemez, diğer kartların yüksekliğine uyar) */}
+          <div className={`lg:col-span-3 relative rounded-2xl border ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-gray-50/60 border-gray-200 shadow-xs"}`}>
+            <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between">
+              <div className="space-y-3 text-center">
+                <span className={`text-[10px] font-mono font-bold uppercase tracking-widest block text-left ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+                  ★ HOST OF THE WEEK
+                </span>
+                <div className="overflow-hidden h-[200px] w-40 mx-auto shadow-md">
+                  <img 
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
+                    alt="Late Night Host" 
+                    className="w-full h-full object-cover object-top" 
+                  />
+                </div>
+                <div className="space-y-1">
+                  <h3 className={`text-[18px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Jonathan Vance</h3>
+                  <p className="text-[10px] font-mono text-red-600 font-semibold">Prime Time Host</p>
+                  <p className={`text-[11px] leading-snug line-clamp-2 pt-2 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+                    Reinventing late night television engagement through groundbreaking digital segments and live interviews...
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <h3 className={`text-[20px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Jonathan Vance</h3>
-                <p className="text-xs font-mono text-red-600 font-semibold">Prime Time Host</p>
-                <p className={`text-xs line-clamp-3 pt-3 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-                  Reinventing late night television engagement through groundbreaking digital segments and live interviews...
-                </p>
-              </div>
+              <button className={`mt-3 self-center px-4 py-1 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                darkMode ? "bg-neutral-800 text-white hover:bg-neutral-700" : "bg-black text-white hover:bg-gray-800"
+              }`}>
+                Read Profile
+              </button>
             </div>
-            <button className={`mt-5 self-center px-5 py-1.5 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-              darkMode ? "bg-neutral-800 text-white hover:bg-neutral-700" : "bg-black text-white hover:bg-gray-800"
-            }`}>
-              Read Profile
-            </button>
           </div>
 
         </div>
