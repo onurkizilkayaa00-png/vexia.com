@@ -471,7 +471,7 @@ export default function TvShowsPage() {
                 <h3 className="text-[18px] font-normal text-red-600">Jonathan Vance</h3>
               </div>
               <div className="flex flex-col items-center text-center">
-              <p className={`text-[11px] leading-snug line-clamp-2 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+              <p className={`text-[13px] leading-snug line-clamp-4 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                 Reinventing late night television engagement through groundbreaking digital segments and live interviews...
               </p>
               <button className={`mt-3 self-center px-4 py-1 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
