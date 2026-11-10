@@ -424,16 +424,31 @@ export default function MoviesPage() {
         {/* TOP 3 CARDS ROW (başlıksız, büyütülmüş görseller) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
-          {/* CARD 1: Liste */}
+          {/* CARD 1: IMDb Top 5 List */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="flex flex-col flex-1">
-              {imdbMoviesList.slice(0, 1).map((item) => (
-                <div key={item.id} className="group cursor-pointer flex flex-col flex-1 gap-3">
-                  <img src={item.img.replace('w=200', 'w=800')} alt={item.title} className="w-full h-[235px] object-cover object-top group-hover:opacity-90 transition-opacity" />
-                  <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                  <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">★ {item.rating} · {item.year}</p>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center border-b pb-3 border-gray-200 dark:border-neutral-800">
+                <div className="flex items-center space-x-2">
+                  <span className="bg-yellow-400 text-black text-xs font-black px-1.5 py-0.5 rounded">IMDb</span>
+                  <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Top Movies</h3>
                 </div>
-              ))}
+                <Link href="/imdb" className="text-xs font-mono text-red-600 font-bold hover:underline">View All &rarr;</Link>
+              </div>
+
+              <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
+                {imdbMoviesList.map((item) => (
+                  <div key={item.id} className="py-2.5 flex items-center justify-between group cursor-pointer">
+                    <div className="flex items-center space-x-3">
+                      <span className={`text-base font-bold font-mono w-4 text-center ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{item.rank}</span>
+                      <img src={item.img} alt={item.title} className="w-10 h-10 object-cover rounded-md" />
+                      <div>
+                        <h4 className={`text-[18px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                        <span className={`text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>★ <strong className={darkMode ? "text-yellow-400" : "text-yellow-600"}>{item.rating}</strong> ({item.year})</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
