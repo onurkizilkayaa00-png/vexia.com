@@ -21,6 +21,25 @@ const biographiesData = [
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
+// Footer: Explore listesi (3 sütuna bölünerek gösterilir)
+const exploreLinks = [
+  { label: "World", href: "#" },
+  { label: "Politics", href: "#" },
+  { label: "Tech", href: "#" },
+  { label: "Sports", href: "#" },
+  { label: "Lifestyle", href: "#" },
+  { label: "Art-Culture", href: "#" },
+  { label: "Biographies", href: "#" },
+  { label: "Economy", href: "#" },
+  { label: "Games", href: "#" },
+  { label: "Tv-series", href: "#" },
+  { label: "Tv-shows", href: "/tvshows" },
+  { label: "Poetry", href: "#" },
+  { label: "Gastronomy", href: "#" },
+  { label: "Travel", href: "#" },
+  { label: "The Feed", href: "#" }
+];
+
 export default function BiographyPage() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
@@ -57,11 +76,11 @@ export default function BiographyPage() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER */}
+      {/* 2. HEADER (ANASAYFA 29EKİM2029 İLE BİREBİR AYNI YAPI) */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
-          darkMode ? "bg-[#0a0a0b]/94 border-neutral-800" : "bg-white/94 border-gray-200"
-        } backdrop-blur-md ${
+          darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
+        } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
             : "relative pt-4 pb-4 mt-[3px]"
@@ -70,25 +89,20 @@ export default function BiographyPage() {
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* SOL KISIM: LOGO */}
-            <div className={`flex items-center space-x-2 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
-              <Link href="/" className="flex items-center space-x-2">
-                <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
-                <img src="/logo-text.png" alt="Vexia Text" className={`h-4 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
-              </Link>
-            </div>
-
-            {/* SAĞ KISIM: DARK MODE, ARAMA, MENÜ, HOME VE FOLLOW US */}
-            <div className="flex items-center space-x-4 pl-4 py-1 z-10 font-sans">
-              <button
-                type="button"
-                onClick={() => setDarkMode(!darkMode)}
-                className={`w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
-                  darkMode ? "border-neutral-700 bg-neutral-900 text-yellow-400" : "border-gray-300 bg-gray-50 text-gray-700"
+            {/* SOL KISIM */}
+            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              <div
+                className={`transition-all duration-300 flex items-center overflow-hidden ${
+                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
                 }`}
-                aria-label="Toggle Dark/Light Mode"
               >
-                {darkMode ? "☀️" : "🌙"}
+                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+              </div>
+
+              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
               </button>
 
               <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
@@ -97,13 +111,69 @@ export default function BiographyPage() {
                 </svg>
               </button>
 
-              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Games</span>
+            </div>
+
+            {/* ORTA KISIM: LOGO */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
+              <div
+                className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                } ${
+                  scrollStage === 0
+                    ? "h-20 md:h-36 opacity-100"
+                    : scrollStage === 1
+                    ? "h-10 opacity-50 -translate-y-1"
+                    : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
+                {/* Dark modda kırmızı-beyaz logo, light modda normal logo */}
+                <img
+                  src={darkMode ? "/kırmızı_beyaz_logo.png" : "/logo.png"}
+                  alt="The Vexia Logo"
+                  className="h-full w-auto object-contain"
+                />
+              </div>
+
+              <div
+                className={`transition-all duration-300 px-4 pointer-events-auto ${
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                } ${
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                }`}
+              >
+                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
+              </div>
+            </div>
+
+            {/* SAĞ KISIM */}
+            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              {/* Renksiz (tek renk) Dark / Light Mode Butonu */}
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? (
+                  /* Güneş ikonu */
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  /* Ay ikonu */
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
               </button>
 
-              <Link href="/" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Home</Link>
+              <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
               <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
             </div>
 
@@ -112,9 +182,9 @@ export default function BiographyPage() {
       </header>
 
       {/* Header sabitleme boşluğu */}
-      {scrollStage === 2 ? <div className="h-[50px]" /> : <div className="h-2" />}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-8">
 
         {/* BIANCA / FİLTRELEME VE KATEGORİ ÇUBUĞU */}
         <section className="space-y-6">
@@ -283,67 +353,74 @@ export default function BiographyPage() {
       </main>
 
       {/* FOOTER */}
-      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-16 pb-12 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
-        <div className="max-w-7xl mx-auto px-4 space-y-12">
+      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
+        <div className="max-w-7xl mx-auto px-4 space-y-10">
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-neutral-300 dark:border-neutral-800">
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Explore</h4>
-              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><Link href="/movies" className="hover:text-red-600 transition-colors">Movies</Link></li>
-                <li><Link href="/tvshows" className="hover:text-red-600 transition-colors">TV Shows</Link></li>
-                <li><Link href="/biography" className="hover:text-red-600 transition-colors">Biography</Link></li>
-                <li><Link href="/games" className="hover:text-red-600 transition-colors">Games</Link></li>
-                <li><Link href="/art-culture" className="hover:text-red-600 transition-colors">Art &amp; Culture</Link></li>
+          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
+            
+            {/* EXPLORE (2 sütun, başlık ortalı) */}
+            <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
+              <ul className={`grid grid-flow-col grid-rows-8 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+                {exploreLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="hover:text-red-600 transition-colors">{link.label}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
+            {/* WATCH & LISTEN */}
             <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Profiles</h4>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Actors</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Directors</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Athletes</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Shorts Video</a></li>
               </ul>
             </div>
 
+            {/* ABOUT */}
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><a href="#" className="hover:text-red-600 transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Editorial Guidelines</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Editorial Standards</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Contact Us</a></li>
               </ul>
             </div>
 
+            {/* FOLLOW */}
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><a href="#" className="hover:text-red-600 transition-colors">X (Twitter)</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Instagram</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">YouTube</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Facebook</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Tiktok</a></li>
               </ul>
             </div>
 
-            <div className={`lg:col-span-2 flex flex-col justify-between p-6 border rounded-xl shadow-2xs space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
-              <div className="space-y-3">
-                <div className="flex items-center space-x-2">
-                  <img src="/logo-v.png" alt="V Logo" className="w-8 h-auto object-contain" />
-                  <img src="/logo-text.png" alt="The VEXIA Text" className={`h-5 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
+            {/* MARKA KARTI (yatay) */}
+            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
+              <div className="space-y-4">
+                <div className="flex flex-col items-center space-y-2">
+                  <img src="/logo-v.png" alt="V Logo" className="w-14 h-auto object-contain" />
+                  <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
                 </div>
                 <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
-                  &ldquo;Your ultimate destination for biographies, cinema, gaming, and entertainment culture.&rdquo;
+                  &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
                 </p>
               </div>
-              <div className={`pt-2 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
+              <div className={`pt-3 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
                 <span className={`text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
-                  ESTABLISHED 2026 &bull; ENTERTAINMENT NETWORK
+                  ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
                 </span>
               </div>
             </div>
+
           </div>
 
-          <div className={`flex flex-col md:flex-row items-center justify-between pt-2 text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
+          <div className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
             <div className="flex items-center space-x-3">
               <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
               <span>&copy; {new Date().getFullYear()} The VEXIA Entertainment Group. All Rights Reserved.</span>
