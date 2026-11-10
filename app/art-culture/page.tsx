@@ -1,80 +1,30 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-// Video veritabanı (Shorts videoları - Art & Culture odaklı)
-const videoExplainers = [
-  {
-    id: 1,
-    title: "Inside the Louvre's Secret Restoration Lab: Preserving Renaissance Masterpieces",
-    duration: "02:29",
-    img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
-    badge: "EXHIBIT",
-    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 2,
-    title: "The Architecture of Tomorrow: Sustainable Design in Modern European Museums",
-    duration: "02:42",
-    img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
-    badge: "DESIGN",
-    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 3,
-    title: "Digital Art Galleries: How NFTs and VR Are Transforming Global Exhibitions",
-    duration: "02:36",
-    img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80",
-    badge: "DIGITAL",
-    bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 4,
-    title: "Minimalism in Sculpture: Exploring Brancusi's Timeless Legacy",
-    duration: "02:14",
-    img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
-    badge: "CLASSIC",
-    bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 5,
-    title: "Street Art as Social Commentary: The Global Impact of Muralists",
-    duration: "02:43",
-    img: "https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=600&q=80",
-    badge: "URBAN",
-    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 6,
-    title: "The Renaissance Revival in Modern Fashion and Textile Arts",
-    duration: "03:10",
-    img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80",
-    badge: "FASHION",
-    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  }
+// IMDB Top 5 Movies & Series Data
+const imdbMovies = [
+  { id: 1, rank: 1, title: "Oppenheimer", rating: "8.9", year: "2023", img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=200&q=80" },
+  { id: 2, rank: 2, title: "Dune: Part Two", rating: "8.8", year: "2024", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=80" },
+  { id: 3, rank: 3, title: "Inception", rating: "8.8", year: "2010", img: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=200&q=80" },
+  { id: 4, rank: 4, title: "Interstellar", rating: "8.7", year: "2014", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=200&q=80" },
+  { id: 5, rank: 5, title: "The Dark Knight", rating: "9.0", year: "2008", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=200&q=80" }
 ];
 
-// Art & Culture Spotlight List (Özel Sanat ve Kültür Sıralaması)
-const artSpotlightList = [
-  { id: 1, rank: 1, title: "Venice Biennale: Contemporary Visions", rating: "9.8", year: "2026", img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=200&q=80" },
-  { id: 2, rank: 2, title: "Tate Modern: Abstract Expressionism", rating: "9.6", year: "2026", img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=200&q=80" },
-  { id: 3, rank: 3, title: "MoMA Architecture & Urban Design", rating: "9.5", year: "2026", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=200&q=80" },
-  { id: 4, rank: 4, title: "Louvre Heritage & Sculpture Retrospective", rating: "9.4", year: "2026", img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=200&q=80" },
-  { id: 5, rank: 5, title: "Guggenheim Avant-Garde Showcase", rating: "9.3", year: "2026", img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=200&q=80" }
+const imdbSeries = [
+  { id: 1, rank: 1, title: "Breaking Bad", rating: "9.5", year: "2008-2013", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=200&q=80" },
+  { id: 2, rank: 2, title: "Chernobyl", rating: "9.4", year: "2019", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=200&q=80" },
+  { id: 3, rank: 3, title: "The Last of Us", rating: "8.8", year: "2023-", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=200&q=80" },
+  { id: 4, rank: 4, title: "Succession", rating: "8.9", year: "2018-2023", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80" },
+  { id: 5, rank: 5, title: "Severance", rating: "8.7", year: "2022-", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" }
 ];
 
-// Trending Art & Culture Items
-const trendingArt = [
-  { id: "ta-1", title: "Global Museum Association Announces Historic Artifact Exchange", tag: "EXHIBITION", img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80" },
-  { id: "ta-2", title: "Pritzker Architecture Prize Winner Redefines Eco-Urban Living", tag: "ARCHITECTURE", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" },
-  { id: "ta-3", title: "Immersive Van Gogh Exhibitions Reach 10 Million Visitors Milestone", tag: "CULTURE", img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" }
+// Gündemdekiler (Trends) 3 featured items
+const trendsFeatured = [
+  { id: "tr-1", title: "The Batman Sequel Gets Exciting Script Update", tag: "CINEMA", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" },
+  { id: "tr-2", title: "Gladiator II Trailer Drops With Epic Arena Battles", tag: "BLOCKBUSTER", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" },
+  { id: "tr-3", title: "Inside the Making of Dune: Part Two FX Secrets", tag: "BEHIND THE SCENES", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" }
 ];
 
 // Footer: Explore listesi (3 sütuna bölünerek gösterilir)
@@ -96,11 +46,10 @@ const exploreLinks = [
   { label: "The Feed", href: "#" }
 ];
 
-export default function ArtCulturePage() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
+export default function Home() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
+  const [imdbTab, setImdbTab] = useState<'movies' | 'series'>('movies');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -117,17 +66,6 @@ export default function ArtCulturePage() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const scroll = (ref: React.RefObject<HTMLDivElement | null>, direction: 'left' | 'right') => {
-    if (ref.current) {
-      const { scrollLeft, clientWidth } = ref.current;
-      const scrollAmount = clientWidth * 0.75;
-      ref.current.scrollTo({
-        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   return (
     <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-white text-gray-900"}`}>
@@ -245,38 +183,38 @@ export default function ArtCulturePage() {
 
       <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
 
-        {/* TOP NEWS GRID (Art & Culture Focus) */}
+        {/* 1. TOP NEWS GRID (Gerçek Film ve Ünlü Oyuncu Görselleri + Kırmızı Kategoriler) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
           <div className={`order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r ${darkMode ? "border-neutral-800" : "border-gray-200"} pr-0 lg:pr-6`}>
-            <Link className="block group" href="#">
+            <Link className="block group" href="/article/game-1">
               <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80" alt="Art Restoration" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="Dune Movie Scene" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Unveiling Lost Brushstrokes: Inside Modern Masterpiece Conservation Labs
+                  Denis Villeneuve Reveals Behind-the-Scenes Secrets of Dune: Part Two
                 </h2>
                 <div className="pt-2">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-red-600">
-                    CONSERVATION
+                    CINEMA SCOOP
                   </p>
                 </div>
               </article>
             </Link>
 
-            <Link className="block group" href="#">
+            <Link className="block group" href="/article/actor-1">
               <article className="space-y-2 cursor-pointer pb-6">
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Modern Architecture" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Cillian Murphy" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  How Radical Urban Architecture is Reshaping European Capital Cities
+                  Cillian Murphy Discusses His Iconic Journey to Academy Award Success
                 </h2>
                 <div className="pt-2">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-red-600">
-                    ARCHITECTURE
+                    ACTOR INTERVIEWS
                   </p>
                 </div>
               </article>
@@ -285,26 +223,26 @@ export default function ArtCulturePage() {
 
           {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 mt-0">
-            <Link className="block group" href="#">
+            <Link className="block group" href="/article/main-movie">
               <article className="space-y-3 cursor-pointer">
                 <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img 
-                    src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Fine Arts Masterpiece" 
+                    src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1200&q=80" 
+                    alt="Oppenheimer Masterpiece" 
                     className="w-full h-[340px] sm:h-[400px] object-cover object-top group-hover:opacity-95 transition-opacity" 
                   />
                   <div className="absolute inset-0 bg-black/10"></div>
                 </div>
                 <div className="text-center space-y-3 pt-2 px-2">
                   <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-white" : "text-gray-900"}`}>
-                    The Venice Biennale 2026: A Manifesto on Digital Age Humanism in Visual Arts
+                    Christopher Nolan and Cillian Murphy Reunite for Historic New Project
                   </h1>
                   <p className={`text-[24px] leading-[32px] mx-auto max-w-[665px] font-normal not-italic text-center ${darkMode ? "text-neutral-200" : "text-black"}`}>
-                    Curators and visionary artists unite to question the boundary between physical canvas and algorithmic expression.
+                    Hollywood's most acclaimed duo is officially heading back to IMAX cameras.
                   </p>
                   <div>
                     <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-red-600">
-                      FEATURED ART COVER STORY
+                      FEATURED CINEMA COVER STORY
                     </p>
                   </div>
                 </div>
@@ -314,33 +252,33 @@ export default function ArtCulturePage() {
 
           {/* RIGHT COLUMN */}
           <div className={`order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l ${darkMode ? "border-neutral-800" : "border-gray-200"} pl-0 lg:pl-6`}>
-            <Link className="block group" href="#">
+            <Link className="block group" href="/article/tv-1">
               <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80" alt="Virtual Gallery" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80" alt="Florence Pugh" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Virtual Realities: Are Digital Museums Replacing Physical Galleries?
+                  Florence Pugh Talks About Taking on Powerful Dramatic Roles
                 </h2>
                 <div className="pt-2">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-red-600">
-                    DIGITAL CULTURE
+                    STAR PROFILES
                   </p>
                 </div>
               </article>
             </Link>
 
-            <Link className="block group" href="#">
+            <Link className="block group" href="/article/dune-messiah">
               <article className="space-y-2 cursor-pointer pb-6">
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80" alt="Sculpture Exhibition" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Interstellar Space Epic" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
-                  Contemporary Sculptors Exploring Raw Materials and Minimalist Forms
+                  Zendaya &amp; Timothée Chalamet Begin Dune Messiah Prep
                 </h2>
                 <div className="pt-2">
                   <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-red-600">
-                    SCULPTURE
+                    HOLLYWOOD STARS
                   </p>
                 </div>
               </article>
@@ -349,101 +287,33 @@ export default function ArtCulturePage() {
 
         </div>
 
-        {/* SHORTS VIDEO SECTION */}
-        <section className={`pt-8 border-t space-y-6 ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
-          <div className="flex items-center space-x-2">
-            <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-white" : "text-gray-900"}`}>
-              Shorts Video
-            </h2>
-          </div>
-
-          <div className="relative group">
-            <button
-              type="button"
-              onClick={() => scroll(scrollRef, 'left')}
-              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-
-            <div 
-              ref={scrollRef}
-              className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {videoExplainers.map((video) => (
-                <div 
-                  key={video.id} 
-                  onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
-                >
-                  <img 
-                    src={video.img} 
-                    alt={video.title} 
-                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
-                  />
-                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-
-                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">
-                    <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                      {video.badge}
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
-                      {video.title}
-                    </p>
-                    <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                        <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => scroll(scrollRef, 'right')}
-              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </section>
-
         {/* TOP 3 CARDS ROW (başlıksız, büyütülmüş görseller) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
-          {/* CARD 1: Art Spotlight List */}
+          {/* CARD 1: IMDb Top 5 Listesi */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div className="space-y-4">
               <div className="flex justify-between items-center border-b pb-3 border-gray-200 dark:border-neutral-800">
                 <div className="flex items-center space-x-2">
-                  <span className="bg-amber-500 text-black text-xs font-black px-1.5 py-0.5 rounded">EXHIBIT</span>
-                  <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Top Exhibitions</h3>
+                  <span className="bg-yellow-400 text-black text-xs font-black px-1.5 py-0.5 rounded">IMDb</span>
+                  <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Top 5 List</h3>
                 </div>
-                <a href="#" className="text-xs font-mono text-red-600 font-bold hover:underline">View All &rarr;</a>
+                <div className="flex bg-gray-100 dark:bg-neutral-800 p-0.5 rounded-lg text-xs font-mono">
+                  <button onClick={() => setImdbTab('movies')} className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${imdbTab === 'movies' ? 'bg-red-600 text-white' : darkMode ? 'text-neutral-400' : 'text-gray-600'}`}>Movies</button>
+                  <button onClick={() => setImdbTab('series')} className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${imdbTab === 'series' ? 'bg-red-600 text-white' : darkMode ? 'text-neutral-400' : 'text-gray-600'}`}>Series</button>
+                </div>
               </div>
 
+              {/* Movie/Series List */}
               <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
-                {artSpotlightList.map((item) => (
+                {(imdbTab === 'movies' ? imdbMovies : imdbSeries).map((item) => (
                   <div key={item.id} className="py-2.5 flex items-center justify-between group cursor-pointer">
                     <div className="flex items-center space-x-3">
                       <span className={`text-base font-bold font-mono w-4 text-center ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{item.rank}</span>
                       <img src={item.img} alt={item.title} className="w-10 h-10 object-cover rounded-md" />
                       <div>
-                        <h4 className={`text-[18px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                        <span className={`text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>Rating: <strong className="text-amber-500">{item.rating}</strong> ({item.year})</span>
+                        <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                        <span className={`text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>★ <strong className={darkMode ? "text-yellow-400" : "text-yellow-600"}>{item.rating}</strong> ({item.year})</span>
                       </div>
                     </div>
                   </div>
@@ -455,7 +325,7 @@ export default function ArtCulturePage() {
           {/* CARD 2: Trend haberler */}
           <div className={`lg:col-span-5 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div className="flex flex-col justify-between h-full space-y-4">
-              {trendingArt.map((item) => (
+              {trendsFeatured.map((item) => (
                 <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
                   <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-24 sm:h-28 object-cover object-top flex-shrink-0 shadow-sm" />
                   <div className="space-y-1.5">
@@ -474,25 +344,25 @@ export default function ArtCulturePage() {
             <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
-                  ★ CURATOR OF THE WEEK
+                  ★ ACTOR OF THE WEEK
                 </span>
                 <img 
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
-                  alt="Art Curator" 
+                  alt="Timothée Chalamet" 
                   className="w-full h-[190px] object-cover object-[center_35%]" 
                 />
               </div>
 
               <div className="text-center space-y-1.5">
-                <h3 className={`text-[24px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Elena Rostova</h3>
-                <p className="text-xs font-mono text-[#a100ff] font-semibold">Chief Museum Curator</p>
+                <h3 className={`text-[24px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Timothée Chalamet</h3>
+                <p className="text-xs font-mono text-[#a100ff] font-semibold">Actor &amp; Producer</p>
                 <p className={`text-[13px] leading-snug line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-                  Known for bridging classical European paintings with immersive contemporary light installations across global galleries...
+                  Rising to fame with Call Me by Your Name, the star has solidified his lead status in Hollywood with Wonka and Dune: Part Two...
                 </p>
               </div>
 
               <button className="w-full py-2.5 rounded-lg bg-[#a100ff] hover:bg-[#8a00dd] text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
-                Read Curator Profile
+                Read Biography
               </button>
             </div>
           </div>
@@ -502,39 +372,39 @@ export default function ArtCulturePage() {
         {/* KATEGORİ BLOKLARI: 2 dikey görsel + yanında 2 sütun x 4 küçük haber (2 satır) */}
         {[
           {
-            key: "fine-arts",
+            key: "film-tv",
             reverse: false,
             big: [
-              { tag: "MASTERPIECE", title: "The Psychology of Color in Abstract Expressionist Masterworks", img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80" },
-              { tag: "MUSEUMS", title: "Museums Rethink Display as Visitors Seek Immersive Experiences", img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80" }
+              { tag: "TV SERIES", title: "Loki Season 2: What to Expect from the Next Chapter", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" },
+              { tag: "CINEMA", title: "Prestige Cinema Returns to Theaters With Limited IMAX Runs", img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80" }
             ],
             small: [
-              { tag: "EXHIBITION", title: "Impressionist Collections Tour Major European Capitals", img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=400&q=80" },
-              { tag: "DRAWING", title: "Charcoal Sketches That Captivated the Modern Art World", img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=400&q=80" },
-              { tag: "CONSERVATION", title: "Restoring 17th Century Flemish Canvases With Lasers", img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=400&q=80" },
-              { tag: "AUCTIONS", title: "Auction Houses Report Surge in Contemporary Portraiture", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=400&q=80" },
-              { tag: "RETROSPECTIVE", title: "Women Painters Reclaimed in Major Retrospectives", img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=400&q=80" },
-              { tag: "GALLERIES", title: "Gallery Districts Reshape Neighborhoods Across Europe", img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=400&q=80" },
-              { tag: "PRINTMAKING", title: "Printmaking Revival Draws a New Generation of Collectors", img: "https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=400&q=80" },
-              { tag: "ART FAIRS", title: "Art Fairs Return With Focus on Emerging Voices", img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=400&q=80" }
+              { tag: "TRAILER", title: "Fallout Series Gets Official Trailer for Upcoming Season", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80" },
+              { tag: "PRODUCTION", title: "The Last of Us Season 2 Major Production Updates", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+              { tag: "RELEASE DATE", title: "Squid Game Season 2 Official Release Date Set", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" },
+              { tag: "STREAMING", title: "Streaming Platforms Weigh Weekly Releases Against Binge Drops", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80" },
+              { tag: "CASTING", title: "Casting Calls Open for the Next Sci-Fi Franchise Entry", img: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=400&q=80" },
+              { tag: "FESTIVALS", title: "Festival Favorites Head to Wide Release This Month", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" },
+              { tag: "BEHIND THE SCENES", title: "Directors Revisit Practical Effects for Big Franchise Films", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80" },
+              { tag: "MUSIC", title: "Soundtrack Composers Take Center Stage This Awards Season", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80" }
             ]
           },
           {
-            key: "architecture",
+            key: "gaming-culture",
             reverse: true,
             big: [
-              { tag: "SUSTAINABLE", title: "Biophilic Skyscrapers: Integrating Natural Ecosystems into Skylines", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" },
-              { tag: "HERITAGE", title: "Adaptive Reuse Turns Old Factories Into Cultural Landmarks", img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80" }
+              { tag: "GAMING", title: "PlayStation 5 Pro: What We Know So Far", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" },
+              { tag: "ART", title: "Van Gogh's World Comes to Life in New Exhibit", img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" }
             ],
             small: [
-              { tag: "INTERIORS", title: "Minimalist Interior Design Trends for Urban Living Spaces", img: "https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=400&q=80" },
-              { tag: "URBAN", title: "Public Plaza Revitalization Projects Across Europe", img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=400&q=80" },
-              { tag: "HERITAGE", title: "Industrial Heritage Conversions into Cultural Hubs", img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=400&q=80" },
-              { tag: "MATERIALS", title: "Timber Towers Challenge Concrete in City Skylines", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
-              { tag: "DESIGN", title: "Light and Shadow: The New Language of Museum Design", img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=400&q=80" },
-              { tag: "PAVILIONS", title: "Pavilions That Turn Public Squares Into Stages", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=400&q=80" },
-              { tag: "LANDSCAPE", title: "Landscape Architects Bring Wetlands Back Downtown", img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=400&q=80" },
-              { tag: "INNOVATION", title: "Smart Facades Cut Energy Use in Cultural Buildings", img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=400&q=80" }
+              { tag: "XBOX", title: "Xbox Games Showcase Major Highlights Revealed", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80" },
+              { tag: "REVIEW", title: "Call of Duty: Modern Warfare III In-Depth Review", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=80" },
+              { tag: "UPDATE", title: "Starfield Gets Massive New Gameplay Update Patch", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=80" },
+              { tag: "SANAT", title: "Modern Sanatta Yepyeni Bir Dönem Başlıyor", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" },
+              { tag: "S\u0130NEMA", title: "Sinemanın 100 Yılı ve Tüm Zamanların En Etkili Filmleri", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=400&q=80" },
+              { tag: "M\u00dcZE", title: "Dünya Müzelerinde Bu Ay Sizi Hangi Eserler Bekliyor?", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
+              { tag: "ESPORTS", title: "Esports Finals Sell Out Arenas Across Three Continents", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
+              { tag: "INDIE", title: "Indie Game Festival Spotlights Hand-Drawn Worlds", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" }
             ]
           }
         ].map((block) => (
@@ -650,33 +520,6 @@ export default function ArtCulturePage() {
 
         </div>
       </footer>
-
-      {/* YOUTUBE SHORTS MODAL PLAYER */}
-      {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
-            <button 
-              type="button" 
-              onClick={() => setActiveVideo(null)}
-              className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
-            >
-              ✕
-            </button>
-            <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
-              {activeVideo.title}
-            </div>
-            <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
-              <iframe
-                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
-                title={activeVideo.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );
