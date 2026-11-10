@@ -253,7 +253,7 @@ export default function TvShowsPage() {
             <Link className="block group" href="#">
               <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=80" alt="Late Night Studio" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=80" alt="Late Night Studio" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Inside the Control Room: How Live Television Broadcasters Manage Prime Time
@@ -269,7 +269,7 @@ export default function TvShowsPage() {
             <Link className="block group" href="#">
               <article className="space-y-2 cursor-pointer pb-6">
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" alt="Morning Show Panel" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" alt="Morning Show Panel" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Morning Television Panels Shift Focus Toward Cultural Debates
@@ -291,7 +291,7 @@ export default function TvShowsPage() {
                   <img 
                     src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80" 
                     alt="Live TV Studio Production" 
-                    className="w-full h-[340px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
+                    className="w-full h-[340px] sm:h-[400px] object-cover object-top group-hover:opacity-95 transition-opacity" 
                   />
                   <div className="absolute inset-0 bg-black/10"></div>
                 </div>
@@ -317,7 +317,7 @@ export default function TvShowsPage() {
             <Link className="block group" href="#">
               <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" alt="Reality TV Set" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" alt="Reality TV Set" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Reality Television Competitions Adapt to Changing Viewer Tastes
@@ -333,7 +333,7 @@ export default function TvShowsPage() {
             <Link className="block group" href="#">
               <article className="space-y-2 cursor-pointer pb-6">
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80" alt="Documentary Crew" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80" alt="Documentary Crew" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
                 <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
                   Investigative Documentary Programs Driving Network Schedules
@@ -383,7 +383,7 @@ export default function TvShowsPage() {
                   <img 
                     src={video.img} 
                     alt={video.title} 
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
+                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
@@ -429,7 +429,7 @@ export default function TvShowsPage() {
             <div className="flex flex-col flex-1">
               {tvSpotlightList.slice(0, 1).map((item) => (
                 <div key={item.id} className="group cursor-pointer flex flex-col flex-1 gap-3">
-                  <img src={item.img} alt={item.title} className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+                  <img src={item.img} alt={item.title} className="w-full h-[235px] object-cover object-top group-hover:opacity-90 transition-opacity" />
                   <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                 </div>
@@ -442,7 +442,7 @@ export default function TvShowsPage() {
             <div className="flex flex-col justify-between h-full space-y-4">
               {trendingShows.map((item) => (
                 <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
-                  <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-24 sm:h-28 object-cover flex-shrink-0 shadow-sm" />
+                  <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-24 sm:h-28 object-cover object-top flex-shrink-0 shadow-sm" />
                   <div className="space-y-1.5">
                     <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                       {item.title}
@@ -464,7 +464,7 @@ export default function TvShowsPage() {
                 <img 
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
                   alt="Late Night Host" 
-                  className="w-full h-full object-cover" 
+                  className="w-full h-full object-cover object-top" 
                 />
               </div>
               <div className="space-y-1">
@@ -527,7 +527,7 @@ export default function TvShowsPage() {
             {/* 2 dikey büyük görsel */}
             {block.big.map((item, idx) => (
               <Link key={idx} href="#" className={`group block ${block.reverse ? (idx === 0 ? "lg:order-3" : "lg:order-4") : (idx === 0 ? "lg:order-1" : "lg:order-2")}`}>
-                <img src={item.img} alt={item.title} className={`w-full h-64 lg:h-[420px] object-cover group-hover:opacity-90 transition-opacity ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`} />
+                <img src={item.img} alt={item.title} className={`w-full h-64 lg:h-[420px] object-cover object-top group-hover:opacity-90 transition-opacity ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`} />
                 <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-widest text-red-600">{item.tag}</p>
                 <h3 className={`mt-2 text-[24px] font-normal leading-[1.25] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h3>
               </Link>
@@ -538,7 +538,7 @@ export default function TvShowsPage() {
               <div key={cIdx} className={`col-span-2 lg:col-span-1 ${block.reverse ? `lg:border-r lg:pr-6 ${cIdx === 0 ? "lg:order-1" : "lg:order-2"}` : `lg:border-l lg:pl-6 ${cIdx === 0 ? "lg:order-3" : "lg:order-4"}`} ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 {col.map((item, idx) => (
                   <Link key={idx} href="#" className={`group flex gap-4 items-center py-4 first:pt-0 last:pb-0 ${idx < col.length - 1 ? `border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}` : ""}`}>
-                    <img src={item.img} alt={item.title} className="w-28 h-28 object-cover flex-shrink-0" />
+                    <img src={item.img} alt={item.title} className="w-28 h-28 object-cover object-top flex-shrink-0" />
                     <div className="space-y-1.5">
                       <h4 className={`text-[18px] font-normal leading-[1.3] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                       <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-red-600">{item.tag}</p>
