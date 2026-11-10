@@ -455,28 +455,37 @@ export default function TvShowsPage() {
           </div>
 
           {/* CARD 3: TV Personality of the Week (satır yüksekliğini etkilemez, diğer kartların yüksekliğine uyar) */}
-          <div className={`lg:col-span-3 relative rounded-2xl border ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-gray-50/60 border-gray-200 shadow-xs"}`}>
+          <div className={`lg:col-span-3 relative rounded-2xl border ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}>
             <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
-                <span className="text-xs font-mono font-bold uppercase tracking-widest block text-red-600">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
                   ★ HOST OF THE WEEK
                 </span>
-                <img 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
-                  alt="Late Night Host" 
-                  className="w-full h-[190px] object-cover object-top" 
-                />
+                {/* Görsel kutusu: arkada bulanık dolgu, önde görselin tamamı (uzaklaştırılmış) */}
+                <div className="relative overflow-hidden w-full h-[190px] bg-neutral-700">
+                  <img 
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                    alt="" 
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover object-top blur-xl scale-110 opacity-80" 
+                  />
+                  <img 
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                    alt="Late Night Host" 
+                    className="relative z-10 h-full w-auto mx-auto object-contain" 
+                  />
+                </div>
               </div>
 
               <div className="text-center space-y-1.5">
                 <h3 className={`text-[24px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Jonathan Vance</h3>
-                <p className="text-xs font-mono text-red-600 font-semibold">Prime Time Host</p>
+                <p className="text-xs font-mono text-[#a100ff] font-semibold">Prime Time Host</p>
                 <p className={`text-[13px] leading-snug line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                   Reinventing late night television engagement through groundbreaking digital segments and live interviews...
                 </p>
               </div>
 
-              <button className="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
+              <button className="w-full py-2.5 rounded-lg bg-[#a100ff] hover:bg-[#8a00dd] text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
                 Read Profile
               </button>
             </div>
