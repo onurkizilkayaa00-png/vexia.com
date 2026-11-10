@@ -421,7 +421,7 @@ export default function ArtCulturePage() {
           </div>
         </section>
 
-        {/* TOP 3 CARDS ROW (ART SPOTLIGHT + TRENDING ART + CURATOR OF THE WEEK) */}
+        {/* TOP 3 CARDS ROW (başlıksız, büyütülmüş görseller) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
           {/* CARD 1: Art Spotlight List */}
@@ -452,57 +452,49 @@ export default function ArtCulturePage() {
             </div>
           </div>
 
-          {/* CARD 2: Trending Art & Culture */}
+          {/* CARD 2: Trend haberler */}
           <div className={`lg:col-span-5 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div>
-              <div className="flex justify-between items-center border-b pb-3 border-gray-200 dark:border-neutral-800 mb-4">
-                <div className="flex items-center space-x-2">
-                  <span className="w-[4px] h-4 bg-red-600 inline-block -skew-x-12"></span>
-                  <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Trending Cultural News</h3>
-                </div>
-                <a href="#" className="text-xs font-mono text-red-600 font-bold hover:underline">View All &rarr;</a>
-              </div>
-
-              <div className="space-y-4">
-                {trendingArt.map((item) => (
-                  <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
-                    <img src={item.img} alt={item.title} className="w-32 h-24 object-cover rounded-xl flex-shrink-0 shadow-sm" />
-                    <div className="space-y-1">
-                      <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
-                        {item.title}
-                      </h4>
-                      <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
-                    </div>
+            <div className="flex flex-col justify-between h-full space-y-4">
+              {trendingArt.map((item) => (
+                <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
+                  <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-24 sm:h-28 object-cover object-top flex-shrink-0 shadow-sm" />
+                  <div className="space-y-1.5">
+                    <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                      {item.title}
+                    </h4>
+                    <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* CARD 3: Curator of the Week */}
-          <div className={`lg:col-span-3 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-purple-950/20 border-purple-900/50" : "bg-purple-50/60 border-purple-100 shadow-xs"}`}>
-            <div className="space-y-4 text-center">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400 block text-left">
-                ★ CURATOR OF THE WEEK
-              </span>
-              <div className="overflow-hidden rounded-xl h-48 w-full mx-auto shadow-md">
+          {/* CARD 3: Haftanın ismi (satır yüksekliğini etkilemez, diğer kartların yüksekliğine uyar) */}
+          <div className={`lg:col-span-3 relative rounded-2xl border ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}>
+            <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
+                  ★ CURATOR OF THE WEEK
+                </span>
                 <img 
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
                   alt="Art Curator" 
-                  className="w-full h-full object-cover" 
+                  className="w-full h-[190px] object-cover object-[center_35%]" 
                 />
               </div>
-              <div className="space-y-1">
+
+              <div className="text-center space-y-1.5">
                 <h3 className={`text-[24px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>Elena Rostova</h3>
-                <p className="text-xs font-mono text-purple-600 dark:text-purple-400 font-semibold">Chief Museum Curator</p>
-                <p className={`text-xs line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+                <p className="text-xs font-mono text-[#a100ff] font-semibold">Chief Museum Curator</p>
+                <p className={`text-[13px] leading-snug line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                   Known for bridging classical European paintings with immersive contemporary light installations across global galleries...
                 </p>
               </div>
+
+              <button className="w-full py-2.5 rounded-lg bg-[#a100ff] hover:bg-[#8a00dd] text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                Read Curator Profile
+              </button>
             </div>
-            <button className="mt-4 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
-              Read Curator Profile
-            </button>
           </div>
 
         </div>
