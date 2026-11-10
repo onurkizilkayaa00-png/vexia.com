@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element, @typescript-eslint/no-unused-vars */
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 
 /* ============================================================
    THE VEXIA — ECONOMY PAGE  (tek dosya, page.tsx)
@@ -266,6 +267,80 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:800px){.vx-foot{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-foot>div:first-child{grid-column:1/-1}}
 .vx{background:var(--ink);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
 .vx::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+/* ===== tvshows ile ayni menu + footer (vx-tv-*) ===== */
+.vx-tv-bar{position:fixed;top:0;left:0;z-index:60;width:100%;height:3px;background:#000}
+.vx-tv-head{--tvbg:#fff;--tvfg:#1f2937;--tvline:#e5e7eb;width:100%;z-index:50;border-bottom:1px solid var(--tvline);background:var(--tvbg);transition:all .3s;font-family:var(--font-sans,ui-sans-serif,system-ui,sans-serif);color:var(--tvfg)}
+.vx-dark .vx-tv-head{--tvbg:#0a0a0b;--tvfg:#d1d5db;--tvline:#262626}
+.vx-tv-head.is-top{position:relative;padding:16px 0;margin-top:3px}
+.vx-tv-head.is-fixed{position:fixed;top:3px;left:0;padding:8px 0;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.vx-tv-pad{width:100%;padding:0 16px;position:relative}
+.vx-tv-in{max-width:1280px;margin:0 auto;position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;min-height:50px}
+.vx-tv-left{display:flex;align-items:center;gap:20px;padding:4px 16px 4px 0;z-index:10;background:var(--tvbg)}
+.vx-tv-right{display:flex;align-items:center;gap:16px;padding:4px 0 4px 16px;z-index:10;background:var(--tvbg)}
+.vx-tv-vlogo{display:flex;align-items:center;overflow:hidden;transition:all .3s;width:0;opacity:0;pointer-events:none}
+.vx-tv-vlogo.on{width:24px;opacity:1;margin-right:8px;pointer-events:auto}
+.vx-tv-vlogo img{width:24px;height:auto;object-fit:contain}
+.vx-tv-ib{display:flex;align-items:center;justify-content:center;padding:4px;color:var(--tvfg);cursor:pointer;background:none;border:0}
+.vx-tv-ib:hover{color:#000}
+.vx-dark .vx-tv-ib:hover{color:#fff}
+.vx-tv-txt{display:none;font-size:13px;letter-spacing:.025em;cursor:pointer;color:var(--tvfg)}
+.vx-tv-txt:hover{opacity:.75}
+@media(min-width:768px){.vx-tv-txt{display:inline}}
+.vx-tv-mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:10;margin-top:64px}
+@media(min-width:640px){.vx-tv-mid{margin-top:100px}}
+.vx-tv-logo{display:flex;align-items:center;justify-content:center;padding:4px 24px;pointer-events:auto;background:var(--tvbg);transition:all .3s}
+.vx-tv-logo.s0{height:80px;opacity:1}
+@media(min-width:768px){.vx-tv-logo.s0{height:144px}}
+.vx-tv-logo.s1{height:40px;opacity:.5;transform:translateY(-4px)}
+.vx-tv-logo.s2{display:none;height:0;opacity:0;overflow:hidden}
+.vx-tv-logo img{height:100%;width:auto;object-fit:contain}
+.vx-tv-word{display:none;padding:0 16px;pointer-events:auto;background:var(--tvbg);transition:all .3s;height:0;opacity:0;overflow:hidden}
+.vx-tv-word.on{display:block;height:24px;opacity:1;margin-top:-44px}
+@media(min-width:640px){.vx-tv-word.on{margin-top:-60px}}
+.vx-tv-word img{height:100%;width:auto;object-fit:contain}
+.vx-dark .vx-tv-word img{filter:brightness(2) invert(1)}
+.vx-tv-signin{display:none;font-size:12px;letter-spacing:.025em;color:#111827}
+.vx-dark .vx-tv-signin{color:#d1d5db}
+.vx-tv-signin:hover{opacity:.75}
+@media(min-width:640px){.vx-tv-signin{display:inline}}
+.vx-tv-follow{background:#e7000b;color:#fff;font-size:12px;font-weight:500;padding:8px 16px;border-radius:2px}
+.vx-tv-follow:hover{background:#c10007}
+.vx-tv-gap{width:100%}
+@media(min-width:640px){.vx-tv-pad{padding:0 32px}}
+
+.vx-tv-foot{--tvf-bg:#f5f5f5;--tvf-fg:#171717;--tvf-sub:#262626;--tvf-line:#d4d4d4;width:100%;margin-top:64px;padding:56px 0 96px;border-top:4px solid #e7000b;background:var(--tvf-bg);color:var(--tvf-fg);font-family:var(--font-serif,ui-serif,Georgia,Cambria,"Times New Roman",Times,serif)}
+.vx-dark .vx-tv-foot{--tvf-bg:#0a0a0a;--tvf-fg:#e5e5e5;--tvf-sub:#d4d4d4;--tvf-line:#262626}
+.vx-tv-foot-in{max-width:1280px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:40px}
+.vx-tv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:40px;padding-bottom:40px;border-bottom:1px solid var(--tvf-line)}
+@media(min-width:768px){.vx-tv-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){.vx-tv-grid{grid-template-columns:1.5fr 1fr 1fr 1fr 2fr}}
+.vx-tv-grid>.span{grid-column:span 2}
+@media(min-width:768px){.vx-tv-grid>.span{grid-column:span 4}}
+@media(min-width:1024px){.vx-tv-grid>.span{grid-column:span 1}}
+.vx-tv-col{display:flex;flex-direction:column;gap:16px}
+.vx-tv-foot h4{margin:0;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace);font-size:14px;line-height:1.43;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e7000b}
+.vx-tv-foot h4.c{text-align:center}
+.vx-tv-foot ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.43;color:var(--tvf-sub)}
+.vx-tv-foot ul.list{display:flex;flex-direction:column;gap:10px}
+.vx-tv-foot ul.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,minmax(0,1fr));grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:10px;width:fit-content;margin:0 auto}
+.vx-tv-foot a{color:inherit;text-decoration:none;transition:color .15s}
+.vx-tv-foot a:hover{color:#e7000b}
+.vx-tv-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border:1px solid #d4d4d4;background:#fff}
+.vx-dark .vx-tv-card{background:#171717;border-color:#262626}
+.vx-tv-card .brand{display:flex;flex-direction:column;align-items:center;gap:8px}
+.vx-tv-card .brand .v{width:56px;height:auto;object-fit:contain}
+.vx-tv-card .brand .t{height:12px;width:auto;object-fit:contain;filter:brightness(0)}
+.vx-dark .vx-tv-card .brand .t{filter:brightness(2) invert(1)}
+.vx-tv-card .quote{margin:16px 0 0;font-size:14px;line-height:1.625;font-style:italic;color:#404040}
+.vx-dark .vx-tv-card .quote{color:#a3a3a3}
+.vx-tv-card .est{padding-top:12px;border-top:1px solid #e5e5e5;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.33;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#111827}
+.vx-dark .vx-tv-card .est{border-color:#262626;color:#a3a3a3}
+.vx-tv-bottom{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.33;color:#404040}
+.vx-dark .vx-tv-bottom{color:#a3a3a3}
+@media(min-width:768px){.vx-tv-bottom{flex-direction:row;gap:0}}
+.vx-tv-bottom .l{display:flex;align-items:center;gap:12px}
+.vx-tv-bottom .l img{height:20px;width:auto;opacity:.9}
+.vx-tv-bottom .r{display:flex;gap:24px;font-weight:700}
 `;
 
 /* Logolar (orijinal HTML'deki gorsellerle birebir ayni) */
@@ -2002,6 +2077,25 @@ function EcoTicker() {
 const MONTHS = ["Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26"];
 const TEN = ["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "20Y", "30Y"];
 
+// Footer: Explore listesi (3 sütuna bölünerek gösterilir)
+const exploreLinks = [
+  { label: "World", href: "#" },
+  { label: "Politics", href: "#" },
+  { label: "Tech", href: "#" },
+  { label: "Sports", href: "#" },
+  { label: "Lifestyle", href: "#" },
+  { label: "Art-Culture", href: "#" },
+  { label: "Biographies", href: "#" },
+  { label: "Economy", href: "#" },
+  { label: "Games", href: "#" },
+  { label: "Tv-series", href: "#" },
+  { label: "Tv-shows", href: "/tvshows" },
+  { label: "Poetry", href: "#" },
+  { label: "Gastronomy", href: "#" },
+  { label: "Travel", href: "#" },
+  { label: "The Feed", href: "#" }
+];
+
 const NAV = ["Markets", "World", "Business", "Economy", "Technology", "Politics", "Opinion", "Culture"];
 
 const pctCell = (v: number) => (
@@ -2025,6 +2119,22 @@ export default function EconomyPage() {
   const [slide, setSlide] = useState(0);
   const heroPause = useRef(false);
   const [dark, setDark] = useState(false);
+  const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      if (y < 30) {
+        setScrollStage(0);
+      } else if (y >= 30 && y < 100) {
+        setScrollStage(1);
+      } else {
+        setScrollStage(2);
+      }
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   Object.assign(C, dark ? THEME_DARK : THEME_LIGHT);
   useEffect(() => {
     try {
@@ -2090,45 +2200,75 @@ export default function EconomyPage() {
     <div className={"vx" + (dark ? " vx-dark" : "")} id="vx-top">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
-      {/* ---------- HEADER ---------- */}
-      <header className="vx-site-head">
-        <div className="vx-wrap vx-head-in">
-          <Brand />
-          <nav className="vx-main-nav" aria-label="Sections">
-            {NAV.map((n) => (
-              <a key={n} href="#vx-top" aria-current={n === "Economy" ? "page" : undefined}>
-                {n}
-              </a>
-            ))}
-          </nav>
-          <div className="vx-head-actions">
-            <button className="vx-icon-btn" type="button" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark} onClick={toggleDark}>
-              {dark ? (
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                  <circle cx="10" cy="10" r="3.6" />
-                  <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" />
+      {/* 1. ÜST SİYAH ŞERİT */}
+      <div className="vx-tv-bar"></div>
+
+      {/* ---------- HEADER (tvshows ile birebir aynı yapı) ---------- */}
+      <header className={"vx-tv-head " + (scrollStage === 2 ? "is-fixed" : "is-top")}>
+        <div className="vx-tv-pad">
+          <div className="vx-tv-in">
+
+            {/* SOL KISIM */}
+            <div className="vx-tv-left">
+              <div className={"vx-tv-vlogo" + (scrollStage === 2 ? " on" : "")}>
+                <img src="/logo-v.png" alt="V Logo" />
+              </div>
+
+              <button type="button" aria-label="Menu" className="vx-tv-ib">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
-              ) : (
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M16.5 11.6A7 7 0 0 1 8.4 3.5a7 7 0 1 0 8.1 8.1z" />
+              </button>
+
+              <button type="button" aria-label="Search" className="vx-tv-ib">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-              )}
-            </button>
-            <button className="vx-icon-btn" type="button" aria-label="Search">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <circle cx="8.6" cy="8.6" r="6" />
-                <path d="M13.2 13.2 18 18" />
-              </svg>
-            </button>
-            <a className="vx-pill" href="#vx-newsletter">
-              Subscribe
-            </a>
-            <a className="vx-login" href="#vx-top">
-              Log in
-            </a>
+              </button>
+
+              <span className="vx-tv-txt">Popular</span>
+              <span className="vx-tv-txt">Latest</span>
+              <span className="vx-tv-txt">Games</span>
+            </div>
+
+            {/* ORTA KISIM: LOGO */}
+            <div className="vx-tv-mid">
+              <div className={"vx-tv-logo " + (scrollStage === 0 ? "s0" : scrollStage === 1 ? "s1" : "s2")}>
+                {/* Dark modda kırmızı-beyaz logo, light modda normal logo */}
+                <img src={dark ? "/kırmızı_beyaz_logo.png" : "/logo.png"} alt="The Vexia Logo" />
+              </div>
+
+              <div className={"vx-tv-word" + (scrollStage === 2 ? " on" : "")}>
+                <img src="/logo-text.png" alt="The Vexia Text" />
+              </div>
+            </div>
+
+            {/* SAĞ KISIM */}
+            <div className="vx-tv-right">
+              {/* Renksiz (tek renk) Dark / Light Mode Butonu */}
+              <button type="button" onClick={toggleDark} className="vx-tv-ib" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}>
+                {dark ? (
+                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
+              </button>
+
+              <a href="#" className="vx-tv-signin">Sign In</a>
+              <a href="#" className="vx-tv-follow">Follow us</a>
+            </div>
+
           </div>
         </div>
       </header>
+
+      {/* Header sabitleme boşluğu + logonun taştığı alan */}
+      <div className="vx-tv-gap" style={{ height: (scrollStage === 2 ? 60 : 24) + 80 }} />
 
       <main key={dark ? "dark" : "light"}>
         {/* ---------- HERO (slider) ---------- */}
@@ -2626,43 +2766,83 @@ export default function EconomyPage() {
         </section>
       </main>
 
-      {/* ---------- FOOTER ---------- */}
-      <footer>
-        <div className="vx-wrap vx-foot">
-          <div>
-            <Brand />
-            <p className="vx-fine">Prices, charts and figures on this page are illustrative sample data for design review. Nothing here is investment advice.</p>
+      {/* ---------- FOOTER (tvshows ile birebir aynı yapı) ---------- */}
+      <footer className="vx-tv-foot">
+        <div className="vx-tv-foot-in">
+
+          <div className="vx-tv-grid">
+
+            {/* EXPLORE (2 sütun, başlık ortalı) */}
+            <div className="vx-tv-col span">
+              <h4 className="c">Explore</h4>
+              <ul className="two">
+                {exploreLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* WATCH & LISTEN */}
+            <div className="vx-tv-col">
+              <h4>Watch &amp; Listen</h4>
+              <ul className="list">
+                <li><a href="#">Shorts Video</a></li>
+              </ul>
+            </div>
+
+            {/* ABOUT */}
+            <div className="vx-tv-col">
+              <h4>About</h4>
+              <ul className="list">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Editorial Standards</a></li>
+                <li><a href="#">Contact Us</a></li>
+              </ul>
+            </div>
+
+            {/* FOLLOW */}
+            <div className="vx-tv-col">
+              <h4>Follow</h4>
+              <ul className="list">
+                <li><a href="#">X (Twitter)</a></li>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">YouTube</a></li>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Tiktok</a></li>
+              </ul>
+            </div>
+
+            {/* MARKA KARTI (yatay) */}
+            <div className="vx-tv-card span">
+              <div>
+                <div className="brand">
+                  <img className="v" src="/logo-v.png" alt="V Logo" />
+                  <img className="t" src="/logo-text.png" alt="The VEXIA Text" />
+                </div>
+                <p className="quote">
+                  &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
+                </p>
+              </div>
+              <div className="est">ESTABLISHED 2026 &bull; GLOBAL EDITORIAL</div>
+            </div>
+
           </div>
-          <div>
-            <h4>Sections</h4>
-            <ul>
-              {["Markets", "Economy", "Business", "Technology", "World"].map((x) => (
-                <li key={x}>
-                  <a href="#vx-top">{x}</a>
-                </li>
-              ))}
-            </ul>
+
+          <div className="vx-tv-bottom">
+            <div className="l">
+              <img src="/logo-v.png" alt="VEXIA" />
+              <span>&copy; {new Date().getFullYear()} The VEXIA Entertainment Group. All Rights Reserved.</span>
+            </div>
+
+            <div className="r">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
+              <a href="#">Cookie Preferences</a>
+            </div>
           </div>
-          <div>
-            <h4>Company</h4>
-            <ul>
-              {["About", "Careers", "Contact", "Advertise"].map((x) => (
-                <li key={x}>
-                  <a href="#vx-top">{x}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4>Legal</h4>
-            <ul>
-              {["Terms", "Privacy", "Cookies"].map((x) => (
-                <li key={x}>
-                  <a href="#vx-top">{x}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+
         </div>
       </footer>
 
