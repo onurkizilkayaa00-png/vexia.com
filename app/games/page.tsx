@@ -63,11 +63,11 @@ const videoExplainers = [
 
 // Top Games Ratings Data
 const topGamesList = [
-  { id: 1, rank: 1, title: "The Witcher 3: Wild Hunt", rating: "96/100", year: "PC / PS5 / Xbox", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=200&q=80" },
-  { id: 2, rank: 2, title: "Elden Ring: Shadow of the Erdtree", rating: "95/100", year: "Multiplatform", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=200&q=80" },
-  { id: 3, rank: 3, title: "Red Dead Redemption 2", rating: "97/100", year: "PC / Console", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=200&q=80" },
-  { id: 4, rank: 4, title: "Baldur's Gate 3", rating: "96/100", year: "PC / PS5 / Xbox", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=200&q=80" },
-  { id: 5, rank: 5, title: "Grand Theft Auto V", rating: "96/100", year: "Multiplatform", img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=200&q=80" }
+  { id: 1, rank: 1, tag: "RPG", title: "The Witcher 3: Wild Hunt", rating: "96/100", year: "PC / PS5 / Xbox", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80" },
+  { id: 2, rank: 2, tag: "ACTION RPG", title: "Elden Ring: Shadow of the Erdtree", rating: "95/100", year: "Multiplatform", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" },
+  { id: 3, rank: 3, tag: "OPEN WORLD", title: "Red Dead Redemption 2", rating: "97/100", year: "PC / Console", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" },
+  { id: 4, rank: 4, tag: "RPG", title: "Baldur's Gate 3", rating: "96/100", year: "PC / PS5 / Xbox", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" },
+  { id: 5, rank: 5, tag: "OPEN WORLD", title: "Grand Theft Auto V", rating: "96/100", year: "Multiplatform", img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80" }
 ];
 
 // Trending Gaming Items
@@ -424,35 +424,20 @@ export default function GamesPage() {
         {/* TOP 3 CARDS ROW (başlıksız, büyütülmüş görseller) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-serif">
           
-          {/* CARD 1: Top Rated Games */}
+          {/* CARD 1: TV listesi */}
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center border-b pb-3 border-gray-200 dark:border-neutral-800">
-                <div className="flex items-center space-x-2">
-                  <span className="bg-emerald-500 text-black text-xs font-black px-1.5 py-0.5 rounded">RATED</span>
-                  <h3 className={`text-lg font-bold font-sans ${darkMode ? "text-white" : "text-gray-900"}`}>Top Rated Games</h3>
+            <div className="flex flex-col flex-1">
+              {topGamesList.slice(0, 1).map((item) => (
+                <div key={item.id} className="group cursor-pointer flex flex-col flex-1 gap-3">
+                  <img src={item.img} alt={item.title} className="w-full h-[235px] object-cover object-top group-hover:opacity-90 transition-opacity" />
+                  <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                  <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
                 </div>
-                <a href="#" className="text-xs font-mono text-red-600 font-bold hover:underline">View All &rarr;</a>
-              </div>
-
-              <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
-                {topGamesList.map((item) => (
-                  <div key={item.id} className="py-2.5 flex items-center justify-between group cursor-pointer">
-                    <div className="flex items-center space-x-3">
-                      <span className={`text-base font-bold font-mono w-4 text-center ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{item.rank}</span>
-                      <img src={item.img} alt={item.title} className="w-10 h-10 object-cover rounded-md" />
-                      <div>
-                        <h4 className={`text-[18px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                        <span className={`text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>Metascore: <strong className="text-emerald-500">{item.rating}</strong> ({item.year})</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* CARD 2: Trend haberler */}
+          {/* CARD 2: Trend yayınlar */}
           <div className={`lg:col-span-5 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div className="flex flex-col justify-between h-full space-y-4">
               {trendingGames.map((item) => (
@@ -469,7 +454,7 @@ export default function GamesPage() {
             </div>
           </div>
 
-          {/* CARD 3: Haftanın ismi (satır yüksekliğini etkilemez, diğer kartların yüksekliğine uyar) */}
+          {/* CARD 3: TV Personality of the Week (satır yüksekliğini etkilemez, diğer kartların yüksekliğine uyar) */}
           <div className={`lg:col-span-3 relative rounded-2xl border ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}>
             <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
@@ -477,7 +462,7 @@ export default function GamesPage() {
                   ★ ESPORTS PLAYER OF THE WEEK
                 </span>
                 <img 
-                  src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" 
+                  src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" 
                   alt="Esports Champion" 
                   className="w-full h-[190px] object-cover object-[center_35%]" 
                 />
