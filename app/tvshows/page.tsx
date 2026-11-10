@@ -74,8 +74,7 @@ const tvSpotlightList = [
 const trendingShows = [
   { id: "ts-1", title: "Global Talent Shows Reach Record-Breaking Audience Share", tag: "RATINGS", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" },
   { id: "ts-2", title: "Late Night Hosts Announce Joint Charity Television Event", tag: "SPECIAL", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
-  { id: "ts-3", title: "Studio Audience Formats Re-invented for Digital Era", tag: "INNOVATION", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
-  { id: "ts-4", title: "Streaming Platforms Revive Classic Game Show Formats", tag: "REVIVAL", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" }
+  { id: "ts-3", title: "Studio Audience Formats Re-invented for Digital Era", tag: "INNOVATION", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" }
 ];
 
 // Footer: Explore listesi (3 sütuna bölünerek gösterilir)
@@ -139,8 +138,8 @@ export default function TvShowsPage() {
       {/* 2. HEADER (ANASAYFA 29EKİM2029 İLE BİREBİR AYNI YAPI) */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
-          darkMode ? "bg-[#0a0a0b]/94 border-neutral-800" : "bg-white/94 border-gray-200"
-        } backdrop-blur-md ${
+          darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
+        } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
             : "relative pt-4 pb-4 mt-[3px]"
@@ -379,7 +378,7 @@ export default function TvShowsPage() {
                 <div 
                   key={video.id} 
                   onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
                 >
                   <img 
                     src={video.img} 
@@ -430,7 +429,7 @@ export default function TvShowsPage() {
             <div className="flex flex-col justify-between h-full space-y-6">
               {tvSpotlightList.slice(0, 2).map((item) => (
                 <div key={item.id} className="group cursor-pointer space-y-3">
-                  <img src={item.img} alt={item.title} className="w-full h-56 object-cover rounded-xl group-hover:opacity-90 transition-opacity" />
+                  <img src={item.img} alt={item.title} className="w-full h-56 object-cover group-hover:opacity-90 transition-opacity" />
                   <h4 className={`text-[22px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                   <span className={`block text-xs ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>Score: <strong className={darkMode ? "text-red-400" : "text-red-600"}>{item.rating}</strong> ({item.year})</span>
                 </div>
@@ -443,9 +442,9 @@ export default function TvShowsPage() {
             <div className="flex flex-col justify-between h-full space-y-5">
               {trendingShows.map((item) => (
                 <div key={item.id} className="group cursor-pointer flex gap-4 items-center">
-                  <img src={item.img} alt={item.title} className="w-40 h-28 object-cover rounded-xl flex-shrink-0 shadow-sm" />
+                  <img src={item.img} alt={item.title} className="w-36 sm:w-40 h-44 sm:h-52 object-cover flex-shrink-0 shadow-sm" />
                   <div className="space-y-1.5">
-                    <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
+                    <h4 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
                     <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
@@ -461,7 +460,7 @@ export default function TvShowsPage() {
               <span className={`text-xs font-mono font-bold uppercase tracking-widest block text-left ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                 ★ HOST OF THE WEEK
               </span>
-              <div className="overflow-hidden rounded-xl h-64 w-full mx-auto shadow-md">
+              <div className="overflow-hidden h-64 w-full mx-auto shadow-md">
                 <img 
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
                   alt="Late Night Host" 
@@ -492,9 +491,9 @@ export default function TvShowsPage() {
             reverse: false,
             big: { title: "Behind the Monologue: How Writers Rooms Shape Daily Cultural Discourse", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80", alt: "Talk Show Stage", badge: "EXCLUSIVE" },
             small: [
-              { title: "Late Night Musical Performances Breaking YouTube Records", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80" },
-              { title: "Celebrity Interview Formats Shifting Toward Casual Chats", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" },
-              { title: "Weekly Comedy Sketches That Defined the Season", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" }
+              { title: "Late Night Musical Performances Breaking YouTube Records", tag: "MUSIC", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80" },
+              { title: "Celebrity Interview Formats Shifting Toward Casual Chats", tag: "INTERVIEWS", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" },
+              { title: "Weekly Comedy Sketches That Defined the Season", tag: "COMEDY", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" }
             ]
           },
           {
@@ -502,16 +501,16 @@ export default function TvShowsPage() {
             reverse: true,
             big: { title: "Global Talent Competitions Return With International All-Star Formats", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=80", alt: "Reality Show", badge: "HIT SERIES" },
             small: [
-              { title: "Cooking Reality Shows Inspire New Culinary Trends", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80" },
-              { title: "Survival Challenge Programs Reach Peak Ratings", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" },
-              { title: "Studio Game Shows Experience Major Weekend Revival", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80" }
+              { title: "Cooking Reality Shows Inspire New Culinary Trends", tag: "FOOD", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80" },
+              { title: "Survival Challenge Programs Reach Peak Ratings", tag: "SURVIVAL", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" },
+              { title: "Studio Game Shows Experience Major Weekend Revival", tag: "GAME SHOWS", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80" }
             ]
           }
         ].map((row) => (
           <div key={row.key} className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch font-serif pt-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
             {/* Büyük görsel */}
             <div className={`lg:col-span-7 group cursor-pointer space-y-3 ${row.reverse ? "lg:order-2" : "lg:order-1"}`}>
-              <div className={`overflow-hidden rounded-xl h-72 sm:h-[440px] relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+              <div className={`overflow-hidden h-72 sm:h-[440px] relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                 <img src={row.big.img} alt={row.big.alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <span className="absolute bottom-3 left-3 bg-red-600 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase">{row.big.badge}</span>
               </div>
@@ -524,8 +523,11 @@ export default function TvShowsPage() {
             <div className={`lg:col-span-5 flex flex-col justify-between gap-5 ${row.reverse ? "lg:order-1" : "lg:order-2"}`}>
               {row.small.map((item, idx) => (
                 <div key={idx} className="group cursor-pointer flex gap-4 items-center">
-                  <img src={item.img} alt={item.title} className="w-36 sm:w-52 h-24 sm:h-36 object-cover rounded-xl flex-shrink-0" />
-                  <h4 className={`text-[18px] font-normal leading-[1.25] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                  <img src={item.img} alt={item.title} className="w-36 sm:w-52 h-24 sm:h-36 object-cover flex-shrink-0" />
+                  <div className="space-y-2">
+                    <h4 className={`text-[19px] sm:text-[26px] font-normal leading-[1.2] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
+                    <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
+                  </div>
                 </div>
               ))}
             </div>
