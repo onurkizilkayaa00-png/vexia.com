@@ -93,6 +93,11 @@ const exploreLinks = [
   { label: "Poetry", href: "#" },
   { label: "Gastronomy", href: "#" },
   { label: "Travel", href: "#" },
+  { label: "AI", href: "#" },
+  { label: "Human-Stories", href: "#" },
+  { label: "Movies", href: "#" },
+  { label: "Poems", href: "#" },
+  { label: "Poets", href: "#" },
   { label: "The Feed", href: "#" }
 ];
 
@@ -135,7 +140,7 @@ export default function GamesPage() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER (ANASAYFA 29EKİM2029 İLE BİREBİR AYNI YAPI) */}
+      {/* 2. HEADER */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
@@ -149,25 +154,46 @@ export default function GamesPage() {
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
             {/* SOL KISIM */}
-            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            <div className={`flex items-center space-x-0.5 sm:space-x-5 pr-1 sm:pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
-                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
+                  scrollStage === 2 ? "w-6 opacity-100 mr-1.5 sm:mr-2" : "w-0 opacity-0 pointer-events-none"
                 }`}
               >
                 <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
               </div>
 
-              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-0.5 sm:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
 
-              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-0.5 sm:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
+              </button>
+
+              {/* Mobil: dark mode butonu arama butonunun yanında */}
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`sm:hidden p-0.5 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? (
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
               </button>
 
               <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
@@ -188,7 +214,6 @@ export default function GamesPage() {
                     : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                {/* Dark modda kırmızı-beyaz logo, light modda normal logo */}
                 <img
                   src={darkMode ? "/kırmızı_beyaz_logo.png" : "/logo.png"}
                   alt="The Vexia Logo"
@@ -197,10 +222,10 @@ export default function GamesPage() {
               </div>
 
               <div
-                className={`transition-all duration-300 px-4 pointer-events-auto ${
-                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                className={`transition-all duration-300 px-0 sm:px-4 pointer-events-auto ${
+                  darkMode ? "sm:bg-[#0a0a0b]" : "sm:bg-white"
                 } ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-3.5 sm:h-6 opacity-100 block -mt-10 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
@@ -208,24 +233,21 @@ export default function GamesPage() {
             </div>
 
             {/* SAĞ KISIM */}
-            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
-              {/* Renksiz (tek renk) Dark / Light Mode Butonu */}
+            <div className={`flex items-center space-x-4 pl-1 sm:pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
-                className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                className={`p-1 hidden sm:flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
                   darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
                 aria-label="Toggle Dark/Light Mode"
               >
                 {darkMode ? (
-                  /* Güneş ikonu */
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="4" />
                     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
                   </svg>
                 ) : (
-                  /* Ay ikonu */
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                     <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
                   </svg>
@@ -233,7 +255,7 @@ export default function GamesPage() {
               </button>
 
               <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs">Follow us</a>
             </div>
 
           </div>
@@ -243,7 +265,7 @@ export default function GamesPage() {
       {/* Header sabitleme boşluğu */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-[50px] sm:pt-20 pb-16 space-y-12">
 
         {/* TOP NEWS GRID (Gaming Focus) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -267,7 +289,7 @@ export default function GamesPage() {
             </Link>
 
             <Link className="block group" href="#">
-              <article className="space-y-2 cursor-pointer pb-6">
+              <article className={`space-y-2 cursor-pointer pb-6 border-b sm:border-b-0 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" alt="Esports Arena" className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
                 </div>
@@ -286,7 +308,7 @@ export default function GamesPage() {
           {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 mt-0">
             <Link className="block group" href="#">
-              <article className="space-y-3 cursor-pointer">
+              <article className={`space-y-3 cursor-pointer pb-6 sm:pb-0 border-b sm:border-b-0 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img 
                     src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80" 
@@ -553,15 +575,15 @@ export default function GamesPage() {
       </main>
 
       {/* FOOTER */}
-      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
-        <div className="max-w-7xl mx-auto px-4 space-y-10">
-          
-          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
-            
-            {/* EXPLORE (2 sütun, başlık ortalı) */}
-            <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
-              <ul className={`grid grid-flow-col grid-rows-8 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-10 md:pt-14 pb-8 md:pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
+        <div className="max-w-7xl mx-auto px-4 space-y-6 md:space-y-10">
+
+          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-6 md:gap-x-8 gap-y-7 md:gap-y-10 pb-6 md:pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
+
+            {/* EXPLORE */}
+            <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-3 md:space-y-4">
+              <h4 className="text-xs md:text-sm font-mono font-bold uppercase tracking-widest text-red-600 md:text-center">Explore</h4>
+              <ul className={`grid grid-cols-3 gap-x-4 gap-y-2 md:grid-flow-col md:grid-rows-10 md:grid-cols-2 md:gap-x-10 md:gap-y-2.5 md:w-fit md:mx-auto text-[13px] md:text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 {exploreLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="hover:text-red-600 transition-colors">{link.label}</Link>
@@ -571,17 +593,17 @@ export default function GamesPage() {
             </div>
 
             {/* WATCH & LISTEN */}
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
-              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+            <div className="space-y-3 md:space-y-4">
+              <h4 className="text-xs md:text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
+              <ul className={`space-y-2 md:space-y-2.5 text-[13px] md:text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Shorts Video</a></li>
               </ul>
             </div>
 
             {/* ABOUT */}
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
-              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+            <div className="space-y-3 md:space-y-4">
+              <h4 className="text-xs md:text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
+              <ul className={`space-y-2 md:space-y-2.5 text-[13px] md:text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><a href="#" className="hover:text-red-600 transition-colors">About Us</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Editorial Standards</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Contact Us</a></li>
@@ -589,9 +611,9 @@ export default function GamesPage() {
             </div>
 
             {/* FOLLOW */}
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
-              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+            <div className="col-span-2 md:col-span-1 space-y-3 md:space-y-4">
+              <h4 className="text-xs md:text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
+              <ul className={`flex flex-wrap gap-x-5 gap-y-2 md:block md:space-y-2.5 text-[13px] md:text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><a href="#" className="hover:text-red-600 transition-colors">X (Twitter)</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">Instagram</a></li>
                 <li><a href="#" className="hover:text-red-600 transition-colors">YouTube</a></li>
@@ -600,19 +622,19 @@ export default function GamesPage() {
               </ul>
             </div>
 
-            {/* MARKA KARTI (yatay) */}
-            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
-              <div className="space-y-4">
+            {/* MARKA KARTI */}
+            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-4 md:p-6 border space-y-3 md:space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
+              <div className="space-y-3 md:space-y-4">
                 <div className="flex flex-col items-center space-y-2">
-                  <img src="/logo-v.png" alt="V Logo" className="w-14 h-auto object-contain" />
+                  <img src="/logo-v.png" alt="V Logo" className="w-10 md:w-14 h-auto object-contain" />
                   <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
                 </div>
-                <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
+                <p className={`text-[13px] md:text-sm text-center md:text-left font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
                   &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
                 </p>
               </div>
               <div className={`pt-3 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
-                <span className={`text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
+                <span className={`block text-center md:text-left text-[10px] md:text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                   ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
                 </span>
               </div>
@@ -620,13 +642,13 @@ export default function GamesPage() {
 
           </div>
 
-          <div className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
-            <div className="flex items-center space-x-3">
-              <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
-              <span>&copy; {new Date().getFullYear()} The VEXIA Entertainment Group. All Rights Reserved.</span>
+          <div className={`flex flex-col md:flex-row items-center justify-between text-[11px] md:text-xs font-mono space-y-3 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
+            <div className="flex items-center space-x-2 md:space-x-3">
+              <img src="/logo-v.png" alt="VEXIA" className="h-4 md:h-5 w-auto opacity-90" />
+              <span className="text-left">&copy; {new Date().getFullYear()} The VEXIA Entertainment Group. All Rights Reserved.</span>
             </div>
 
-            <div className="flex space-x-6 text-xs font-bold">
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 md:gap-x-6 text-[11px] md:text-xs font-bold">
               <a href="#" className="hover:text-red-600 transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-red-600 transition-colors">Terms of Service</a>
               <a href="#" className="hover:text-red-600 transition-colors">Cookie Preferences</a>
