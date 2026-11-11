@@ -149,13 +149,13 @@ export default function WorldPage() {
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
             {/* SOL KISIM */}
-            <div className={`flex items-center space-x-2 sm:space-x-5 pr-1 sm:pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            <div className={`flex items-center space-x-0.5 sm:space-x-5 pr-1 sm:pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
-                  scrollStage === 2 ? "w-[18px] sm:w-6 opacity-100 mr-0 sm:mr-2" : "w-0 opacity-0 pointer-events-none"
+                  scrollStage === 2 ? "w-6 opacity-100 mr-1.5 sm:mr-2" : "w-0 opacity-0 pointer-events-none"
                 }`}
               >
-                <img src="/logo-v.png" alt="V Logo" className="w-[18px] sm:w-6 h-auto object-contain" />
+                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
               </div>
 
               <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-0.5 sm:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
@@ -220,7 +220,7 @@ export default function WorldPage() {
                 className={`transition-all duration-300 px-0 sm:px-4 pointer-events-auto ${
                   darkMode ? "sm:bg-[#0a0a0b]" : "sm:bg-white"
                 } ${
-                  scrollStage === 2 ? "h-5 sm:h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
