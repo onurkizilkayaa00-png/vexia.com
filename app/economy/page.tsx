@@ -322,7 +322,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-tv-foot h4.c{text-align:center}
 .vx-tv-foot ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.43;color:var(--tvf-sub)}
 .vx-tv-foot ul.list{display:flex;flex-direction:column;gap:10px}
-.vx-tv-foot ul.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,minmax(0,1fr));grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:10px;width:fit-content;margin:0 auto}
+.vx-tv-foot ul.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(10,minmax(0,1fr));grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:10px;width:fit-content;margin:0 auto}
 .vx-tv-foot a{color:inherit;text-decoration:none;transition:color .15s}
 .vx-tv-foot a:hover{color:#e7000b}
 .vx-tv-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border:1px solid #d4d4d4;background:#fff}
@@ -341,6 +341,44 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-tv-bottom .l{display:flex;align-items:center;gap:12px}
 .vx-tv-bottom .l img{height:20px;width:auto;opacity:.9}
 .vx-tv-bottom .r{display:flex;gap:24px;font-weight:700}
+/* ===== mobil menu + footer (worlds_revize ile ayni) ===== */
+.vx-tv-ib.dm-m{display:none}
+@media(max-width:639.98px){
+.vx-tv-left{gap:2px;padding-right:4px}
+.vx-tv-right{padding-left:4px}
+.vx-tv-vlogo.on{margin-right:6px}
+.vx-tv-ib{padding:2px}
+.vx-tv-ib.dm-m{display:flex}
+.vx-tv-ib.dm-d{display:none}
+.vx-tv-ib .ic-menu{width:16px;height:16px}
+.vx-tv-ib .ic-search{width:14px;height:14px}
+.vx-tv-gap{margin-bottom:-30px}
+.vx-tv-word{padding:0;background:transparent}
+.vx-tv-word.on{height:14px;margin-top:-40px}
+.vx-tv-follow{padding:8px 14px}
+}
+@media(max-width:767.98px){
+.vx-tv-foot{padding-top:40px}
+.vx-tv-foot-in{gap:24px}
+.vx-tv-grid{column-gap:24px;row-gap:28px;padding-bottom:24px}
+.vx-tv-col{gap:12px}
+.vx-tv-foot h4{font-size:12px}
+.vx-tv-foot h4.c{text-align:left}
+.vx-tv-foot ul{font-size:13px}
+.vx-tv-foot ul.list{gap:8px}
+.vx-tv-foot ul.two{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:8px;width:auto;margin:0}
+.vx-tv-col.fol{grid-column:span 2}
+.vx-tv-foot ul.list.wrap{flex-direction:row;flex-wrap:wrap;column-gap:20px;row-gap:8px}
+.vx-tv-card{padding:16px;gap:12px}
+.vx-tv-card .brand .v{width:40px}
+.vx-tv-card .quote{margin-top:12px;font-size:13px;text-align:center}
+.vx-tv-card .est{font-size:10px;text-align:center}
+.vx-tv-bottom{gap:12px;font-size:11px}
+.vx-tv-bottom .l{gap:8px}
+.vx-tv-bottom .l img{height:16px}
+.vx-tv-bottom .l span{text-align:left}
+.vx-tv-bottom .r{flex-wrap:wrap;justify-content:center;column-gap:16px;row-gap:4px;font-size:11px}
+}
 `;
 
 /* Logolar (orijinal HTML'deki gorsellerle birebir ayni) */
@@ -2093,6 +2131,11 @@ const exploreLinks = [
   { label: "Poetry", href: "#" },
   { label: "Gastronomy", href: "#" },
   { label: "Travel", href: "#" },
+  { label: "AI", href: "#" },
+  { label: "Human-Stories", href: "#" },
+  { label: "Movies", href: "#" },
+  { label: "Poems", href: "#" },
+  { label: "Poets", href: "#" },
   { label: "The Feed", href: "#" }
 ];
 
@@ -2215,15 +2258,29 @@ export default function EconomyPage() {
               </div>
 
               <button type="button" aria-label="Menu" className="vx-tv-ib">
-                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="ic-menu" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
 
               <button type="button" aria-label="Search" className="vx-tv-ib">
-                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="ic-search" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
+              </button>
+
+              {/* Mobil: dark mode butonu arama butonunun yanında */}
+              <button type="button" onClick={toggleDark} className="vx-tv-ib dm-m" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}>
+                {dark ? (
+                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
               </button>
 
               <span className="vx-tv-txt">Popular</span>
@@ -2246,7 +2303,7 @@ export default function EconomyPage() {
             {/* SAĞ KISIM */}
             <div className="vx-tv-right">
               {/* Renksiz (tek renk) Dark / Light Mode Butonu */}
-              <button type="button" onClick={toggleDark} className="vx-tv-ib" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}>
+              <button type="button" onClick={toggleDark} className="vx-tv-ib dm-d" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}>
                 {dark ? (
                   <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="4" />
@@ -2803,9 +2860,9 @@ export default function EconomyPage() {
             </div>
 
             {/* FOLLOW */}
-            <div className="vx-tv-col">
+            <div className="vx-tv-col fol">
               <h4>Follow</h4>
-              <ul className="list">
+              <ul className="list wrap">
                 <li><a href="#">X (Twitter)</a></li>
                 <li><a href="#">Instagram</a></li>
                 <li><a href="#">YouTube</a></li>
