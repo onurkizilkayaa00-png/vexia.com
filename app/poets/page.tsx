@@ -3,157 +3,32 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-// Şairler ve Şiirleri Veri Kümesi (A, B, C... harflerine göre)
+// 24 Adet Şiir ve Şair Veri Kümesi (Default 24 adet gösterim için)
 const POETS_DATABASE = [
-  // A Harfi Şairleri ve Şiirleri
-  {
-    id: "p1",
-    poetName: "Ahmet Hamdi Tanpınar",
-    letter: "A",
-    born: "1901",
-    country: "Turkey",
-    role: "Novelist & Poet",
-    poemTitle: "Peace",
-    poemLines: "In the silence of the night, between the shadows of an ancient city, a soul lost in thought...",
-    readTime: "3 min read",
-    slug: "peace"
-  },
-  {
-    id: "p2",
-    poetName: "Ahmet Haşim",
-    letter: "A",
-    born: "1884",
-    country: "Turkey",
-    role: "Symbolist Poet",
-    poemTitle: "The Ladder",
-    poemLines: "A ladder, a shadow, and a lonely dusk... And you again, far away...",
-    readTime: "5 min read",
-    slug: "the-ladder"
-  },
-  {
-    id: "p3",
-    poetName: "Atillâ İlhan",
-    letter: "A",
-    born: "1925",
-    country: "Turkey",
-    role: "Poet & Journalist",
-    poemTitle: "I Am Bound To You",
-    poemLines: "I am bound to you because I am human, because I loved you, because I will love...",
-    readTime: "3 min read",
-    slug: "i-am-bound-to-you"
-  },
-  {
-    id: "p4",
-    poetName: "Arthur Rimbaud",
-    letter: "A",
-    born: "1854",
-    country: "France",
-    role: "Avant-garde Poet",
-    poemTitle: "The Drunken Boat",
-    poemLines: "As I was descending down impassable Rivers, I no longer felt myself guided by haulers...",
-    readTime: "6 min read",
-    slug: "the-drunken-boat"
-  },
-  {
-    id: "p5",
-    poetName: "Anna Akhmatova",
-    letter: "A",
-    born: "1889",
-    country: "Russia",
-    role: "Modernist Poet",
-    poemTitle: "Requiem",
-    poemLines: "No, not under a foreign sky, and not under foreign wings—I was with my people then...",
-    readTime: "4 min read",
-    slug: "requiem"
-  },
-  {
-    id: "p6",
-    poetName: "Audre Lorde",
-    letter: "A",
-    born: "1934",
-    country: "USA",
-    role: "Intersection Poet",
-    poemTitle: "A Litany for Survival",
-    poemLines: "For those of us who live at the shoreline standing upon the salt of rages...",
-    readTime: "4 min read",
-    slug: "a-litany-for-survival"
-  },
-  {
-    id: "p7",
-    poetName: "Aristophanes",
-    letter: "A",
-    born: "446 BC",
-    country: "Greece",
-    role: "Classical Playwright",
-    poemTitle: "Chorus of Clouds",
-    poemLines: "Eternal clouds, arise from the deep-resounding sea, to our crests of leafy woods...",
-    readTime: "5 min read",
-    slug: "chorus-of-clouds"
-  },
-  {
-    id: "p8",
-    poetName: "Adonis",
-    letter: "A",
-    born: "1930",
-    country: "Syria",
-    role: "Essayist & Poet",
-    poemTitle: "A Grave for New York",
-    poemLines: "Cities of asphalt, towering steel, and the endless march of human ambition...",
-    readTime: "5 min read",
-    slug: "grave-for-new-york"
-  },
-
-  // B Harfi Şairleri
-  {
-    id: "p9",
-    poetName: "Baudelaire",
-    letter: "B",
-    born: "1821",
-    country: "France",
-    role: "Decadent Poet",
-    poemTitle: "The Flowers of Evil",
-    poemLines: "Folly and error, sin and stingy greed, occupy our minds and work our souls...",
-    readTime: "4 min read",
-    slug: "flowers-of-evil"
-  },
-  {
-    id: "p10",
-    poetName: "Bedri Rahmi Eyüboğlu",
-    letter: "B",
-    born: "1911",
-    country: "Turkey",
-    role: "Painter & Poet",
-    poemTitle: "Black Tutu",
-    poemLines: "Let me hold your hands, my love, let the world spin faster...",
-    readTime: "3 min read",
-    slug: "black-tutu"
-  },
-
-  // C Harfi Şairleri
-  {
-    id: "p11",
-    poetName: "Cemal Süreya",
-    letter: "C",
-    born: "1931",
-    country: "Turkey",
-    role: "Modernist Poet",
-    poemTitle: "Üvercinka",
-    poemLines: "Love comes riding on the wing of a bird, and that very moment, everything begins anew...",
-    readTime: "4 min read",
-    slug: "uvercinka"
-  },
-  {
-    id: "p12",
-    poetName: "Cahit Sıtkı Tarancı",
-    letter: "C",
-    born: "1910",
-    country: "Turkey",
-    role: "Lyric Poet",
-    poemTitle: "Age Thirty-Five",
-    poemLines: "Thirty-five is the middle of the road! Dante leaves us halfway...",
-    readTime: "3 min read",
-    slug: "age-thirty-five"
-  }
+  { id: "p1", poetName: "Ahmet Hamdi Tanpınar", letter: "A", born: "1901", country: "Turkey", role: "Novelist & Poet", poemTitle: "Peace", poemLines: "In the silence of the night, between the shadows of an ancient city, a soul lost in thought...", readTime: "3 min read", slug: "peace" },
+  { id: "p2", poetName: "Ahmet Haşim", letter: "A", born: "1884", country: "Turkey", role: "Symbolist Poet", poemTitle: "The Ladder", poemLines: "A ladder, a shadow, and a lonely dusk... And you again, far away...", readTime: "5 min read", slug: "the-ladder" },
+  { id: "p3", poetName: "Atillâ İlhan", letter: "A", born: "1925", country: "Turkey", role: "Poet & Journalist", poemTitle: "I Am Bound To You", poemLines: "I am bound to you because I am human, because I loved you, because I will love...", readTime: "3 min read", slug: "i-am-bound-to-you" },
+  { id: "p4", poetName: "Arthur Rimbaud", letter: "A", born: "1854", country: "France", role: "Avant-garde Poet", poemTitle: "The Drunken Boat", poemLines: "As I was descending down impassable Rivers, I no longer felt myself guided by haulers...", readTime: "6 min read", slug: "the-drunken-boat" },
+  { id: "p5", poetName: "Anna Akhmatova", letter: "A", born: "1889", country: "Russia", role: "Modernist Poet", poemTitle: "Requiem", poemLines: "No, not under a foreign sky, and not under foreign wings—I was with my people then...", readTime: "4 min read", slug: "requiem" },
+  { id: "p6", poetName: "Audre Lorde", letter: "A", born: "1934", country: "USA", role: "Intersection Poet", poemTitle: "A Litany for Survival", poemLines: "For those of us who live at the shoreline standing upon the salt of rages...", readTime: "4 min read", slug: "a-litany-for-survival" },
+  { id: "p7", poetName: "Aristophanes", letter: "A", born: "446 BC", country: "Greece", role: "Classical Playwright", poemTitle: "Chorus of Clouds", poemLines: "Eternal clouds, arise from the deep-resounding sea, to our crests of leafy woods...", readTime: "5 min read", slug: "chorus-of-clouds" },
+  { id: "p8", poetName: "Adonis", letter: "A", born: "1930", country: "Syria", role: "Essayist & Poet", poemTitle: "A Grave for New York", poemLines: "Cities of asphalt, towering steel, and the endless march of human ambition...", readTime: "5 min read", slug: "grave-for-new-york" },
+  { id: "p9", poetName: "Baudelaire", letter: "B", born: "1821", country: "France", role: "Decadent Poet", poemTitle: "The Flowers of Evil", poemLines: "Folly and error, sin and stingy greed, occupy our minds and work our souls...", readTime: "4 min read", slug: "flowers-of-evil" },
+  { id: "p10", poetName: "Bedri Rahmi Eyüboğlu", letter: "B", born: "1911", country: "Turkey", role: "Painter & Poet", poemTitle: "Black Tutu", poemLines: "Let me hold your hands, my love, let the world spin faster...", readTime: "3 min read", slug: "black-tutu" },
+  { id: "p11", poetName: "Cemal Süreya", letter: "C", born: "1931", country: "Turkey", role: "Modernist Poet", poemTitle: "Üvercinka", poemLines: "Love comes riding on the wing of a bird, and that very moment, everything begins anew...", readTime: "4 min read", slug: "uvercinka" },
+  { id: "p12", poetName: "Cahit Sıtkı Tarancı", letter: "C", born: "1910", country: "Turkey", role: "Lyric Poet", poemTitle: "Age Thirty-Five", poemLines: "Thirty-five is the middle of the road! Dante leaves us halfway...", readTime: "3 min read", slug: "age-thirty-five" },
+  { id: "p13", poetName: "Dante Alighieri", letter: "D", born: "1265", country: "Italy", role: "Epic Poet", poemTitle: "The Divine Comedy", poemLines: "Midway upon the journey of our life I found myself within a forest dark...", readTime: "7 min read", slug: "divine-comedy" },
+  { id: "p14", poetName: "Dylan Thomas", letter: "D", born: "1914", country: "Wales", role: "Lyric Poet", poemTitle: "Do Not Go Gentle", poemLines: "Do not go gentle into that good night, old age should burn and rave at close of day...", readTime: "3 min read", slug: "do-not-go-gentle" },
+  { id: "p15", poetName: "Emily Dickinson", letter: "E", born: "1830", country: "USA", role: "Recluse Poet", poemTitle: "Hope is the thing", poemLines: "Hope is the thing with feathers that perches in the soul...", readTime: "2 min read", slug: "hope-is-the-thing" },
+  { id: "p16", poetName: "Edgar Allan Poe", letter: "E", born: "1809", country: "USA", role: "Gothic Poet", poemTitle: "The Raven", poemLines: "Once upon a midnight dreary, while I pondered, weak and weary...", readTime: "6 min read", slug: "the-raven" },
+  { id: "p17", poetName: "Friedrich Hölderlin", letter: "F", born: "1770", country: "Germany", role: "Romantic Poet", poemTitle: "The Half of Life", poemLines: "With yellow pears dowsed and full of wild roses hangs the land into the lake...", readTime: "4 min read", slug: "half-of-life" },
+  { id: "p18", poetName: "Federico García Lorca", letter: "F", born: "1898", country: "Spain", role: "Playwright & Poet", poemTitle: "Ballad of the Spanish Guard", poemLines: "Their horses are black, their horses are black...", readTime: "4 min read", slug: "spanish-guard" },
+  { id: "p19", poetName: "Goethe", letter: "G", born: "1749", country: "Germany", role: "Polymath & Poet", poemTitle: "Wanderer's Nightsong", poemLines: "Over all the peaks is peace, in all the treetops you feel...", readTime: "3 min read", slug: "wanderers-nightsong" },
+  { id: "p20", poetName: "George Gordon Byron", letter: "G", born: "1788", country: "United Kingdom", role: "Romantic Poet", poemTitle: "She Walks in Beauty", poemLines: "She walks in beauty, like the night of cloudless climes and starry skies...", readTime: "3 min read", slug: "she-walks-in-beauty" },
+  { id: "p21", poetName: "Homer", letter: "H", born: "8th BC", country: "Greece", role: "Epic Bard", poemTitle: "The Odyssey", poemLines: "Tell me, O muse, of that ingenious hero who travelled far and wide...", readTime: "8 min read", slug: "the-odyssey" },
+  { id: "p22", poetName: "Heinrich Heine", letter: "H", born: "1797", country: "Germany", role: "Lyric Poet", poemTitle: "Lorelei", poemLines: "I know not what it should augur that I am so sorrowful...", readTime: "4 min read", slug: "lorelei" },
+  { id: "p23", poetName: "İsmet Özel", letter: "İ", born: "1944", country: "Turkey", role: "Modernist Poet", poemTitle: "A Wayfarer", poemLines: "A wayfarer knows the roads are long and mountains are steep...", readTime: "4 min read", slug: "a-wayfarer" },
+  { id: "p24", poetName: "John Keats", letter: "J", born: "1795", country: "United Kingdom", role: "Romantic Poet", poemTitle: "Ode on a Grecian Urn", poemLines: "Thou still unravished bride of quietness, thou foster-child of silence...", readTime: "5 min read", slug: "grecian-urn" }
 ];
 
 const exploreLinks = [
@@ -179,8 +54,7 @@ const ALPHABET = ["All", "A", "B", "C", "Ç", "D", "E", "F", "G", "H", "I", "İ"
 export default function PoetsPage() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
-  const [selectedLetter, setSelectedLetter] = useState("A");
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedLetter, setSelectedLetter] = useState("All");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -198,8 +72,8 @@ export default function PoetsPage() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const filteredPoets = selectedLetter === "All" 
-    ? POETS_DATABASE 
+  const filteredPoets = selectedLetter === "All"
+    ? POETS_DATABASE
     : POETS_DATABASE.filter(p => p.letter === selectedLetter);
 
   return (
@@ -311,33 +185,23 @@ export default function PoetsPage() {
       {/* Header sabitleme boşluğu */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      {/* ANA İÇERİK: FİLTRE BARLARI VE ŞAİR/ŞİİR KARTLARI */}
+      {/* ANA İÇERİK: UYARI VE ALFABETİK FİLTRE */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-serif">
         
-        {/* Üst Kategori Filtre Butonları (Referans Görseldeki Stil) */}
-        <div className={`flex flex-wrap items-center gap-2 p-3 rounded-xl border mb-6 ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-gray-50 border-gray-200"}`}>
-          {["All", "Turkish", "French", "Russian", "American", "Classical"].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-xs font-sans font-medium transition-colors cursor-pointer ${
-                activeCategory === cat
-                  ? "bg-red-600 text-white"
-                  : darkMode ? "bg-neutral-800 text-neutral-300 hover:bg-neutral-700" : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-100"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Logonun altından şair seçimi yapmak için İngilizce uyarı */}
+        <div className="mb-6 text-center">
+          <p className={`text-xs sm:text-sm font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
+            Select a letter below to explore poets and their verses alphabetically.
+          </p>
         </div>
 
-        {/* Alfabetik Harf Filtre Barı (Referans Görseldeki Kırmızı Daireli 'A' Tasarımı) */}
-        <div className={`flex items-center overflow-x-auto gap-2 p-3 rounded-xl border mb-10 scrollbar-none ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-gray-50 border-gray-200"}`}>
+        {/* Küçültülmüş Harf Seçim Barı (Tek satırda tam sığma) */}
+        <div className={`flex items-center justify-start sm:justify-center overflow-x-auto gap-1.5 p-3 rounded-xl border mb-10 scrollbar-none ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-gray-50 border-gray-200"}`}>
           {ALPHABET.map((letter) => (
             <button
               key={letter}
               onClick={() => setSelectedLetter(letter)}
-              className={`w-9 h-9 text-xs font-mono font-bold rounded-full flex items-center justify-center transition-all flex-shrink-0 cursor-pointer ${
+              className={`w-7 h-7 sm:w-8 sm:h-8 text-[11px] font-mono font-bold rounded-full flex items-center justify-center transition-all flex-shrink-0 cursor-pointer ${
                 selectedLetter === letter
                   ? "bg-red-600 text-white shadow-md scale-105"
                   : darkMode ? "bg-neutral-800 text-neutral-300 hover:bg-neutral-700" : "bg-white text-gray-800 border border-gray-200 hover:bg-gray-100"
@@ -348,13 +212,13 @@ export default function PoetsPage() {
           ))}
         </div>
 
-        {/* ŞAİR KARTLARI GRID (Görsel Yerine Şiir İçerikli Kartlar) */}
+        {/* ŞAİR KARTLARI GRID (Artırılmış Yükseklik) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredPoets.length > 0 ? (
             filteredPoets.map((poet) => (
               <div 
                 key={poet.id} 
-                className={`rounded-xl border p-6 flex flex-col justify-between transition-all hover:shadow-lg ${
+                className={`rounded-xl border p-7 min-h-[300px] flex flex-col justify-between transition-all hover:shadow-lg ${
                   darkMode ? "bg-neutral-900/40 border-neutral-800 hover:border-neutral-700" : "bg-white border-gray-200 hover:border-gray-300 shadow-sm"
                 }`}
               >
@@ -395,7 +259,7 @@ export default function PoetsPage() {
           ) : (
             <div className="col-span-full py-16 text-center">
               <p className={`text-base font-serif italic ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
-                No poets or verses found under letter '{selectedLetter}'. Try selecting 'A' or 'B'.
+                No poets or verses found under letter '{selectedLetter}'.
               </p>
             </div>
           )}
