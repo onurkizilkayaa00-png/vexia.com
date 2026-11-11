@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { Feather, BookOpen, Quote, Sparkles, Compass } from "lucide-react";
 
 const POETRY_DATA = {
   featured: {
@@ -19,7 +18,6 @@ const POETRY_DATA = {
       title: "Tonight I Can Write the Saddest Lines",
       poet: "Pablo Neruda",
       theme: "Melancholy",
-      variant: "classic", // Tipografik klasik kart
       lines: "Tonight I can write the saddest lines.\nWrite, for example: 'The night is starry\nand the blue wind shakes the window...'",
     },
     {
@@ -28,7 +26,6 @@ const POETRY_DATA = {
       title: "Wild Geese",
       poet: "Mary Oliver",
       theme: "Nature & Self",
-      variant: "quote", // Büyük alıntı odaklı kart
       lines: "You do not have to be good.\nYou do not have to walk on your knees\nfor a hundred miles through the desert...",
     },
     {
@@ -37,11 +34,10 @@ const POETRY_DATA = {
       title: "Hope is the thing with feathers",
       poet: "Emily Dickinson",
       theme: "Hope & Soul",
-      variant: "minimal", // Koyu/minimal çizgi kartı
       lines: "Hope is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words...",
     },
   ],
-  sidebarList: [
+  archiveList: [
     { title: "Do Not Go Gentle Into That Good Night", poet: "Dylan Thomas", year: "1951" },
     { title: "The Love Song of J. Alfred Prufrock", poet: "T. S. Eliot", year: "1915" },
     { title: "Ozymandias", poet: "Percy Bysshe Shelley", year: "1818" },
@@ -57,12 +53,13 @@ export const metadata = {
 export default function PoetryCategoryPage() {
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 font-serif pb-20">
-      
-      {/* Şiir Kategori Header - Tipografik Minimalist */}
+      {/* Category Header */}
       <header className="border-b border-neutral-800 bg-neutral-950 py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-2 text-xs font-sans tracking-widest uppercase text-red-500 mb-3">
-            <Feather className="w-4 h-4" />
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
             <span>Words That Stay</span>
           </div>
           <h1 className="text-5xl sm:text-6xl font-light tracking-tight text-neutral-50 leading-tight">
@@ -74,15 +71,17 @@ export default function PoetryCategoryPage() {
         </div>
       </header>
 
-      {/* Main Grid Content */}
+      {/* Main Content Area */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-        
-        {/* SECTION 1: Featured Poem (Tam Genişlik / Asimetrik Widget) */}
+        {/* Featured Section */}
         <section className="mb-14">
           <div className="bg-neutral-900/40 border-l-4 border-red-600 border-y border-r border-neutral-800 p-8 sm:p-10 rounded-r-2xl hover:border-neutral-700 transition-all">
             <div className="flex items-center justify-between font-sans text-xs text-neutral-500 uppercase tracking-wider mb-4">
               <span className="text-red-500 font-semibold flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" /> Poem of the Month
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+                Poem of the Month
               </span>
               <span>{POETRY_DATA.featured.poet}</span>
             </div>
@@ -104,18 +103,20 @@ export default function PoetryCategoryPage() {
           </div>
         </section>
 
-        {/* SECTION 2: 3-Column Varyasyonlu Grid Layout */}
+        {/* 3-Column Grid */}
         <section className="mb-16">
           <div className="flex items-center justify-between mb-8 pb-3 border-b border-neutral-800 font-sans">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-300 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-red-500" /> Featured Verses
+              <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Featured Verses
             </h3>
-            <span className="text-xs text-neutral-500">Showing 3 Column Grid</span>
+            <span className="text-xs text-neutral-500">3-Column Layout</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            {/* WIDGET 1: Klasik Kart Formatı */}
+            {/* Widget 1: Classic Card */}
             <article className="bg-neutral-900/30 border border-neutral-800 rounded-xl p-6 flex flex-col justify-between hover:border-neutral-700 transition-all">
               <div>
                 <div className="font-sans text-[11px] uppercase tracking-widest text-neutral-500 mb-3">
@@ -135,9 +136,8 @@ export default function PoetryCategoryPage() {
               </div>
             </article>
 
-            {/* WIDGET 2: İkonlu & Tipografik Odak Kartı */}
+            {/* Widget 2: Highlight Card */}
             <article className="bg-neutral-900/80 border border-neutral-700/60 rounded-xl p-6 flex flex-col justify-between shadow-lg relative overflow-hidden">
-              <Quote className="absolute -top-2 -right-2 w-24 h-24 text-neutral-800/40 pointer-events-none" />
               <div className="relative z-10">
                 <span className="inline-block font-sans text-[10px] uppercase font-bold tracking-widest text-red-400 bg-red-950/40 px-2 py-0.5 rounded border border-red-900/50 mb-3">
                   {POETRY_DATA.gridPoems[1].theme}
@@ -156,7 +156,7 @@ export default function PoetryCategoryPage() {
               </div>
             </article>
 
-            {/* WIDGET 3: Minimal Çizgili & Şeffaf Kart */}
+            {/* Widget 3: Minimal Card */}
             <article className="bg-transparent border border-dashed border-neutral-800 rounded-xl p-6 flex flex-col justify-between hover:border-neutral-600 transition-all">
               <div>
                 <div className="font-sans text-[11px] uppercase tracking-widest text-neutral-500 mb-3">
@@ -175,19 +175,20 @@ export default function PoetryCategoryPage() {
                 BY {POETRY_DATA.gridPoems[2].poet}
               </div>
             </article>
-
           </div>
         </section>
 
-        {/* SECTION 3: Şair Odaklı Liste Widget'ı (Alternatif Yapı) */}
+        {/* Section 3: Archive List */}
         <section className="bg-neutral-900/20 border border-neutral-800 rounded-2xl p-8">
           <div className="flex items-center gap-2 text-xs font-sans uppercase tracking-widest text-neutral-400 mb-6">
-            <Compass className="w-4 h-4 text-red-500" />
+            <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A2 2 0 013 15.483V6a2 2 0 011.236-1.842l6-3a2 2 0 011.528 0l6 3A2 2 0 0119 6v9.483a2 2 0 01-1.236 1.842L12 20z" />
+            </svg>
             <span>Essential Reading Archive</span>
           </div>
 
           <div className="divide-y divide-neutral-800/80">
-            {POETRY_DATA.sidebarList.map((item, index) => (
+            {POETRY_DATA.archiveList.map((item, index) => (
               <div key={index} className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group cursor-pointer">
                 <h5 className="text-lg text-neutral-200 group-hover:text-red-400 transition-colors italic">
                   {item.title}
@@ -201,7 +202,6 @@ export default function PoetryCategoryPage() {
             ))}
           </div>
         </section>
-
       </main>
     </div>
   );
