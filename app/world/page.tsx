@@ -149,25 +149,46 @@ export default function WorldPage() {
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
             {/* SOL KISIM */}
-            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            <div className={`flex items-center space-x-1.5 sm:space-x-5 pr-1 sm:pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
-                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
+                  scrollStage === 2 ? "w-5 sm:w-6 opacity-100 mr-0 sm:mr-2" : "w-0 opacity-0 pointer-events-none"
                 }`}
               >
-                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+                <img src="/logo-v.png" alt="V Logo" className="w-5 sm:w-6 h-auto object-contain" />
               </div>
 
-              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+              <button type="button" aria-label="Menu" className={`focus:outline-none cursor-pointer p-0.5 sm:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
 
-              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-0.5 sm:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
+              </button>
+
+              {/* Mobil: dark mode butonu arama butonunun yanında */}
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`sm:hidden p-0.5 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
               </button>
 
               <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
@@ -196,8 +217,8 @@ export default function WorldPage() {
               </div>
 
               <div
-                className={`transition-all duration-300 px-4 pointer-events-auto ${
-                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                className={`transition-all duration-300 px-0 sm:px-4 pointer-events-auto ${
+                  darkMode ? "sm:bg-[#0a0a0b]" : "sm:bg-white"
                 } ${
                   scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
@@ -207,11 +228,11 @@ export default function WorldPage() {
             </div>
 
             {/* SAĞ KISIM */}
-            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            <div className={`flex items-center space-x-4 pl-1 sm:pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
-                className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                className={`p-1 hidden sm:flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
                   darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
                 aria-label="Toggle Dark/Light Mode"
@@ -229,7 +250,7 @@ export default function WorldPage() {
               </button>
 
               <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3 sm:px-4 py-2 rounded-xs">Follow us</a>
             </div>
 
           </div>
