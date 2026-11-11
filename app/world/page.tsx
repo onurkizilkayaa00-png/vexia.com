@@ -220,7 +220,7 @@ export default function WorldPage() {
                 className={`transition-all duration-300 px-0 sm:px-4 pointer-events-auto ${
                   darkMode ? "sm:bg-[#0a0a0b]" : "sm:bg-white"
                 } ${
-                  scrollStage === 2 ? "h-4 sm:h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-3 sm:h-6 opacity-100 block -mt-10 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
