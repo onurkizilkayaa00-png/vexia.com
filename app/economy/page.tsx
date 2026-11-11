@@ -352,7 +352,7 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-tv-ib.dm-d{display:none}
 .vx-tv-ib .ic-menu{width:16px;height:16px}
 .vx-tv-ib .ic-search{width:14px;height:14px}
-.vx-tv-gap{margin-bottom:-30px}
+.vx-tv-gap{margin-bottom:-60px}
 .vx-tv-word{padding:0;background:transparent}
 .vx-tv-word.on{height:14px;margin-top:-40px}
 .vx-tv-follow{padding:8px 14px}
