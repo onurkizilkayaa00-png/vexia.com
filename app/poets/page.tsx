@@ -183,19 +183,19 @@ export default function PoetsPage() {
       </header>
 
       {/* Header sabitleme boşluğu */}
-      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
+      {scrollStage === 2 ? <div className="h-[75px]" /> : <div className="h-20 sm:h-28" />}
 
-      {/* ANA İÇERİK: UYARI VE ALFABETİK FİLTRE */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-serif">
+      {/* ANA İÇERİK: UYARI VE ALFABETİK FİLTRE (Logonun altına, sayfa akışına düzgünce yerleştirildi) */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 font-serif">
         
-        {/* Logonun altından şair seçimi yapmak için İngilizce uyarı */}
-        <div className="mb-6 text-center">
+        {/* Şair seçimi için İngilizce uyarı */}
+        <div className="mb-4 text-center">
           <p className={`text-xs sm:text-sm font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
             Select a letter below to explore poets and their verses alphabetically.
           </p>
         </div>
 
-        {/* Küçültülmüş Harf Seçim Barı (Tek satırda tam sığma) */}
+        {/* Küçültülmüş Harf Seçim Barı */}
         <div className={`flex items-center justify-start sm:justify-center overflow-x-auto gap-1.5 p-3 rounded-xl border mb-10 scrollbar-none ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-gray-50 border-gray-200"}`}>
           {ALPHABET.map((letter) => (
             <button
