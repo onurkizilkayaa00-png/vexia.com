@@ -255,7 +255,7 @@ export default function WorldPage() {
               </button>
 
               <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-[11px] sm:text-xs font-medium px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xs">Follow us</a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs">Follow us</a>
             </div>
 
           </div>
