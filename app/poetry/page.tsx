@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 // 24 Adet Şiir Veri Kümesi (3 Halka: Her halka 2 Yatay + 6 Grid Şiir içerir)
@@ -115,9 +115,8 @@ export default function PoetryPage() {
                 </svg>
               </button>
 
-              <Link href="/ai" className={`text-[13px] font-normal tracking-wide hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>AI</Link>
-              <Link href="/politics" className={`text-[13px] font-normal tracking-wide hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Politics</Link>
-              <Link href="/poetry" className="text-[13px] font-bold tracking-wide text-red-600 hidden md:inline">Poetry</Link>
+              <Link href="/poetry" className={`text-[13px] font-normal tracking-wide hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Poems</Link>
+              <Link href="/poets" className={`text-[13px] font-normal tracking-wide hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Poets</Link>
             </div>
 
             {/* ORTA KISIM: LOGO */}
@@ -184,13 +183,13 @@ export default function PoetryPage() {
       {/* Header sabitleme boşluğu */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      {/* SAYFA BAŞLIĞI */}
-      <header className={`py-12 border-b ${darkMode ? "border-neutral-800 bg-[#0a0a0b]" : "border-gray-200 bg-gray-50"}`}>
+      {/* SAYFA BAŞLIĞI (Menü ile aynı renk arka plan ve hafif küçültülmüş başlık) */}
+      <header className={`py-12 border-b ${darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-red-600 mb-2">
             <span>Words That Stay</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-serif font-light tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-serif font-light tracking-tight">
             Poetry for a <span className="italic font-serif text-red-600">kinder world.</span>
           </h1>
           <p className={`mt-2 text-sm sm:text-base font-light max-w-xl ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
