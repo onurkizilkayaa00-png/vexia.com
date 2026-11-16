@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 
-// Test edebilmen için 4 farklı embed URL'sine sahip video veritabanı
+// Video veritabanı (Geçişleri test edebilmen için farklı embed URL'leri ve eksiksiz 'bg' alanlarıyla)
 const videoExplainers = [
   {
     id: 1,
@@ -12,7 +12,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" // Rick Astley
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/5qap5aO4i9A" // Lofi / Chill Beats
+    embedUrl: "https://www.youtube.com/embed/5qap5aO4i9A"
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/jfKfPfyJRdk" // Lofi Girl Live / Relaxing
+    embedUrl: "https://www.youtube.com/embed/jfKfPfyJRdk"
   },
   {
     id: 4,
@@ -39,7 +39,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/LXb3EKWsInQ" // Nature / Cinematic
+    embedUrl: "https://www.youtube.com/embed/LXb3EKWsInQ"
   }
 ];
 
@@ -144,7 +144,7 @@ const humanStories = [
   { id: 2, title: "The Pants That Define the Cool Millennial Mom", author: "LILY MEYER", badge: "ESSAY", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[1].bg },
   { id: 3, title: "The Best Kind of Book Adaptation", author: "TALYA ZAX", badge: "CULTURE", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[2].bg },
   { id: 4, title: "How American Girl Doll Lost Its Way", author: "HILLARY KELLY", badge: "MEMOIR", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[3].bg },
-  { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
+  { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[0].bg }
 ];
 
 export default function Home() {
@@ -152,6 +152,12 @@ export default function Home() {
   const entScrollRef = useRef<HTMLDivElement>(null);
   const feedScrollRef = useRef<HTMLDivElement>(null);
   const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
+
+  // Player buton states
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [ccActive, setCcActive] = useState<boolean>(false);
+  const [shareFeedback, setShareFeedback] = useState<boolean>(false);
 
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
@@ -171,7 +177,7 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Modal açıkken klavye ok tuşları ve fare tekerleği (scroll) ile video geçişi
+  // Modal açıkken scroll ve klavye ok tuşları ile video değişimi
   useEffect(() => {
     if (activeVideoIndex === null) return;
 
@@ -190,10 +196,8 @@ export default function Home() {
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
       if (e.deltaY > 0) {
-        // Aşağı scroll -> Sonraki video
         setActiveVideoIndex((prev) => (prev !== null && prev < videoExplainers.length - 1 ? prev + 1 : 0));
       } else if (e.deltaY < 0) {
-        // Yukarı scroll -> Önceki video
         setActiveVideoIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : videoExplainers.length - 1));
       }
     };
@@ -357,11 +361,10 @@ export default function Home() {
               </article>
             </Link>
 
-            {/* SADECE MOBİLDE GÖRÜNEN 3. HABER ALT ÇİZGİSİ */}
             <div className="block lg:hidden border-b border-gray-200 pb-6"></div>
           </div>
 
-          {/* CENTER MAIN ARTICLE (MOBİLDE İLK SIRADA) */}
+          {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
@@ -396,7 +399,6 @@ export default function Home() {
               </article>
             </Link>
 
-            {/* SADECE MOBİLDE MANŞETİN ALTINDA GÖRÜNEN YATAY ÇİZGİ */}
             <div className="block lg:hidden border-b border-gray-200 pb-6"></div>
           </div>
 
@@ -1432,257 +1434,4 @@ export default function Home() {
                   <div className="flex space-x-3 pt-3">
                     <span className="text-red-600 font-serif italic font-normal text-2xl">2</span>
                     <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">The Collapse of Cuba</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">GEOPOLITICS</p>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">3</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Losing the ‘Big-Ass Truck’ Vote</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">POLITICS</p>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">4</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Osimhen Double Fires Galatasaray Past Fenerbahçe</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">SPORTS</p>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">5</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">A Halloween Myth That Can Finally Die</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">CULTURE</p>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">6</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Minimalist Tech Innovations in 2026</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">TECH</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-b from-sky-900 via-blue-900 to-sky-950 text-white p-6 rounded-none text-center space-y-3 border border-blue-700 shadow-md">
-                <p className="text-[11px] font-serif italic text-sky-200">The VEXIA</p>
-                <h3 className="text-xl font-bold font-mono tracking-widest text-white uppercase">AI WATCHDOG</h3>
-                <div className="bg-black/60 border border-sky-400/40 py-2 px-3 rounded font-mono text-xl font-bold tracking-widest text-sky-300">
-                  108,623,915
-                </div>
-                <p className="text-[10px] font-mono tracking-widest text-sky-200 uppercase">WORKS TAKEN</p>
-
-                <p className="text-xs font-serif leading-relaxed text-sky-100/90 pt-1">
-                  Our searchable index tracks books, articles and artworks used to train AI models, so writers and publishers can check whether their work was taken.
-                </p>
-
-                <div className="border-t border-sky-400/30 pt-3 space-y-2 text-left font-mono text-[10px] uppercase tracking-wider text-sky-200">
-                  <div className="flex justify-between">
-                    <span>Publishers affected</span>
-                    <span className="font-bold text-white">4,812</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Models audited</span>
-                    <span className="font-bold text-white">137</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Added this week</span>
-                    <span className="font-bold text-sky-300">+21,406</span>
-                  </div>
-                </div>
-
-                <button type="button" className="bg-white text-black text-xs font-mono font-bold px-5 py-2 uppercase tracking-wider hover:bg-sky-100 transition-colors cursor-pointer w-full mt-2">
-                  Search Index
-                </button>
-              </div>
-
-            </div>
-
-          </div>
-        </section>
-
-      </main>
-
-      {/* FOOTER */}
-      <footer className="w-full bg-neutral-100 text-neutral-900 font-serif border-t-4 border-red-600 mt-16 pt-16 pb-12">
-        <div className="max-w-7xl mx-auto px-4 space-y-12">
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-neutral-300">
-            
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Explore</h4>
-              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                <li><a href="#" className="hover:text-black transition-colors">World</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Politics</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Business</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Tech</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Sports</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Lifestyle</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Culture</a></li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch & Listen</h4>
-              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                <li><a href="#" className="hover:text-black transition-colors">Video Explainers</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Podcasts</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">The Feed</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Radio VEXIA</a></li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
-              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                <li><a href="#" className="hover:text-black transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Editorial Standards</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Careers</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Press Inquiries</a></li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
-              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                <li><a href="#" className="hover:text-black transition-colors">X (Twitter)</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Instagram</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">YouTube</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">LinkedIn</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Spotify</a></li>
-              </ul>
-            </div>
-
-            <div className="lg:col-span-2 flex flex-col justify-between p-6 bg-white border border-neutral-300 rounded-none shadow-2xs space-y-4">
-              <div className="space-y-3">
-                <img src="/logo.png" alt="The VEXIA Logo" className="h-16 w-auto object-contain ml-30" />
-                <p className="text-sm font-serif text-neutral-700 leading-relaxed italic">
-                  &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
-                </p>
-              </div>
-              <div className="pt-2 border-t border-neutral-200">
-                <span className="text-xs font-mono font-bold text-gray-900 uppercase tracking-widest">
-                  ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
-                </span>
-              </div>
-            </div>
-
-          </div>
-
-          <div className="flex flex-col md:flex-row items-center justify-between pt-2 text-xs font-mono text-neutral-700 space-y-4 md:space-y-0">
-            <div className="flex items-center space-x-3">
-              <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
-              <span>&copy; {new Date().getFullYear()} The VEXIA Publishing Group. All Rights Reserved.</span>
-            </div>
-
-            <div className="flex space-x-6 text-xs font-bold">
-              <a href="#" className="hover:text-red-600 transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-red-600 transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-red-600 transition-colors">Cookie Preferences</a>
-            </div>
-          </div>
-
-        </div>
-      </footer>
-
-      {/* YOUTUBE SHORTS MODAL PLAYER (Düşük Blur, Ekranı Kaplayan Dikey Boyut, Dış Butonlar ve Scroll ile Video Değişimi) */}
-      {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px] p-4">
-          <div className="relative flex items-center">
-            
-            {/* Modal Kutu (Büyük, dikey YouTube Shorts formunda player) */}
-            <div className="relative w-[380px] sm:w-[420px] h-[85vh] max-h-[850px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
-              
-              {/* Üst Kısım: Normal logo.png solda, kapatma butonu sağda */}
-              <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent">
-                <div className="flex items-center space-x-2">
-                  <img src="/logo.png" alt="The Vexia" className="h-6 w-auto object-contain brightness-0 invert" />
-                </div>
-                <button 
-                  type="button" 
-                  onClick={() => setActiveVideoIndex(null)}
-                  className="w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
-                >
-                  ✕
-                </button>
-              </div>
-
-              {/* Video Alanı */}
-              <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
-                <iframe
-                  src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
-                  title={activeVideo.title}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-
-                {/* Sağ Alt Kısımda Player Kontrol / Etkileşim Butonları */}
-                <div className="absolute bottom-6 right-3 z-30 flex flex-col items-center space-y-4 text-white">
-                  <button type="button" aria-label="Pause" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                    </svg>
-                  </button>
-                  <button type="button" aria-label="Mute" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-                    </svg>
-                  </button>
-                  <button type="button" aria-label="Captions" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer font-bold text-[10px] font-mono">
-                    CC
-                  </button>
-                  <button type="button" aria-label="Share" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.15c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Alt Bilgi / Başlık Alanı */}
-                <div className="absolute bottom-4 left-4 right-16 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-2">
-                  {activeVideo.title}
-                </div>
-              </div>
-
-            </div>
-
-            {/* Aşağı/Yukarı Oklar: Videonun HEMEN DIŞINDA SAĞDA (küçültülmüş, şık butonlar) */}
-            <div className="absolute -right-14 sm:-right-16 flex flex-col space-y-3 z-40">
-              <button
-                type="button"
-                onClick={handlePrevVideo}
-                aria-label="Previous Video"
-                className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200"
-              >
-                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={handleNextVideo}
-                aria-label="Next Video"
-                className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200"
-              >
-                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-    </div>
-  );
-}
+                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">
