@@ -12,7 +12,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/embed/jNQXAC9IJPM"
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/5qap5aO4i9A"
+    embedUrl: "https://www.youtube.com/embed/9bZkp7q19f0"
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/jfKfPfyJRdk"
+    embedUrl: "https://www.youtube.com/embed/kJQP7kiw5Fk"
   },
   {
     id: 4,
@@ -39,7 +39,25 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/LXb3EKWsInQ"
+    embedUrl: "https://www.youtube.com/embed/YE7VzlLtp-4"
+  },
+  {
+    id: 5,
+    title: "EU digital wallet: 24 members will miss deadline",
+    duration: "02:43",
+    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    badge: "EUXL",
+    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
+    embedUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ"
+  },
+  {
+    id: 6,
+    title: "Quantum computing breakthrough in European research centers",
+    duration: "03:10",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    badge: "TECH",
+    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   }
 ];
 
@@ -144,20 +162,206 @@ const humanStories = [
   { id: 2, title: "The Pants That Define the Cool Millennial Mom", author: "LILY MEYER", badge: "ESSAY", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[1].bg },
   { id: 3, title: "The Best Kind of Book Adaptation", author: "TALYA ZAX", badge: "CULTURE", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[2].bg },
   { id: 4, title: "How American Girl Doll Lost Its Way", author: "HILLARY KELLY", badge: "MEMOIR", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[3].bg },
-  { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[0].bg }
+  { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
 ];
+
+// YouTube IFrame API'sini bir kez yükle
+let ytApiPromise: Promise<any> | null = null;
+function loadYouTubeApi(): Promise<any> {
+  if (typeof window === 'undefined') return Promise.reject();
+  const w = window as any;
+  if (w.YT && w.YT.Player) return Promise.resolve(w.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    const prev = w.onYouTubeIframeAPIReady;
+    w.onYouTubeIframeAPIReady = () => {
+      if (prev) prev();
+      resolve(w.YT);
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  });
+  return ytApiPromise;
+}
+
+function getYouTubeId(embedUrl: string) {
+  const m = embedUrl.match(/embed\/([\w-]{6,})/);
+  return m ? m[1] : '';
+}
+
+// Shorts tarzı modal oynatıcı
+function ShortsModal({
+  videos,
+  startIndex,
+  onClose,
+}: {
+  videos: { id: number; title: string; embedUrl: string }[];
+  startIndex: number;
+  onClose: () => void;
+}) {
+  const [index, setIndex] = useState(startIndex);
+  const indexRef = useRef(startIndex);
+  const playerRef = useRef<any>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const lastNavRef = useRef(0);
+  const touchY = useRef<number | null>(null);
+
+  const go = (dir: 1 | -1) => {
+    const now = Date.now();
+    if (now - lastNavRef.current < 600) return;
+    const next = indexRef.current + dir;
+    if (next < 0 || next >= videos.length) return;
+    lastNavRef.current = now;
+    indexRef.current = next;
+    setIndex(next);
+  };
+
+  // Arka plan scroll'unu kilitle
+  useEffect(() => {
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+    };
+  }, []);
+
+  // Wheel: sayfa kaymasın, sadece video değişsin
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 15) return;
+      go(e.deltaY > 0 ? 1 : -1);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Klavye
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); go(-1); }
+      else if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // YouTube oynatıcıyı oluştur
+  useEffect(() => {
+    let cancelled = false;
+    loadYouTubeApi().then((YT) => {
+      if (cancelled || !hostRef.current) return;
+      const holder = document.createElement('div');
+      hostRef.current.appendChild(holder);
+      playerRef.current = new YT.Player(holder, {
+        width: '100%',
+        height: '100%',
+        videoId: getYouTubeId(videos[indexRef.current].embedUrl),
+        playerVars: { autoplay: 1, controls: 1, playsinline: 1, rel: 0, modestbranding: 1, fs: 1 },
+        events: {
+          onReady: (e: any) => { e.target.unMute?.(); e.target.playVideo(); },
+        },
+      });
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+      try { playerRef.current?.destroy(); } catch {}
+      playerRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Video değişince yeni videoyu yükle
+  useEffect(() => {
+    const p = playerRef.current;
+    if (p && typeof p.loadVideoById === 'function') {
+      p.loadVideoById(getYouTubeId(videos[index].embedUrl));
+    }
+  }, [index, videos]);
+
+  // Video alanına tıklayınca oynat/duraklat (iframe üstündeki katman wheel/swipe'ı yakalayabilsin diye)
+  const togglePlay = () => {
+    const p = playerRef.current;
+    if (!p || typeof p.getPlayerState !== 'function') return;
+    p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo();
+  };
+
+  const arrowBtn =
+    'w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer';
+
+  return (
+    <div
+      ref={rootRef}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm overscroll-contain"
+      style={{ touchAction: 'none' }}
+    >
+      <div
+        className="relative bg-black rounded-2xl shadow-2xl border border-gray-800 flex flex-col"
+        style={{
+          ['--h' as any]: 'min(92vh, 860px)',
+          height: 'var(--h)',
+          width: 'calc((var(--h) - 48px) * 9 / 16)',
+        }}
+      >
+        {/* Üstte logo */}
+        <div className="h-12 flex-none flex items-center justify-center bg-black rounded-t-2xl">
+          <img src="/logo-v.png" alt="The Vexia" className="h-7 w-auto object-contain" />
+        </div>
+
+        {/* Video alanı */}
+        <div className="relative flex-1 bg-gray-900 rounded-b-2xl overflow-hidden">
+          <div ref={hostRef} className="absolute inset-0 [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0" />
+          {/* Şeffaf katman: wheel/swipe/tıklama için; alttaki kontrol çubuğu açık bırakılır */}
+          <div
+            className="absolute left-0 right-0 top-0 cursor-pointer"
+            style={{ bottom: 64 }}
+            onClick={togglePlay}
+            onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
+            onTouchEnd={(e) => {
+              if (touchY.current === null) return;
+              const dy = touchY.current - e.changedTouches[0].clientY;
+              touchY.current = null;
+              if (Math.abs(dy) > 50) go(dy > 0 ? 1 : -1);
+            }}
+          />
+        </div>
+
+        {/* Sağ yan: kapat + yukarı/aşağı oklar */}
+        <div className="absolute left-full top-0 h-full ml-3 flex flex-col items-center justify-between py-1">
+          <button type="button" onClick={onClose} aria-label="Kapat" className={arrowBtn}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <div className="flex flex-col items-center gap-3">
+            <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Önceki video" className={arrowBtn}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 15l6-6 6 6" /></svg>
+            </button>
+            <span className="text-white/70 text-xs font-sans tabular-nums">{index + 1}/{videos.length}</span>
+            <button type="button" onClick={() => go(1)} disabled={index === videos.length - 1} aria-label="Sonraki video" className={arrowBtn}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+          </div>
+          <div className="h-10" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
   const feedScrollRef = useRef<HTMLDivElement>(null);
-  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
-
-  // Player buton states
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [isMuted, setIsMuted] = useState<boolean>(false);
-  const [ccActive, setCcActive] = useState<boolean>(false);
-  const [shareFeedback, setShareFeedback] = useState<boolean>(false);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
 
@@ -177,40 +381,6 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Modal açıkken scroll ve klavye ok tuşları ile video değişimi
-  useEffect(() => {
-    if (activeVideoIndex === null) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        setActiveVideoIndex((prev) => (prev !== null && prev < videoExplainers.length - 1 ? prev + 1 : 0));
-      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        setActiveVideoIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : videoExplainers.length - 1));
-      } else if (e.key === 'Escape') {
-        setActiveVideoIndex(null);
-      }
-    };
-
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      if (e.deltaY > 0) {
-        setActiveVideoIndex((prev) => (prev !== null && prev < videoExplainers.length - 1 ? prev + 1 : 0));
-      } else if (e.deltaY < 0) {
-        setActiveVideoIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : videoExplainers.length - 1));
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('wheel', handleWheel, { passive: false });
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('wheel', handleWheel);
-    };
-  }, [activeVideoIndex]);
-
   const scroll = (ref: React.RefObject<HTMLDivElement | null>, direction: 'left' | 'right') => {
     if (ref.current) {
       const { scrollLeft, clientWidth } = ref.current;
@@ -221,20 +391,6 @@ export default function Home() {
       });
     }
   };
-
-  const handleNextVideo = () => {
-    if (activeVideoIndex !== null) {
-      setActiveVideoIndex((prev) => (prev !== null && prev < videoExplainers.length - 1 ? prev + 1 : 0));
-    }
-  };
-
-  const handlePrevVideo = () => {
-    if (activeVideoIndex !== null) {
-      setActiveVideoIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : videoExplainers.length - 1));
-    }
-  };
-
-  const activeVideo = activeVideoIndex !== null ? videoExplainers[activeVideoIndex] : null;
 
   return (
     <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-red-600 selection:text-white">
@@ -361,10 +517,11 @@ export default function Home() {
               </article>
             </Link>
 
+            {/* SADECE MOBİLDE GÖRÜNEN 3. HABER ALT ÇİZGİSİ */}
             <div className="block lg:hidden border-b border-gray-200 pb-6"></div>
           </div>
 
-          {/* CENTER MAIN ARTICLE */}
+          {/* CENTER MAIN ARTICLE (MOBİLDE İLK SIRADA) */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
@@ -399,6 +556,7 @@ export default function Home() {
               </article>
             </Link>
 
+            {/* SADECE MOBİLDE MANŞETİN ALTINDA GÖRÜNEN YATAY ÇİZGİ */}
             <div className="block lg:hidden border-b border-gray-200 pb-6"></div>
           </div>
 
@@ -470,10 +628,10 @@ export default function Home() {
               className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              {videoExplainers.map((video, idx) => (
+              {videoExplainers.map((video, vIdx) => (
                 <div 
                   key={video.id} 
-                  onClick={() => setActiveVideoIndex(idx)}
+                  onClick={() => setActiveIndex(vIdx)}
                   className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
                 >
                   <img 
@@ -1596,139 +1754,12 @@ export default function Home() {
       </footer>
 
       {/* YOUTUBE SHORTS MODAL PLAYER */}
-      {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-[1px] p-4">
-          <div className="relative flex items-center">
-            
-            {/* Modal Kutu (Büyük, dikey YouTube Shorts formunda player) */}
-            <div className="relative w-[380px] sm:w-[420px] h-[85vh] max-h-[850px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
-              
-              {/* Üst Kısım: Normal logo.png solda */}
-              <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent">
-                <div className="flex items-center space-x-2">
-                  <img src="/logo.png" alt="The Vexia" className="h-6 w-auto object-contain brightness-0 invert" />
-                </div>
-              </div>
-
-              {/* Video Alanı */}
-              <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
-                <iframe
-                  src={`${activeVideo.embedUrl}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&modestbranding=1&loop=1`}
-                  title={activeVideo.title}
-                  className="w-full h-full border-0 pointer-events-none scale-125"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-
-                {/* Sağ Alt Kısımda Player Kontrol Butonları */}
-                <div className="absolute bottom-6 right-3 z-30 flex flex-col items-center space-y-4 text-white">
-                  {/* Play / Pause Butonu */}
-                  <button 
-                    type="button" 
-                    onClick={() => setIsPlaying(!isPlaying)}
-                    aria-label={isPlaying ? "Pause" : "Play"} 
-                    className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    {isPlaying ? (
-                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                    ) : (
-                      <svg className="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    )}
-                  </button>
-
-                  {/* Ses Aç / Kapat Butonu (Play/Pause hemen altında) */}
-                  <button 
-                    type="button" 
-                    onClick={() => setIsMuted(!isMuted)}
-                    aria-label={isMuted ? "Unmute" : "Mute"} 
-                    className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    {isMuted ? (
-                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
-                    ) : (
-                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                    )}
-                  </button>
-
-                  {/* Altyazı (CC) Butonu */}
-                  <button 
-                    type="button" 
-                    onClick={() => setCcActive(!ccActive)}
-                    aria-label="Captions" 
-                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer font-bold text-[10px] font-mono ${ccActive ? 'bg-red-600 text-white' : 'bg-black/40 hover:bg-black/70 text-white'}`}
-                  >
-                    CC
-                  </button>
-
-                  {/* Paylaş Butonu */}
-                  <button 
-                    type="button" 
-                    onClick={() => {
-                      navigator.clipboard?.writeText(window.location.href);
-                      setShareFeedback(true);
-                      setTimeout(() => setShareFeedback(false), 2000);
-                    }}
-                    aria-label="Share" 
-                    className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer relative"
-                  >
-                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.15c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
-                    </svg>
-                    {shareFeedback && (
-                      <span className="absolute -left-16 bg-white text-black text-[9px] font-mono py-0.5 px-1.5 rounded shadow">Kopyalandı</span>
-                    )}
-                  </button>
-                </div>
-
-                {/* Alt Bilgi / Başlık Alanı */}
-                <div className="absolute bottom-4 left-4 right-16 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-2">
-                  {activeVideo.title}
-                </div>
-              </div>
-
-            </div>
-
-            {/* Kapatma Butonu ve Sağda Aşağı/Yukarı Oklar (Player'ın DIŞINDA, en sağ üstte ok hizasında) */}
-            <div className="absolute -right-14 sm:-right-16 top-0 bottom-0 flex flex-col justify-between py-2 z-40 pointer-events-none">
-              {/* Kapat Butonu (Okların tam hizasında, en üstte ve player dışında) */}
-              <div className="flex justify-center pointer-events-auto">
-                <button 
-                  type="button" 
-                  onClick={() => setActiveVideoIndex(null)}
-                  aria-label="Close"
-                  className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200 font-bold text-sm"
-                >
-                  ✕
-                </button>
-              </div>
-
-              {/* Aşağı/Yukarı Ok Butonları */}
-              <div className="flex flex-col space-y-3 pointer-events-auto">
-                <button
-                  type="button"
-                  onClick={handlePrevVideo}
-                  aria-label="Previous Video"
-                  className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200"
-                >
-                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextVideo}
-                  aria-label="Next Video"
-                  className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200"
-                >
-                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
+      {activeIndex !== null && (
+        <ShortsModal
+          videos={videoExplainers}
+          startIndex={activeIndex}
+          onClose={() => setActiveIndex(null)}
+        />
       )}
 
     </div>
