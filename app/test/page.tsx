@@ -1578,82 +1578,87 @@ export default function Home() {
       {/* YOUTUBE SHORTS MODAL PLAYER */}
       {activeVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
-          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
+          <div className="relative flex items-center">
             
-            {/* Üst Kısım: Normal logo.png solda, kapatma butonu sağda */}
-            <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent">
-              <div className="flex items-center space-x-2">
-                <img src="/logo.png" alt="The Vexia" className="h-6 w-auto object-contain" />
+            {/* Modal Kutu (Video Alanı) */}
+            <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
+              
+              {/* Üst Kısım: Normal logo.png solda, kapatma butonu sağda */}
+              <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent">
+                <div className="flex items-center space-x-2">
+                  <img src="/logo.png" alt="The Vexia" className="h-6 w-auto object-contain" />
+                </div>
+                <button 
+                  type="button" 
+                  onClick={() => setActiveVideoIndex(null)}
+                  className="w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
+                >
+                  ✕
+                </button>
               </div>
-              <button 
-                type="button" 
-                onClick={() => setActiveVideoIndex(null)}
-                className="w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
-              >
-                ✕
-              </button>
+
+              {/* Video Alanı */}
+              <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
+                <iframe
+                  src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
+                  title={activeVideo.title}
+                  className="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+
+                {/* Sağ Alt Kısımda Player Kontrol / Etkileşim Butonları */}
+                <div className="absolute bottom-6 right-3 z-30 flex flex-col items-center space-y-4 text-white">
+                  <button type="button" aria-label="Pause" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                  </button>
+                  <button type="button" aria-label="Mute" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                    </svg>
+                  </button>
+                  <button type="button" aria-label="Captions" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer font-bold text-[10px] font-mono">
+                    CC
+                  </button>
+                  <button type="button" aria-label="Share" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.15c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+                    </svg>
+                  </button>
+                </div>
+
+                {/* Alt Bilgi / Başlık Alanı */}
+                <div className="absolute bottom-4 left-4 right-16 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-2">
+                  {activeVideo.title}
+                </div>
+              </div>
+
             </div>
 
-            {/* Video Alanı */}
-            <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
-              <iframe
-                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
-                title={activeVideo.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-
-              {/* Aşağı/Yukarı Scroll (Değiştirme) Butonları: Videonun HEMEN DIŞINDA SAĞDA */}
-              <div className="absolute -right-14 top-1/2 -translate-y-1/2 z-30 flex flex-col space-y-3">
-                <button
-                  type="button"
-                  onClick={handlePrevVideo}
-                  aria-label="Previous Video"
-                  className="w-10 h-10 bg-black/80 hover:bg-black text-white rounded-full shadow-lg flex items-center justify-center border border-white/20 transition-all cursor-pointer"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextVideo}
-                  aria-label="Next Video"
-                  className="w-10 h-10 bg-black/80 hover:bg-black text-white rounded-full shadow-lg flex items-center justify-center border border-white/20 transition-all cursor-pointer"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Sağ Alt Kısımda Player Kontrol / Etkileşim Butonları */}
-              <div className="absolute bottom-6 right-3 z-30 flex flex-col items-center space-y-4 text-white">
-                <button type="button" aria-label="Pause" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                  </svg>
-                </button>
-                <button type="button" aria-label="Mute" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-                  </svg>
-                </button>
-                <button type="button" aria-label="Captions" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer font-bold text-[10px] font-mono">
-                  CC
-                </button>
-                <button type="button" aria-label="Share" className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.15c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
-                  </svg>
-                </button>
-              </div>
-
-              {/* Alt Bilgi / Başlık Alanı */}
-              <div className="absolute bottom-4 left-4 right-16 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-2">
-                {activeVideo.title}
-              </div>
+            {/* Aşağı/Yukarı Scroll (Değiştirme) Butonları: VİDEONUN DIŞINDA SAĞDA */}
+            <div className="absolute -right-16 flex flex-col space-y-3 z-40">
+              <button
+                type="button"
+                onClick={handlePrevVideo}
+                aria-label="Previous Video"
+                className="w-12 h-12 bg-white hover:bg-gray-100 text-black rounded-full shadow-xl flex items-center justify-center transition-all cursor-pointer border border-gray-300"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={handleNextVideo}
+                aria-label="Next Video"
+                className="w-12 h-12 bg-white hover:bg-gray-100 text-black rounded-full shadow-xl flex items-center justify-center transition-all cursor-pointer border border-gray-300"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
             </div>
 
           </div>
