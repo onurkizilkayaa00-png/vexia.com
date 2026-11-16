@@ -2,62 +2,58 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 
-// Video veritabanı
+// Video veritabanı (hepsi YouTube Shorts / dikey videolar)
+// Yeni video eklemek için embedUrl'e herhangi bir YouTube linki (shorts/watch/youtu.be) yapıştırman yeterli.
 const videoExplainers = [
   {
     id: 1,
-    title: "European Security Council: New idea or a repackaged hybrid toolbox?",
-    duration: "02:29",
-    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    title: "EU and Canada 'stronger together' - Carney speaks to EU Parliament",
+    img: "https://i.ytimg.com/vi/WLdJh67rJIU/hqdefault.jpg",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/jNQXAC9IJPM"
+    embedUrl: "https://www.youtube.com/shorts/WLdJh67rJIU"
   },
   {
     id: 2,
-    title: "The EU agrees on new Return Order, longer detention and return hubs",
-    duration: "02:42",
-    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+    title: "'Send them back' chants in EU Parliament after anti-migrant bill passes",
+    img: "https://i.ytimg.com/vi/CP1SAz_OtpE/hqdefault.jpg",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/9bZkp7q19f0"
+    embedUrl: "https://www.youtube.com/shorts/CP1SAz_OtpE"
   },
   {
     id: 3,
-    title: "What does it mean to be an ‘associate member’ of the EU?",
-    duration: "02:36",
-    img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
+    title: "European Parliament's Rima Hassan: I'm a target of 'political harassment'",
+    img: "https://i.ytimg.com/vi/vFjWqlqLsiI/hqdefault.jpg",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/kJQP7kiw5Fk"
+    embedUrl: "https://www.youtube.com/shorts/vFjWqlqLsiI"
   },
   {
     id: 4,
-    title: "The 'EU Kids Act' targets addictive apps to protect children online",
-    duration: "02:14",
-    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    title: "YouTuber Elected to EU Parliament: The Future of Politics?",
+    img: "https://i.ytimg.com/vi/YBN9CHrkkWE/hqdefault.jpg",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/YE7VzlLtp-4"
+    embedUrl: "https://www.youtube.com/shorts/YBN9CHrkkWE"
   },
   {
     id: 5,
-    title: "EU digital wallet: 24 members will miss deadline",
-    duration: "02:43",
-    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    title: "Is it true? The European Parliament on disinformation",
+    img: "https://i.ytimg.com/vi/FhVvlVC6kjU/hqdefault.jpg",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
-    embedUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ"
+    embedUrl: "https://www.youtube.com/shorts/FhVvlVC6kjU"
   },
   {
     id: 6,
-    title: "Quantum computing breakthrough in European research centers",
-    duration: "03:10",
-    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    badge: "TECH",
+    title: "Euronews Albania: Lajmet kryesore",
+    img: "https://i.ytimg.com/vi/zlel6omRx5M/hqdefault.jpg",
+    badge: "NEWS",
     bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/zlel6omRx5M"
   }
 ];
 
@@ -165,6 +161,10 @@ const humanStories = [
   { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
 ];
 
+// Shorts modalında kullanılan logo (public klasörüne koy)
+const SHORTS_LOGO = '/kırmızı_beyaz_logo.png';
+const SHORTS_LOGO_FALLBACK = '/logo-v.png';
+
 // YouTube IFrame API'sini bir kez yükle
 let ytApiPromise: Promise<any> | null = null;
 function loadYouTubeApi(): Promise<any> {
@@ -185,18 +185,81 @@ function loadYouTubeApi(): Promise<any> {
   return ytApiPromise;
 }
 
-function getYouTubeId(embedUrl: string) {
-  const m = embedUrl.match(/embed\/([\w-]{6,})/);
+// embed / shorts / watch / youtu.be — hangi link olursa olsun ID'yi çıkarır
+function getYouTubeId(url: string) {
+  const m = url.match(/(?:embed\/|shorts\/|youtu\.be\/|[?&]v=)([\w-]{11})/);
   return m ? m[1] : '';
 }
 
-// Shorts tarzı modal oynatıcı
+function formatTime(s: number) {
+  if (!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+
+function SvgIcon({ children, size = 20 }: { children: React.ReactNode; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+const ICONS = {
+  play: <path d="M8 5v14l11-7z" fill="currentColor" />,
+  pause: (
+    <>
+      <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+      <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  volume: (
+    <>
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
+    </>
+  ),
+  mute: (
+    <>
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M22 9l-6 6M16 9l6 6" />
+    </>
+  ),
+  cc: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="M10 10.5a2 2 0 100 3M16 10.5a2 2 0 100 3" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="8" cy="17" r="2" />
+    </>
+  ),
+  share: <path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14" />,
+  fsEnter: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
+  fsExit: <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  up: <path d="M6 15l6-6 6 6" />,
+  down: <path d="M6 9l6 6 6-6" />,
+};
+
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+const HEADER_H = 48;
+const FOOTER_H = 120;
+
+type ShortItem = { id: number; title: string; embedUrl: string };
+
+// Shorts tarzı modal oynatıcı (özel kontrollerle)
 function ShortsModal({
   videos,
   startIndex,
   onClose,
 }: {
-  videos: { id: number; title: string; embedUrl: string }[];
+  videos: ShortItem[];
   startIndex: number;
   onClose: () => void;
 }) {
@@ -205,8 +268,40 @@ function ShortsModal({
   const playerRef = useRef<any>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const seekRef = useRef<HTMLDivElement>(null);
   const lastNavRef = useRef(0);
+  const dirRef = useRef<1 | -1>(1);
   const touchY = useRef<number | null>(null);
+  const swipedRef = useRef(false);
+  const speedRef = useRef(1);
+  const errTimer = useRef<any>(null);
+  const toastTimer = useRef<any>(null);
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  const onErrorRef = useRef<() => void>(() => {});
+
+  const [ready, setReady] = useState(false);
+  // YouTube durumları: 1 oynuyor, 2 duraklatıldı, 3 yükleniyor
+  const [playerState, setPlayerState] = useState<number>(-1);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [buffered, setBuffered] = useState(0);
+  const [scrubFrac, setScrubFrac] = useState<number | null>(null);
+  const [captionsOn, setCaptionsOn] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isFs, setIsFs] = useState(false);
+  const [error, setError] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const current = videos[index];
+  const currentId = getYouTubeId(current.embedUrl);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 2000);
+  };
 
   const go = (dir: 1 | -1) => {
     const now = Date.now();
@@ -214,9 +309,136 @@ function ShortsModal({
     const next = indexRef.current + dir;
     if (next < 0 || next >= videos.length) return;
     lastNavRef.current = now;
+    dirRef.current = dir;
     indexRef.current = next;
+    setMenuOpen(false);
     setIndex(next);
   };
+
+  // ---- Oynatıcı kontrolleri ----
+  const togglePlay = () => {
+    const p = playerRef.current;
+    if (!p || typeof p.getPlayerState !== 'function') return;
+    const st = p.getPlayerState();
+    if (st === 1 || st === 3) p.pauseVideo();
+    else p.playVideo();
+  };
+
+  const toggleMute = () => {
+    const p = playerRef.current;
+    if (!p) return;
+    if (p.isMuted()) p.unMute();
+    else p.mute();
+    setMuted(p.isMuted());
+  };
+
+  const seekBy = (delta: number) => {
+    const p = playerRef.current;
+    if (!p || typeof p.getCurrentTime !== 'function') return;
+    const d = p.getDuration() || 0;
+    const t = Math.max(0, Math.min(d || Infinity, p.getCurrentTime() + delta));
+    p.seekTo(t, true);
+    setTime(t);
+  };
+
+  const toggleCaptions = () => {
+    const p = playerRef.current;
+    if (!p) return;
+    if (captionsOn) {
+      try {
+        p.setOption('captions', 'track', {});
+        p.unloadModule('captions');
+      } catch {}
+      setCaptionsOn(false);
+      return;
+    }
+    try {
+      p.loadModule('captions');
+      setTimeout(() => {
+        try {
+          const list: any[] = p.getOption('captions', 'tracklist') || [];
+          if (list.length) {
+            const tr = list.find((t) => t.languageCode?.startsWith('tr')) || list[0];
+            p.setOption('captions', 'track', { languageCode: tr.languageCode });
+            setCaptionsOn(true);
+          } else {
+            p.unloadModule('captions');
+            showToast('Bu videoda altyazı yok');
+          }
+        } catch {
+          showToast('Altyazı kullanılamıyor');
+        }
+      }, 400);
+    } catch {
+      showToast('Altyazı kullanılamıyor');
+    }
+  };
+
+  const changeSpeed = (r: number) => {
+    const p = playerRef.current;
+    try { p?.setPlaybackRate(r); } catch {}
+    speedRef.current = r;
+    setSpeed(r);
+    setMenuOpen(false);
+  };
+
+  const toggleFullscreen = () => {
+    const el: any = rootRef.current;
+    const doc: any = document;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      (doc.exitFullscreen || doc.webkitExitFullscreen)?.call(doc);
+      return;
+    }
+    const req = el?.requestFullscreen || el?.webkitRequestFullscreen;
+    if (req) req.call(el);
+    else showToast('Tam ekran bu tarayıcıda desteklenmiyor');
+  };
+
+  const share = async () => {
+    const url = `https://www.youtube.com/shorts/${currentId}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: current.title, url });
+        return;
+      }
+    } catch (e: any) {
+      if (e?.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Bağlantı kopyalandı');
+    } catch {
+      window.open(url, '_blank', 'noopener');
+    }
+  };
+
+  // ---- İlerleme çubuğu ----
+  const fracFromX = (clientX: number) => {
+    const el = seekRef.current;
+    if (!el) return 0;
+    const rect = el.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+  };
+  const onSeekDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setScrubFrac(fracFromX(e.clientX));
+  };
+  const onSeekMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubFrac !== null) setScrubFrac(fracFromX(e.clientX));
+  };
+  const onSeekUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubFrac === null) return;
+    const f = fracFromX(e.clientX);
+    const p = playerRef.current;
+    const d = p?.getDuration?.() || duration;
+    if (p && d) {
+      p.seekTo(f * d, true);
+      setTime(f * d);
+    }
+    setScrubFrac(null);
+  };
+
+  // ---- Efektler ----
 
   // Arka plan scroll'unu kilitle
   useEffect(() => {
@@ -244,19 +466,58 @@ function ShortsModal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Klavye
+  // Klavye (her render'da güncel kalan handler)
+  keyRef.current = (e: KeyboardEvent) => {
+    switch (e.key) {
+      case 'ArrowDown': e.preventDefault(); go(1); break;
+      case 'ArrowUp': e.preventDefault(); go(-1); break;
+      case 'ArrowRight': e.preventDefault(); seekBy(5); break;
+      case 'ArrowLeft': e.preventDefault(); seekBy(-5); break;
+      case ' ':
+      case 'k':
+      case 'K': e.preventDefault(); togglePlay(); break;
+      case 'm':
+      case 'M': toggleMute(); break;
+      case 'c':
+      case 'C': toggleCaptions(); break;
+      case 'f':
+      case 'F': toggleFullscreen(); break;
+      case 'Escape': if (!(document as any).fullscreenElement) onClose(); break;
+    }
+  };
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown') { e.preventDefault(); go(1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); go(-1); }
-      else if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const h = (e: KeyboardEvent) => keyRef.current(e);
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
   }, []);
 
-  // YouTube oynatıcıyı oluştur
+  // Tam ekran durumunu takip et
+  useEffect(() => {
+    const onFs = () => setIsFs(!!((document as any).fullscreenElement || (document as any).webkitFullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('webkitfullscreenchange', onFs);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      document.removeEventListener('webkitfullscreenchange', onFs);
+      if ((document as any).fullscreenElement) (document as any).exitFullscreen?.();
+    };
+  }, []);
+
+  // Video oynatılamıyorsa (gömmeye kapalı / silinmiş / özel): mesaj göster, sonrakine geç
+  onErrorRef.current = () => {
+    setError(true);
+    setPlayerState(-1);
+    const next = indexRef.current + dirRef.current;
+    if (next >= 0 && next < videos.length) {
+      clearTimeout(errTimer.current);
+      errTimer.current = setTimeout(() => {
+        lastNavRef.current = 0;
+        go(dirRef.current);
+      }, 1800);
+    }
+  };
+
+  // YouTube oynatıcıyı oluştur (kendi kontrolümüzü kullandığımız için controls: 0)
   useEffect(() => {
     let cancelled = false;
     loadYouTubeApi().then((YT) => {
@@ -267,93 +528,316 @@ function ShortsModal({
         width: '100%',
         height: '100%',
         videoId: getYouTubeId(videos[indexRef.current].embedUrl),
-        playerVars: { autoplay: 1, controls: 1, playsinline: 1, rel: 0, modestbranding: 1, fs: 1 },
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          cc_load_policy: 0,
+          origin: window.location.origin,
+        },
         events: {
-          onReady: (e: any) => { e.target.unMute?.(); e.target.playVideo(); },
+          onReady: (e: any) => {
+            setReady(true);
+            e.target.unMute?.();
+            e.target.playVideo();
+            // Tarayıcı sesli otomatik oynatmayı engellerse sessiz başlat
+            setTimeout(() => {
+              const p = playerRef.current;
+              if (!p || typeof p.getPlayerState !== 'function') return;
+              const st = p.getPlayerState();
+              if (st !== 1 && st !== 3) {
+                p.mute();
+                setMuted(true);
+                p.playVideo();
+              }
+            }, 1200);
+          },
+          onStateChange: (e: any) => {
+            const s = e.data;
+            setPlayerState(s);
+            if (s === 1) {
+              setError(false);
+              try { e.target.setPlaybackRate(speedRef.current); } catch {}
+            } else if (s === 0) {
+              // Shorts gibi döngüde oynat
+              e.target.seekTo(0, true);
+              e.target.playVideo();
+            }
+          },
+          onError: () => onErrorRef.current(),
         },
       });
     }).catch(() => {});
     return () => {
       cancelled = true;
+      clearTimeout(errTimer.current);
+      clearTimeout(toastTimer.current);
       try { playerRef.current?.destroy(); } catch {}
       playerRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Süre / ilerleme / ses bilgisini düzenli güncelle
+  useEffect(() => {
+    if (!ready) return;
+    const t = setInterval(() => {
+      const p = playerRef.current;
+      if (!p || typeof p.getCurrentTime !== 'function') return;
+      setTime(p.getCurrentTime() || 0);
+      setDuration(p.getDuration() || 0);
+      setBuffered(p.getVideoLoadedFraction?.() || 0);
+      setMuted(!!p.isMuted?.());
+    }, 250);
+    return () => clearInterval(t);
+  }, [ready]);
+
   // Video değişince yeni videoyu yükle
   useEffect(() => {
+    clearTimeout(errTimer.current);
+    setError(false);
+    setTime(0);
+    setDuration(0);
+    setBuffered(0);
+    if (captionsOn) {
+      try { playerRef.current?.unloadModule('captions'); } catch {}
+      setCaptionsOn(false);
+    }
     const p = playerRef.current;
     if (p && typeof p.loadVideoById === 'function') {
       p.loadVideoById(getYouTubeId(videos[index].embedUrl));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, videos]);
 
-  // Video alanına tıklayınca oynat/duraklat (iframe üstündeki katman wheel/swipe'ı yakalayabilsin diye)
-  const togglePlay = () => {
-    const p = playerRef.current;
-    if (!p || typeof p.getPlayerState !== 'function') return;
-    p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo();
-  };
+  // ---- Görünüm ----
+  const isPlaying = playerState === 1 || playerState === 3;
+  const frac = scrubFrac ?? (duration ? Math.min(1, time / duration) : 0);
+  const shownTime = scrubFrac !== null ? scrubFrac * duration : time;
 
   const arrowBtn =
-    'w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer';
+    'w-10 h-10 rounded-full bg-black/50 sm:bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer';
+  const ctrlBtn =
+    'w-9 h-9 rounded-full text-white hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer';
 
-  return (
+  return createPortal(
     <div
       ref={rootRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm overscroll-contain"
-      style={{ touchAction: 'none' }}
+      // backdrop-blur kaldırıldı: iframe/video üstünde GPU kaynaklı çizgi (tearing) oluşturuyordu
+      className={`fixed inset-0 z-50 flex items-center justify-center overscroll-contain ${isFs ? 'bg-black' : 'bg-black/90'}`}
+      style={{ touchAction: 'none', transform: 'translateZ(0)' }}
     >
       <div
         className="relative bg-black rounded-2xl shadow-2xl border border-gray-800 flex flex-col"
         style={{
-          ['--h' as any]: 'min(92vh, 860px)',
+          ['--h' as any]: isFs ? '100vh' : 'min(92vh, 860px)',
           height: 'var(--h)',
-          width: 'calc((var(--h) - 48px) * 9 / 16)',
+          width: `calc((var(--h) - ${HEADER_H + FOOTER_H}px) * 9 / 16)`,
+          minWidth: 280,
         }}
       >
         {/* Üstte logo */}
-        <div className="h-12 flex-none flex items-center justify-center bg-black rounded-t-2xl">
-          <img src="/logo-v.png" alt="The Vexia" className="h-7 w-auto object-contain" />
+        <div className="flex-none flex items-center justify-center bg-black rounded-t-2xl" style={{ height: HEADER_H }}>
+          <img
+            src={SHORTS_LOGO}
+            alt="The Vexia"
+            className="h-7 w-auto object-contain"
+            onError={(e) => {
+              const t = e.currentTarget;
+              if (!t.dataset.fb) { t.dataset.fb = '1'; t.src = SHORTS_LOGO_FALLBACK; }
+            }}
+          />
         </div>
 
-        {/* Video alanı */}
-        <div className="relative flex-1 bg-gray-900 rounded-b-2xl overflow-hidden">
-          <div ref={hostRef} className="absolute inset-0 [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0" />
-          {/* Şeffaf katman: wheel/swipe/tıklama için; alttaki kontrol çubuğu açık bırakılır */}
+        {/* Video alanı (9:16) */}
+        <div className="relative flex-1 min-h-0 bg-black overflow-hidden">
           <div
-            className="absolute left-0 right-0 top-0 cursor-pointer"
-            style={{ bottom: 64 }}
-            onClick={togglePlay}
+            ref={hostRef}
+            className="absolute inset-0 pointer-events-none [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
+          />
+
+          {/* Dokunma/tıklama/kaydırma katmanı: tıkla = oynat/duraklat, kaydır = sonraki/önceki */}
+          <div
+            className="absolute inset-0 z-10 cursor-pointer"
+            onClick={() => {
+              if (swipedRef.current) { swipedRef.current = false; return; }
+              if (menuOpen) { setMenuOpen(false); return; }
+              togglePlay();
+            }}
             onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
             onTouchEnd={(e) => {
               if (touchY.current === null) return;
               const dy = touchY.current - e.changedTouches[0].clientY;
               touchY.current = null;
-              if (Math.abs(dy) > 50) go(dy > 0 ? 1 : -1);
+              if (Math.abs(dy) > 50) {
+                swipedRef.current = true;
+                setTimeout(() => { swipedRef.current = false; }, 400);
+                go(dy > 0 ? 1 : -1);
+              }
             }}
           />
+
+          {/* Duraklatıldı göstergesi */}
+          {playerState === 2 && !error && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+              <div className="w-16 h-16 rounded-full bg-black/55 text-white flex items-center justify-center">
+                <SvgIcon size={30}>{ICONS.play}</SvgIcon>
+              </div>
+            </div>
+          )}
+
+          {/* Yükleniyor */}
+          {playerState === 3 && !error && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+              <div className="w-10 h-10 rounded-full border-4 border-white/25 border-t-white animate-spin" />
+            </div>
+          )}
+
+          {/* Video oynatılamıyor */}
+          {error && (
+            <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white font-sans gap-3">
+              <p className="text-sm font-semibold">Bu video şu anda oynatılamıyor</p>
+              {index + dirRef.current >= 0 && index + dirRef.current < videos.length ? (
+                <p className="text-xs text-white/60">Bir sonraki videoya geçiliyor…</p>
+              ) : null}
+              <a
+                href={`https://www.youtube.com/shorts/${currentId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
+              >
+                YouTube'da aç
+              </a>
+            </div>
+          )}
+
+          {/* Bildirim */}
+          {toast && (
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-white/90 text-black text-xs font-sans font-medium px-3 py-1.5 rounded-full shadow">
+              {toast}
+            </div>
+          )}
+        </div>
+
+        {/* Kontrol çubuğu */}
+        <div
+          className="relative flex-none bg-black rounded-b-2xl px-3 pt-2 pb-2 flex flex-col justify-between text-white font-sans select-none"
+          style={{ height: FOOTER_H }}
+        >
+          {/* Başlık + süre */}
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-semibold truncate">{current.title}</p>
+            <span className="text-[11px] text-white/70 tabular-nums flex-none">
+              {formatTime(shownTime)} / {formatTime(duration)}
+            </span>
+          </div>
+
+          {/* İlerleme çubuğu */}
+          <div
+            ref={seekRef}
+            role="slider"
+            aria-label="Video ilerleme"
+            aria-valuemin={0}
+            aria-valuemax={Math.round(duration)}
+            aria-valuenow={Math.round(shownTime)}
+            className="relative h-6 flex items-center cursor-pointer group/seek"
+            style={{ touchAction: 'none' }}
+            onPointerDown={onSeekDown}
+            onPointerMove={onSeekMove}
+            onPointerUp={onSeekUp}
+            onPointerCancel={() => setScrubFrac(null)}
+          >
+            <div className="relative w-full h-1 group-hover/seek:h-1.5 rounded-full bg-white/25 transition-all">
+              <div className="absolute inset-y-0 left-0 rounded-full bg-white/30" style={{ width: `${buffered * 100}%` }} />
+              <div className="absolute inset-y-0 left-0 rounded-full bg-red-600" style={{ width: `${frac * 100}%` }} />
+              <div
+                className="absolute top-1/2 w-3 h-3 -translate-y-1/2 -translate-x-1/2 rounded-full bg-red-600 shadow"
+                style={{ left: `${frac * 100}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Butonlar */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1">
+              <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Duraklat' : 'Oynat'} className={ctrlBtn}>
+                <SvgIcon>{isPlaying ? ICONS.pause : ICONS.play}</SvgIcon>
+              </button>
+              <button type="button" onClick={toggleMute} aria-label={muted ? 'Sesi aç' : 'Sesi kapat'} className={ctrlBtn}>
+                <SvgIcon>{muted ? ICONS.mute : ICONS.volume}</SvgIcon>
+              </button>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={toggleCaptions}
+                aria-label="Altyazı"
+                aria-pressed={captionsOn}
+                className={`${ctrlBtn} ${captionsOn ? '!bg-white !text-black' : ''}`}
+              >
+                <SvgIcon>{ICONS.cc}</SvgIcon>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label="Ayarlar"
+                aria-expanded={menuOpen}
+                className={`${ctrlBtn} ${menuOpen ? 'bg-white/20' : ''}`}
+              >
+                <SvgIcon>{ICONS.settings}</SvgIcon>
+              </button>
+              <button type="button" onClick={share} aria-label="Paylaş" className={ctrlBtn}>
+                <SvgIcon>{ICONS.share}</SvgIcon>
+              </button>
+              <button type="button" onClick={toggleFullscreen} aria-label="Tam ekran" className={ctrlBtn}>
+                <SvgIcon>{isFs ? ICONS.fsExit : ICONS.fsEnter}</SvgIcon>
+              </button>
+            </div>
+          </div>
+
+          {/* Ayarlar menüsü: oynatma hızı */}
+          {menuOpen && (
+            <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
+              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide">Oynatma hızı</p>
+              {SPEEDS.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => changeSpeed(r)}
+                  className="w-full flex items-center justify-between px-3 py-1.5 text-sm text-white hover:bg-white/10 cursor-pointer"
+                >
+                  <span>{r === 1 ? 'Normal' : `${r}x`}</span>
+                  {speed === r && <span className="text-red-500">✓</span>}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Sağ yan: kapat + yukarı/aşağı oklar */}
-        <div className="absolute left-full top-0 h-full ml-3 flex flex-col items-center justify-between py-1">
-          <button type="button" onClick={onClose} aria-label="Kapat" className={arrowBtn}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <div className="absolute z-20 top-0 h-full flex flex-col items-center justify-between py-1 right-2 sm:right-auto sm:left-full sm:ml-3 pointer-events-none">
+          <button type="button" onClick={onClose} aria-label="Kapat" className={`${arrowBtn} pointer-events-auto`}>
+            <SvgIcon>{ICONS.close}</SvgIcon>
           </button>
-          <div className="flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-3 pointer-events-auto">
             <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Önceki video" className={arrowBtn}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 15l6-6 6 6" /></svg>
+              <SvgIcon>{ICONS.up}</SvgIcon>
             </button>
             <span className="text-white/70 text-xs font-sans tabular-nums">{index + 1}/{videos.length}</span>
             <button type="button" onClick={() => go(1)} disabled={index === videos.length - 1} aria-label="Sonraki video" className={arrowBtn}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+              <SvgIcon>{ICONS.down}</SvgIcon>
             </button>
           </div>
           <div className="h-10" />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
