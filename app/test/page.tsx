@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 
-// Video veritabanı (Geçişleri test edebilmen için farklı embed URL'leri ve eksiksiz 'bg' alanlarıyla)
+// Video veritabanı
 const videoExplainers = [
   {
     id: 1,
@@ -1434,4 +1434,303 @@ export default function Home() {
                   <div className="flex space-x-3 pt-3">
                     <span className="text-red-600 font-serif italic font-normal text-2xl">2</span>
                     <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">
+                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">The Collapse of Cuba</h4>
+                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">GEOPOLITICS</p>
+                    </div>
+                  </div>
+
+                  <div className="flex space-x-3 pt-3">
+                    <span className="text-red-600 font-serif italic font-normal text-2xl">3</span>
+                    <div>
+                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Losing the ‘Big-Ass Truck’ Vote</h4>
+                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">POLITICS</p>
+                    </div>
+                  </div>
+
+                  <div className="flex space-x-3 pt-3">
+                    <span className="text-red-600 font-serif italic font-normal text-2xl">4</span>
+                    <div>
+                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Osimhen Double Fires Galatasaray Past Fenerbahçe</h4>
+                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">SPORTS</p>
+                    </div>
+                  </div>
+
+                  <div className="flex space-x-3 pt-3">
+                    <span className="text-red-600 font-serif italic font-normal text-2xl">5</span>
+                    <div>
+                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">A Halloween Myth That Can Finally Die</h4>
+                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">CULTURE</p>
+                    </div>
+                  </div>
+
+                  <div className="flex space-x-3 pt-3">
+                    <span className="text-red-600 font-serif italic font-normal text-2xl">6</span>
+                    <div>
+                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Minimalist Tech Innovations in 2026</h4>
+                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">TECH</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-b from-sky-900 via-blue-900 to-sky-950 text-white p-6 rounded-none text-center space-y-3 border border-blue-700 shadow-md">
+                <p className="text-[11px] font-serif italic text-sky-200">The VEXIA</p>
+                <h3 className="text-xl font-bold font-mono tracking-widest text-white uppercase">AI WATCHDOG</h3>
+                <div className="bg-black/60 border border-sky-400/40 py-2 px-3 rounded font-mono text-xl font-bold tracking-widest text-sky-300">
+                  108,623,915
+                </div>
+                <p className="text-[10px] font-mono tracking-widest text-sky-200 uppercase">WORKS TAKEN</p>
+
+                <p className="text-xs font-serif leading-relaxed text-sky-100/90 pt-1">
+                  Our searchable index tracks books, articles and artworks used to train AI models, so writers and publishers can check whether their work was taken.
+                </p>
+
+                <div className="border-t border-sky-400/30 pt-3 space-y-2 text-left font-mono text-[10px] uppercase tracking-wider text-sky-200">
+                  <div className="flex justify-between">
+                    <span>Publishers affected</span>
+                    <span className="font-bold text-white">4,812</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Models audited</span>
+                    <span className="font-bold text-white">137</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Added this week</span>
+                    <span className="font-bold text-sky-300">+21,406</span>
+                  </div>
+                </div>
+
+                <button type="button" className="bg-white text-black text-xs font-mono font-bold px-5 py-2 uppercase tracking-wider hover:bg-sky-100 transition-colors cursor-pointer w-full mt-2">
+                  Search Index
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      {/* FOOTER */}
+      <footer className="w-full bg-neutral-100 text-neutral-900 font-serif border-t-4 border-red-600 mt-16 pt-16 pb-12">
+        <div className="max-w-7xl mx-auto px-4 space-y-12">
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-neutral-300">
+            
+            <div className="space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Explore</h4>
+              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
+                <li><a href="#" className="hover:text-black transition-colors">World</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Politics</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Business</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Tech</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Sports</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Lifestyle</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Culture</a></li>
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch & Listen</h4>
+              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
+                <li><a href="#" className="hover:text-black transition-colors">Video Explainers</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Podcasts</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">The Feed</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Radio VEXIA</a></li>
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
+              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
+                <li><a href="#" className="hover:text-black transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Editorial Standards</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Contact Us</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Careers</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Press Inquiries</a></li>
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
+              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
+                <li><a href="#" className="hover:text-black transition-colors">X (Twitter)</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Instagram</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">YouTube</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">LinkedIn</a></li>
+                <li><a href="#" className="hover:text-black transition-colors">Spotify</a></li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2 flex flex-col justify-between p-6 bg-white border border-neutral-300 rounded-none shadow-2xs space-y-4">
+              <div className="space-y-3">
+                <img src="/logo.png" alt="The VEXIA Logo" className="h-16 w-auto object-contain ml-30" />
+                <p className="text-sm font-serif text-neutral-700 leading-relaxed italic">
+                  &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
+                </p>
+              </div>
+              <div className="pt-2 border-t border-neutral-200">
+                <span className="text-xs font-mono font-bold text-gray-900 uppercase tracking-widest">
+                  ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
+                </span>
+              </div>
+            </div>
+
+          </div>
+
+          <div className="flex flex-col md:flex-row items-center justify-between pt-2 text-xs font-mono text-neutral-700 space-y-4 md:space-y-0">
+            <div className="flex items-center space-x-3">
+              <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
+              <span>&copy; {new Date().getFullYear()} The VEXIA Publishing Group. All Rights Reserved.</span>
+            </div>
+
+            <div className="flex space-x-6 text-xs font-bold">
+              <a href="#" className="hover:text-red-600 transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-red-600 transition-colors">Terms of Service</a>
+              <a href="#" className="hover:text-red-600 transition-colors">Cookie Preferences</a>
+            </div>
+          </div>
+
+        </div>
+      </footer>
+
+      {/* YOUTUBE SHORTS MODAL PLAYER */}
+      {activeVideo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-[1px] p-4">
+          <div className="relative flex items-center">
+            
+            {/* Modal Kutu (Büyük, dikey YouTube Shorts formunda player) */}
+            <div className="relative w-[380px] sm:w-[420px] h-[85vh] max-h-[850px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
+              
+              {/* Üst Kısım: Normal logo.png solda */}
+              <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent">
+                <div className="flex items-center space-x-2">
+                  <img src="/logo.png" alt="The Vexia" className="h-6 w-auto object-contain brightness-0 invert" />
+                </div>
+              </div>
+
+              {/* Video Alanı */}
+              <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
+                <iframe
+                  src={`${activeVideo.embedUrl}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&modestbranding=1&loop=1`}
+                  title={activeVideo.title}
+                  className="w-full h-full border-0 pointer-events-none scale-125"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+
+                {/* Sağ Alt Kısımda Player Kontrol Butonları */}
+                <div className="absolute bottom-6 right-3 z-30 flex flex-col items-center space-y-4 text-white">
+                  {/* Play / Pause Butonu */}
+                  <button 
+                    type="button" 
+                    onClick={() => setIsPlaying(!isPlaying)}
+                    aria-label={isPlaying ? "Pause" : "Play"} 
+                    className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    {isPlaying ? (
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    ) : (
+                      <svg className="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    )}
+                  </button>
+
+                  {/* Ses Aç / Kapat Butonu (Play/Pause hemen altında) */}
+                  <button 
+                    type="button" 
+                    onClick={() => setIsMuted(!isMuted)}
+                    aria-label={isMuted ? "Unmute" : "Mute"} 
+                    className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    {isMuted ? (
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                    ) : (
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    )}
+                  </button>
+
+                  {/* Altyazı (CC) Butonu */}
+                  <button 
+                    type="button" 
+                    onClick={() => setCcActive(!ccActive)}
+                    aria-label="Captions" 
+                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer font-bold text-[10px] font-mono ${ccActive ? 'bg-red-600 text-white' : 'bg-black/40 hover:bg-black/70 text-white'}`}
+                  >
+                    CC
+                  </button>
+
+                  {/* Paylaş Butonu */}
+                  <button 
+                    type="button" 
+                    onClick={() => {
+                      navigator.clipboard?.writeText(window.location.href);
+                      setShareFeedback(true);
+                      setTimeout(() => setShareFeedback(false), 2000);
+                    }}
+                    aria-label="Share" 
+                    className="w-9 h-9 bg-black/40 hover:bg-black/70 rounded-full flex items-center justify-center transition-colors cursor-pointer relative"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.15c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+                    </svg>
+                    {shareFeedback && (
+                      <span className="absolute -left-16 bg-white text-black text-[9px] font-mono py-0.5 px-1.5 rounded shadow">Kopyalandı</span>
+                    )}
+                  </button>
+                </div>
+
+                {/* Alt Bilgi / Başlık Alanı */}
+                <div className="absolute bottom-4 left-4 right-16 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-2">
+                  {activeVideo.title}
+                </div>
+              </div>
+
+            </div>
+
+            {/* Kapatma Butonu ve Sağda Aşağı/Yukarı Oklar (Player'ın DIŞINDA, en sağ üstte ok hizasında) */}
+            <div className="absolute -right-14 sm:-right-16 top-0 bottom-0 flex flex-col justify-between py-2 z-40 pointer-events-none">
+              {/* Kapat Butonu (Okların tam hizasında, en üstte ve player dışında) */}
+              <div className="flex justify-center pointer-events-auto">
+                <button 
+                  type="button" 
+                  onClick={() => setActiveVideoIndex(null)}
+                  aria-label="Close"
+                  className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200 font-bold text-sm"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Aşağı/Yukarı Ok Butonları */}
+              <div className="flex flex-col space-y-3 pointer-events-auto">
+                <button
+                  type="button"
+                  onClick={handlePrevVideo}
+                  aria-label="Previous Video"
+                  className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200"
+                >
+                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextVideo}
+                  aria-label="Next Video"
+                  className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200"
+                >
+                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
