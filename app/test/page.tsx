@@ -1580,10 +1580,10 @@ export default function Home() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
           <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
             
-            {/* Üst Kısım: Vexia Logosu ve Kapatma Butonu */}
+            {/* Üst Kısım: Normal logo.png solda, kapatma butonu sağda */}
             <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent">
               <div className="flex items-center space-x-2">
-                <img src="/logo-text.png" alt="The Vexia" className="h-5 w-auto brightness-0 invert object-contain" />
+                <img src="/logo.png" alt="The Vexia" className="h-6 w-auto object-contain" />
               </div>
               <button 
                 type="button" 
@@ -1604,13 +1604,13 @@ export default function Home() {
                 allowFullScreen
               ></iframe>
 
-              {/* Sağ Kenarda Aşağı/Yukarı Scroll (Değiştirme) Butonları */}
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 z-30 flex flex-col space-y-3">
+              {/* Aşağı/Yukarı Scroll (Değiştirme) Butonları: Videonun HEMEN DIŞINDA SAĞDA */}
+              <div className="absolute -right-14 top-1/2 -translate-y-1/2 z-30 flex flex-col space-y-3">
                 <button
                   type="button"
                   onClick={handlePrevVideo}
                   aria-label="Previous Video"
-                  className="w-10 h-10 bg-black/60 hover:bg-black/90 text-white rounded-full shadow-lg flex items-center justify-center border border-white/20 transition-all cursor-pointer"
+                  className="w-10 h-10 bg-black/80 hover:bg-black text-white rounded-full shadow-lg flex items-center justify-center border border-white/20 transition-all cursor-pointer"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
@@ -1620,7 +1620,7 @@ export default function Home() {
                   type="button"
                   onClick={handleNextVideo}
                   aria-label="Next Video"
-                  className="w-10 h-10 bg-black/60 hover:bg-black/90 text-white rounded-full shadow-lg flex items-center justify-center border border-white/20 transition-all cursor-pointer"
+                  className="w-10 h-10 bg-black/80 hover:bg-black text-white rounded-full shadow-lg flex items-center justify-center border border-white/20 transition-all cursor-pointer"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
