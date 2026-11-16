@@ -248,7 +248,8 @@ const ICONS = {
 };
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
-const HEADER_H = 48;
+const HEADER_H = 76;
+const WIDTH_FACTOR = 1.15; // 9/16 oranına göre ne kadar daha geniş olacağı
 const FOOTER_H = 120;
 
 type ShortItem = { id: number; title: string; embedUrl: string };
@@ -287,7 +288,6 @@ function ShortsModal({
   const [duration, setDuration] = useState(0);
   const [buffered, setBuffered] = useState(0);
   const [scrubFrac, setScrubFrac] = useState<number | null>(null);
-  const [captionsOn, setCaptionsOn] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFs, setIsFs] = useState(false);
@@ -339,39 +339,6 @@ function ShortsModal({
     const t = Math.max(0, Math.min(d || Infinity, p.getCurrentTime() + delta));
     p.seekTo(t, true);
     setTime(t);
-  };
-
-  const toggleCaptions = () => {
-    const p = playerRef.current;
-    if (!p) return;
-    if (captionsOn) {
-      try {
-        p.setOption('captions', 'track', {});
-        p.unloadModule('captions');
-      } catch {}
-      setCaptionsOn(false);
-      return;
-    }
-    try {
-      p.loadModule('captions');
-      setTimeout(() => {
-        try {
-          const list: any[] = p.getOption('captions', 'tracklist') || [];
-          if (list.length) {
-            const tr = list.find((t) => t.languageCode?.startsWith('tr')) || list[0];
-            p.setOption('captions', 'track', { languageCode: tr.languageCode });
-            setCaptionsOn(true);
-          } else {
-            p.unloadModule('captions');
-            showToast('Bu videoda altyazı yok');
-          }
-        } catch {
-          showToast('Altyazı kullanılamıyor');
-        }
-      }, 400);
-    } catch {
-      showToast('Altyazı kullanılamıyor');
-    }
   };
 
   const changeSpeed = (r: number) => {
@@ -478,8 +445,6 @@ function ShortsModal({
       case 'K': e.preventDefault(); togglePlay(); break;
       case 'm':
       case 'M': toggleMute(); break;
-      case 'c':
-      case 'C': toggleCaptions(); break;
       case 'f':
       case 'F': toggleFullscreen(); break;
       case 'Escape': if (!(document as any).fullscreenElement) onClose(); break;
@@ -604,10 +569,6 @@ function ShortsModal({
     setTime(0);
     setDuration(0);
     setBuffered(0);
-    if (captionsOn) {
-      try { playerRef.current?.unloadModule('captions'); } catch {}
-      setCaptionsOn(false);
-    }
     const p = playerRef.current;
     if (p && typeof p.loadVideoById === 'function') {
       p.loadVideoById(getYouTubeId(videos[index].embedUrl));
@@ -637,7 +598,7 @@ function ShortsModal({
         style={{
           ['--h' as any]: isFs ? '100vh' : 'min(92vh, 860px)',
           height: 'var(--h)',
-          width: `calc((var(--h) - ${HEADER_H + FOOTER_H}px) * 9 / 16)`,
+          width: `calc((var(--h) - ${HEADER_H + FOOTER_H}px) * 9 / 16 * ${WIDTH_FACTOR})`,
           minWidth: 280,
         }}
       >
@@ -646,7 +607,7 @@ function ShortsModal({
           <img
             src={SHORTS_LOGO}
             alt="The Vexia"
-            className="h-7 w-auto object-contain"
+            className="h-11 w-auto object-contain"
             onError={(e) => {
               const t = e.currentTarget;
               if (!t.dataset.fb) { t.dataset.fb = '1'; t.src = SHORTS_LOGO_FALLBACK; }
@@ -658,7 +619,8 @@ function ShortsModal({
         <div className="relative flex-1 min-h-0 bg-black overflow-hidden">
           <div
             ref={hostRef}
-            className="absolute inset-0 pointer-events-none [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
+            className="absolute left-0 top-1/2 w-full -translate-y-1/2 pointer-events-none [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
+            style={{ aspectRatio: '9 / 16' }}
           />
 
           {/* Dokunma/tıklama/kaydırma katmanı: tıkla = oynat/duraklat, kaydır = sonraki/önceki */}
@@ -773,15 +735,6 @@ function ShortsModal({
               </button>
             </div>
             <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={toggleCaptions}
-                aria-label="Altyazı"
-                aria-pressed={captionsOn}
-                className={`${ctrlBtn} ${captionsOn ? '!bg-white !text-black' : ''}`}
-              >
-                <SvgIcon>{ICONS.cc}</SvgIcon>
-              </button>
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
