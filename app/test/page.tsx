@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 
-// Video veritabanı
+// Test edebilmen için 4 farklı embed URL'sine sahip video veritabanı
 const videoExplainers = [
   {
     id: 1,
@@ -12,7 +12,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" // Rick Astley
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/embed/5qap5aO4i9A" // Lofi / Chill Beats
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/embed/jfKfPfyJRdk" // Lofi Girl Live / Relaxing
   },
   {
     id: 4,
@@ -39,25 +39,7 @@ const videoExplainers = [
     img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
     badge: "EUXL",
     bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 5,
-    title: "EU digital wallet: 24 members will miss deadline",
-    duration: "02:43",
-    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
-    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
-    id: 6,
-    title: "Quantum computing breakthrough in European research centers",
-    duration: "03:10",
-    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    badge: "TECH",
-    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/embed/LXb3EKWsInQ" // Nature / Cinematic
   }
 ];
 
@@ -188,6 +170,42 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Modal açıkken klavye ok tuşları ve fare tekerleği (scroll) ile video geçişi
+  useEffect(() => {
+    if (activeVideoIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        setActiveVideoIndex((prev) => (prev !== null && prev < videoExplainers.length - 1 ? prev + 1 : 0));
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setActiveVideoIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : videoExplainers.length - 1));
+      } else if (e.key === 'Escape') {
+        setActiveVideoIndex(null);
+      }
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (e.deltaY > 0) {
+        // Aşağı scroll -> Sonraki video
+        setActiveVideoIndex((prev) => (prev !== null && prev < videoExplainers.length - 1 ? prev + 1 : 0));
+      } else if (e.deltaY < 0) {
+        // Yukarı scroll -> Önceki video
+        setActiveVideoIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : videoExplainers.length - 1));
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('wheel', handleWheel, { passive: false });
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('wheel', handleWheel);
+    };
+  }, [activeVideoIndex]);
 
   const scroll = (ref: React.RefObject<HTMLDivElement | null>, direction: 'left' | 'right') => {
     if (ref.current) {
@@ -1575,18 +1593,18 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* YOUTUBE SHORTS MODAL PLAYER */}
+      {/* YOUTUBE SHORTS MODAL PLAYER (Düşük Blur, Ekranı Kaplayan Dikey Boyut, Dış Butonlar ve Scroll ile Video Değişimi) */}
       {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px] p-4">
           <div className="relative flex items-center">
             
-            {/* Modal Kutu (Video Alanı) */}
-            <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
+            {/* Modal Kutu (Büyük, dikey YouTube Shorts formunda player) */}
+            <div className="relative w-[380px] sm:w-[420px] h-[85vh] max-h-[850px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
               
               {/* Üst Kısım: Normal logo.png solda, kapatma butonu sağda */}
               <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent">
                 <div className="flex items-center space-x-2">
-                  <img src="/logo.png" alt="The Vexia" className="h-6 w-auto object-contain" />
+                  <img src="/logo.png" alt="The Vexia" className="h-6 w-auto object-contain brightness-0 invert" />
                 </div>
                 <button 
                   type="button" 
@@ -1637,15 +1655,15 @@ export default function Home() {
 
             </div>
 
-            {/* Aşağı/Yukarı Scroll (Değiştirme) Butonları: VİDEONUN DIŞINDA SAĞDA */}
-            <div className="absolute -right-16 flex flex-col space-y-3 z-40">
+            {/* Aşağı/Yukarı Oklar: Videonun HEMEN DIŞINDA SAĞDA (küçültülmüş, şık butonlar) */}
+            <div className="absolute -right-14 sm:-right-16 flex flex-col space-y-3 z-40">
               <button
                 type="button"
                 onClick={handlePrevVideo}
                 aria-label="Previous Video"
-                className="w-12 h-12 bg-white hover:bg-gray-100 text-black rounded-full shadow-xl flex items-center justify-center transition-all cursor-pointer border border-gray-300"
+                className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
                 </svg>
               </button>
@@ -1653,9 +1671,9 @@ export default function Home() {
                 type="button"
                 onClick={handleNextVideo}
                 aria-label="Next Video"
-                className="w-12 h-12 bg-white hover:bg-gray-100 text-black rounded-full shadow-xl flex items-center justify-center transition-all cursor-pointer border border-gray-300"
+                className="w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-black rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer border border-gray-200"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
