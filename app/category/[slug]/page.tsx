@@ -9,13 +9,12 @@ import PoetryPage from '@/app/poetry/page';
 import PoetsPage from '@/app/poets/page';
 import VideoPage from '@/app/video/page';
 
-// Ortak şablon bileşenimiz
-import StandardCategoryView from '@/app/standardcategoryview/page';
+// Ekran görüntüsünde kurduğumuz ortak şablon bileşenimiz
+import StandardCategoryView from '@/app/standardcategoryview/StandardCategoryView/page';
 
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
 
-  // Gelen kategori adına göre hangi özel veya ortak tasarımın açılacağını yönetiyoruz
   switch (slug.toLowerCase()) {
     case 'biographies':
       return <BiographiesPage />;
