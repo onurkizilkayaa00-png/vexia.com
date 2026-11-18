@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
 
 // Video veritabanı (hepsi YouTube Shorts / dikey videolar)
@@ -186,6 +187,7 @@ const categories = [
   { label: "Economy", href: "/category/economy" },
   { label: "Tv-series", href: "/category/tv-series" },
   { label: "Tv-shows", href: "/category/tv-shows" },
+  { label: "Entertainment", href: "/category/entertainment" },
   { label: "Poetry", href: "/category/poetry" },
   { label: "Gastronomy", href: "/category/gastronomy" },
   { label: "Travel", href: "/category/travel" },
@@ -195,6 +197,32 @@ const categories = [
   { label: "Poems", href: "/category/poems" },
   { label: "Poets", href: "/category/poets" },
   { label: "The Feed", href: "/category/the-feed" }
+];
+
+// Site genelindeki sayfa adresleri (kategori sayfalarındaki categoryData.ts ile aynı).
+// Sayfası henüz yoksa adres 404 verir; sayfayı oluşturunca otomatik çalışır.
+const siteLinks = {
+  popular: "/category/popular",
+  latest: "/category/latest",
+  search: "/search",                   // ?q=aranan-kelime ile gelir
+  signIn: "/sign-in",
+  about: "/about",
+  editorial: "/editorial-standards",
+  contact: "/contact",
+  privacy: "/privacy-policy",
+  terms: "/terms-of-service",
+  cookies: "/cookie-preferences",
+  shorts: "/category/shorts-video"
+};
+
+// "Follow us" menüsü ve footer'daki sosyal medya linkleri.
+// DİKKAT: Geçici ana sayfa adresleri. Kendi hesap adreslerinle değiştir (örnek: "https://x.com/thevexia").
+const socialLinks = [
+  { label: "X (Twitter)", href: "https://x.com" },
+  { label: "Instagram", href: "https://www.instagram.com" },
+  { label: "YouTube", href: "https://www.youtube.com" },
+  { label: "Facebook", href: "https://www.facebook.com" },
+  { label: "TikTok", href: "https://www.tiktok.com" }
 ];
 
 // Haber listeleri (Entertainment & Economy sağ blok)
@@ -861,6 +889,30 @@ export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
+  const router = useRouter();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [followOpen, setFollowOpen] = useState(false);
+  const followRef = useRef<HTMLDivElement>(null);
+
+  // "Follow us" menüsü dışarı tıklanınca kapansın
+  useEffect(() => {
+    if (!followOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (followRef.current && !followRef.current.contains(e.target as Node)) setFollowOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [followOpen]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) return;
+    setSearchOpen(false);
+    setQuery('');
+    router.push(`${siteLinks.search}?q=${encodeURIComponent(q)}`);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -980,11 +1032,26 @@ export default function Home() {
                 )}
               </div>
 
-              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+              <button type="button" aria-label="Search" aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)} className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-3.5 h-3.5 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
+
+              {searchOpen && (
+                <form onSubmit={handleSearch} className="flex items-center">
+                  <input
+                    autoFocus
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Escape') { setSearchOpen(false); setQuery(''); } }}
+                    placeholder="Search..."
+                    aria-label="Search The Vexia"
+                    className={`w-28 sm:w-36 md:w-44 text-[13px] bg-transparent border-b outline-none py-0.5 ${darkMode ? "border-neutral-600 text-gray-200 placeholder-neutral-500" : "border-gray-400 text-gray-900 placeholder-gray-400"}`}
+                  />
+                </form>
+              )}
 
 
               {/* Dark mode (mobil: solda, arama ikonunun yanında) */}
@@ -1008,8 +1075,8 @@ export default function Home() {
                 )}
               </button>
 
-              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
-              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</span>
+              {!searchOpen && <Link href={siteLinks.popular} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</Link>}
+              {!searchOpen && <Link href={siteLinks.latest} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</Link>}
             </div>
 
             {/* ORTA KISIM: LOGO */}
@@ -1067,8 +1134,34 @@ export default function Home() {
                 )}
               </button>
 
-              <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs">Follow us</a>
+              <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</Link>
+              <div ref={followRef} className="relative">
+                <button
+                  type="button"
+                  aria-haspopup="true"
+                  aria-expanded={followOpen}
+                  onClick={() => setFollowOpen((v) => !v)}
+                  className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs cursor-pointer"
+                >
+                  Follow us
+                </button>
+                {followOpen && (
+                  <div className={`absolute right-0 top-full mt-2 z-50 w-44 border shadow-2xl rounded-md py-2 font-sans text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}>
+                    {socialLinks.map((s) => (
+                      <a
+                        key={s.label}
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setFollowOpen(false)}
+                        className="block px-4 py-2 hover:text-red-600 transition-colors"
+                      >
+                        {s.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
 
           </div>
@@ -1855,9 +1948,9 @@ export default function Home() {
                       Latest
                     </h2>
                   </div>
-                  <a href="#" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
+                  <Link href={siteLinks.latest} className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                     Rankings
-                  </a>
+                  </Link>
                 </div>
 
                 <div className={`space-y-4 divide-y font-serif ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
@@ -1910,27 +2003,27 @@ export default function Home() {
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><Link href="/category/shorts-video" className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
+                <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><a href="#" className="hover:text-red-600 transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Editorial Standards</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Contact Us</a></li>
+                <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">About Us</Link></li>
+                <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">Editorial Standards</Link></li>
+                <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">Contact Us</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><a href="#" className="hover:text-red-600 transition-colors">X (Twitter)</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Instagram</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">YouTube</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Facebook</a></li>
-                <li><a href="#" className="hover:text-red-600 transition-colors">Tiktok</a></li>
+                {socialLinks.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">{s.label}</a>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -1960,9 +2053,9 @@ export default function Home() {
             </div>
 
             <div className="flex space-x-6 text-xs font-bold">
-              <a href="#" className="hover:text-red-600 transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-red-600 transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-red-600 transition-colors">Cookie Preferences</a>
+              <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">Privacy Policy</Link>
+              <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">Terms of Service</Link>
+              <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">Cookie Preferences</Link>
             </div>
           </div>
 
