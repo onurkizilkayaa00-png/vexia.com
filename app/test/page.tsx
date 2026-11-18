@@ -724,10 +724,10 @@ export default function LatestNewsPage() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER (test sayfasındaki yapı ile birebir aynı) */}
+      {/* 2. HEADER */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
-          darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
+          darkMode ? "bg-[#0a0a0b] border-neutral-800 text-[#f3f1ee]" : "bg-white border-gray-200 text-gray-900"
         } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
@@ -737,8 +737,8 @@ export default function LatestNewsPage() {
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
 
-            {/* SOL KISIM */}
-            <div className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            {/* SOL KISIM (Yazılar kaldırıldı, sadece ikonlar var) */}
+            <div className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-white text-gray-900"}`}>
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
@@ -769,7 +769,7 @@ export default function LatestNewsPage() {
                   onClick={() => {
                     if (window.innerWidth < 768) setMenuOpen(!menuOpen);
                   }}
-                  className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}
+                  className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-[#f3f1ee] hover:text-white" : "text-gray-800 hover:text-black"}`}
                 >
                   <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
@@ -778,7 +778,7 @@ export default function LatestNewsPage() {
 
                 {menuOpen && (
                   <div
-                    className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-6 w-[340px] sm:w-[620px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
+                    className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-6 w-[340px] sm:w-[620px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-[#f3f1ee]" : "bg-white border-gray-200 text-gray-900"}`}
                     onMouseEnter={() => {
                       if (window.innerWidth >= 768) {
                         clearTimeout(closeTimerRef.current);
@@ -808,7 +808,7 @@ export default function LatestNewsPage() {
                 )}
               </div>
 
-              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-[#f3f1ee] hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-3.5 h-3.5 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -818,7 +818,7 @@ export default function LatestNewsPage() {
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
                 className={`md:hidden w-5 h-5 p-0 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
-                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
+                  darkMode ? "text-[#f3f1ee] hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
                 aria-label="Toggle Dark/Light Mode"
               >
@@ -833,9 +833,6 @@ export default function LatestNewsPage() {
                   </svg>
                 )}
               </button>
-
-              <Link href="/" className={`text-[13px] font-normal tracking-wide hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</Link>
-              <Link href="/latest" className={`text-[13px] font-normal tracking-wide hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</Link>
             </div>
 
             {/* ORTA KISIM: LOGO */}
@@ -872,12 +869,12 @@ export default function LatestNewsPage() {
             </div>
 
             {/* SAĞ KISIM */}
-            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-white text-gray-900"}`}>
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
                 className={`p-1 hidden md:flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
-                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
+                  darkMode ? "text-[#f3f1ee] hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
                 aria-label="Toggle Dark/Light Mode"
               >
@@ -893,7 +890,7 @@ export default function LatestNewsPage() {
                 )}
               </button>
 
-              <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
+              <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-[#f3f1ee] hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
               <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs">Follow us</a>
             </div>
 
@@ -907,40 +904,37 @@ export default function LatestNewsPage() {
       {/* MAIN CONTAINER */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-[50px] sm:pt-12 pb-16 space-y-10">
         
-        {/* Sayfa Başlığı ve Açıklaması */}
-        <div className="space-y-2 border-b border-black pb-6">
-          <h1 className="text-4xl sm:text-5xl font-normal font-serif tracking-tight text-black">
+        {/* Sayfa Başlığı (Alt yazı tamamen kaldırıldı) */}
+        <div className={`space-y-2 border-b pb-6 ${darkMode ? "border-neutral-700" : "border-black"}`}>
+          <h1 className={`text-4xl sm:text-5xl font-normal font-serif tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-black"}`}>
             Latest News
           </h1>
-          <p className="text-gray-600 font-sans text-base">
-            Stay informed with the latest updates from around the world.
-          </p>
         </div>
 
-        {/* ÜST ÖNE ÇIKAN BÜYÜK MANŞET (TOP FEATURED STORY - 600x300 Boyutunda) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 border-b border-gray-200">
+        {/* ÜST ÖNE ÇIKAN BÜYÜK MANŞET (Kenar boşlukları silindi, tam 600x300 görsel boyutu) */}
+        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
           
-          {/* Sol: Büyük Görsel (600x300) */}
-          <div className="lg:col-span-7 overflow-hidden rounded-xs bg-gray-100 group cursor-pointer flex justify-center">
+          {/* Sol: Büyük Görsel (Kutular/arkaplan kaldırıldı, tam görsel) */}
+          <div className="lg:col-span-7 group cursor-pointer flex justify-start">
             <img 
               src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" 
               alt="Manhattan Skyline" 
               style={{ width: '600px', height: '300px' }}
-              className="object-cover group-hover:scale-102 transition-transform duration-500 max-w-full" 
+              className="object-cover group-hover:scale-102 transition-transform duration-500 max-w-full rounded-xs" 
             />
           </div>
 
           {/* Sağ: Manşet Metni */}
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-normal leading-tight font-serif hover:underline cursor-pointer text-gray-900">
+            <h2 className={`text-3xl sm:text-4xl font-normal leading-tight font-serif hover:underline cursor-pointer ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
               Global Leaders Commit to Stronger Climate Action
             </h2>
             
-            <p className="text-gray-600 font-serif text-lg leading-relaxed">
+            <p className={`font-serif text-lg leading-relaxed ${darkMode ? "text-neutral-300" : "text-gray-600"}`}>
               World leaders have renewed their commitment to accelerate climate action, pledging deeper emissions cuts in the years ahead.
             </p>
             
-            <div className="flex items-center space-x-4 text-xs font-mono text-gray-500 pt-2 border-t border-gray-100">
+            <div className={`flex items-center space-x-4 text-xs font-mono pt-2 border-t ${darkMode ? "border-neutral-800 text-neutral-400" : "border-gray-100 text-gray-500"}`}>
               <span className="flex items-center gap-1">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -948,14 +942,14 @@ export default function LatestNewsPage() {
                 2m ago
               </span>
               <span>&bull;</span>
-              <span className="font-bold text-gray-800 uppercase tracking-wider">World</span>
+              <span className={`font-bold uppercase tracking-wider ${darkMode ? "text-neutral-200" : "text-gray-800"}`}>World</span>
             </div>
           </div>
 
         </div>
 
         {/* KRONOLOJİK HABER AKIŞI (LATEST FEED LIST - Default 40 Adet) */}
-        <div className="divide-y divide-gray-200">
+        <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
           {allLatestFeedItems.slice(0, visibleCount).map((item) => (
             <article key={item.id} className="py-6 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center group cursor-pointer">
               
@@ -964,23 +958,23 @@ export default function LatestNewsPage() {
                 <span className="text-red-600 font-mono font-bold text-sm block">
                   {item.time}
                 </span>
-                <span className="text-gray-600 font-sans text-xs uppercase tracking-wider font-semibold block">
+                <span className={`font-sans text-xs uppercase tracking-wider font-semibold block ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                   {item.category}
                 </span>
               </div>
 
               {/* Orta: Başlık ve Açıklama */}
               <div className="md:col-span-7 space-y-2">
-                <h3 className="text-xl sm:text-2xl font-normal font-serif group-hover:underline leading-snug text-gray-900">
+                <h3 className={`text-xl sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   {item.title}
                 </h3>
-                <p className="text-gray-600 font-serif text-sm sm:text-base leading-relaxed">
+                <p className={`font-serif text-sm sm:text-base leading-relaxed ${darkMode ? "text-neutral-300" : "text-gray-600"}`}>
                   {item.description}
                 </p>
               </div>
 
               {/* Sağ: Thumbnail Görsel */}
-              <div className="md:col-span-3 overflow-hidden rounded-xs bg-gray-100 h-28 sm:h-32">
+              <div className={`md:col-span-3 overflow-hidden rounded-xs h-28 sm:h-32 ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                 <img 
                   src={item.img} 
                   alt={item.title} 
@@ -992,13 +986,15 @@ export default function LatestNewsPage() {
           ))}
         </div>
 
-        {/* LOAD MORE NEWS BUTONU (Her tıklamada +40 haber) */}
+        {/* LOAD MORE NEWS BUTONU */}
         {visibleCount < allLatestFeedItems.length && (
           <div className="pt-8 flex justify-center">
             <button
               type="button"
               onClick={handleLoadMore}
-              className="px-8 py-3 rounded-full border border-gray-400 hover:border-black text-xs font-mono font-bold tracking-widest uppercase flex items-center space-x-2 transition-colors bg-white hover:bg-gray-50 cursor-pointer"
+              className={`px-8 py-3 rounded-full border text-xs font-mono font-bold tracking-widest uppercase flex items-center space-x-2 transition-colors cursor-pointer ${
+                darkMode ? "border-neutral-700 bg-neutral-900 text-[#f3f1ee] hover:bg-neutral-800 hover:border-neutral-500" : "border-gray-400 bg-white text-gray-900 hover:border-black hover:bg-gray-50"
+              }`}
             >
               <span>Load More News</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1010,7 +1006,7 @@ export default function LatestNewsPage() {
 
       </main>
 
-      {/* FOOTER (Test sayfasındaki footer ile birebir aynı) */}
+      {/* FOOTER */}
       <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
         <div className="max-w-7xl mx-auto px-4 space-y-10">
           
