@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 const videoExplainers = [
   {
     id: 1,
+    date: "2026-11-19T08:45",
     title: "EU and Canada 'stronger together' - Carney speaks to EU Parliament",
     img: "https://i.ytimg.com/vi/WLdJh67rJIU/hqdefault.jpg",
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
@@ -15,6 +16,7 @@ const videoExplainers = [
   },
   {
     id: 2,
+    date: "2026-11-19T07:20",
     title: "'Send them back' chants in EU Parliament after anti-migrant bill passes",
     img: "https://i.ytimg.com/vi/CP1SAz_OtpE/hqdefault.jpg",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
@@ -22,6 +24,7 @@ const videoExplainers = [
   },
   {
     id: 3,
+    date: "2026-11-18T19:10",
     title: "European Parliament's Rima Hassan: I'm a target of 'political harassment'",
     img: "https://i.ytimg.com/vi/vFjWqlqLsiI/hqdefault.jpg",
     bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
@@ -29,6 +32,7 @@ const videoExplainers = [
   },
   {
     id: 4,
+    date: "2026-11-18T15:35",
     title: "YouTuber Elected to EU Parliament: The Future of Politics?",
     img: "https://i.ytimg.com/vi/YBN9CHrkkWE/hqdefault.jpg",
     bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
@@ -36,6 +40,7 @@ const videoExplainers = [
   },
   {
     id: 5,
+    date: "2026-11-18T11:00",
     title: "Is it true? The European Parliament on disinformation",
     img: "https://i.ytimg.com/vi/FhVvlVC6kjU/hqdefault.jpg",
     bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
@@ -43,6 +48,7 @@ const videoExplainers = [
   },
   {
     id: 6,
+    date: "2026-11-17T22:15",
     title: "Euronews Albania: Lajmet kryesore",
     img: "https://i.ytimg.com/vi/zlel6omRx5M/hqdefault.jpg",
     bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
@@ -100,72 +106,72 @@ const liveMatches = [
 
 // Entertainment verileri
 const entertainmentVerticals = [
-  { id: 1, title: "Have You Seen Dune: Part Two? Don't Miss This Epic", badge: "MUST WATCH", img: "https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
-  { id: 2, title: "Have You Watched The Last of Us? Don't Miss It", badge: "BINGE-WORTHY", img: "https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
-  { id: 3, title: "Have You Played Cyberpunk 2077? Don't Miss Out", badge: "MUST PLAY", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" }
+  { id: 1, articleId: "ent-dune-part-two", date: "2026-11-19T13:10", title: "Have You Seen Dune: Part Two? Don't Miss This Epic", badge: "MUST WATCH", img: "https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
+  { id: 2, articleId: "ent-the-last-of-us", date: "2026-11-18T20:00", title: "Have You Watched The Last of Us? Don't Miss It", badge: "BINGE-WORTHY", img: "https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
+  { id: 3, articleId: "ent-cyberpunk-2077", date: "2026-11-17T16:45", title: "Have You Played Cyberpunk 2077? Don't Miss Out", badge: "MUST PLAY", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" }
 ];
 
 // Lifestyle sağ sütunlar
 const lifestyleColA = [
-  { id: "style-1", title: "Nordic Culinary Trends Shaping Fine Dining", tag: "GASTRONOMY", alt: "Gastronomy", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" },
-  { id: "style-2", title: "Hidden Coastal Retreats of Southern Europe", tag: "TRAVEL", alt: "Travel", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" },
-  { id: "style-3", title: "Minimalist Tech Innovations in 2026", tag: "TECH", alt: "Tech Gadgets", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" },
-  { id: "style-4", title: "Living Spaces & Interior Art Trends", tag: "CULTURE", alt: "Art & Living", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" }
+  { id: "style-1", date: "2026-11-19T10:40", title: "Nordic Culinary Trends Shaping Fine Dining", tag: "GASTRONOMY", alt: "Gastronomy", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-2", date: "2026-11-18T18:25", title: "Hidden Coastal Retreats of Southern Europe", tag: "TRAVEL", alt: "Travel", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-3", date: "2026-11-18T12:10", title: "Minimalist Tech Innovations in 2026", tag: "TECH", alt: "Tech Gadgets", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-4", date: "2026-11-17T20:35", title: "Living Spaces & Interior Art Trends", tag: "CULTURE", alt: "Art & Living", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" }
 ];
 
 const lifestyleColB = [
-  { id: "high-1", title: "Modern Workspace Culture Evolving Globally", tag: "LIFESTYLE", alt: "Workspace", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" },
-  { id: "high-2", title: "Urban Architecture Redefining Skylines", tag: "ARCHITECTURE", alt: "Architecture", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
-  { id: "high-3", title: "Sustainable Homes and Green Architecture", tag: "DESIGN", alt: "Eco Living", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" },
-  { id: "high-4", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
+  { id: "high-1", date: "2026-11-19T09:05", title: "Modern Workspace Culture Evolving Globally", tag: "LIFESTYLE", alt: "Workspace", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-2", date: "2026-11-18T16:50", title: "Urban Architecture Redefining Skylines", tag: "ARCHITECTURE", alt: "Architecture", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-3", date: "2026-11-17T13:30", title: "Sustainable Homes and Green Architecture", tag: "DESIGN", alt: "Eco Living", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-4", date: "2026-11-16T19:20", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
 ];
 
 // Sports haberleri
 const sportsNews = [
-  { id: "sports-haaland", tag: "MANCHESTER CITY", title: "Haaland Continues Historical Goal-Scoring Run in Premier League", img: "/haaland.png", alt: "Erling Haaland" },
-  { id: "sports-messi", tag: "ARGENTINA", title: "Lionel Messi Leads Argentina with Inspiring Performance on International Duty", img: "/messi.png", alt: "Lionel Messi" },
-  { id: "sports-yamal", tag: "FC BARCELONA", title: "Lamine Yamal Shines as Barcelona Secure Masterclass Victory", img: "/yamal.png", alt: "Lamine Yamal" },
-  { id: "sports-osimhen", tag: "GALATASARAY", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby", img: "/osimhen.png", alt: "Osimhen" }
+  { id: "sports-haaland", date: "2026-11-19T07:55", tag: "MANCHESTER CITY", title: "Haaland Continues Historical Goal-Scoring Run in Premier League", img: "/haaland.png", alt: "Erling Haaland" },
+  { id: "sports-messi", date: "2026-11-18T23:10", tag: "ARGENTINA", title: "Lionel Messi Leads Argentina with Inspiring Performance on International Duty", img: "/messi.png", alt: "Lionel Messi" },
+  { id: "sports-yamal", date: "2026-11-18T21:15", tag: "FC BARCELONA", title: "Lamine Yamal Shines as Barcelona Secure Masterclass Victory", img: "/yamal.png", alt: "Lamine Yamal" },
+  { id: "sports-osimhen", date: "2026-11-18T22:45", tag: "GALATASARAY", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby", img: "/osimhen.png", alt: "Osimhen" }
 ];
 
 // THE FEED sol blok
 const feedItems = [
-  { id: 1, title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE", alt: "Cottagecore", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
-  { id: 2, title: "Why Are We Obsessed With Unhinged Mascot Branding?", tag: "TRENDS", alt: "Mascot Branding", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
-  { id: 3, title: "The Viral Meme Formats Defining Modern Satire", tag: "VIRAL", alt: "Memes", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
-  { id: 4, title: "Top Emerging Global Hubs for Remote Workers", tag: "LIFESTYLE", alt: "Digital Nomad", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
-  { id: 5, title: "Specialty Coffee Spots Taking Over European Metropolises", tag: "GASTRONOMY", alt: "Coffee Culture", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" },
-  { id: 6, title: "The Unexpected Resurgence of Early 2000s Compact Cameras", tag: "TECH NOSTALGIA", alt: "Vintage Tech", img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=80" }
+  { id: 1, articleId: "feed-cottagecore-2", date: "2026-11-19T11:25", title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE", alt: "Cottagecore", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+  { id: 2, articleId: "feed-mascot-branding", date: "2026-11-19T06:50", title: "Why Are We Obsessed With Unhinged Mascot Branding?", tag: "TRENDS", alt: "Mascot Branding", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+  { id: 3, articleId: "feed-viral-memes", date: "2026-11-18T22:30", title: "The Viral Meme Formats Defining Modern Satire", tag: "VIRAL", alt: "Memes", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
+  { id: 4, articleId: "feed-remote-hubs", date: "2026-11-18T14:05", title: "Top Emerging Global Hubs for Remote Workers", tag: "LIFESTYLE", alt: "Digital Nomad", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
+  { id: 5, articleId: "feed-specialty-coffee", date: "2026-11-17T18:40", title: "Specialty Coffee Spots Taking Over European Metropolises", tag: "GASTRONOMY", alt: "Coffee Culture", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" },
+  { id: 6, articleId: "feed-compact-cameras", date: "2026-11-17T09:15", title: "The Unexpected Resurgence of Early 2000s Compact Cameras", tag: "TECH NOSTALGIA", alt: "Vintage Tech", img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=80" }
 ];
 
 // THE FEED sağ blok
 const feedPosters = [
-  { id: "feed-poster-1", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Leonardo_DiCaprio_-_BFI_Southbank.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
-  { id: "feed-poster-2", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
-  { id: "feed-poster-3", tag: "WEEKEND READ", title: "Why Short Escapes Are the New Travel Status Symbol", alt: "Weekend Escape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" }
+  { id: "feed-poster-1", date: "2026-11-19T12:30", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Leonardo_DiCaprio_-_BFI_Southbank.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
+  { id: "feed-poster-2", date: "2026-11-18T17:55", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
+  { id: "feed-poster-3", date: "2026-11-17T11:45", tag: "WEEKEND READ", title: "Why Short Escapes Are the New Travel Status Symbol", alt: "Weekend Escape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" }
 ];
 
 // Human Stories
 const humanStories = [
-  { id: 1, title: "What You Are About to See From Oleshky Is a Lie", author: "ZARINA ZABRISKY", badge: "JOURNEY", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[0].bg },
-  { id: 2, title: "The Pants That Define the Cool Millennial Mom", author: "LILY MEYER", badge: "ESSAY", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[1].bg },
-  { id: 3, title: "The Best Kind of Book Adaptation", author: "TALYA ZAX", badge: "CULTURE", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[2].bg },
-  { id: 4, title: "How American Girl Doll Lost Its Way", author: "HILLARY KELLY", badge: "MEMOIR", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[3].bg },
-  { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
+  { id: 1, articleId: "human-oleshky", date: "2026-11-19T06:30", title: "What You Are About to See From Oleshky Is a Lie", author: "ZARINA ZABRISKY", badge: "JOURNEY", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[0].bg },
+  { id: 2, articleId: "human-millennial-mom-pants", date: "2026-11-18T13:20", title: "The Pants That Define the Cool Millennial Mom", author: "LILY MEYER", badge: "ESSAY", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[1].bg },
+  { id: 3, articleId: "human-book-adaptation", date: "2026-11-17T17:05", title: "The Best Kind of Book Adaptation", author: "TALYA ZAX", badge: "CULTURE", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[2].bg },
+  { id: 4, articleId: "human-american-girl-doll", date: "2026-11-16T15:40", title: "How American Girl Doll Lost Its Way", author: "HILLARY KELLY", badge: "MEMOIR", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[3].bg },
+  { id: 5, articleId: "human-ice-maga-supporter", date: "2026-11-16T10:25", title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
 ];
 
 // Most Read 10 Haber Listesi
 const latestMostRead = [
-  { id: 1, title: "America Is Now an Ally of Russia", tag: "WORLD AFFAIRS" },
-  { id: 2, title: "The Collapse of Cuba", tag: "GEOPOLITICS" },
-  { id: 3, title: "Losing the ‘Big-Ass Truck’ Vote", tag: "POLITICS" },
-  { id: 4, title: "Osimhen Double Fires Galatasaray Past Fenerbahçe", tag: "SPORTS" },
-  { id: 5, title: "A Halloween Myth That Can Finally Die", tag: "CULTURE" },
-  { id: 6, title: "Minimalist Tech Innovations in 2026", tag: "TECH" },
-  { id: 7, title: "Global Central Banks Coordinate Monetary Policies", tag: "ECONOMY" },
-  { id: 8, title: "European Defense Framework Enters New Phase", tag: "SECURITY" },
-  { id: 9, title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE" },
-  { id: 10, title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
+  { id: 1, articleId: "america-is-now-an-ally-of-russia", date: "2026-11-19T12:05", title: "America Is Now an Ally of Russia", tag: "WORLD AFFAIRS" },
+  { id: 2, articleId: "geo-collapse-of-cuba", date: "2026-11-19T09:50", title: "The Collapse of Cuba", tag: "GEOPOLITICS" },
+  { id: 3, articleId: "politics-big-truck-vote", date: "2026-11-18T23:30", title: "Losing the ‘Big-Ass Truck’ Vote", tag: "POLITICS" },
+  { id: 4, articleId: "sports-osimhen", date: "2026-11-18T22:45", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe", tag: "SPORTS" },
+  { id: 5, articleId: "culture-halloween-myth", date: "2026-11-18T08:20", title: "A Halloween Myth That Can Finally Die", tag: "CULTURE" },
+  { id: 6, articleId: "style-3", date: "2026-11-18T12:10", title: "Minimalist Tech Innovations in 2026", tag: "TECH" },
+  { id: 7, articleId: "eco-central-banks-coordinate", date: "2026-11-18T07:45", title: "Global Central Banks Coordinate Monetary Policies", tag: "ECONOMY" },
+  { id: 8, articleId: "security-european-defense-framework", date: "2026-11-17T22:00", title: "European Defense Framework Enters New Phase", tag: "SECURITY" },
+  { id: 9, articleId: "feed-cottagecore-2", date: "2026-11-19T11:25", title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE" },
+  { id: 10, articleId: "ent-nolan-imax-epic", date: "2026-11-19T11:50", title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
 ];
 
 // Kategoriler listesi (Games yok, yönlendirmeler tam istediğin gibi)
@@ -190,6 +196,76 @@ const categories = [
   { label: "Poets", href: "/category/poets" },
   { label: "The Feed", href: "/category/the-feed" }
 ];
+
+// Haber listeleri (Entertainment & Economy sağ blok)
+const entertainmentList = [
+  { articleId: "ent-nolan-imax-epic", date: "2026-11-19T11:50", title: "Christopher Nolan Announces Next IMAX Epic Project", tag: "FILM INSIDER", alt: "Cinema", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "ent-pedro-pascal-season-2", date: "2026-11-18T19:35", title: "Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2", tag: "ACTOR SPOTLIGHT", alt: "Actor", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "ent-next-gen-consoles", date: "2026-11-18T10:15", title: "Next-Gen Console Upgrades Setting New Visual Benchmarks", tag: "GAMING TECH", alt: "Console", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "ent-fantasy-television", date: "2026-11-17T21:00", title: "Why High-Budget Fantasy Television is Evolving Rapidly", tag: "SERIES CRITIQUE", alt: "Theater", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "ent-box-office-records", date: "2026-11-17T14:25", title: "Box Office Breaks Historic Records in Late Autumn Surge", tag: "HOLLYWOOD", alt: "Box Office", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "ent-red-carpet-fashion", date: "2026-11-16T18:10", title: "Red Carpet Fashion Highlights From International Festival", tag: "RED CARPET", alt: "Fashion", img: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" }
+];
+
+const economyList = [
+  { articleId: "eco-fed-rate-decision", date: "2026-11-19T13:45", title: "How the Fed Interest Rate Decision Affects Markets", tag: "MARKETS", alt: "Fed", img: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "eco-gold-prices-rise", date: "2026-11-19T10:00", title: "Gold Prices Continue to Rise", tag: "COMMODITIES", alt: "Gold", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "eco-bitcoin-record-highs", date: "2026-11-18T20:40", title: "Bitcoin Reaches New Record Highs", tag: "CRYPTO", alt: "Bitcoin", img: "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "eco-oil-prices-rising", date: "2026-11-18T15:15", title: "Oil Prices Are Rising Again", tag: "ENERGY", alt: "Oil", img: "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "eco-dollar-index-threshold", date: "2026-11-17T19:30", title: "The Dollar Index Crosses a Critical Threshold", tag: "CURRENCIES", alt: "Dollar", img: "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=400&q=80" },
+  { articleId: "eco-risk-appetite-global", date: "2026-11-17T12:05", title: "Risk Appetite Increases Across Global Markets", tag: "ECONOMY", alt: "Global", img: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=400&q=80" }
+];
+
+// Haber detay sayfası: app/article/[id]
+const articleHref = (id: string) => `/article/${id}`;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// "2026-11-19T14:30" -> "19 Nov 2026 · 14:30" (string parse: SSR/CSR uyumsuzluğu olmaz)
+function formatNewsDate(iso: string) {
+  const [d, t = ''] = iso.split('T');
+  const [y, m, day] = d.split('-').map(Number);
+  if (!y || !m || !day) return '';
+  return `${day} ${MONTHS[m - 1]} ${y}${t ? ` · ${t.slice(0, 5)}` : ''}`;
+}
+
+function NewsDate({
+  iso,
+  darkMode = false,
+  onDark = false,
+  className = '',
+}: {
+  iso: string;
+  darkMode?: boolean;
+  onDark?: boolean;
+  className?: string;
+}) {
+  const tone = onDark ? 'text-white/80' : darkMode ? 'text-neutral-400' : 'text-gray-500';
+  return (
+    <time dateTime={iso} className={`block font-sans text-[11px] leading-none tabular-nums ${tone} ${className}`}>
+      {formatNewsDate(iso)}
+    </time>
+  );
+}
+
+type CompactItem = { articleId: string; date: string; title: string; tag: string; alt: string; img: string };
+
+function CompactCard({ item, darkMode }: { item: CompactItem; darkMode: boolean }) {
+  return (
+    <Link className="group flex gap-4 items-stretch min-h-[150px]" href={articleHref(item.articleId)}>
+      <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+        <img src={item.img} alt={item.alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+      </div>
+      <div className="flex-1 flex flex-col justify-start space-y-1.5">
+        <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+          {item.title}
+        </h4>
+        <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
+        <NewsDate iso={item.date} darkMode={darkMode} />
+      </div>
+    </Link>
+  );
+}
 
 const SHORTS_LOGO = '/kırmızı_beyaz_logo.png';
 const SHORTS_LOGO_FALLBACK = '/logo-v.png';
@@ -833,7 +909,7 @@ export default function Home() {
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
 
             {/* SOL KISIM */}
-            <div className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            <div className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 ${menuOpen ? "z-30" : "z-10"} font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
@@ -874,7 +950,7 @@ export default function Home() {
 
                 {menuOpen && (
                   <div
-                    className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-6 w-[340px] sm:w-[620px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
+                    className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-5 w-[340px] sm:w-[300px] md:w-[280px] lg:w-[320px] xl:w-[470px] grid grid-cols-2 xl:grid-cols-3 gap-x-2 gap-y-0.5 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
                     onMouseEnter={() => {
                       if (window.innerWidth >= 768) {
                         clearTimeout(closeTimerRef.current);
@@ -1009,109 +1085,114 @@ export default function Home() {
 
           {/* LEFT COLUMN */}
           <div className={`order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r pr-0 lg:pr-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-            <Link className="block group" href="/category/politics">
-              <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-                </div>
-                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Andrew Harnik / Getty</p>
-                <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+            <article className={`relative group space-y-2 pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+              <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Andrew Harnik / Getty</p>
+              <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                <Link href={articleHref("siding-with-putin-is-a-huge-mistake")} className="after:content-[''] after:absolute after:inset-0">
                   Siding With Putin Is a Huge Mistake
-                </h2>
-                <div className="pt-2">
-                  <Link href="/category/politics" className={`font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
-                    GEOPOLITICS
-                  </Link>
-                </div>
-              </article>
-            </Link>
+                </Link>
+              </h2>
+              <div className="pt-2 space-y-2">
+                <Link href="/category/politics" className={`relative z-10 inline-block font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
+                  GEOPOLITICS
+                </Link>
+                <NewsDate iso="2026-11-19T10:15" darkMode={darkMode} />
+              </div>
+            </article>
 
-            <Link className="block group" href="/category/politics">
-              <article className="space-y-2 cursor-pointer pb-6">
-                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-                </div>
-                <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+            <article className={`relative group space-y-2 pb-6`}>
+              <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                <Link href={articleHref("mamdani-is-the-centrist-we-have-been-waiting-for")} className="after:content-[''] after:absolute after:inset-0">
                   Mamdani Is the Centrist We Have Been Waiting For
-                </h2>
-                <div className="pt-2">
-                  <Link href="/category/politics" className={`font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
-                    POLITICS ESSAY
-                  </Link>
-                </div>
-              </article>
-            </Link>
+                </Link>
+              </h2>
+              <div className="pt-2 space-y-2">
+                <Link href="/category/politics" className={`relative z-10 inline-block font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
+                  POLITICS ESSAY
+                </Link>
+                <NewsDate iso="2026-11-18T21:40" darkMode={darkMode} />
+              </div>
+            </article>
 
             <div className={`block lg:hidden border-b pb-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}></div>
           </div>
 
           {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 mt-0">
-            <Link className="block group" href="/category/world">
-              <article className="space-y-3 cursor-pointer">
-                <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img 
-                    src="https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
-                    alt="Donald Trump and Vladimir Putin summit" 
-                    className="w-full h-[340px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity" 
-                  />
-                  <div className="absolute inset-0 bg-black/10"></div>
-                </div>
-                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
-                  Mikhail Metzel / Sputnik / Kremlin via Reuters
-                </p>
-                <div className="text-center space-y-3 pt-2 px-2">
-                  <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+            <article className="relative group space-y-3">
+              <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original"
+                  alt="Donald Trump and Vladimir Putin summit"
+                  className="w-full h-[340px] sm:h-[400px] object-cover group-hover:opacity-95 transition-opacity"
+                />
+                <div className="absolute inset-0 bg-black/10"></div>
+              </div>
+              <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
+                Mikhail Metzel / Sputnik / Kremlin via Reuters
+              </p>
+              <div className="text-center space-y-3 pt-2 px-2">
+                <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                  <Link href={articleHref("america-is-now-an-ally-of-russia")} className="after:content-[''] after:absolute after:inset-0">
                     America Is Now an Ally of Russia
-                  </h1>
-                  <p className={`text-[24px] leading-[32px] mx-auto max-w-[665px] font-normal not-italic text-center ${darkMode ? "text-neutral-300" : "text-black"}`}>
-                    Donald Trump has abandoned the Western order.
-                  </p>
-                  <div>
-                    <Link href="/category/world" className={`font-mono text-[13px] font-bold uppercase tracking-widest hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
-                      WORLD AFFAIRS COVER STORY
-                    </Link>
-                  </div>
+                  </Link>
+                </h1>
+                <p className={`text-[24px] leading-[32px] mx-auto max-w-[665px] font-normal not-italic text-center ${darkMode ? "text-neutral-300" : "text-black"}`}>
+                  Donald Trump has abandoned the Western order.
+                </p>
+                <div className="space-y-2">
+                  <Link href="/category/world" className={`relative z-10 inline-block font-mono text-[13px] font-bold uppercase tracking-widest hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
+                    WORLD AFFAIRS COVER STORY
+                  </Link>
+                  <NewsDate iso="2026-11-19T12:05" darkMode={darkMode} className="text-center" />
                 </div>
-              </article>
-            </Link>
+              </div>
+            </article>
             <div className={`block lg:hidden border-b pb-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}></div>
           </div>
 
           {/* RIGHT COLUMN */}
           <div className={`order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l pl-0 lg:pl-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-            <Link className="block group" href="/category/art-culture">
-              <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-                </div>
-                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>The Vexia Staff</p>
-                <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+            <article className={`relative group space-y-2 pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+              <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>The Vexia Staff</p>
+              <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                <Link href={articleHref("like-yesteryear-but-better")} className="after:content-[''] after:absolute after:inset-0">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
-                </h2>
-                <div className="pt-2">
-                  <Link href="/category/art-culture" className={`font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
-                    CULTURE ESSAY
-                  </Link>
-                </div>
-              </article>
-            </Link>
+                </Link>
+              </h2>
+              <div className="pt-2 space-y-2">
+                <Link href="/category/art-culture" className={`relative z-10 inline-block font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
+                  CULTURE ESSAY
+                </Link>
+                <NewsDate iso="2026-11-19T09:30" darkMode={darkMode} />
+              </div>
+            </article>
 
-            <Link className="block group" href="/category/economy">
-              <article className="space-y-2 cursor-pointer pb-6">
-                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
-                </div>
-                <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+            <article className={`relative group space-y-2 pb-6`}>
+              <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
+              </div>
+              <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                <Link href={articleHref("decoupling-from-the-us-is-awkward")} className="after:content-[''] after:absolute after:inset-0">
                   Decoupling From the US Is Awkward
-                </h2>
-                <div className="pt-2">
-                  <Link href="/category/economy" className={`font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
-                    GLOBAL ECONOMY
-                  </Link>
-                </div>
-              </article>
-            </Link>
+                </Link>
+              </h2>
+              <div className="pt-2 space-y-2">
+                <Link href="/category/economy" className={`relative z-10 inline-block font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
+                  GLOBAL ECONOMY
+                </Link>
+                <NewsDate iso="2026-11-18T17:20" darkMode={darkMode} />
+              </div>
+            </article>
           </div>
 
         </div>
@@ -1158,6 +1239,7 @@ export default function Home() {
                     <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
                       {video.title}
                     </p>
+                    <NewsDate iso={video.date} onDark />
                     <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
                       <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
                         <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
@@ -1205,7 +1287,7 @@ export default function Home() {
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {entertainmentVerticals.map((item) => (
-                  <Link key={item.id} href="/category/entertainment" className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
+                  <Link key={item.id} href={articleHref(item.articleId)} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img 
                         src={item.img} 
@@ -1218,6 +1300,7 @@ export default function Home() {
                       <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
+                      <NewsDate iso={item.date} darkMode={darkMode} />
                     </div>
                   </Link>
                 ))}
@@ -1225,77 +1308,9 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/movies">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" alt="Cinema" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Christopher Nolan Announces Next IMAX Epic Project
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/biographies">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Actor" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/tech">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Console" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Next-Gen Console Upgrades Setting New Visual Benchmarks
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/tv-series">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Theater" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Why High-Budget Fantasy Television is Evolving Rapidly
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/movies">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Box Office" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Box Office Breaks Historic Records in Late Autumn Surge
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/lifestyle">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Fashion" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Red Carpet Fashion Highlights From International Festival
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</span>
-                </div>
-              </Link>
+              {entertainmentList.map((item) => (
+                <CompactCard key={item.articleId} item={item} darkMode={darkMode} />
+              ))}
             </div>
 
           </div>
@@ -1316,21 +1331,7 @@ export default function Home() {
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
               {feedItems.map((item) => (
-                <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href="/category/the-feed">
-                  <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                    <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                      {item.title}
-                    </h4>
-                    <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
-                  </div>
-                </Link>
+                <CompactCard key={item.id} item={item} darkMode={darkMode} />
               ))}
             </div>
 
@@ -1341,7 +1342,7 @@ export default function Home() {
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {feedPosters.map((item) => (
-                  <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href="/category/the-feed">
+                  <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href={articleHref(item.id)}>
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img
                         src={item.img}
@@ -1354,6 +1355,7 @@ export default function Home() {
                       <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
+                      <NewsDate iso={item.date} darkMode={darkMode} />
                     </div>
                   </Link>
                 ))}
@@ -1504,6 +1506,7 @@ export default function Home() {
                       <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h2>
+                      <NewsDate iso={item.date} darkMode={darkMode} className="pt-1" />
                     </div>
                   </div>
                 </a>
@@ -1530,7 +1533,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6">
-              <Link href="/category/lifestyle" className="space-y-2 sm:space-y-3 group cursor-pointer block">
+              <Link href={articleHref("womens-outfit-autumn-tailoring")} className="space-y-2 sm:space-y-3 group cursor-pointer block">
                 <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img 
                     src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" 
@@ -1544,9 +1547,10 @@ export default function Home() {
                 <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Autumn Tailoring and Oversized Outerwear Combinations
                 </h3>
+                <NewsDate iso="2026-11-19T08:10" darkMode={darkMode} />
               </Link>
 
-              <Link href="/category/lifestyle" className="space-y-2 sm:space-y-3 group cursor-pointer block">
+              <Link href={articleHref("mens-outfit-modern-streetwear")} className="space-y-2 sm:space-y-3 group cursor-pointer block">
                 <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img 
                     src="https://images.splitshire.com/full/image_966ef3.jpg" 
@@ -1560,12 +1564,13 @@ export default function Home() {
                 <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   The Rise of Modern Streetwear Silhouettes in Urban Culture
                 </h3>
+                <NewsDate iso="2026-11-18T09:40" darkMode={darkMode} />
               </Link>
             </div>
 
             <div className={`lg:col-span-3 lg:border-l lg:border-r px-0 lg:px-4 flex flex-col justify-between divide-y ${darkMode ? "border-neutral-800 divide-neutral-800" : "border-gray-200 divide-gray-200"}`}>
               {lifestyleColA.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href="/category/lifestyle">
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.id)}>
                   <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
@@ -1573,7 +1578,8 @@ export default function Home() {
                     <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
-                    <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
+                    <span className="font-mono text-[10px] text-red-600 uppercase font-bold block">{item.tag}</span>
+                    <NewsDate iso={item.date} darkMode={darkMode} />
                   </div>
                 </Link>
               ))}
@@ -1581,7 +1587,7 @@ export default function Home() {
 
             <div className={`lg:col-span-3 flex flex-col justify-between divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
               {lifestyleColB.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href="/category/lifestyle">
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.id)}>
                   <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
@@ -1589,7 +1595,8 @@ export default function Home() {
                     <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
-                    <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
+                    <span className="font-mono text-[10px] text-red-600 uppercase font-bold block">{item.tag}</span>
+                    <NewsDate iso={item.date} darkMode={darkMode} />
                   </div>
                 </Link>
               ))}
@@ -1719,77 +1726,9 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80" alt="Fed" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    How the Fed Interest Rate Decision Affects Markets
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">MARKETS</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" alt="Gold" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Gold Prices Continue to Rise
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">COMMODITIES</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=400&q=80" alt="Bitcoin" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Bitcoin Reaches New Record Highs
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">CRYPTO</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=400&q=80" alt="Oil" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    Oil Prices Are Rising Again
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">ENERGY</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=400&q=80" alt="Dollar" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    The Dollar Index Crosses a Critical Threshold
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">CURRENCIES</span>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
-                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=400&q=80" alt="Global" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                   Risk Appetite Increases Across Global Markets
-                  </h4>
-                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">ECONOMY</span>
-                </div>
-              </Link>
+              {economyList.map((item) => (
+                <CompactCard key={item.articleId} item={item} darkMode={darkMode} />
+              ))}
             </div>
 
           </div>
@@ -1880,7 +1819,7 @@ export default function Home() {
 
               <div className={`space-y-5 divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
                 {humanStories.map((story, idx) => (
-                  <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href="/category/human-stories">
+                  <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href={articleHref(story.articleId)}>
                     <div className="grid grid-cols-12 gap-4 items-center">
                       <div className={`col-span-5 overflow-hidden rounded-lg aspect-[16/10] relative shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${story.bg}`}>
                         <img
@@ -1898,6 +1837,7 @@ export default function Home() {
                           {story.title}
                         </h4>
                         <p className={`font-mono text-[10px] uppercase font-bold pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>BY {story.author}</p>
+                        <NewsDate iso={story.date} darkMode={darkMode} className="pt-1" />
                       </div>
                     </div>
                   </Link>
@@ -1922,13 +1862,18 @@ export default function Home() {
 
                 <div className={`space-y-4 divide-y font-serif ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
                   {latestMostRead.map((news) => (
-                    <div key={news.id} className={`flex space-x-3 ${news.id === 1 ? "pt-0" : "pt-3"}`}>
+                    <Link
+                      key={news.id}
+                      href={articleHref(news.articleId)}
+                      className={`group flex space-x-3 ${news.id === 1 ? "pt-0" : "pt-3"}`}
+                    >
                       <span className="text-red-600 font-serif italic font-normal text-2xl">{news.id}</span>
                       <div>
-                        <h4 className={`text-base font-normal hover:underline cursor-pointer leading-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>{news.title}</h4>
+                        <h4 className={`text-base font-normal group-hover:underline leading-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>{news.title}</h4>
                         <p className={`font-mono text-[9px] font-bold uppercase mt-0.5 ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{news.tag}</p>
+                        <NewsDate iso={news.date} darkMode={darkMode} className="mt-1" />
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
