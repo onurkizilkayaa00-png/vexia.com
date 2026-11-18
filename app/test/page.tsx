@@ -154,7 +154,7 @@ const humanStories = [
   { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
 ];
 
-// Most Read 10 Haber Listesi (AI Watchdog yerine)
+// Most Read 10 Haber Listesi
 const latestMostRead = [
   { id: 1, title: "America Is Now an Ally of Russia", tag: "WORLD AFFAIRS" },
   { id: 2, title: "The Collapse of Cuba", tag: "GEOPOLITICS" },
@@ -168,28 +168,28 @@ const latestMostRead = [
   { id: 10, title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
 ];
 
-// World_page dosyasından birebir alınan 20 başlıklı Explore Linkleri
+// World_page dosyasındaki orijinal 20 Explore başlığı
 const exploreLinks = [
   { label: "World", href: "/world" },
   { label: "Politics", href: "/politics" },
-  { label: "Business", href: "/business" },
   { label: "Tech", href: "/tech" },
-  { label: "Science", href: "/science" },
-  { label: "Health", href: "/health" },
   { label: "Sports", href: "/sports" },
-  { label: "Entertainment", href: "/entertainment" },
   { label: "Lifestyle", href: "/lifestyle" },
+  { label: "Art-Culture", href: "/art-culture" },
+  { label: "Biographies", href: "/biographies" },
+  { label: "Economy", href: "/economy" },
+  { label: "Games", href: "/games" },
+  { label: "Tv-series", href: "/tv-series" },
+  { label: "Tv-shows", href: "/tv-shows" },
+  { label: "Poetry", href: "/poetry" },
+  { label: "Gastronomy", href: "/gastronomy" },
   { label: "Travel", href: "/travel" },
-  { label: "Food", href: "/food" },
-  { label: "Environment", href: "/environment" },
-  { label: "Climate", href: "/climate" },
-  { label: "Education", href: "/education" },
-  { label: "Books", href: "/books" },
-  { label: "Art", href: "/art" },
-  { label: "Design", href: "/design" },
-  { label: "Fashion", href: "/fashion" },
-  { label: "Architecture", href: "/architecture" },
-  { label: "Opinion", href: "/opinion" }
+  { label: "AI", href: "/ai" },
+  { label: "Human-Stories", href: "/human-stories" },
+  { label: "Movies", href: "/movies" },
+  { label: "Poems", href: "/poems" },
+  { label: "Poets", href: "/poets" },
+  { label: "The Feed", href: "/the-feed" }
 ];
 
 const SHORTS_LOGO = '/kırmızı_beyaz_logo.png';
@@ -818,7 +818,7 @@ export default function Home() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER (World_page ile birebir aynı ve doğru lowercase Games yazımıyla) */}
+      {/* 2. HEADER */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
@@ -2027,7 +2027,7 @@ export default function Home() {
 
       </main>
 
-      {/* FOOTER (World_page ile birebir aynı 20 başlıklı Explore ve tema yapısı) */}
+      {/* FOOTER (World_page ile birebir aynı orijinal 20 başlıklı Explore ve tema yapısı) */}
       <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
         <div className="max-w-7xl mx-auto px-4 space-y-10">
           
