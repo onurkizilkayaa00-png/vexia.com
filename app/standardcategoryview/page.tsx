@@ -96,7 +96,7 @@ const exploreLinks = [
   { label: "The Feed", href: "/the-feed" }
 ];
 
-export default function TravelPage() {
+export default function TravelPage({ slug }: { slug: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
