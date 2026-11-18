@@ -642,7 +642,197 @@ export default function StandardCategoryView({ slug }: { slug: string }) {
       {activeVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
           <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
-            <button 
+            <button 'use client';
+
+import React, { useRef, useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
+import Link from 'next/link';
+
+export default function StandardCategoryView() {
+  const params = useParams();
+  const slug = params?.slug as string;
+  const categoryTitle = slug ? slug.toUpperCase() : 'TRAVEL';
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
+  const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      if (y > 400) setScrollStage(2);
+      else if (y > 150) setScrollStage(1);
+      else setScrollStage(0);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const videoExplainers = [
+    {
+      id: 1,
+      title: "Scenic Train Journeys: Traversing Alpine Peaks and Deep Valleys",
+      duration: "02:29",
+      img: "https://images.unsplash.com/photo-1515542622106-78bda8ba05b7?auto=format&fit=crop&w=600&q=80",
+      badge: "RAIL TRAVEL",
+      bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
+      embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      id: 2,
+      title: "Hidden Coastal Villages: Exploring Inconspicuous Coastal Havens",
+      duration: "02:42",
+      img: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80",
+      badge: "COASTAL",
+      bg: "bg-gradient-to-b from-red-700/60 via-rose-900/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
+      embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      id: 3,
+      title: "Nordic Adventures: Chasing the Midnight Sun and Fjords",
+      duration: "02:36",
+      img: "https://images.unsplash.com/photo-1507525428034-b723c961d3e7?auto=format&fit=crop&w=600&q=80",
+      badge: "NORDIC",
+      bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-yellow-600/60 hover:to-yellow-700/60",
+      embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      id: 4,
+      title: "Architectural Wonders: Ancient Cities and Historic Routes",
+      duration: "02:14",
+      img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80",
+      badge: "HERITAGE",
+      bg: "bg-gradient-to-b from-orange-400/60 via-yellow-500/60 to-orange-600/60 hover:from-orange-600/60 hover:to-orange-700/60",
+      embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      id: 5,
+      title: "Cultural Heritage: Exploring Ancient Trade Routes",
+      duration: "02:20",
+      img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+      badge: "CULTURE",
+      bg: "bg-gradient-to-b from-blue-700/60 via-indigo-700/60 to-slate-900/60 hover:from-blue-800/60 hover:to-slate-900/80",
+      embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    }
+  ];
+
+  const travelSpotlightList = [
+    { id: 1, rank: 1, tag: "GLOBAL EXPEDITIONS", title: "Slow Travel Revival: Why Modern Explorers Are Choosing Immersive Journeys", rating: "4.8/5", year: "2026", img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80" },
+    { id: 2, rank: 2, tag: "HIDDEN GEMS", title: "Untouched Coastlines and Secret Mountain Refuges to Visit This Year", rating: "4.8/5", year: "2026", img: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" },
+    { id: 3, rank: 3, tag: "SUSTAINABLE TOURISM", title: "Eco-Innovations and Conservation-Led Travel Initiatives Redefining Hospitality", rating: "4.7/5", year: "2026", img: "https://images.unsplash.com/photo-1507525428034-b723c961d3e7?auto=format&fit=crop&w=600&q=80" },
+    { id: 4, rank: 4, tag: "RAIL ADVENTURES", title: "Transcontinental Train Routes Offering Unmatched Scenic Landscapes", rating: "4.6/5", year: "2026", img: "https://images.unsplash.com/photo-1515542622106-78bda8ba05b7?auto=format&fit=crop&w=600&q=80" },
+    { id: 5, rank: 5, tag: "CULTURAL HERITAGE", title: "Exploring Ancient Trade Routes and Historic UNESCO World Heritage Sites", rating: "4.9/5", year: "2026", img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" }
+  ];
+
+  const trendingTravelItems = [
+    { id: "tr-1", title: "Boutique Hideaways Nestled in Remote Mountain Valleys", tag: "RETREATS", img: "https://images.unsplash.com/photo-1512917740800-9991f1c4c750?auto=format&fit=crop&w=800&q=80" },
+    { id: "tr-2", title: "Coastal Sailing Routes: Navigating Crystal Clear Waters", tag: "SAILING", img: "https://images.unsplash.com/photo-1500382017468-9049f575d1a7?auto=format&fit=crop&w=800&q=80" },
+    { id: "tr-3", title: "Architectural City Breaks: Exploring Historic European Capitals", tag: "CITY BREAK", img: "https://images.unsplash.com/photo-1499856871958-5b9262745d1a?auto=format&fit=crop&w=800&q=80" }
+  ];
+
+  const exploreLinks = [
+    { label: "World", href: "/world" },
+    { label: "Politics", href: "/politics" },
+    { label: "Tech", href: "/tech" },
+    { label: "Sports", href: "/sports" },
+    { label: "Lifestyle", href: "/lifestyle" },
+    { label: "Art-Culture", href: "/art-culture" },
+    { label: "Biographies", href: "/biographies" },
+    { label: "Economy", href: "/economy" },
+    { label: "Games", href: "/games" },
+    { label: "Tv-series", href: "/tv-series" },
+    { label: "Tv-shows", href: "/tv-shows" },
+    { label: "Poetry", href: "/poetry" },
+    { label: "Gastronomy", href: "/gastronomy" },
+    { label: "Travel", href: "/travel" },
+    { label: "The Feed", href: "/the-feed" }
+  ];
+
+  return (
+    <div className={`min-h-screen ${darkMode ? 'bg-neutral-950 text-white' : 'bg-white text-black'} font-sans transition-colors duration-300`}>
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="flex items-center justify-between border-b pb-4 mb-8">
+          <h1 className="text-4xl font-black uppercase tracking-wider">
+            {categoryTitle}
+          </h1>
+          <span className="text-xs font-mono px-3 py-1 bg-neutral-800 text-white rounded-full">
+            LIVE FEED
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {videoExplainers.map((item) => (
+            <div key={item.id} className={`p-4 rounded-xl ${item.bg} text-white shadow-lg cursor-pointer`} onClick={() => setActiveVideo(item)}>
+              <img src={item.img} alt={item.title} className="w-full h-48 object-cover rounded-lg mb-4" />
+              <span className="text-xs font-bold uppercase px-2 py-1 bg-black/40 rounded">{item.badge}</span>
+              <h3 className="text-lg font-bold mt-2">{item.title}</h3>
+              <p className="text-xs text-gray-300 mt-1">Süre: {item.duration}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 border-l-4 pl-3 uppercase">Spotlight</h2>
+          <div className="space-y-4">
+            {travelSpotlightList.map((item) => (
+              <div key={item.id} className="flex items-center gap-4 p-4 border rounded-lg shadow-sm">
+                <span className="text-2xl font-black text-gray-400">0{item.rank}</span>
+                <img src={item.img} alt={item.title} className="w-20 h-20 object-cover rounded" />
+                <div className="flex-1">
+                  <span className="text-xs font-semibold text-blue-500">{item.tag}</span>
+                  <h4 className="font-bold text-base">{item.title}</h4>
+                  <span className="text-xs text-gray-400">{item.rating} • {item.year}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 border-l-4 pl-3 uppercase">Trending</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {trendingTravelItems.map((item) => (
+              <div key={item.id} className="border rounded-lg overflow-hidden shadow">
+                <img src={item.img} alt={item.title} className="w-full h-40 object-cover" />
+                <div className="p-4">
+                  <span className="text-xs font-bold text-red-500">{item.tag}</span>
+                  <h3 className="font-bold mt-1">{item.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="border-t pt-8 mt-12">
+          <h4 className="text-sm font-bold uppercase mb-4">Explore More Categories</h4>
+          <div className="flex flex-wrap gap-2">
+            {exploreLinks.map((link, idx) => (
+              <Link key={idx} href={link.href} className="text-xs px-3 py-1 bg-neutral-200 dark:bg-neutral-800 rounded hover:opacity-80">
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {activeVideo && (
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+          <div className="bg-neutral-900 rounded-xl p-4 max-w-2xl w-full">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-bold text-lg">{activeVideo.title}</h3>
+              <button onClick={() => setActiveVideo(null)} className="text-red-500 font-bold px-2 py-1">Kapat</button>
+            </div>
+            <div className="aspect-video w-full">
+              <iframe src={activeVideo.embedUrl} className="w-full h-full rounded" allowFullScreen></iframe>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+```[cite: 8]
               type="button" 
               onClick={() => setActiveVideo(null)}
               className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
