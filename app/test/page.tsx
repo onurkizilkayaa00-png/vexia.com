@@ -168,7 +168,7 @@ const latestMostRead = [
   { id: 10, title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
 ];
 
-// Kategoriler listesi (Games yok)
+// Kategoriler listesi (Games yok, yönlendirmeler tam istediğin gibi)
 const categories = [
   { label: "World", href: "/category/world" },
   { label: "Politics", href: "/category/politics" },
@@ -818,122 +818,83 @@ export default function Home() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER - world_page_3 yapısına göre desktop/mobile tam uyumlu */}
+      {/* 2. HEADER - Gönderdiğin World görselindeki tasarıma (küçük logolar, sol tarafta dark mode butonu vb.) tam uyumlu */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
         } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
-            : "relative pt-4 pb-4 mt-[3px]"
+            : "relative pt-3 pb-3 mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
-          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
+          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[44px]">
             
-            {/* SOL KISIM */}
-            <div 
-              className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans relative ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}
-              onMouseEnter={() => {
-                if (window.innerWidth >= 768) setMenuOpen(true);
-              }}
-              onMouseLeave={() => {
-                if (window.innerWidth >= 768) setMenuOpen(false);
-              }}
-            >
-              <div
-                className={`transition-all duration-300 flex items-center overflow-hidden ${
-                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
-                }`}
+            {/* SOL KISIM: V Logosu, Menü, Arama, Dark Mode Butonu */}
+            <div className="flex items-center space-x-3 sm:space-x-4 z-10">
+              {/* Küçük V Logosu (world_page_3 yapısıyla uyumlu) */}
+              <Link href="/" className="flex items-center">
+                <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
+              </Link>
+
+              {/* Menü Kutusu / Hover Alanı */}
+              <div 
+                className="relative"
+                onMouseEnter={() => {
+                  if (window.innerWidth >= 768) setMenuOpen(true);
+                }}
+                onMouseLeave={() => {
+                  if (window.innerWidth >= 768) setMenuOpen(false);
+                }}
               >
-                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+                <button 
+                  type="button" 
+                  aria-label="Menu" 
+                  onClick={() => {
+                    if (window.innerWidth < 768) setMenuOpen(!menuOpen);
+                  }}
+                  className={`focus:outline-none cursor-pointer p-1 flex items-center ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
+
+                {/* Açılır Yatay/Grid Menü Kutusu */}
+                {menuOpen && (
+                  <div 
+                    className={`absolute left-0 top-full mt-2 z-50 border shadow-xl rounded-md p-5 w-[320px] sm:w-[560px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
+                    onMouseEnter={() => {
+                      if (window.innerWidth >= 768) setMenuOpen(true);
+                    }}
+                    onMouseLeave={() => {
+                      if (window.innerWidth >= 768) setMenuOpen(false);
+                    }}
+                  >
+                    {categories.map((c) => (
+                      <Link 
+                        key={c.label} 
+                        href={c.href} 
+                        onClick={() => setMenuOpen(false)} 
+                        className="hover:text-red-600 transition-colors py-1 px-1 block"
+                        {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <button 
-                type="button" 
-                aria-label="Menu" 
-                onClick={() => {
-                  if (window.innerWidth < 768) setMenuOpen(!menuOpen);
-                }}
-                className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-
+              {/* Arama İkonu */}
               <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
 
-              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
-              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</span>
-
-              {/* Hover/Click açılır menü paneli */}
-              {menuOpen && (
-                <div 
-                  className={`absolute left-0 top-full mt-2 z-40 border shadow-lg rounded-md p-5 w-[320px] sm:w-[500px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
-                  onMouseEnter={() => {
-                    if (window.innerWidth >= 768) setMenuOpen(true);
-                  }}
-                  onMouseLeave={() => {
-                    if (window.innerWidth >= 768) setMenuOpen(false);
-                  }}
-                >
-                  {categories.map((c) => (
-                    <Link 
-                      key={c.label} 
-                      href={c.href} 
-                      onClick={() => setMenuOpen(false)} 
-                      className="hover:text-red-600 transition-colors py-1 px-1 block"
-                      {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    >
-                      {c.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* ORTA KISIM: LOGO (world_page_3 yapısına uygun orantılı boyut) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-12 sm:mt-16">
-              <div
-                className={`transition-all duration-300 flex items-center justify-center px-4 py-1 pointer-events-auto ${
-                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
-                } ${
-                  scrollStage === 0
-                    ? "h-14 sm:h-20 opacity-100"
-                    : scrollStage === 1
-                    ? "h-8 opacity-50 -translate-y-1"
-                    : "h-0 opacity-0 overflow-hidden hidden"
-                }`}
-              >
-                <Link href="/">
-                  <img
-                    src={darkMode ? "/kırmızı_beyaz_logo.png" : "/logo.png"}
-                    alt="The Vexia Logo"
-                    className="h-full w-auto object-contain max-h-16 sm:max-h-24"
-                  />
-                </Link>
-              </div>
-
-              <div
-                className={`transition-all duration-300 px-4 pointer-events-auto ${
-                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
-                } ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-8 sm:-mt-10" : "h-0 opacity-0 overflow-hidden hidden"
-                }`}
-              >
-                <Link href="/">
-                  <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
-                </Link>
-              </div>
-            </div>
-
-            {/* SAĞ KISIM */}
-            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              {/* Dark Mode Butonu (Solda, ikonların arasında) */}
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
@@ -953,7 +914,21 @@ export default function Home() {
                   </svg>
                 )}
               </button>
+            </div>
 
+            {/* ORTA KISIM: THE VEXIA Metin Logosu (World tasarımındaki gibi ideal boyutta) */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto">
+              <Link href="/">
+                <img
+                  src="/logo-text.png"
+                  alt="The Vexia Text Logo"
+                  className={`h-5 sm:h-7 w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`}
+                />
+              </Link>
+            </div>
+
+            {/* SAĞ KISIM: Sign In ve Follow Us */}
+            <div className="flex items-center space-x-4 z-10 font-sans">
               <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
               <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
             </div>
@@ -963,9 +938,9 @@ export default function Home() {
       </header>
 
       {/* Header sabitleme boşluğu */}
-      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-4" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-10 pb-16 space-y-12">
 
         {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -1145,7 +1120,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ENTERTAINMENT SECTION - Entertainment kategorisine yönlendirildi */}
+        {/* ENTERTAINMENT SECTION */}
         <section className={`pt-10 pb-8 border-t font-serif ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? "border-neutral-700" : "border-black"}`}>
             <div className="flex items-center space-x-2">
@@ -1326,7 +1301,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SPORTS SECTION - vexiasports.com yönlendirmeli */}
+        {/* SPORTS SECTION */}
         <section className={`pt-10 pb-8 border-t-2 font-serif ${darkMode ? "border-neutral-700" : "border-black"}`}>
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
