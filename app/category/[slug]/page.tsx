@@ -1,8 +1,13 @@
 import React from 'react';
 
-// Özel tasarımlı sayfalarımız
-import EconomyPage from '@/app/economy/page'; 
-import VideoPage from '@/app/video/page'; 
+// Özel tasarıma sahip tüm sayfalarımızın importları
+import BiographiesPage from '@/app/biographies/page';
+import EconomyPage from '@/app/economy/page';
+import ImdbPage from '@/app/imdb/page';
+import PoemsPage from '@/app/poems/page';
+import PoetryPage from '@/app/poetry/page';
+import PoetsPage from '@/app/poets/page';
+import VideoPage from '@/app/video/page';
 
 // Ortak şablon bileşenimiz
 import StandardCategoryView from '@/app/standardcategoryview/page';
@@ -10,15 +15,31 @@ import StandardCategoryView from '@/app/standardcategoryview/page';
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
 
+  // Gelen kategori adına göre hangi özel veya ortak tasarımın açılacağını yönetiyoruz
   switch (slug.toLowerCase()) {
-    case 'economy':
     case 'biographies':
+      return <BiographiesPage />;
+      
+    case 'economy':
       return <EconomyPage />;
+      
+    case 'imdb':
+      return <ImdbPage />;
+      
+    case 'poems':
+      return <PoemsPage />;
+      
+    case 'poetry':
+      return <PoetryPage />;
+      
+    case 'poets':
+      return <PoetsPage />;
       
     case 'video':
       return <VideoPage />;
 
     default:
-      return <StandardCategoryView />;
+      // Diğer tüm standart kategoriler (world, tech, politics, travel vb.) ortak şablona gider
+      return <StandardCategoryView slug={slug} />;
   }
 }
