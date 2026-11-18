@@ -168,12 +168,12 @@ const latestMostRead = [
   { id: 10, title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
 ];
 
-// Orijinal Explore/Menü Başlıkları (Games çıkarıldı, dinamik slug rotalarına bağlandı)
+// Kategoriler listesi (Games yok)
 const categories = [
   { label: "World", href: "/category/world" },
   { label: "Politics", href: "/category/politics" },
   { label: "Tech", href: "/category/tech" },
-  { label: "Sports", href: "/category/sports" },
+  { label: "Sports", href: "https://vexiasports.com" },
   { label: "Lifestyle", href: "/category/lifestyle" },
   { label: "Art-Culture", href: "/category/art-culture" },
   { label: "Biographies", href: "/category/biographies" },
@@ -818,7 +818,7 @@ export default function Home() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER */}
+      {/* 2. HEADER - world_page_3 yapısına göre desktop/mobile tam uyumlu */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
@@ -832,7 +832,15 @@ export default function Home() {
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
             {/* SOL KISIM */}
-            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            <div 
+              className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans relative ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}
+              onMouseEnter={() => {
+                if (window.innerWidth >= 768) setMenuOpen(true);
+              }}
+              onMouseLeave={() => {
+                if (window.innerWidth >= 768) setMenuOpen(false);
+              }}
+            >
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
@@ -844,7 +852,9 @@ export default function Home() {
               <button 
                 type="button" 
                 aria-label="Menu" 
-                onClick={() => setMenuOpen(!menuOpen)}
+                onClick={() => {
+                  if (window.innerWidth < 768) setMenuOpen(!menuOpen);
+                }}
                 className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -860,18 +870,43 @@ export default function Home() {
 
               <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
               <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</span>
+
+              {/* Hover/Click açılır menü paneli */}
+              {menuOpen && (
+                <div 
+                  className={`absolute left-0 top-full mt-2 z-40 border shadow-lg rounded-md p-5 w-[320px] sm:w-[500px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
+                  onMouseEnter={() => {
+                    if (window.innerWidth >= 768) setMenuOpen(true);
+                  }}
+                  onMouseLeave={() => {
+                    if (window.innerWidth >= 768) setMenuOpen(false);
+                  }}
+                >
+                  {categories.map((c) => (
+                    <Link 
+                      key={c.label} 
+                      href={c.href} 
+                      onClick={() => setMenuOpen(false)} 
+                      className="hover:text-red-600 transition-colors py-1 px-1 block"
+                      {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* ORTA KISIM: LOGO */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
+            {/* ORTA KISIM: LOGO (world_page_3 yapısına uygun orantılı boyut) */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-12 sm:mt-16">
               <div
-                className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
+                className={`transition-all duration-300 flex items-center justify-center px-4 py-1 pointer-events-auto ${
                   darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
                   scrollStage === 0
-                    ? "h-20 md:h-36 opacity-100"
+                    ? "h-14 sm:h-20 opacity-100"
                     : scrollStage === 1
-                    ? "h-10 opacity-50 -translate-y-1"
+                    ? "h-8 opacity-50 -translate-y-1"
                     : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
@@ -879,7 +914,7 @@ export default function Home() {
                   <img
                     src={darkMode ? "/kırmızı_beyaz_logo.png" : "/logo.png"}
                     alt="The Vexia Logo"
-                    className="h-full w-auto object-contain"
+                    className="h-full w-auto object-contain max-h-16 sm:max-h-24"
                   />
                 </Link>
               </div>
@@ -888,7 +923,7 @@ export default function Home() {
                 className={`transition-all duration-300 px-4 pointer-events-auto ${
                   darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-8 sm:-mt-10" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <Link href="/">
@@ -925,19 +960,6 @@ export default function Home() {
 
           </div>
         </div>
-
-        {/* Menu açılır paneli (tüm kategoriler tıklanabilir) */}
-        {menuOpen && (
-          <div className={`absolute left-0 right-0 top-full z-30 border-b shadow-lg ${darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"}`}>
-            <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-2.5 font-serif text-sm">
-              {categories.map((c) => (
-                <Link key={c.label} href={c.href} onClick={() => setMenuOpen(false)} className="hover:text-red-600 transition-colors">
-                  {c.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
       </header>
 
       {/* Header sabitleme boşluğu */}
@@ -987,7 +1009,7 @@ export default function Home() {
           </div>
 
           {/* CENTER MAIN ARTICLE */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 mt-0">
             <Link className="block group" href="/category/world">
               <article className="space-y-3 cursor-pointer">
                 <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
@@ -1061,9 +1083,9 @@ export default function Home() {
         <section className={`pt-8 border-t space-y-6 ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+            <Link href="/category/shorts-video" className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
               Shorts Video
-            </h2>
+            </Link>
           </div>
 
           <div className="relative group">
@@ -1123,16 +1145,16 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ENTERTAINMENT SECTION */}
+        {/* ENTERTAINMENT SECTION - Entertainment kategorisine yönlendirildi */}
         <section className={`pt-10 pb-8 border-t font-serif ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? "border-neutral-700" : "border-black"}`}>
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <Link href="/category/tv-series" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+              <Link href="/category/entertainment" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 ENTERTAINMENT
               </Link>
             </div>
-            <Link href="/category/tv-series" className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
+            <Link href="/category/entertainment" className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
               VIEW ALL &rarr;
             </Link>
           </div>
@@ -1146,7 +1168,7 @@ export default function Home() {
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {entertainmentVerticals.map((item) => (
-                  <Link key={item.id} href="/category/tv-series" className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
+                  <Link key={item.id} href="/category/entertainment" className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img 
                         src={item.img} 
@@ -1304,19 +1326,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SPORTS SECTION */}
+        {/* SPORTS SECTION - vexiasports.com yönlendirmeli */}
         <section className={`pt-10 pb-8 border-t-2 font-serif ${darkMode ? "border-neutral-700" : "border-black"}`}>
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <Link href="/category/sports" className={`text-2xl font-bold tracking-tight uppercase font-serif hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+              <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-2xl font-bold tracking-tight uppercase font-serif hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 SPORTS
-              </Link>
+              </a>
             </div>
-            <Link href="/category/sports" className={`text-xs font-mono font-bold uppercase tracking-widest hover:underline flex items-center space-x-1 ${darkMode ? "text-neutral-300" : "text-gray-900"}`}>
+            <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-xs font-mono font-bold uppercase tracking-widest hover:underline flex items-center space-x-1 ${darkMode ? "text-neutral-300" : "text-gray-900"}`}>
               <span>ALL SPORTS</span>
               <span>&rarr;</span>
-            </Link>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[500px_1fr] gap-8 items-stretch">
@@ -1347,7 +1369,7 @@ export default function Home() {
                     <span className="w-2 h-2 bg-red-500 rounded-full inline-block animate-pulse"></span>
                     <span className={`text-[11px] font-bold uppercase tracking-wider font-mono ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>LIVE SCORES</span>
                   </div>
-                  <Link href="/category/sports" className={`text-[10px] font-mono font-bold ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>All Matches &rarr;</Link>
+                  <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>All Matches &rarr;</a>
                 </div>
 
                 <div className="live-marquee-wrap overflow-hidden pb-1">
@@ -1392,7 +1414,7 @@ export default function Home() {
                     <img src="https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg" alt="Premier League" className="w-6 h-6 object-contain" />
                     <h3 className={`text-lg font-bold font-serif ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>Premier League</h3>
                   </div>
-                  <Link href="/category/sports" className={`text-[10px] font-mono font-bold uppercase ${darkMode ? "text-neutral-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>FULL TABLE &rarr;</Link>
+                  <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold uppercase ${darkMode ? "text-neutral-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>FULL TABLE &rarr;</a>
                 </div>
 
                 <div className={`grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 py-1 border-b text-[10px] uppercase font-mono ${darkMode ? "border-neutral-800 text-neutral-400" : "border-gray-300 text-gray-400"}`}>
@@ -1431,7 +1453,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 font-sans content-between">
               {sportsNews.map((item) => (
-                <Link key={item.id} className="group block" href="/category/sports">
+                <a key={item.id} className="group block" href="https://vexiasports.com" target="_blank" rel="noopener noreferrer">
                   <div className="space-y-2.5">
                     <div className={`overflow-hidden rounded-none aspect-[16/9] ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                       <img
@@ -1447,7 +1469,7 @@ export default function Home() {
                       </h2>
                     </div>
                   </div>
-                </Link>
+                </a>
               ))}
             </div>
 
@@ -1748,7 +1770,8 @@ export default function Home() {
                     POETRY
                   </Link>
                 </div>
-                <Link href="/category/poetry" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
+                {/* ALL POEMS, poems kategorisine yönlendirildi */}
+                <Link href="/category/poems" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                   ALL POEMS
                 </Link>
               </div>
@@ -1891,7 +1914,13 @@ export default function Home() {
               <ul className={`grid grid-flow-col grid-rows-10 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 {categories.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="hover:text-red-600 transition-colors">{link.label}</Link>
+                    <Link 
+                      href={link.href} 
+                      className="hover:text-red-600 transition-colors"
+                      {...(link.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -1900,7 +1929,7 @@ export default function Home() {
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><Link href="/shorts-video" className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
+                <li><Link href="/category/shorts-video" className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
               </ul>
             </div>
 
