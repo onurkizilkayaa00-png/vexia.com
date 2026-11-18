@@ -784,6 +784,7 @@ export default function Home() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeTimerRef = useRef<any>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -818,7 +819,7 @@ export default function Home() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER - Gönderdiğin World görselindeki tasarıma (küçük logolar, sol tarafta dark mode butonu vb.) tam uyumlu */}
+      {/* 2. HEADER - Gönderdiğin görsellere ve World sayfasına tam uyumlu düzen */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
@@ -829,23 +830,26 @@ export default function Home() {
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
-          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[44px]">
+          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
             
-            {/* SOL KISIM: V Logosu, Menü, Arama, Dark Mode Butonu */}
+            {/* SOL KISIM: Menü, Arama ve Dark Mode Butonu */}
             <div className="flex items-center space-x-3 sm:space-x-4 z-10">
-              {/* Küçük V Logosu (world_page_3 yapısıyla uyumlu) */}
-              <Link href="/" className="flex items-center">
-                <img src="/logo-v.png" alt="V Logo" className="w-7 h-auto object-contain" />
-              </Link>
-
-              {/* Menü Kutusu / Hover Alanı */}
+              
+              {/* Menü Kutusu / Hover Alanı (Kesintisiz Mouse Geçişi için Gecikmeli Kapanma) */}
               <div 
                 className="relative"
                 onMouseEnter={() => {
-                  if (window.innerWidth >= 768) setMenuOpen(true);
+                  if (window.innerWidth >= 768) {
+                    clearTimeout(closeTimerRef.current);
+                    setMenuOpen(true);
+                  }
                 }}
                 onMouseLeave={() => {
-                  if (window.innerWidth >= 768) setMenuOpen(false);
+                  if (window.innerWidth >= 768) {
+                    closeTimerRef.current = setTimeout(() => {
+                      setMenuOpen(false);
+                    }, 150);
+                  }
                 }}
               >
                 <button 
@@ -861,15 +865,22 @@ export default function Home() {
                   </svg>
                 </button>
 
-                {/* Açılır Yatay/Grid Menü Kutusu */}
+                {/* Açılır Yatay / Grid Menü Kutusu */}
                 {menuOpen && (
                   <div 
-                    className={`absolute left-0 top-full mt-2 z-50 border shadow-xl rounded-md p-5 w-[320px] sm:w-[560px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
+                    className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-6 w-[340px] sm:w-[620px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
                     onMouseEnter={() => {
-                      if (window.innerWidth >= 768) setMenuOpen(true);
+                      if (window.innerWidth >= 768) {
+                        clearTimeout(closeTimerRef.current);
+                        setMenuOpen(true);
+                      }
                     }}
                     onMouseLeave={() => {
-                      if (window.innerWidth >= 768) setMenuOpen(false);
+                      if (window.innerWidth >= 768) {
+                        closeTimerRef.current = setTimeout(() => {
+                          setMenuOpen(false);
+                        }, 150);
+                      }
                     }}
                   >
                     {categories.map((c) => (
@@ -877,7 +888,7 @@ export default function Home() {
                         key={c.label} 
                         href={c.href} 
                         onClick={() => setMenuOpen(false)} 
-                        className="hover:text-red-600 transition-colors py-1 px-1 block"
+                        className="hover:text-red-600 transition-colors py-1.5 px-1.5 block font-serif text-sm"
                         {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       >
                         {c.label}
@@ -894,7 +905,7 @@ export default function Home() {
                 </svg>
               </button>
 
-              {/* Dark Mode Butonu (Solda, ikonların arasında) */}
+              {/* Dark Mode Butonu */}
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
@@ -916,18 +927,24 @@ export default function Home() {
               </button>
             </div>
 
-            {/* ORTA KISIM: THE VEXIA Metin Logosu (World tasarımındaki gibi ideal boyutta) */}
-            <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto">
-              <Link href="/">
+            {/* ORTA KISIM: Büyük V Logosu ve Altındaki THE VEXIA Yazısı (Orijinal World Tasarımı) */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center justify-center pointer-events-auto space-y-1">
+              <Link href="/" className="flex flex-col items-center group">
+                <img
+                  src="/kırmızı_beyaz_logo.png"
+                  alt="V Logo"
+                  className="w-16 sm:w-20 h-auto object-contain"
+                  onError={(e) => { e.currentTarget.src = "/logo-v.png"; }}
+                />
                 <img
                   src="/logo-text.png"
-                  alt="The Vexia Text Logo"
-                  className={`h-5 sm:h-7 w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`}
+                  alt="The Vexia Text"
+                  className={`h-4 sm:h-5 w-auto object-contain mt-0.5 ${darkMode ? "brightness-200 invert" : ""}`}
                 />
               </Link>
             </div>
 
-            {/* SAĞ KISIM: Sign In ve Follow Us */}
+            {/* SAĞ KISIM: Sign In ve Follow us */}
             <div className="flex items-center space-x-4 z-10 font-sans">
               <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
               <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
@@ -938,7 +955,7 @@ export default function Home() {
       </header>
 
       {/* Header sabitleme boşluğu */}
-      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-4" />}
+      {scrollStage === 2 ? <div className="h-[76px]" /> : <div className="h-4" />}
 
       <main className="max-w-7xl mx-auto px-4 pt-10 pb-16 space-y-12">
 
@@ -1745,7 +1762,6 @@ export default function Home() {
                     POETRY
                   </Link>
                 </div>
-                {/* ALL POEMS, poems kategorisine yönlendirildi */}
                 <Link href="/category/poems" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                   ALL POEMS
                 </Link>
