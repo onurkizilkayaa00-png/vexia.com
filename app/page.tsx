@@ -2,62 +2,51 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 
-// Video veritabanı
+// Video veritabanı (hepsi YouTube Shorts / dikey videolar)
 const videoExplainers = [
   {
     id: 1,
-    title: "European Security Council: New idea or a repackaged hybrid toolbox?",
-    duration: "02:29",
-    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    title: "EU and Canada 'stronger together' - Carney speaks to EU Parliament",
+    img: "https://i.ytimg.com/vi/WLdJh67rJIU/hqdefault.jpg",
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/WLdJh67rJIU"
   },
   {
     id: 2,
-    title: "The EU agrees on new Return Order, longer detention and return hubs",
-    duration: "02:42",
-    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    title: "'Send them back' chants in EU Parliament after anti-migrant bill passes",
+    img: "https://i.ytimg.com/vi/CP1SAz_OtpE/hqdefault.jpg",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/CP1SAz_OtpE"
   },
   {
     id: 3,
-    title: "What does it mean to be an ‘associate member’ of the EU?",
-    duration: "02:36",
-    img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    title: "European Parliament's Rima Hassan: I'm a target of 'political harassment'",
+    img: "https://i.ytimg.com/vi/vFjWqlqLsiI/hqdefault.jpg",
     bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/vFjWqlqLsiI"
   },
   {
     id: 4,
-    title: "The 'EU Kids Act' targets addictive apps to protect children online",
-    duration: "02:14",
-    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    title: "YouTuber Elected to EU Parliament: The Future of Politics?",
+    img: "https://i.ytimg.com/vi/YBN9CHrkkWE/hqdefault.jpg",
     bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/YBN9CHrkkWE"
   },
   {
     id: 5,
-    title: "EU digital wallet: 24 members will miss deadline",
-    duration: "02:43",
-    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    title: "Is it true? The European Parliament on disinformation",
+    img: "https://i.ytimg.com/vi/FhVvlVC6kjU/hqdefault.jpg",
     bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/FhVvlVC6kjU"
   },
   {
     id: 6,
-    title: "Quantum computing breakthrough in European research centers",
-    duration: "03:10",
-    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    badge: "TECH",
+    title: "Euronews Albania: Lajmet kryesore",
+    img: "https://i.ytimg.com/vi/zlel6omRx5M/hqdefault.jpg",
     bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/zlel6omRx5M"
   }
 ];
 
@@ -75,7 +64,7 @@ const standings = [
   { pos: 10, name: "Brentford", logo: "https://upload.wikimedia.org/wikipedia/en/2/2a/Brentford_FC_crest.svg", p: 10, gd: "0", pts: 13 }
 ];
 
-// Canlı skor kartları (kayan şerit)
+// Canlı skor kartları
 const liveMatches = [
   {
     id: 1, league: "PREMIER LEAGUE", score: "2 - 1",
@@ -109,14 +98,14 @@ const liveMatches = [
   }
 ];
 
-// Entertainment dikey verileri
+// Entertainment verileri
 const entertainmentVerticals = [
   { id: 1, title: "Have You Seen Dune: Part Two? Don't Miss This Epic", badge: "MUST WATCH", img: "https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
   { id: 2, title: "Have You Watched The Last of Us? Don't Miss It", badge: "BINGE-WORTHY", img: "https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
   { id: 3, title: "Have You Played Cyberpunk 2077? Don't Miss Out", badge: "MUST PLAY", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" }
 ];
 
-// Lifestyle sağ sütunlar (2 x 4 haber)
+// Lifestyle sağ sütunlar
 const lifestyleColA = [
   { id: "style-1", title: "Nordic Culinary Trends Shaping Fine Dining", tag: "GASTRONOMY", alt: "Gastronomy", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" },
   { id: "style-2", title: "Hidden Coastal Retreats of Southern Europe", tag: "TRAVEL", alt: "Travel", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" },
@@ -131,7 +120,7 @@ const lifestyleColB = [
   { id: "high-4", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
 ];
 
-// Sports haberleri (4 eşit yatay kutu)
+// Sports haberleri
 const sportsNews = [
   { id: "sports-haaland", tag: "MANCHESTER CITY", title: "Haaland Continues Historical Goal-Scoring Run in Premier League", img: "/haaland.png", alt: "Erling Haaland" },
   { id: "sports-messi", tag: "ARGENTINA", title: "Lionel Messi Leads Argentina with Inspiring Performance on International Duty", img: "/messi.png", alt: "Lionel Messi" },
@@ -139,7 +128,7 @@ const sportsNews = [
   { id: "sports-osimhen", tag: "GALATASARAY", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby", img: "/osimhen.png", alt: "Osimhen" }
 ];
 
-// THE FEED sol blok (6 haber, 2 sütun)
+// THE FEED sol blok
 const feedItems = [
   { id: 1, title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE", alt: "Cottagecore", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
   { id: 2, title: "Why Are We Obsessed With Unhinged Mascot Branding?", tag: "TRENDS", alt: "Mascot Branding", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
@@ -149,7 +138,7 @@ const feedItems = [
   { id: 6, title: "The Unexpected Resurgence of Early 2000s Compact Cameras", tag: "TECH NOSTALGIA", alt: "Vintage Tech", img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=80" }
 ];
 
-// THE FEED sağ blok (3 dikey afiş)
+// THE FEED sağ blok
 const feedPosters = [
   { id: "feed-poster-1", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Leonardo_DiCaprio_-_BFI_Southbank.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
   { id: "feed-poster-2", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
@@ -165,13 +154,637 @@ const humanStories = [
   { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
 ];
 
+// Most Read 10 Haber Listesi
+const latestMostRead = [
+  { id: 1, title: "America Is Now an Ally of Russia", tag: "WORLD AFFAIRS" },
+  { id: 2, title: "The Collapse of Cuba", tag: "GEOPOLITICS" },
+  { id: 3, title: "Losing the ‘Big-Ass Truck’ Vote", tag: "POLITICS" },
+  { id: 4, title: "Osimhen Double Fires Galatasaray Past Fenerbahçe", tag: "SPORTS" },
+  { id: 5, title: "A Halloween Myth That Can Finally Die", tag: "CULTURE" },
+  { id: 6, title: "Minimalist Tech Innovations in 2026", tag: "TECH" },
+  { id: 7, title: "Global Central Banks Coordinate Monetary Policies", tag: "ECONOMY" },
+  { id: 8, title: "European Defense Framework Enters New Phase", tag: "SECURITY" },
+  { id: 9, title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE" },
+  { id: 10, title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
+];
+
+// Kategoriler listesi (Games yok, yönlendirmeler tam istediğin gibi)
+const categories = [
+  { label: "World", href: "/category/world" },
+  { label: "Politics", href: "/category/politics" },
+  { label: "Tech", href: "/category/tech" },
+  { label: "Sports", href: "https://vexiasports.com" },
+  { label: "Lifestyle", href: "/category/lifestyle" },
+  { label: "Art-Culture", href: "/category/art-culture" },
+  { label: "Biographies", href: "/category/biographies" },
+  { label: "Economy", href: "/category/economy" },
+  { label: "Tv-series", href: "/category/tv-series" },
+  { label: "Tv-shows", href: "/category/tv-shows" },
+  { label: "Poetry", href: "/category/poetry" },
+  { label: "Gastronomy", href: "/category/gastronomy" },
+  { label: "Travel", href: "/category/travel" },
+  { label: "AI", href: "/category/ai" },
+  { label: "Human-Stories", href: "/category/human-stories" },
+  { label: "Movies", href: "/category/movies" },
+  { label: "Poems", href: "/category/poems" },
+  { label: "Poets", href: "/category/poets" },
+  { label: "The Feed", href: "/category/the-feed" }
+];
+
+const SHORTS_LOGO = '/kırmızı_beyaz_logo.png';
+const SHORTS_LOGO_FALLBACK = '/logo-v.png';
+
+let ytApiPromise: Promise<any> | null = null;
+function loadYouTubeApi(): Promise<any> {
+  if (typeof window === 'undefined') return Promise.reject();
+  const w = window as any;
+  if (w.YT && w.YT.Player) return Promise.resolve(w.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    const prev = w.onYouTubeIframeAPIReady;
+    w.onYouTubeIframeAPIReady = () => {
+      if (prev) prev();
+      resolve(w.YT);
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  });
+  return ytApiPromise;
+}
+
+function getYouTubeId(url: string) {
+  const m = url.match(/(?:embed\/|shorts\/|youtu\.be\/|[?&]v=)([\w-]{11})/);
+  return m ? m[1] : '';
+}
+
+function formatTime(s: number) {
+  if (!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+
+function SvgIcon({ children, size = 20 }: { children: React.ReactNode; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+const ICONS = {
+  play: <path d="M8 5v14l11-7z" fill="currentColor" />,
+  pause: (
+    <>
+      <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+      <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  volume: (
+    <>
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
+    </>
+  ),
+  mute: (
+    <>
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M22 9l-6 6M16 9l6 6" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="8" cy="17" r="2" />
+    </>
+  ),
+  share: <path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14" />,
+  fsEnter: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
+  fsExit: <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  up: <path d="M6 15l6-6 6 6" />,
+  down: <path d="M6 9l6 6 6-6" />,
+};
+
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+const HEADER_H = 76;
+const WIDTH_FACTOR = 1.15;
+const FOOTER_H = 120;
+
+type ShortItem = { id: number; title: string; embedUrl: string };
+
+function ShortsModal({
+  videos,
+  startIndex,
+  onClose,
+}: {
+  videos: ShortItem[];
+  startIndex: number;
+  onClose: () => void;
+}) {
+  const [index, setIndex] = useState(startIndex);
+  const indexRef = useRef(startIndex);
+  const playerRef = useRef<any>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const seekRef = useRef<HTMLDivElement>(null);
+  const lastNavRef = useRef(0);
+  const dirRef = useRef<1 | -1>(1);
+  const touchY = useRef<number | null>(null);
+  const swipedRef = useRef(false);
+  const speedRef = useRef(1);
+  const errTimer = useRef<any>(null);
+  const toastTimer = useRef<any>(null);
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  const onErrorRef = useRef<() => void>(() => {});
+
+  const [ready, setReady] = useState(false);
+  const [playerState, setPlayerState] = useState<number>(-1);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [buffered, setBuffered] = useState(0);
+  const [scrubFrac, setScrubFrac] = useState<number | null>(null);
+  const [speed, setSpeed] = useState(1);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isFs, setIsFs] = useState(false);
+  const [error, setError] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const current = videos[index];
+  const currentId = getYouTubeId(current.embedUrl);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 2000);
+  };
+
+  const go = (dir: 1 | -1) => {
+    const now = Date.now();
+    if (now - lastNavRef.current < 600) return;
+    const next = indexRef.current + dir;
+    if (next < 0 || next >= videos.length) return;
+    lastNavRef.current = now;
+    dirRef.current = dir;
+    indexRef.current = next;
+    setMenuOpen(false);
+    setIndex(next);
+  };
+
+  const togglePlay = () => {
+    const p = playerRef.current;
+    if (!p || typeof p.getPlayerState !== 'function') return;
+    const st = p.getPlayerState();
+    if (st === 1 || st === 3) p.pauseVideo();
+    else p.playVideo();
+  };
+
+  const toggleMute = () => {
+    const p = playerRef.current;
+    if (!p) return;
+    if (p.isMuted()) p.unMute();
+    else p.mute();
+    setMuted(p.isMuted());
+  };
+
+  const seekBy = (delta: number) => {
+    const p = playerRef.current;
+    if (!p || typeof p.getCurrentTime !== 'function') return;
+    const d = p.getDuration() || 0;
+    const t = Math.max(0, Math.min(d || Infinity, p.getCurrentTime() + delta));
+    p.seekTo(t, true);
+    setTime(t);
+  };
+
+  const changeSpeed = (r: number) => {
+    const p = playerRef.current;
+    try { p?.setPlaybackRate(r); } catch {}
+    speedRef.current = r;
+    setSpeed(r);
+    setMenuOpen(false);
+  };
+
+  const toggleFullscreen = () => {
+    const el: any = rootRef.current;
+    const doc: any = document;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      (doc.exitFullscreen || doc.webkitExitFullscreen)?.call(doc);
+      return;
+    }
+    const req = el?.requestFullscreen || el?.webkitRequestFullscreen;
+    if (req) req.call(el);
+    else showToast('Tam ekran bu tarayıcıda desteklenmiyor');
+  };
+
+  const share = async () => {
+    const url = `https://www.youtube.com/shorts/${currentId}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: current.title, url });
+        return;
+      }
+    } catch (e: any) {
+      if (e?.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Bağlantı kopyalandı');
+    } catch {
+      window.open(url, '_blank', 'noopener');
+    }
+  };
+
+  const fracFromX = (clientX: number) => {
+    const el = seekRef.current;
+    if (!el) return 0;
+    const rect = el.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+  };
+  const onSeekDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setScrubFrac(fracFromX(e.clientX));
+  };
+  const onSeekMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubFrac !== null) setScrubFrac(fracFromX(e.clientX));
+  };
+  const onSeekUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubFrac === null) return;
+    const f = fracFromX(e.clientX);
+    const p = playerRef.current;
+    const d = p?.getDuration?.() || duration;
+    if (p && d) {
+      p.seekTo(f * d, true);
+      setTime(f * d);
+    }
+    setScrubFrac(null);
+  };
+
+  useEffect(() => {
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 15) return;
+      go(e.deltaY > 0 ? 1 : -1);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+
+  keyRef.current = (e: KeyboardEvent) => {
+    switch (e.key) {
+      case 'ArrowDown': e.preventDefault(); go(1); break;
+      case 'ArrowUp': e.preventDefault(); go(-1); break;
+      case 'ArrowRight': e.preventDefault(); seekBy(5); break;
+      case 'ArrowLeft': e.preventDefault(); seekBy(-5); break;
+      case ' ':
+      case 'k':
+      case 'K': e.preventDefault(); togglePlay(); break;
+      case 'm':
+      case 'M': toggleMute(); break;
+      case 'f':
+      case 'F': toggleFullscreen(); break;
+      case 'Escape': if (!(document as any).fullscreenElement) onClose(); break;
+    }
+  };
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => keyRef.current(e);
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+
+  useEffect(() => {
+    const onFs = () => setIsFs(!!((document as any).fullscreenElement || (document as any).webkitFullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('webkitfullscreenchange', onFs);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      document.removeEventListener('webkitfullscreenchange', onFs);
+      if ((document as any).fullscreenElement) (document as any).exitFullscreen?.();
+    };
+  }, []);
+
+  onErrorRef.current = () => {
+    setError(true);
+    setPlayerState(-1);
+    const next = indexRef.current + dirRef.current;
+    if (next >= 0 && next < videos.length) {
+      clearTimeout(errTimer.current);
+      errTimer.current = setTimeout(() => {
+        lastNavRef.current = 0;
+        go(dirRef.current);
+      }, 1800);
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    loadYouTubeApi().then((YT) => {
+      if (cancelled || !hostRef.current) return;
+      const holder = document.createElement('div');
+      hostRef.current.appendChild(holder);
+      playerRef.current = new YT.Player(holder, {
+        width: '100%',
+        height: '100%',
+        videoId: getYouTubeId(videos[indexRef.current].embedUrl),
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          cc_load_policy: 0,
+          origin: window.location.origin,
+        },
+        events: {
+          onReady: (e: any) => {
+            setReady(true);
+            e.target.unMute?.();
+            e.target.playVideo();
+            setTimeout(() => {
+              const p = playerRef.current;
+              if (!p || typeof p.getPlayerState !== 'function') return;
+              const st = p.getPlayerState();
+              if (st !== 1 && st !== 3) {
+                p.mute();
+                setMuted(true);
+                p.playVideo();
+              }
+            }, 1200);
+          },
+          onStateChange: (e: any) => {
+            const s = e.data;
+            setPlayerState(s);
+            if (s === 1) {
+              setError(false);
+              try { e.target.setPlaybackRate(speedRef.current); } catch {}
+            } else if (s === 0) {
+              e.target.seekTo(0, true);
+              e.target.playVideo();
+            }
+          },
+          onError: () => onErrorRef.current(),
+        },
+      });
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+      clearTimeout(errTimer.current);
+      clearTimeout(toastTimer.current);
+      try { playerRef.current?.destroy(); } catch {}
+      playerRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const t = setInterval(() => {
+      const p = playerRef.current;
+      if (!p || typeof p.getCurrentTime !== 'function') return;
+      setTime(p.getCurrentTime() || 0);
+      setDuration(p.getDuration() || 0);
+      setBuffered(p.getVideoLoadedFraction?.() || 0);
+      setMuted(!!p.isMuted?.());
+    }, 250);
+    return () => clearInterval(t);
+  }, [ready]);
+
+  useEffect(() => {
+    clearTimeout(errTimer.current);
+    setError(false);
+    setTime(0);
+    setDuration(0);
+    setBuffered(0);
+    const p = playerRef.current;
+    if (p && typeof p.loadVideoById === 'function') {
+      p.loadVideoById(getYouTubeId(videos[index].embedUrl));
+    }
+  }, [index, videos]);
+
+  const isPlaying = playerState === 1 || playerState === 3;
+  const frac = scrubFrac ?? (duration ? Math.min(1, time / duration) : 0);
+  const shownTime = scrubFrac !== null ? scrubFrac * duration : time;
+
+  const arrowBtn = 'w-10 h-10 rounded-full bg-black/50 sm:bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer';
+  const ctrlBtn = 'w-9 h-9 rounded-full text-white hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer';
+
+  return createPortal(
+    <div
+      ref={rootRef}
+      className={`fixed inset-0 z-50 flex items-center justify-center overscroll-contain ${isFs ? 'bg-black' : 'bg-black/90'}`}
+      style={{ touchAction: 'none', transform: 'translateZ(0)' }}
+    >
+      <div
+        className="relative bg-black rounded-2xl shadow-2xl border border-gray-800 flex flex-col"
+        style={{
+          ['--h' as any]: isFs ? '100vh' : 'min(92vh, 860px)',
+          height: 'var(--h)',
+          width: `calc((var(--h) - ${HEADER_H + FOOTER_H}px) * 9 / 16 * ${WIDTH_FACTOR})`,
+          minWidth: 280,
+        }}
+      >
+        <div className="flex-none flex items-center justify-center bg-black rounded-t-2xl" style={{ height: HEADER_H }}>
+          <img
+            src={SHORTS_LOGO}
+            alt="The Vexia"
+            className="h-11 w-auto object-contain"
+            onError={(e) => {
+              const t = e.currentTarget;
+              if (!t.dataset.fb) { t.dataset.fb = '1'; t.src = SHORTS_LOGO_FALLBACK; }
+            }}
+          />
+        </div>
+
+        <div className="relative flex-1 min-h-0 bg-black overflow-hidden">
+          <div
+            ref={hostRef}
+            className="absolute left-0 top-1/2 w-full -translate-y-1/2 pointer-events-none [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
+            style={{ aspectRatio: '9 / 16' }}
+          />
+          <div
+            className="absolute inset-0 z-10 cursor-pointer"
+            onClick={() => {
+              if (swipedRef.current) { swipedRef.current = false; return; }
+              if (menuOpen) { setMenuOpen(false); return; }
+              togglePlay();
+            }}
+            onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
+            onTouchEnd={(e) => {
+              if (touchY.current === null) return;
+              const dy = touchY.current - e.changedTouches[0].clientY;
+              touchY.current = null;
+              if (Math.abs(dy) > 50) {
+                swipedRef.current = true;
+                setTimeout(() => { swipedRef.current = false; }, 400);
+                go(dy > 0 ? 1 : -1);
+              }
+            }}
+          />
+
+          {playerState === 2 && !error && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+              <div className="w-16 h-16 rounded-full bg-black/55 text-white flex items-center justify-center">
+                <SvgIcon size={30}>{ICONS.play}</SvgIcon>
+              </div>
+            </div>
+          )}
+
+          {playerState === 3 && !error && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+              <div className="w-10 h-10 rounded-full border-4 border-white/25 border-t-white animate-spin" />
+            </div>
+          )}
+
+          {error && (
+            <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white font-sans gap-3">
+              <p className="text-sm font-semibold">Bu video şu anda oynatılamıyor</p>
+              <a
+                href={`https://www.youtube.com/shorts/${currentId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
+              >
+                YouTube'da aç
+              </a>
+            </div>
+          )}
+
+          {toast && (
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-white/90 text-black text-xs font-sans font-medium px-3 py-1.5 rounded-full shadow">
+              {toast}
+            </div>
+          )}
+        </div>
+
+        <div
+          className="relative flex-none bg-black rounded-b-2xl px-3 pt-2 pb-2 flex flex-col justify-between text-white font-sans select-none"
+          style={{ height: FOOTER_H }}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-semibold truncate">{current.title}</p>
+            <span className="text-[11px] text-white/70 tabular-nums flex-none">
+              {formatTime(shownTime)} / {formatTime(duration)}
+            </span>
+          </div>
+
+          <div
+            ref={seekRef}
+            role="slider"
+            aria-label="Video ilerleme"
+            aria-valuemin={0}
+            aria-valuemax={Math.round(duration)}
+            aria-valuenow={Math.round(shownTime)}
+            className="relative h-6 flex items-center cursor-pointer group/seek"
+            style={{ touchAction: 'none' }}
+            onPointerDown={onSeekDown}
+            onPointerMove={onSeekMove}
+            onPointerUp={onSeekUp}
+            onPointerCancel={() => setScrubFrac(null)}
+          >
+            <div className="relative w-full h-1 group-hover/seek:h-1.5 rounded-full bg-white/25 transition-all">
+              <div className="absolute inset-y-0 left-0 rounded-full bg-white/30" style={{ width: `${buffered * 100}%` }} />
+              <div className="absolute inset-y-0 left-0 rounded-full bg-red-600" style={{ width: `${frac * 100}%` }} />
+              <div
+                className="absolute top-1/2 w-3 h-3 -translate-y-1/2 -translate-x-1/2 rounded-full bg-red-600 shadow"
+                style={{ left: `${frac * 100}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1">
+              <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Duraklat' : 'Oynat'} className={ctrlBtn}>
+                <SvgIcon>{isPlaying ? ICONS.pause : ICONS.play}</SvgIcon>
+              </button>
+              <button type="button" onClick={toggleMute} aria-label={muted ? 'Sesi aç' : 'Sesi kapat'} className={ctrlBtn}>
+                <SvgIcon>{muted ? ICONS.mute : ICONS.volume}</SvgIcon>
+              </button>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label="Ayarlar"
+                aria-expanded={menuOpen}
+                className={`${ctrlBtn} ${menuOpen ? 'bg-white/20' : ''}`}
+              >
+                <SvgIcon>{ICONS.settings}</SvgIcon>
+              </button>
+              <button type="button" onClick={share} aria-label="Paylaş" className={ctrlBtn}>
+                <SvgIcon>{ICONS.share}</SvgIcon>
+              </button>
+              <button type="button" onClick={toggleFullscreen} aria-label="Tam ekran" className={ctrlBtn}>
+                <SvgIcon>{isFs ? ICONS.fsExit : ICONS.fsEnter}</SvgIcon>
+              </button>
+            </div>
+          </div>
+
+          {menuOpen && (
+            <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
+              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide">Oynatma hızı</p>
+              {SPEEDS.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => changeSpeed(r)}
+                  className="w-full flex items-center justify-between px-3 py-1.5 text-sm text-white hover:bg-white/10 cursor-pointer"
+                >
+                  <span>{r === 1 ? 'Normal' : `${r}x`}</span>
+                  {speed === r && <span className="text-red-500">✓</span>}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="absolute z-20 top-0 h-full flex flex-col items-center justify-between py-1 right-2 sm:right-auto sm:left-full sm:ml-3 pointer-events-none">
+          <button type="button" onClick={onClose} aria-label="Kapat" className={`${arrowBtn} pointer-events-auto`}>
+            <SvgIcon>{ICONS.close}</SvgIcon>
+          </button>
+          <div className="flex flex-col items-center gap-3 pointer-events-auto">
+            <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Önceki video" className={arrowBtn}>
+              <SvgIcon>{ICONS.up}</SvgIcon>
+            </button>
+            <span className="text-white/70 text-xs font-sans tabular-nums">{index + 1}/{videos.length}</span>
+            <button type="button" onClick={() => go(1)} disabled={index === videos.length - 1} aria-label="Sonraki video" className={arrowBtn}>
+              <SvgIcon>{ICONS.down}</SvgIcon>
+            </button>
+          </div>
+          <div className="h-10" />
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
   const feedScrollRef = useRef<HTMLDivElement>(null);
-  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
+  const [darkMode, setDarkMode] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeTimerRef = useRef<any>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -201,14 +814,16 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-red-600 selection:text-white">
+    <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-white text-gray-900"}`}>
       
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER */}
+      {/* 2. HEADER (world_page ile birebir aynı yerleşim, Games yok) */}
       <header
-        className={`w-full bg-white transition-all duration-300 z-40 border-b border-gray-200 ${
+        className={`w-full transition-all duration-300 z-40 border-b ${
+          darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
+        } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
             : "relative pt-4 pb-4 mt-[3px]"
@@ -216,9 +831,9 @@ export default function Home() {
       >
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
-            
+
             {/* SOL KISIM */}
-            <div className="flex items-center space-x-5 bg-white pr-4 py-1 z-10 font-sans">
+            <div className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
@@ -227,27 +842,106 @@ export default function Home() {
                 <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
               </div>
 
-              <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none cursor-pointer">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
+              {/* Menü: masaüstünde hover, mobilde tıklama */}
+              <div
+                className="relative"
+                onMouseEnter={() => {
+                  if (window.innerWidth >= 768) {
+                    clearTimeout(closeTimerRef.current);
+                    setMenuOpen(true);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (window.innerWidth >= 768) {
+                    closeTimerRef.current = setTimeout(() => {
+                      setMenuOpen(false);
+                    }, 150);
+                  }
+                }}
+              >
+                <button
+                  type="button"
+                  aria-label="Menu"
+                  onClick={() => {
+                    if (window.innerWidth < 768) setMenuOpen(!menuOpen);
+                  }}
+                  className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}
+                >
+                  <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
 
-              <button type="button" aria-label="Search" className="text-gray-800 hover:text-black focus:outline-none cursor-pointer">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {menuOpen && (
+                  <div
+                    className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-6 w-[340px] sm:w-[620px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
+                    onMouseEnter={() => {
+                      if (window.innerWidth >= 768) {
+                        clearTimeout(closeTimerRef.current);
+                        setMenuOpen(true);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (window.innerWidth >= 768) {
+                        closeTimerRef.current = setTimeout(() => {
+                          setMenuOpen(false);
+                        }, 150);
+                      }
+                    }}
+                  >
+                    {categories.map((c) => (
+                      <Link
+                        key={c.label}
+                        href={c.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="hover:text-red-600 transition-colors py-1.5 px-1.5 block font-serif text-sm"
+                        {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+                <svg className="w-3.5 h-3.5 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
 
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Popular</span>
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Latest</span>
-              <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">GAMES</span>
+
+              {/* Dark mode (mobil: solda, arama ikonunun yanında) */}
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`md:hidden w-5 h-5 p-0 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? (
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
+              </button>
+
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</span>
             </div>
 
             {/* ORTA KISIM: LOGO */}
             <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
               <div
-                className={`transition-all duration-300 flex items-center justify-center bg-white px-6 py-1 pointer-events-auto ${
+                className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                } ${
                   scrollStage === 0
                     ? "h-20 md:h-36 opacity-100"
                     : scrollStage === 1
@@ -255,22 +949,50 @@ export default function Home() {
                     : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                <img src="/logo.png" alt="The Vexia Logo" className="h-full w-auto object-contain" />
+                <Link href="/" className="block h-full">
+                  <img
+                    src={darkMode ? "/kırmızı_beyaz_logo.png" : "/logo.png"}
+                    alt="The Vexia Logo"
+                    className="h-full w-auto object-contain"
+                  />
+                </Link>
               </div>
 
               <div
-                className={`transition-all duration-300 bg-white px-4 pointer-events-auto ${
+                className={`transition-all duration-300 px-4 pointer-events-auto ${
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
+                } ${
                   scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                <img src="/logo-text.png" alt="The Vexia Text" className="h-full w-auto object-contain" />
+                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
               </div>
             </div>
 
             {/* SAĞ KISIM */}
-            <div className="flex items-center space-x-5 bg-white pl-4 py-1 z-10 font-sans">
-              <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
-              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`p-1 hidden md:flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
+              </button>
+
+              <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs">Follow us</a>
             </div>
 
           </div>
@@ -280,60 +1002,54 @@ export default function Home() {
       {/* Header sabitleme boşluğu */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-[50px] sm:pt-20 pb-16 space-y-12">
 
         {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
-          <div className="order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r border-gray-200 pr-0 lg:pr-6">
-            <Link className="block group" href="/article/3">
-              <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
-                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+          <div className={`order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r pr-0 lg:pr-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+            <Link className="block group" href="/category/politics">
+              <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-
-                <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
-
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Andrew Harnik / Getty</p>
+                <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Siding With Putin Is a Huge Mistake
                 </h2>
-
                 <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  <Link href="/category/politics" className={`font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                     GEOPOLITICS
-                  </p>
+                  </Link>
                 </div>
               </article>
             </Link>
 
-            <Link className="block group" href="/article/4">
+            <Link className="block group" href="/category/politics">
               <article className="space-y-2 cursor-pointer pb-6">
-                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Mamdani Is the Centrist We Have Been Waiting For
                 </h2>
-
                 <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  <Link href="/category/politics" className={`font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                     POLITICS ESSAY
-                  </p>
+                  </Link>
                 </div>
               </article>
             </Link>
 
-            {/* SADECE MOBİLDE GÖRÜNEN 3. HABER ALT ÇİZGİSİ */}
-            <div className="block lg:hidden border-b border-gray-200 pb-6"></div>
+            <div className={`block lg:hidden border-b pb-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}></div>
           </div>
 
-          {/* CENTER MAIN ARTICLE (MOBİLDE İLK SIRADA) */}
-          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
-            <Link className="block group" href="/article/main">
+          {/* CENTER MAIN ARTICLE */}
+          <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 mt-0">
+            <Link className="block group" href="/category/world">
               <article className="space-y-3 cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 relative">
+                <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img 
                     src="https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
                     alt="Donald Trump and Vladimir Putin summit" 
@@ -341,69 +1057,58 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-black/10"></div>
                 </div>
-
-                <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
                   Mikhail Metzel / Sputnik / Kremlin via Reuters
                 </p>
-
                 <div className="text-center space-y-3 pt-2 px-2">
-                  <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
+                  <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     America Is Now an Ally of Russia
                   </h1>
-
-                  <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
+                  <p className={`text-[24px] leading-[32px] mx-auto max-w-[665px] font-normal not-italic text-center ${darkMode ? "text-neutral-300" : "text-black"}`}>
                     Donald Trump has abandoned the Western order.
                   </p>
-
                   <div>
-                    <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                    <Link href="/category/world" className={`font-mono text-[13px] font-bold uppercase tracking-widest hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                       WORLD AFFAIRS COVER STORY
-                    </p>
+                    </Link>
                   </div>
                 </div>
               </article>
             </Link>
-
-            {/* SADECE MOBİLDE MANŞETİN ALTINDA GÖRÜNEN YATAY ÇİZGİ */}
-            <div className="block lg:hidden border-b border-gray-200 pb-6"></div>
+            <div className={`block lg:hidden border-b pb-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}></div>
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l border-gray-200 pl-0 lg:pl-6">
-            <Link className="block group" href="/article/5">
-              <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
-                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+          <div className={`order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l pl-0 lg:pl-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+            <Link className="block group" href="/category/art-culture">
+              <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-
-                <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Vexia Staff</p>
-
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>The Vexia Staff</p>
+                <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h2>
-
                 <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  <Link href="/category/art-culture" className={`font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                     CULTURE ESSAY
-                  </p>
+                  </Link>
                 </div>
               </article>
             </Link>
 
-            <Link className="block group" href="/article/6">
+            <Link className="block group" href="/category/economy">
               <article className="space-y-2 cursor-pointer pb-6">
-                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Decoupling From the US Is Awkward
                 </h2>
-
                 <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  <Link href="/category/economy" className={`font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                     GLOBAL ECONOMY
-                  </p>
+                  </Link>
                 </div>
               </article>
             </Link>
@@ -412,19 +1117,19 @@ export default function Home() {
         </div>
 
         {/* SHORTS VIDEO SECTION */}
-        <section className="pt-8 border-t border-gray-300 space-y-6">
+        <section className={`pt-8 border-t space-y-6 ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
+            <Link href="/category/shorts-video" className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
               Shorts Video
-            </h2>
+            </Link>
           </div>
 
           <div className="relative group">
             <button
               type="button"
               onClick={() => scroll(scrollRef, 'left')}
-              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              className={`absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${darkMode ? "bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700" : "bg-white/90 hover:bg-white text-black border border-gray-200"}`}
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -436,11 +1141,11 @@ export default function Home() {
               className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              {videoExplainers.map((video) => (
+              {videoExplainers.map((video, vIdx) => (
                 <div 
                   key={video.id} 
-                  onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+                  onClick={() => setActiveIndex(vIdx)}
+                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${video.bg}`}
                 >
                   <img 
                     src={video.img} 
@@ -448,12 +1153,6 @@ export default function Home() {
                     className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-
-                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">
-                    <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                      {video.badge}
-                    </span>
-                  </div>
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
                     <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
@@ -474,7 +1173,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => scroll(scrollRef, 'right')}
-              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              className={`absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${darkMode ? "bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700" : "bg-white/90 hover:bg-white text-black border border-gray-200"}`}
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -484,42 +1183,30 @@ export default function Home() {
         </section>
 
         {/* ENTERTAINMENT SECTION */}
-        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+        <section className={`pt-10 pb-8 border-t font-serif ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
+          <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? "border-neutral-700" : "border-black"}`}>
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <Link href="/category/entertainment" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 ENTERTAINMENT
-              </h2>
+              </Link>
             </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+            <Link href="/category/entertainment" className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
               VIEW ALL &rarr;
-            </a>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6 relative">
-              <div className="block lg:hidden absolute -left-3 top-1/3 -translate-y-1/2 z-20">
-                <button
-                  type="button"
-                  onClick={() => scroll(entScrollRef, 'left')}
-                  className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-              </div>
-
+            <div className={`lg:col-span-6 border-b lg:border-b-0 lg:border-r pb-8 lg:pb-0 lg:pr-6 relative ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
               <div 
                 ref={entScrollRef}
                 className="flex lg:grid lg:grid-cols-3 space-x-3 lg:space-x-0 lg:gap-4 overflow-x-auto lg:overflow-visible scrollbar-none scroll-smooth pb-2 lg:pb-0"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {entertainmentVerticals.map((item) => (
-                  <div key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
-                    <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[240px] lg:h-[380px] shadow-xs">
+                  <Link key={item.id} href="/category/entertainment" className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
+                    <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img 
                         src={item.img} 
                         alt={item.title} 
@@ -528,97 +1215,85 @@ export default function Home() {
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.badge}</span>
-                      <h3 className="text-xs lg:text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none">
+                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
                     </div>
-                  </div>
+                  </Link>
                 ))}
-              </div>
-
-              <div className="block lg:hidden absolute -right-3 top-1/3 -translate-y-1/2 z-20">
-                <button
-                  type="button"
-                  onClick={() => scroll(entScrollRef, 'right')}
-                  className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
               </div>
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/movies">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" alt="Cinema" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Christopher Nolan Announces Next IMAX Epic Project
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/biographies">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Actor" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/tech">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Console" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Next-Gen Console Upgrades Setting New Visual Benchmarks
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/tv-series">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Theater" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Why High-Budget Fantasy Television is Evolving Rapidly
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/movies">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Box Office" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Box Office Breaks Historic Records in Late Autumn Surge
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/lifestyle">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Fashion" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Red Carpet Fashion Highlights From International Festival
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</span>
                 </div>
               </Link>
             </div>
@@ -627,13 +1302,13 @@ export default function Home() {
         </section>
 
         {/* THE FEED SECTION */}
-        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+        <section className={`pt-10 pb-8 border-t font-serif ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
+          <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? "border-neutral-700" : "border-black"}`}>
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <Link href="/category/the-feed" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 THE FEED
-              </h2>
+              </Link>
             </div>
           </div>
 
@@ -641,8 +1316,8 @@ export default function Home() {
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
               {feedItems.map((item) => (
-                <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                  <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href="/category/the-feed">
+                  <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                     <img
                       src={item.img}
                       alt={item.alt}
@@ -650,36 +1325,24 @@ export default function Home() {
                     />
                   </div>
                   <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                    <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
-                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
+                    <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
                   </div>
                 </Link>
               ))}
             </div>
 
-            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6 relative">
-              <div className="block lg:hidden absolute -left-3 top-[42%] z-20">
-                <button
-                  type="button"
-                  onClick={() => scroll(feedScrollRef, 'left')}
-                  className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-              </div>
-
+            <div className={`lg:col-span-6 border-t lg:border-t-0 lg:border-l pt-8 lg:pt-0 lg:pl-6 relative ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
               <div 
                 ref={feedScrollRef}
                 className="flex lg:grid lg:grid-cols-3 space-x-3 lg:space-x-0 lg:gap-4 overflow-x-auto lg:overflow-visible scrollbar-none scroll-smooth pb-2 lg:pb-0"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {feedPosters.map((item) => (
-                  <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href="#">
-                    <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[240px] lg:h-[380px] shadow-xs">
+                  <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href="/category/the-feed">
+                    <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img
                         src={item.img}
                         alt={item.alt}
@@ -688,160 +1351,28 @@ export default function Home() {
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                      <h3 className="text-xs lg:text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none">
+                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
                     </div>
                   </Link>
                 ))}
               </div>
-
-              <div className="block lg:hidden absolute -right-3 top-[42%] z-20">
-                <button
-                  type="button"
-                  onClick={() => scroll(feedScrollRef, 'right')}
-                  className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
             </div>
 
-          </div>
-        </section>
-
-        {/* GAMES SECTION */}
-        <section className="pt-8 pb-8 border-t border-gray-300">
-          <div className="flex justify-between items-center mb-6">
-            <div className="flex items-center space-x-2">
-              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-extrabold font-serif tracking-wider uppercase text-gray-900">
-                THE VEXIA GAMES
-              </h2>
-            </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
-              VIEW ALL GAMES
-            </a>
-          </div>
-
-          <div>
-            <div className="block sm:hidden w-[300px] h-[250px] mx-auto grid grid-cols-2 grid-rows-2 gap-2 p-1 font-serif">
-              <div className="bg-[#f06e42] border border-black rounded-lg p-2 flex flex-col justify-between items-center text-center shadow-2xs">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-6 h-6 bg-black rounded flex items-center justify-center text-white">
-                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h14v-8h3L12 3zm1 14h-2v-4h2v4z"/></svg>
-                  </div>
-                  <h3 className="text-xs font-bold text-gray-900 leading-none">Bracket City</h3>
-                  <p className="text-[8px] text-gray-900 leading-tight font-serif px-1 line-clamp-2">Solve nested clues about history.</p>
-                </div>
-                <button type="button" className="w-full bg-black/10 hover:bg-black/20 border border-black/40 text-gray-900 text-[8px] font-mono font-bold py-1 uppercase tracking-wider rounded-xs cursor-pointer">PLAY</button>
-              </div>
-
-              <div className="bg-[#f3ca40] border border-black rounded-lg p-2 flex flex-col justify-between items-center text-center shadow-2xs">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-6 h-6 bg-black rounded flex items-center justify-center text-purple-300">
-                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-4h4v4zm0-6H7V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
-                  </div>
-                  <h3 className="text-xs font-bold text-gray-900 leading-none">Crossword</h3>
-                  <p className="text-[8px] text-gray-900 leading-tight font-serif px-1 line-clamp-2">Daily challenging mini puzzle.</p>
-                </div>
-                <button type="button" className="w-full bg-black/10 hover:bg-black/20 border border-black/40 text-gray-900 text-[8px] font-mono font-bold py-1 uppercase tracking-wider rounded-xs cursor-pointer">PLAY</button>
-              </div>
-
-              <div className="bg-[#f1a1b8] border border-black rounded-lg p-2 flex flex-col justify-between items-center text-center shadow-2xs">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-6 h-6 bg-black rounded flex items-center justify-center text-pink-200">
-                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-                  </div>
-                  <h3 className="text-xs font-bold text-gray-900 leading-none">Rabbithole</h3>
-                  <p className="text-[8px] text-gray-900 leading-tight font-serif px-1 line-clamp-2">Tunnel of trivia questions.</p>
-                </div>
-                <button type="button" className="w-full bg-black/10 hover:bg-black/20 border border-black/40 text-gray-900 text-[8px] font-mono font-bold py-1 uppercase tracking-wider rounded-xs cursor-pointer">PLAY</button>
-              </div>
-
-              <div className="bg-[#b4b7f5] border border-black rounded-lg p-2 flex flex-col justify-between items-center text-center shadow-2xs">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-6 h-6 bg-black rounded flex items-center justify-center text-cyan-300">
-                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                  </div>
-                  <h3 className="text-xs font-bold text-gray-900 leading-none truncate w-full">Lemony Snicket&apos;s</h3>
-                  <p className="text-[8px] text-gray-900 leading-tight font-serif px-1 line-clamp-2">Unravel a murder mystery.</p>
-                </div>
-                <button type="button" className="w-full bg-black/10 hover:bg-black/20 border border-black/40 text-gray-900 text-[8px] font-mono font-bold py-1 uppercase tracking-wider rounded-xs cursor-pointer">SOLVE</button>
-              </div>
-            </div>
-
-            <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 font-serif">
-              <div className="bg-[#f06e42] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
-                <div className="flex flex-col items-center space-y-4">
-                  <div className="w-10 h-10 bg-black rounded-md flex items-center justify-center text-white">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h14v-8h3L12 3zm1 14h-2v-4h2v4z"/></svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900 leading-tight">Bracket City</h3>
-                  <p className="text-sm text-gray-900 leading-relaxed font-serif px-2">Solve nested clues to reveal a fun fact about history.</p>
-                </div>
-                <div className="space-y-2 pt-6 font-mono">
-                  <button type="button" className="w-full bg-black text-white text-xs font-bold py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
-                  <button type="button" className="w-full bg-transparent border border-black text-black text-xs font-bold py-2 tracking-widest uppercase hover:bg-black/10 transition-colors cursor-pointer">ARCHIVE</button>
-                </div>
-              </div>
-
-              <div className="bg-[#f3ca40] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
-                <div className="flex flex-col items-center space-y-4">
-                  <div className="w-10 h-10 bg-black rounded-md flex items-center justify-center text-purple-300">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-4h4v4zm0-6H7V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900 leading-tight">Crossword</h3>
-                  <p className="text-sm text-gray-900 leading-relaxed font-serif px-2">This mini puzzle gets a little more challenging every weekday.</p>
-                </div>
-                <div className="space-y-2 pt-6 font-mono">
-                  <button type="button" className="w-full bg-black text-white text-xs font-bold py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
-                  <button type="button" className="w-full bg-transparent border border-black text-black text-xs font-bold py-2 tracking-widest uppercase hover:bg-black/10 transition-colors cursor-pointer">ARCHIVE</button>
-                </div>
-              </div>
-
-              <div className="bg-[#f1a1b8] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
-                <div className="flex flex-col items-center space-y-4">
-                  <div className="w-10 h-10 bg-black rounded-md flex items-center justify-center text-pink-200">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900 leading-tight">Rabbithole</h3>
-                  <p className="text-sm text-gray-900 leading-relaxed font-serif px-2">Go down a tunnel of trivia where each answer turns into the next question.</p>
-                </div>
-                <div className="space-y-2 pt-6 font-mono">
-                  <button type="button" className="w-full bg-black text-white text-xs font-bold py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">PLAY GAME</button>
-                  <button type="button" className="w-full bg-transparent border border-black text-black text-xs font-bold py-2 tracking-widest uppercase hover:bg-black/10 transition-colors cursor-pointer">ARCHIVE</button>
-                </div>
-              </div>
-
-              <div className="bg-[#b4b7f5] border border-black p-6 rounded-none flex flex-col justify-between text-center min-h-[380px] shadow-xs">
-                <div className="flex flex-col items-center space-y-4">
-                  <div className="w-10 h-10 bg-black rounded-md flex items-center justify-center text-cyan-300">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900 leading-tight">Mystery Detective</h3>
-                  <p className="text-sm text-gray-900 leading-relaxed font-serif px-2">Step into the role of detective and unravel an interactive murder mystery.</p>
-                </div>
-                <div className="pt-6 font-mono">
-                  <button type="button" className="w-full bg-black text-white text-xs font-bold py-2.5 tracking-widest uppercase hover:bg-gray-800 transition-colors cursor-pointer">START SOLVING</button>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
         {/* SPORTS SECTION */}
-        <section className="pt-10 pb-8 border-t-2 border-black font-serif">
+        <section className={`pt-10 pb-8 border-t-2 font-serif ${darkMode ? "border-neutral-700" : "border-black"}`}>
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-2xl font-bold tracking-tight uppercase text-gray-900 font-serif">
+              <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-2xl font-bold tracking-tight uppercase font-serif hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 SPORTS
-              </h2>
+              </a>
             </div>
-            <a href="#" className="text-xs font-mono font-bold uppercase tracking-widest text-gray-900 hover:underline flex items-center space-x-1">
+            <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-xs font-mono font-bold uppercase tracking-widest hover:underline flex items-center space-x-1 ${darkMode ? "text-neutral-300" : "text-gray-900"}`}>
               <span>ALL SPORTS</span>
               <span>&rarr;</span>
             </a>
@@ -851,7 +1382,7 @@ export default function Home() {
             
             <div className="flex flex-col space-y-4">
               
-              <div className="bg-white border border-gray-300 rounded-none p-3 shadow-2xs">
+              <div className={`border rounded-none p-3 shadow-2xs ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-gray-300"}`}>
                 <style>{`
                   @keyframes liveMarquee {
                     0% { transform: translateX(0); }
@@ -870,12 +1401,12 @@ export default function Home() {
                   }
                 `}</style>
 
-                <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
+                <div className={`flex items-center justify-between border-b pb-2 mb-3 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                   <div className="flex items-center space-x-2">
                     <span className="w-2 h-2 bg-red-500 rounded-full inline-block animate-pulse"></span>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-gray-900 font-mono">LIVE SCORES</span>
+                    <span className={`text-[11px] font-bold uppercase tracking-wider font-mono ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>LIVE SCORES</span>
                   </div>
-                  <a href="#" className="text-[10px] font-mono font-bold text-gray-600 hover:text-black">All Matches &rarr;</a>
+                  <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>All Matches &rarr;</a>
                 </div>
 
                 <div className="live-marquee-wrap overflow-hidden pb-1">
@@ -884,7 +1415,7 @@ export default function Home() {
                       <div
                         key={`${match.id}-${idx}`}
                         aria-hidden={idx >= liveMatches.length}
-                        className="flex-none w-44 mr-3 border border-gray-200 p-2 text-center rounded-xs bg-gray-50/50"
+                        className={`flex-none w-44 mr-3 border p-2 text-center rounded-xs ${darkMode ? "border-neutral-800 bg-neutral-950/50" : "border-gray-200 bg-gray-50/50"}`}
                       >
                         <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-1">{match.league}</p>
                         <div className="flex items-center justify-between px-1">
@@ -895,9 +1426,9 @@ export default function Home() {
                               className="w-5 h-5 object-contain"
                               onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                             />
-                            <span className="font-bold text-[8px] text-gray-900">{match.home.name}</span>
+                            <span className={`font-bold text-[8px] ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>{match.home.name}</span>
                           </div>
-                          <span className="bg-white px-2 py-0.5 border border-gray-300 font-mono text-xs font-bold text-gray-900">{match.score}</span>
+                          <span className={`px-2 py-0.5 border font-mono text-xs font-bold ${darkMode ? "bg-neutral-900 border-neutral-700 text-white" : "bg-white border-gray-300 text-gray-900"}`}>{match.score}</span>
                           <div className="flex flex-col items-center space-y-1">
                             <img
                               src={match.away.logo}
@@ -905,7 +1436,7 @@ export default function Home() {
                               className="w-5 h-5 object-contain"
                               onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                             />
-                            <span className="font-bold text-[8px] text-gray-900">{match.away.name}</span>
+                            <span className={`font-bold text-[8px] ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>{match.away.name}</span>
                           </div>
                         </div>
                       </div>
@@ -914,16 +1445,16 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-white p-4 rounded-none border border-gray-300 shadow-2xs flex-1 flex flex-col">
-                <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-2">
+              <div className={`p-4 rounded-none border shadow-2xs flex-1 flex flex-col ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-gray-300"}`}>
+                <div className={`flex items-center justify-between border-b pb-2 mb-2 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                   <div className="flex items-center space-x-2">
                     <img src="https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg" alt="Premier League" className="w-6 h-6 object-contain" />
-                    <h3 className="text-lg font-bold font-serif text-gray-900">Premier League</h3>
+                    <h3 className={`text-lg font-bold font-serif ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>Premier League</h3>
                   </div>
-                  <a href="#" className="text-[10px] font-mono font-bold text-gray-800 hover:text-black uppercase">FULL TABLE &rarr;</a>
+                  <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold uppercase ${darkMode ? "text-neutral-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>FULL TABLE &rarr;</a>
                 </div>
 
-                <div className="grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 py-1 border-b border-gray-300 text-gray-400 text-[10px] uppercase font-mono">
+                <div className={`grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 py-1 border-b text-[10px] uppercase font-mono ${darkMode ? "border-neutral-800 text-neutral-400" : "border-gray-300 text-gray-400"}`}>
                   <span>#</span>
                   <span>TEAM</span>
                   <span className="text-center">P</span>
@@ -931,13 +1462,13 @@ export default function Home() {
                   <span className="text-right">PTS</span>
                 </div>
 
-                <div className="flex-1 flex flex-col divide-y divide-gray-100 font-sans">
+                <div className={`flex-1 flex flex-col divide-y font-sans ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
                   {standings.map((team) => (
                     <div
                       key={team.pos}
-                      className="flex-1 min-h-[38px] grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 hover:bg-gray-50"
+                      className={`flex-1 min-h-[38px] grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 ${darkMode ? "hover:bg-neutral-800/50" : "hover:bg-gray-50"}`}
                     >
-                      <span className={`font-mono text-sm ${team.pos === 1 ? "font-bold text-gray-900" : "text-gray-900"}`}>{team.pos}</span>
+                      <span className={`font-mono text-sm ${team.pos === 1 ? (darkMode ? "font-bold text-white" : "font-bold text-gray-900") : (darkMode ? "text-neutral-300" : "text-gray-900")}`}>{team.pos}</span>
                       <div className="flex items-center space-x-2.5 min-w-0">
                         <img
                           src={team.logo}
@@ -945,11 +1476,11 @@ export default function Home() {
                           className="w-6 h-6 object-contain flex-shrink-0"
                           onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                         />
-                        <span className={`text-[15px] truncate ${team.pos === 1 ? "font-bold text-gray-900" : "text-gray-800"}`}>{team.name}</span>
+                        <span className={`text-[15px] truncate ${team.pos === 1 ? (darkMode ? "font-bold text-white" : "font-bold text-gray-900") : (darkMode ? "text-neutral-200" : "text-gray-800")}`}>{team.name}</span>
                       </div>
-                      <span className="text-center font-mono text-sm text-gray-700">{team.p}</span>
-                      <span className="text-center font-mono text-sm text-gray-700">{team.gd}</span>
-                      <span className="text-right font-mono text-sm font-black text-gray-900">{team.pts}</span>
+                      <span className={`text-center font-mono text-sm ${darkMode ? "text-neutral-400" : "text-gray-700"}`}>{team.p}</span>
+                      <span className={`text-center font-mono text-sm ${darkMode ? "text-neutral-400" : "text-gray-700"}`}>{team.gd}</span>
+                      <span className={`text-right font-mono text-sm font-black ${darkMode ? "text-white" : "text-gray-900"}`}>{team.pts}</span>
                     </div>
                   ))}
                 </div>
@@ -959,9 +1490,9 @@ export default function Home() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 font-sans content-between">
               {sportsNews.map((item) => (
-                <Link key={item.id} className="group block" href={`/article/${item.id}`}>
+                <a key={item.id} className="group block" href="https://vexiasports.com" target="_blank" rel="noopener noreferrer">
                   <div className="space-y-2.5">
-                    <div className="overflow-hidden rounded-none bg-gray-100 aspect-[16/9]">
+                    <div className={`overflow-hidden rounded-none aspect-[16/9] ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                       <img
                         src={item.img}
                         alt={item.alt}
@@ -970,12 +1501,12 @@ export default function Home() {
                     </div>
                     <div className="space-y-1">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                      <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                      <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h2>
                     </div>
                   </div>
-                </Link>
+                </a>
               ))}
             </div>
 
@@ -983,24 +1514,24 @@ export default function Home() {
         </section>
 
         {/* LIFESTYLE SECTION */}
-        <section className="pt-8 pb-8 border-t border-gray-300">
+        <section className={`pt-8 pb-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <Link href="/category/lifestyle" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 LIFESTYLE
-              </h2>
+              </Link>
             </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+            <Link href="/category/lifestyle" className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
               EXPLORE LIFESTYLE &rarr;
-            </a>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6">
-              <div className="space-y-2 sm:space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[280px] sm:h-[420px]">
+              <Link href="/category/lifestyle" className="space-y-2 sm:space-y-3 group cursor-pointer block">
+                <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img 
                     src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" 
                     alt="Kadın Model Kombini" 
@@ -1010,13 +1541,13 @@ export default function Home() {
                 <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
                   WOMEN&apos;S OUTFIT
                 </span>
-                <h3 className="text-xs sm:text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Autumn Tailoring and Oversized Outerwear Combinations
                 </h3>
-              </div>
+              </Link>
 
-              <div className="space-y-2 sm:space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[280px] sm:h-[420px]">
+              <Link href="/category/lifestyle" className="space-y-2 sm:space-y-3 group cursor-pointer block">
+                <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img 
                     src="https://images.splitshire.com/full/image_966ef3.jpg" 
                     alt="Siyahi Renkli Streetwear Kombin" 
@@ -1026,39 +1557,39 @@ export default function Home() {
                 <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
                   MEN&apos;S OUTFIT
                 </span>
-                <h3 className="text-xs sm:text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   The Rise of Modern Streetwear Silhouettes in Urban Culture
                 </h3>
-              </div>
+              </Link>
             </div>
 
-            <div className="lg:col-span-3 lg:border-l lg:border-r border-gray-200 px-0 lg:px-4 flex flex-col justify-between divide-y divide-gray-200">
+            <div className={`lg:col-span-3 lg:border-l lg:border-r px-0 lg:px-4 flex flex-col justify-between divide-y ${darkMode ? "border-neutral-800 divide-neutral-800" : "border-gray-200 divide-gray-200"}`}>
               {lifestyleColA.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
-                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href="/category/lifestyle">
+                  <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex-1 space-y-1.5">
-                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
-                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
+                    <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
                   </div>
                 </Link>
               ))}
             </div>
 
-            <div className="lg:col-span-3 flex flex-col justify-between divide-y divide-gray-200">
+            <div className={`lg:col-span-3 flex flex-col justify-between divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
               {lifestyleColB.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
-                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href="/category/lifestyle">
+                  <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex-1 space-y-1.5">
-                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
-                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
+                    <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
                   </div>
                 </Link>
               ))}
@@ -1068,47 +1599,47 @@ export default function Home() {
         </section>
 
         {/* ECONOMY & MARKETS WIDGET */}
-        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+        <section className={`pt-10 pb-8 border-t font-serif ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
+          <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? "border-neutral-700" : "border-black"}`}>
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <Link href="/category/economy" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 ECONOMY & MARKETS
-              </h2>
+              </Link>
             </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+            <Link href="/category/economy" className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
               All Markets &rarr;
-            </a>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            <div className="lg:col-span-6 bg-white border border-gray-200 p-5 rounded-xs shadow-2xs space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                <div className="flex items-center space-x-2 font-sans font-bold text-sm text-gray-900">
+            <div className={`lg:col-span-6 border p-5 rounded-xs shadow-2xs space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-white border-gray-200 text-gray-900"}`}>
+              <div className={`flex items-center justify-between border-b pb-3 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+                <div className={`flex items-center space-x-2 font-sans font-bold text-sm ${darkMode ? "text-white" : "text-gray-900"}`}>
                   <svg className="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                   </svg>
                   <span>Markets</span>
                 </div>
-                <div className="flex space-x-3 font-mono text-[11px] text-gray-500 font-semibold">
-                  <span className="text-black border-b-2 border-red-600 pb-0.5 cursor-pointer">Currencies</span>
-                  <span className="hover:text-black cursor-pointer">Crypto</span>
-                  <span className="hover:text-black cursor-pointer">Forex</span>
-                  <span className="hover:text-black cursor-pointer">Commodities</span>
+                <div className={`flex space-x-3 font-mono text-[11px] font-semibold ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
+                  <span className={`border-b-2 border-red-600 pb-0.5 cursor-pointer ${darkMode ? "text-white" : "text-black"}`}>Currencies</span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Crypto</span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Forex</span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Commodities</span>
                 </div>
               </div>
 
               <div className="space-y-4 font-sans">
-                <div className="flex items-center justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 border-b px-2 rounded-xs ${darkMode ? "border-neutral-800 hover:bg-neutral-800/50" : "border-gray-100 hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xs font-mono">₿</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">BTC</h4>
-                      <p className="text-[11px] text-gray-500">Bitcoin</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>BTC</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Bitcoin</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">$67,432.12</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>$67,432.12</div>
                   <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+2.36%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1117,15 +1648,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 border-b px-2 rounded-xs ${darkMode ? "border-neutral-800 hover:bg-neutral-800/50" : "border-gray-100 hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold text-xs font-mono">Ξ</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">ETH</h4>
-                      <p className="text-[11px] text-gray-500">Ethereum</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>ETH</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Ethereum</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">$3,245.18</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>$3,245.18</div>
                   <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+1.82%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1134,15 +1665,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 border-b px-2 rounded-xs ${darkMode ? "border-neutral-800 hover:bg-neutral-800/50" : "border-gray-100 hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-red-500/10 text-red-600 flex items-center justify-center font-bold text-xs font-mono">€</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">EUR/USD</h4>
-                      <p className="text-[11px] text-gray-500">Euro / Dolar</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>EUR/USD</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Euro / Dolar</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">1.0824</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>1.0824</div>
                   <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+0.21%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1151,15 +1682,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 border-b px-2 rounded-xs ${darkMode ? "border-neutral-800 hover:bg-neutral-800/50" : "border-gray-100 hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-yellow-500/10 text-yellow-600 flex items-center justify-center font-bold text-xs font-mono">Au</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">XAU/USD</h4>
-                      <p className="text-[11px] text-gray-500">GOLD / Dolar</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>XAU/USD</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>GOLD / Dolar</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">2,345.60</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>2,345.60</div>
                   <div className="font-mono text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">-0.48%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-red-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1168,15 +1699,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between py-2 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 px-2 rounded-xs ${darkMode ? "hover:bg-neutral-800/50" : "hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-xs font-mono">OIL</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">Brent Oil</h4>
-                      <p className="text-[11px] text-gray-500">Brent Oil</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>Brent Oil</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Brent Oil</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">82.31</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>82.31</div>
                   <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+0.73%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1188,75 +1719,75 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80" alt="Fed" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     How the Fed Interest Rate Decision Affects Markets
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">MARKETS</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">MARKETS</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" alt="Gold" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Gold Prices Continue to Rise
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">COMMODITIES</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">COMMODITIES</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=400&q=80" alt="Bitcoin" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Bitcoin Reaches New Record Highs
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">CRYPTO</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">CRYPTO</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=400&q=80" alt="Oil" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Oil Prices Are Rising Again
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ENERGY</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">ENERGY</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=400&q=80" alt="Dollar" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     The Dollar Index Crosses a Critical Threshold
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">CURRENCIES</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">CURRENCIES</span>
                 </div>
               </Link>
 
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="/category/economy">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=400&q=80" alt="Global" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                    Risk Appetite Increases Across Global Markets
                   </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ECONOMY</p>
+                  <span className="font-mono text-[10px] text-red-600 uppercase font-bold">ECONOMY</span>
                 </div>
               </Link>
             </div>
@@ -1264,94 +1795,94 @@ export default function Home() {
           </div>
         </section>
 
-        {/* POETRY & HUMAN STORIES & MOST READ SECTION */}
-        <section className="pt-10 pb-8 border-t-2 border-black font-serif">
+        {/* POETRY & HUMAN STORIES & 10'LÜ LATEST (MOST READ) SECTION */}
+        <section className={`pt-10 pb-8 border-t-2 font-serif ${darkMode ? "border-neutral-700" : "border-black"}`}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-            <div className="lg:col-span-3 space-y-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
-              <div className="flex justify-between items-baseline border-b border-black pb-2">
+            <div className={`lg:col-span-3 space-y-6 border-b lg:border-b-0 lg:border-r pb-8 lg:pb-0 lg:pr-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+              <div className={`flex justify-between items-baseline border-b pb-2 ${darkMode ? "border-neutral-700" : "border-black"}`}>
                 <div className="flex items-center space-x-2">
                   <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-                  <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                  <Link href="/category/poetry" className={`text-2xl font-bold font-serif uppercase tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     POETRY
-                  </h2>
+                  </Link>
                 </div>
-                <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
+                <Link href="/category/poems" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                   ALL POEMS
-                </a>
+                </Link>
               </div>
 
               <div className="space-y-4">
-                <div className="p-5 bg-[#f7f7f7] border border-gray-200 rounded-none space-y-3">
+                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
                     POEM OF THE MONTH
                   </span>
-                  <h3 className="text-xl font-serif italic font-normal text-gray-900 leading-snug">
+                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
                     &ldquo;The Wild Swans at Coole&rdquo;
                   </h3>
-                  <p className="text-sm text-gray-800 font-serif leading-relaxed italic border-l-2 border-gray-400 pl-3 py-1">
+                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
                     &ldquo;The trees are in their autumn beauty,<br />
                     The woodland paths are dry,<br />
                     Under the october twilight the water<br />
                     Mirrors a still sky...&rdquo;
                   </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase pt-1">
+                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                     BY W.B. YEATS
                   </p>
                 </div>
 
-                <div className="p-5 bg-[#f7f7f7] border border-gray-200 rounded-none space-y-3">
+                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
                     FEATURED SELECTION
                   </span>
-                  <h3 className="text-xl font-serif italic font-normal text-gray-900 leading-snug">
+                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
                     &ldquo;Notes on Silence&rdquo;
                   </h3>
-                  <p className="text-sm text-gray-800 font-serif leading-relaxed italic border-l-2 border-gray-400 pl-3 py-1">
+                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
                     &ldquo;In the quiet before the first snow falls,<br />
                     Echoes linger in empty halls...&rdquo;
                   </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase pt-1">
+                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                     BY MARGARET ATWOOD
                   </p>
                 </div>
 
-                <div className="p-5 bg-[#f7f7f7] border border-gray-200 rounded-none space-y-3">
+                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
                     CLASSIC ESSAY POEM
                   </span>
-                  <h3 className="text-xl font-serif italic font-normal text-gray-900 leading-snug">
+                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
                     &ldquo;Unseen Constellations&rdquo;
                   </h3>
-                  <p className="text-sm text-gray-800 font-serif leading-relaxed italic border-l-2 border-gray-400 pl-3 py-1">
+                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
                     &ldquo;We chart the sky with ancient names,<br />
                     And watch the burning of distant flames...&rdquo;
                   </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase pt-1">
+                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                     BY OCEAN VUONG
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:px-4">
-              <div className="flex justify-between items-baseline border-b border-black pb-2">
+            <div className={`lg:col-span-6 space-y-6 border-b lg:border-b-0 lg:border-r pb-8 lg:pb-0 lg:px-4 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+              <div className={`flex justify-between items-baseline border-b pb-2 ${darkMode ? "border-neutral-700" : "border-black"}`}>
                 <div className="flex items-center space-x-2">
                   <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-                  <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                  <Link href="/category/human-stories" className={`text-2xl font-bold font-serif uppercase tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     HUMAN STORIES
-                  </h2>
+                  </Link>
                 </div>
-                <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
+                <Link href="/category/human-stories" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                   See All
-                </a>
+                </Link>
               </div>
 
-              <div className="space-y-5 divide-y divide-gray-200">
+              <div className={`space-y-5 divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
                 {humanStories.map((story, idx) => (
-                  <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href="#">
+                  <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href="/category/human-stories">
                     <div className="grid grid-cols-12 gap-4 items-center">
-                      <div className={`col-span-5 overflow-hidden rounded-lg aspect-[16/10] relative shadow-sm border border-gray-200 ${story.bg}`}>
+                      <div className={`col-span-5 overflow-hidden rounded-lg aspect-[16/10] relative shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${story.bg}`}>
                         <img
                           src={story.img}
                           alt={story.title}
@@ -1363,10 +1894,10 @@ export default function Home() {
                         </span>
                       </div>
                       <div className="col-span-7 space-y-1">
-                        <h4 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                        <h4 className={`text-lg font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                           {story.title}
                         </h4>
-                        <p className="font-mono text-[10px] text-gray-900 uppercase font-bold pt-1">BY {story.author}</p>
+                        <p className={`font-mono text-[10px] uppercase font-bold pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>BY {story.author}</p>
                       </div>
                     </div>
                   </Link>
@@ -1374,103 +1905,33 @@ export default function Home() {
               </div>
             </div>
 
+            {/* SAĞ SÜTUN: 10'lu LATEST (Most Read) */}
             <div className="lg:col-span-3 space-y-6 lg:pl-2">
               <div className="space-y-4">
-                <div className="flex justify-between items-baseline border-b border-black pb-2">
+                <div className={`flex justify-between items-baseline border-b pb-2 ${darkMode ? "border-neutral-700" : "border-black"}`}>
                   <div className="flex items-center space-x-2">
                     <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-                    <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
-                      MOST READ
+                    <h2 className={`text-2xl font-bold font-serif uppercase tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                      Latest
                     </h2>
                   </div>
-                  <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
+                  <a href="#" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                     Rankings
                   </a>
                 </div>
 
-                <div className="space-y-4 divide-y divide-gray-200 font-serif">
-                  <div className="flex space-x-3 pt-0 first:pt-0">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">1</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">America Is Now an Ally of Russia</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">WORLD AFFAIRS</p>
+                <div className={`space-y-4 divide-y font-serif ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
+                  {latestMostRead.map((news) => (
+                    <div key={news.id} className={`flex space-x-3 ${news.id === 1 ? "pt-0" : "pt-3"}`}>
+                      <span className="text-red-600 font-serif italic font-normal text-2xl">{news.id}</span>
+                      <div>
+                        <h4 className={`text-base font-normal hover:underline cursor-pointer leading-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>{news.title}</h4>
+                        <p className={`font-mono text-[9px] font-bold uppercase mt-0.5 ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{news.tag}</p>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">2</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">The Collapse of Cuba</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">GEOPOLITICS</p>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">3</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Losing the ‘Big-Ass Truck’ Vote</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">POLITICS</p>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">4</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Osimhen Double Fires Galatasaray Past Fenerbahçe</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">SPORTS</p>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">5</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">A Halloween Myth That Can Finally Die</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">CULTURE</p>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-3 pt-3">
-                    <span className="text-red-600 font-serif italic font-normal text-2xl">6</span>
-                    <div>
-                      <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">Minimalist Tech Innovations in 2026</h4>
-                      <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">TECH</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
-
-              <div className="bg-gradient-to-b from-sky-900 via-blue-900 to-sky-950 text-white p-6 rounded-none text-center space-y-3 border border-blue-700 shadow-md">
-                <p className="text-[11px] font-serif italic text-sky-200">The VEXIA</p>
-                <h3 className="text-xl font-bold font-mono tracking-widest text-white uppercase">AI WATCHDOG</h3>
-                <div className="bg-black/60 border border-sky-400/40 py-2 px-3 rounded font-mono text-xl font-bold tracking-widest text-sky-300">
-                  108,623,915
-                </div>
-                <p className="text-[10px] font-mono tracking-widest text-sky-200 uppercase">WORKS TAKEN</p>
-
-                <p className="text-xs font-serif leading-relaxed text-sky-100/90 pt-1">
-                  Our searchable index tracks books, articles and artworks used to train AI models, so writers and publishers can check whether their work was taken.
-                </p>
-
-                <div className="border-t border-sky-400/30 pt-3 space-y-2 text-left font-mono text-[10px] uppercase tracking-wider text-sky-200">
-                  <div className="flex justify-between">
-                    <span>Publishers affected</span>
-                    <span className="font-bold text-white">4,812</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Models audited</span>
-                    <span className="font-bold text-white">137</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Added this week</span>
-                    <span className="font-bold text-sky-300">+21,406</span>
-                  </div>
-                </div>
-
-                <button type="button" className="bg-white text-black text-xs font-mono font-bold px-5 py-2 uppercase tracking-wider hover:bg-sky-100 transition-colors cursor-pointer w-full mt-2">
-                  Search Index
-                </button>
-              </div>
-
             </div>
 
           </div>
@@ -1479,65 +1940,67 @@ export default function Home() {
       </main>
 
       {/* FOOTER */}
-      <footer className="w-full bg-neutral-100 text-neutral-900 font-serif border-t-4 border-red-600 mt-16 pt-16 pb-12">
-        <div className="max-w-7xl mx-auto px-4 space-y-12">
+      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
+        <div className="max-w-7xl mx-auto px-4 space-y-10">
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-neutral-300">
+          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
             
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Explore</h4>
-              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                <li><a href="#" className="hover:text-black transition-colors">World</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Politics</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Business</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Tech</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Sports</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Lifestyle</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Culture</a></li>
+            <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
+              <ul className={`grid grid-flow-col grid-rows-10 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+                {categories.map((link) => (
+                  <li key={link.label}>
+                    <Link 
+                      href={link.href} 
+                      className="hover:text-red-600 transition-colors"
+                      {...(link.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch & Listen</h4>
-              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                <li><a href="#" className="hover:text-black transition-colors">Video Explainers</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Podcasts</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">The Feed</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Radio VEXIA</a></li>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+                <li><Link href="/category/shorts-video" className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
-              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                <li><a href="#" className="hover:text-black transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Editorial Standards</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Careers</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Press Inquiries</a></li>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+                <li><a href="#" className="hover:text-red-600 transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Editorial Standards</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Contact Us</a></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
-              <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                <li><a href="#" className="hover:text-black transition-colors">X (Twitter)</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Instagram</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">YouTube</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">LinkedIn</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Spotify</a></li>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+                <li><a href="#" className="hover:text-red-600 transition-colors">X (Twitter)</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Instagram</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">YouTube</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Facebook</a></li>
+                <li><a href="#" className="hover:text-red-600 transition-colors">Tiktok</a></li>
               </ul>
             </div>
 
-            <div className="lg:col-span-2 flex flex-col justify-between p-6 bg-white border border-neutral-300 rounded-none shadow-2xs space-y-4">
-              <div className="space-y-3">
-                <img src="/logo.png" alt="The VEXIA Logo" className="h-16 w-auto object-contain ml-30" />
-                <p className="text-sm font-serif text-neutral-700 leading-relaxed italic">
+            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
+              <div className="space-y-4">
+                <div className="flex flex-col items-center space-y-2">
+                  <img src="/logo-v.png" alt="V Logo" className="w-14 h-auto object-contain" />
+                  <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
+                </div>
+                <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
                   &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
                 </p>
               </div>
-              <div className="pt-2 border-t border-neutral-200">
-                <span className="text-xs font-mono font-bold text-gray-900 uppercase tracking-widest">
+              <div className={`pt-3 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
+                <span className={`text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                   ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
                 </span>
               </div>
@@ -1545,10 +2008,10 @@ export default function Home() {
 
           </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-between pt-2 text-xs font-mono text-neutral-700 space-y-4 md:space-y-0">
+          <div className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
             <div className="flex items-center space-x-3">
               <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
-              <span>&copy; {new Date().getFullYear()} The VEXIA Publishing Group. All Rights Reserved.</span>
+              <span>&copy; {new Date().getFullYear()} The VEXIA World News Group. All Rights Reserved.</span>
             </div>
 
             <div className="flex space-x-6 text-xs font-bold">
@@ -1562,30 +2025,12 @@ export default function Home() {
       </footer>
 
       {/* YOUTUBE SHORTS MODAL PLAYER */}
-      {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
-            <button 
-              type="button" 
-              onClick={() => setActiveVideo(null)}
-              className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
-            >
-              ✕
-            </button>
-            <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
-              {activeVideo.title}
-            </div>
-            <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
-              <iframe
-                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
-                title={activeVideo.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-          </div>
-        </div>
+      {activeIndex !== null && (
+        <ShortsModal
+          videos={videoExplainers}
+          startIndex={activeIndex}
+          onClose={() => setActiveIndex(null)}
+        />
       )}
 
     </div>
