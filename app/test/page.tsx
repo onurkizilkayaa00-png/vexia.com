@@ -64,7 +64,7 @@ const standings = [
   { pos: 10, name: "Brentford", logo: "https://upload.wikimedia.org/wikipedia/en/2/2a/Brentford_FC_crest.svg", p: 10, gd: "0", pts: 13 }
 ];
 
-// Canlı skor kartları (kayan şerit)
+// Canlı skor kartları
 const liveMatches = [
   {
     id: 1, league: "PREMIER LEAGUE", score: "2 - 1",
@@ -98,14 +98,14 @@ const liveMatches = [
   }
 ];
 
-// Entertainment dikey verileri
+// Entertainment verileri
 const entertainmentVerticals = [
   { id: 1, title: "Have You Seen Dune: Part Two? Don't Miss This Epic", badge: "MUST WATCH", img: "https://upload.wikimedia.org/wikipedia/tr/8/8e/Dune_%282021_film%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
   { id: 2, title: "Have You Watched The Last of Us? Don't Miss It", badge: "BINGE-WORTHY", img: "https://upload.wikimedia.org/wikipedia/tr/c/c5/The-last-of-us-cover.png?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
   { id: 3, title: "Have You Played Cyberpunk 2077? Don't Miss Out", badge: "MUST PLAY", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" }
 ];
 
-// Lifestyle sağ sütunlar (2 x 4 haber)
+// Lifestyle sağ sütunlar
 const lifestyleColA = [
   { id: "style-1", title: "Nordic Culinary Trends Shaping Fine Dining", tag: "GASTRONOMY", alt: "Gastronomy", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" },
   { id: "style-2", title: "Hidden Coastal Retreats of Southern Europe", tag: "TRAVEL", alt: "Travel", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" },
@@ -120,7 +120,7 @@ const lifestyleColB = [
   { id: "high-4", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
 ];
 
-// Sports haberleri (4 eşit yatay kutu)
+// Sports haberleri
 const sportsNews = [
   { id: "sports-haaland", tag: "MANCHESTER CITY", title: "Haaland Continues Historical Goal-Scoring Run in Premier League", img: "/haaland.png", alt: "Erling Haaland" },
   { id: "sports-messi", tag: "ARGENTINA", title: "Lionel Messi Leads Argentina with Inspiring Performance on International Duty", img: "/messi.png", alt: "Lionel Messi" },
@@ -128,7 +128,7 @@ const sportsNews = [
   { id: "sports-osimhen", tag: "GALATASARAY", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe in Derby", img: "/osimhen.png", alt: "Osimhen" }
 ];
 
-// THE FEED sol blok (6 haber, 2 sütun)
+// THE FEED sol blok
 const feedItems = [
   { id: 1, title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE", alt: "Cottagecore", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
   { id: 2, title: "Why Are We Obsessed With Unhinged Mascot Branding?", tag: "TRENDS", alt: "Mascot Branding", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
@@ -138,7 +138,7 @@ const feedItems = [
   { id: 6, title: "The Unexpected Resurgence of Early 2000s Compact Cameras", tag: "TECH NOSTALGIA", alt: "Vintage Tech", img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=80" }
 ];
 
-// THE FEED sağ blok (3 dikey afiş)
+// THE FEED sağ blok
 const feedPosters = [
   { id: "feed-poster-1", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Leonardo_DiCaprio_-_BFI_Southbank.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
   { id: "feed-poster-2", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
@@ -154,7 +154,7 @@ const humanStories = [
   { id: 5, title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
 ];
 
-// Most Read 10 Haber Listesi (AI Watchdog yerine eklendi)
+// Most Read 10 Haber Listesi (AI Watchdog yerine)
 const latestMostRead = [
   { id: 1, title: "America Is Now an Ally of Russia", tag: "WORLD AFFAIRS" },
   { id: 2, title: "The Collapse of Cuba", tag: "GEOPOLITICS" },
@@ -168,23 +168,28 @@ const latestMostRead = [
   { id: 10, title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
 ];
 
-// Footer Explore Linkleri (World_page ile aynı)
+// World_page dosyasından birebir alınan 20 başlıklı Explore Linkleri
 const exploreLinks = [
   { label: "World", href: "/world" },
-  { label: "Politics", href: "#" },
-  { label: "Tech", href: "#" },
-  { label: "Sports", href: "#" },
-  { label: "Lifestyle", href: "#" },
-  { label: "Art-Culture", href: "#" },
-  { label: "Biographies", href: "#" },
-  { label: "Economy", href: "#" },
-  { label: "Games", href: "#" },
-  { label: "Tv-series", href: "/tv-series" },
-  { label: "Tv-shows", href: "/tv-shows" },
-  { label: "Poetry", href: "#" },
-  { label: "Gastronomy", href: "#" },
-  { label: "Travel", href: "#" },
-  { label: "The Feed", href: "/the-feed" }
+  { label: "Politics", href: "/politics" },
+  { label: "Business", href: "/business" },
+  { label: "Tech", href: "/tech" },
+  { label: "Science", href: "/science" },
+  { label: "Health", href: "/health" },
+  { label: "Sports", href: "/sports" },
+  { label: "Entertainment", href: "/entertainment" },
+  { label: "Lifestyle", href: "/lifestyle" },
+  { label: "Travel", href: "/travel" },
+  { label: "Food", href: "/food" },
+  { label: "Environment", href: "/environment" },
+  { label: "Climate", href: "/climate" },
+  { label: "Education", href: "/education" },
+  { label: "Books", href: "/books" },
+  { label: "Art", href: "/art" },
+  { label: "Design", href: "/design" },
+  { label: "Fashion", href: "/fashion" },
+  { label: "Architecture", href: "/architecture" },
+  { label: "Opinion", href: "/opinion" }
 ];
 
 const SHORTS_LOGO = '/kırmızı_beyaz_logo.png';
@@ -813,7 +818,7 @@ export default function Home() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER */}
+      {/* 2. HEADER (World_page ile birebir aynı ve doğru lowercase Games yazımıyla) */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
@@ -850,7 +855,7 @@ export default function Home() {
 
               <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</span>
               <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</span>
-              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>GAMES</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Games</span>
             </div>
 
             {/* ORTA KISIM: LOGO */}
@@ -923,18 +928,18 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* LEFT COLUMN */}
-          <div className="order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r border-gray-200 pr-0 lg:pr-6">
+          <div className={`order-2 sm:order-1 lg:order-1 lg:col-span-3 space-y-6 lg:border-r pr-0 lg:pr-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
             <Link className="block group" href="/article/3">
-              <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
-                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+              <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80" alt="Parliament" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-                <p className="text-[10px] text-gray-500 font-sans tracking-wide">Andrew Harnik / Getty</p>
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Andrew Harnik / Getty</p>
+                <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Siding With Putin Is a Huge Mistake
                 </h2>
                 <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  <p className={`font-mono text-[13px] font-bold uppercase tracking-wider ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                     GEOPOLITICS
                   </p>
                 </div>
@@ -943,28 +948,28 @@ export default function Home() {
 
             <Link className="block group" href="/article/4">
               <article className="space-y-2 cursor-pointer pb-6">
-                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Mamdani Is the Centrist We Have Been Waiting For
                 </h2>
                 <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  <p className={`font-mono text-[13px] font-bold uppercase tracking-wider ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                     POLITICS ESSAY
                   </p>
                 </div>
               </article>
             </Link>
 
-            <div className="block lg:hidden border-b border-gray-200 pb-6"></div>
+            <div className={`block lg:hidden border-b pb-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}></div>
           </div>
 
           {/* CENTER MAIN ARTICLE */}
           <div className="order-1 sm:order-2 lg:order-2 lg:col-span-6 space-y-6 lg:px-4 -mt-[35px] sm:mt-0">
             <Link className="block group" href="/article/main">
               <article className="space-y-3 cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 relative">
+                <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img 
                     src="https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" 
                     alt="Donald Trump and Vladimir Putin summit" 
@@ -972,40 +977,40 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-black/10"></div>
                 </div>
-                <p className="text-[10px] text-gray-500 font-sans tracking-wide">
+                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
                   Mikhail Metzel / Sputnik / Kremlin via Reuters
                 </p>
                 <div className="text-center space-y-3 pt-2 px-2">
-                  <h1 className="text-[38px] font-normal text-gray-900 leading-[1.12] group-hover:underline decoration-1 underline-offset-4">
+                  <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     America Is Now an Ally of Russia
                   </h1>
-                  <p className="text-[24px] leading-[32px] text-black mx-auto max-w-[665px] font-normal not-italic text-center">
+                  <p className={`text-[24px] leading-[32px] mx-auto max-w-[665px] font-normal not-italic text-center ${darkMode ? "text-neutral-300" : "text-black"}`}>
                     Donald Trump has abandoned the Western order.
                   </p>
                   <div>
-                    <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-gray-900">
+                    <p className={`font-mono text-[13px] font-bold uppercase tracking-widest ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                       WORLD AFFAIRS COVER STORY
                     </p>
                   </div>
                 </div>
               </article>
             </Link>
-            <div className="block lg:hidden border-b border-gray-200 pb-6"></div>
+            <div className={`block lg:hidden border-b pb-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}></div>
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l border-gray-200 pl-0 lg:pl-6">
+          <div className={`order-3 sm:order-3 lg:order-3 lg:col-span-3 space-y-6 lg:border-l pl-0 lg:pl-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
             <Link className="block group" href="/article/5">
-              <article className="space-y-2 cursor-pointer pb-6 border-b border-gray-200">
-                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+              <article className={`space-y-2 cursor-pointer pb-6 border-b ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stephanie Hayes" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-                <p className="text-[10px] text-gray-500 font-sans tracking-wide">The Vexia Staff</p>
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>The Vexia Staff</p>
+                <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </h2>
                 <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  <p className={`font-mono text-[13px] font-bold uppercase tracking-wider ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                     CULTURE ESSAY
                   </p>
                 </div>
@@ -1014,14 +1019,14 @@ export default function Home() {
 
             <Link className="block group" href="/article/6">
               <article className="space-y-2 cursor-pointer pb-6">
-                <div className="bg-gray-100 mb-2.5 overflow-hidden rounded-xs">
+                <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
                 </div>
-                <h2 className="text-[24px] font-normal text-gray-900 leading-[1.2] group-hover:underline decoration-1 underline-offset-3">
+                <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Decoupling From the US Is Awkward
                 </h2>
                 <div className="pt-2">
-                  <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-gray-900">
+                  <p className={`font-mono text-[13px] font-bold uppercase tracking-wider ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
                     GLOBAL ECONOMY
                   </p>
                 </div>
@@ -1031,11 +1036,11 @@ export default function Home() {
 
         </div>
 
-        {/* SHORTS VIDEO SECTION (EUXL rozeti kaldırıldı) */}
-        <section className="pt-8 border-t border-gray-300 space-y-6">
+        {/* SHORTS VIDEO SECTION */}
+        <section className={`pt-8 border-t space-y-6 ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
+            <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
               Shorts Video
             </h2>
           </div>
@@ -1044,7 +1049,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => scroll(scrollRef, 'left')}
-              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              className={`absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${darkMode ? "bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700" : "bg-white/90 hover:bg-white text-black border border-gray-200"}`}
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -1060,7 +1065,7 @@ export default function Home() {
                 <div 
                   key={video.id} 
                   onClick={() => setActiveIndex(vIdx)}
-                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${video.bg}`}
                 >
                   <img 
                     src={video.img} 
@@ -1068,8 +1073,6 @@ export default function Home() {
                     className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-
-                  {/* EUXL rozeti tamamen kaldırıldı */}
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
                     <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
@@ -1090,7 +1093,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => scroll(scrollRef, 'right')}
-              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              className={`absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${darkMode ? "bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700" : "bg-white/90 hover:bg-white text-black border border-gray-200"}`}
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -1100,27 +1103,27 @@ export default function Home() {
         </section>
 
         {/* ENTERTAINMENT SECTION */}
-        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+        <section className={`pt-10 pb-8 border-t font-serif ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
+          <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? "border-neutral-700" : "border-black"}`}>
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 ENTERTAINMENT
               </h2>
             </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+            <a href="#" className={`text-xs font-mono font-bold tracking-widest uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-800 hover:text-black"}`}>
               VIEW ALL &rarr;
             </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6 relative">
+            <div className={`lg:col-span-6 border-b lg:border-b-0 lg:border-r pb-8 lg:pb-0 lg:pr-6 relative ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
               <div className="block lg:hidden absolute -left-3 top-1/3 -translate-y-1/2 z-20">
                 <button
                   type="button"
                   onClick={() => scroll(entScrollRef, 'left')}
-                  className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+                  className={`w-8 h-8 rounded-full shadow-md flex items-center justify-center border transition-all cursor-pointer ${darkMode ? "bg-neutral-900 text-white border-neutral-700" : "bg-white/90 text-black border-gray-200"}`}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -1135,7 +1138,7 @@ export default function Home() {
               >
                 {entertainmentVerticals.map((item) => (
                   <div key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
-                    <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[240px] lg:h-[380px] shadow-xs">
+                    <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img 
                         src={item.img} 
                         alt={item.title} 
@@ -1144,7 +1147,7 @@ export default function Home() {
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.badge}</span>
-                      <h3 className="text-xs lg:text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none">
+                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
                     </div>
@@ -1156,7 +1159,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => scroll(entScrollRef, 'right')}
-                  className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+                  className={`w-8 h-8 rounded-full shadow-md flex items-center justify-center border transition-all cursor-pointer ${darkMode ? "bg-neutral-900 text-white border-neutral-700" : "bg-white/90 text-black border-gray-200"}`}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -1167,11 +1170,11 @@ export default function Home() {
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80" alt="Cinema" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Christopher Nolan Announces Next IMAX Epic Project
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">FILM INSIDER</p>
@@ -1179,11 +1182,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Actor" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Pedro Pascal Shares Behind-the-Scenes Secrets of Season 2
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ACTOR SPOTLIGHT</p>
@@ -1191,11 +1194,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Console" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Next-Gen Console Upgrades Setting New Visual Benchmarks
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">GAMING TECH</p>
@@ -1203,11 +1206,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Theater" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Why High-Budget Fantasy Television is Evolving Rapidly
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">SERIES CRITIQUE</p>
@@ -1215,11 +1218,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Box Office" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Box Office Breaks Historic Records in Late Autumn Surge
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">HOLLYWOOD</p>
@@ -1227,11 +1230,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Fashion" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Red Carpet Fashion Highlights From International Festival
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">RED CARPET</p>
@@ -1243,11 +1246,11 @@ export default function Home() {
         </section>
 
         {/* THE FEED SECTION */}
-        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+        <section className={`pt-10 pb-8 border-t font-serif ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
+          <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? "border-neutral-700" : "border-black"}`}>
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 THE FEED
               </h2>
             </div>
@@ -1258,7 +1261,7 @@ export default function Home() {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
               {feedItems.map((item) => (
                 <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                  <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                  <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                     <img
                       src={item.img}
                       alt={item.alt}
@@ -1266,7 +1269,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                    <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
                     <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
@@ -1275,12 +1278,12 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-gray-200 pt-8 lg:pt-0 lg:pl-6 relative">
+            <div className={`lg:col-span-6 border-t lg:border-t-0 lg:border-l pt-8 lg:pt-0 lg:pl-6 relative ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
               <div className="block lg:hidden absolute -left-3 top-[42%] z-20">
                 <button
                   type="button"
                   onClick={() => scroll(feedScrollRef, 'left')}
-                  className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+                  className={`w-8 h-8 rounded-full shadow-md flex items-center justify-center border transition-all cursor-pointer ${darkMode ? "bg-neutral-900 text-white border-neutral-700" : "bg-white/90 text-black border-gray-200"}`}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -1295,7 +1298,7 @@ export default function Home() {
               >
                 {feedPosters.map((item) => (
                   <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href="#">
-                    <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[240px] lg:h-[380px] shadow-xs">
+                    <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img
                         src={item.img}
                         alt={item.alt}
@@ -1304,7 +1307,7 @@ export default function Home() {
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                      <h3 className="text-xs lg:text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none">
+                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
                     </div>
@@ -1316,7 +1319,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => scroll(feedScrollRef, 'right')}
-                  className="w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+                  className={`w-8 h-8 rounded-full shadow-md flex items-center justify-center border transition-all cursor-pointer ${darkMode ? "bg-neutral-900 text-white border-neutral-700" : "bg-white/90 text-black border-gray-200"}`}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -1329,15 +1332,15 @@ export default function Home() {
         </section>
 
         {/* GAMES SECTION */}
-        <section className="pt-8 pb-8 border-t border-gray-300">
+        <section className={`pt-8 pb-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-extrabold font-serif tracking-wider uppercase text-gray-900">
+              <h2 className={`text-xl font-extrabold font-serif tracking-wider uppercase ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 THE VEXIA GAMES
               </h2>
             </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+            <a href="#" className={`text-xs font-mono font-bold tracking-widest uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-800 hover:text-black"}`}>
               VIEW ALL GAMES
             </a>
           </div>
@@ -1449,15 +1452,15 @@ export default function Home() {
         </section>
 
         {/* SPORTS SECTION */}
-        <section className="pt-10 pb-8 border-t-2 border-black font-serif">
+        <section className={`pt-10 pb-8 border-t-2 font-serif ${darkMode ? "border-neutral-700" : "border-black"}`}>
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-2xl font-bold tracking-tight uppercase text-gray-900 font-serif">
+              <h2 className={`text-2xl font-bold tracking-tight uppercase font-serif ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 SPORTS
               </h2>
             </div>
-            <a href="#" className="text-xs font-mono font-bold uppercase tracking-widest text-gray-900 hover:underline flex items-center space-x-1">
+            <a href="#" className={`text-xs font-mono font-bold uppercase tracking-widest hover:underline flex items-center space-x-1 ${darkMode ? "text-neutral-300" : "text-gray-900"}`}>
               <span>ALL SPORTS</span>
               <span>&rarr;</span>
             </a>
@@ -1467,7 +1470,7 @@ export default function Home() {
             
             <div className="flex flex-col space-y-4">
               
-              <div className="bg-white border border-gray-300 rounded-none p-3 shadow-2xs">
+              <div className={`border rounded-none p-3 shadow-2xs ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-gray-300"}`}>
                 <style>{`
                   @keyframes liveMarquee {
                     0% { transform: translateX(0); }
@@ -1486,12 +1489,12 @@ export default function Home() {
                   }
                 `}</style>
 
-                <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
+                <div className={`flex items-center justify-between border-b pb-2 mb-3 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                   <div className="flex items-center space-x-2">
                     <span className="w-2 h-2 bg-red-500 rounded-full inline-block animate-pulse"></span>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-gray-900 font-mono">LIVE SCORES</span>
+                    <span className={`text-[11px] font-bold uppercase tracking-wider font-mono ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>LIVE SCORES</span>
                   </div>
-                  <a href="#" className="text-[10px] font-mono font-bold text-gray-600 hover:text-black">All Matches &rarr;</a>
+                  <a href="#" className={`text-[10px] font-mono font-bold ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>All Matches &rarr;</a>
                 </div>
 
                 <div className="live-marquee-wrap overflow-hidden pb-1">
@@ -1500,7 +1503,7 @@ export default function Home() {
                       <div
                         key={`${match.id}-${idx}`}
                         aria-hidden={idx >= liveMatches.length}
-                        className="flex-none w-44 mr-3 border border-gray-200 p-2 text-center rounded-xs bg-gray-50/50"
+                        className={`flex-none w-44 mr-3 border p-2 text-center rounded-xs ${darkMode ? "border-neutral-800 bg-neutral-950/50" : "border-gray-200 bg-gray-50/50"}`}
                       >
                         <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-1">{match.league}</p>
                         <div className="flex items-center justify-between px-1">
@@ -1511,9 +1514,9 @@ export default function Home() {
                               className="w-5 h-5 object-contain"
                               onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                             />
-                            <span className="font-bold text-[8px] text-gray-900">{match.home.name}</span>
+                            <span className={`font-bold text-[8px] ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>{match.home.name}</span>
                           </div>
-                          <span className="bg-white px-2 py-0.5 border border-gray-300 font-mono text-xs font-bold text-gray-900">{match.score}</span>
+                          <span className={`px-2 py-0.5 border font-mono text-xs font-bold ${darkMode ? "bg-neutral-900 border-neutral-700 text-white" : "bg-white border-gray-300 text-gray-900"}`}>{match.score}</span>
                           <div className="flex flex-col items-center space-y-1">
                             <img
                               src={match.away.logo}
@@ -1521,7 +1524,7 @@ export default function Home() {
                               className="w-5 h-5 object-contain"
                               onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                             />
-                            <span className="font-bold text-[8px] text-gray-900">{match.away.name}</span>
+                            <span className={`font-bold text-[8px] ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>{match.away.name}</span>
                           </div>
                         </div>
                       </div>
@@ -1530,16 +1533,16 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-white p-4 rounded-none border border-gray-300 shadow-2xs flex-1 flex flex-col">
-                <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-2">
+              <div className={`p-4 rounded-none border shadow-2xs flex-1 flex flex-col ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-gray-300"}`}>
+                <div className={`flex items-center justify-between border-b pb-2 mb-2 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                   <div className="flex items-center space-x-2">
                     <img src="https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg" alt="Premier League" className="w-6 h-6 object-contain" />
-                    <h3 className="text-lg font-bold font-serif text-gray-900">Premier League</h3>
+                    <h3 className={`text-lg font-bold font-serif ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>Premier League</h3>
                   </div>
-                  <a href="#" className="text-[10px] font-mono font-bold text-gray-800 hover:text-black uppercase">FULL TABLE &rarr;</a>
+                  <a href="#" className={`text-[10px] font-mono font-bold uppercase ${darkMode ? "text-neutral-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>FULL TABLE &rarr;</a>
                 </div>
 
-                <div className="grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 py-1 border-b border-gray-300 text-gray-400 text-[10px] uppercase font-mono">
+                <div className={`grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 py-1 border-b text-[10px] uppercase font-mono ${darkMode ? "border-neutral-800 text-neutral-400" : "border-gray-300 text-gray-400"}`}>
                   <span>#</span>
                   <span>TEAM</span>
                   <span className="text-center">P</span>
@@ -1547,13 +1550,13 @@ export default function Home() {
                   <span className="text-right">PTS</span>
                 </div>
 
-                <div className="flex-1 flex flex-col divide-y divide-gray-100 font-sans">
+                <div className={`flex-1 flex flex-col divide-y font-sans ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
                   {standings.map((team) => (
                     <div
                       key={team.pos}
-                      className="flex-1 min-h-[38px] grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 hover:bg-gray-50"
+                      className={`flex-1 min-h-[38px] grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 ${darkMode ? "hover:bg-neutral-800/50" : "hover:bg-gray-50"}`}
                     >
-                      <span className={`font-mono text-sm ${team.pos === 1 ? "font-bold text-gray-900" : "text-gray-900"}`}>{team.pos}</span>
+                      <span className={`font-mono text-sm ${team.pos === 1 ? (darkMode ? "font-bold text-white" : "font-bold text-gray-900") : (darkMode ? "text-neutral-300" : "text-gray-900")}`}>{team.pos}</span>
                       <div className="flex items-center space-x-2.5 min-w-0">
                         <img
                           src={team.logo}
@@ -1561,11 +1564,11 @@ export default function Home() {
                           className="w-6 h-6 object-contain flex-shrink-0"
                           onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                         />
-                        <span className={`text-[15px] truncate ${team.pos === 1 ? "font-bold text-gray-900" : "text-gray-800"}`}>{team.name}</span>
+                        <span className={`text-[15px] truncate ${team.pos === 1 ? (darkMode ? "font-bold text-white" : "font-bold text-gray-900") : (darkMode ? "text-neutral-200" : "text-gray-800")}`}>{team.name}</span>
                       </div>
-                      <span className="text-center font-mono text-sm text-gray-700">{team.p}</span>
-                      <span className="text-center font-mono text-sm text-gray-700">{team.gd}</span>
-                      <span className="text-right font-mono text-sm font-black text-gray-900">{team.pts}</span>
+                      <span className={`text-center font-mono text-sm ${darkMode ? "text-neutral-400" : "text-gray-700"}`}>{team.p}</span>
+                      <span className={`text-center font-mono text-sm ${darkMode ? "text-neutral-400" : "text-gray-700"}`}>{team.gd}</span>
+                      <span className={`text-right font-mono text-sm font-black ${darkMode ? "text-white" : "text-gray-900"}`}>{team.pts}</span>
                     </div>
                   ))}
                 </div>
@@ -1577,7 +1580,7 @@ export default function Home() {
               {sportsNews.map((item) => (
                 <Link key={item.id} className="group block" href={`/article/${item.id}`}>
                   <div className="space-y-2.5">
-                    <div className="overflow-hidden rounded-none bg-gray-100 aspect-[16/9]">
+                    <div className={`overflow-hidden rounded-none aspect-[16/9] ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                       <img
                         src={item.img}
                         alt={item.alt}
@@ -1586,7 +1589,7 @@ export default function Home() {
                     </div>
                     <div className="space-y-1">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                      <h2 className="text-[24px] font-normal text-gray-900 leading-[1.18] group-hover:underline decoration-1 underline-offset-3">
+                      <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h2>
                     </div>
@@ -1599,15 +1602,15 @@ export default function Home() {
         </section>
 
         {/* LIFESTYLE SECTION */}
-        <section className="pt-8 pb-8 border-t border-gray-300">
+        <section className={`pt-8 pb-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 LIFESTYLE
               </h2>
             </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+            <a href="#" className={`text-xs font-mono font-bold tracking-widest uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-800 hover:text-black"}`}>
               EXPLORE LIFESTYLE &rarr;
             </a>
           </div>
@@ -1616,7 +1619,7 @@ export default function Home() {
             
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6">
               <div className="space-y-2 sm:space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[280px] sm:h-[420px]">
+                <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img 
                     src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" 
                     alt="Kadın Model Kombini" 
@@ -1626,13 +1629,13 @@ export default function Home() {
                 <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
                   WOMEN&apos;S OUTFIT
                 </span>
-                <h3 className="text-xs sm:text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   Autumn Tailoring and Oversized Outerwear Combinations
                 </h3>
               </div>
 
               <div className="space-y-2 sm:space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-xs bg-gray-100 border border-gray-200 h-[280px] sm:h-[420px]">
+                <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                   <img 
                     src="https://images.splitshire.com/full/image_966ef3.jpg" 
                     alt="Siyahi Renkli Streetwear Kombin" 
@@ -1642,20 +1645,20 @@ export default function Home() {
                 <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
                   MEN&apos;S OUTFIT
                 </span>
-                <h3 className="text-xs sm:text-2xl font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                   The Rise of Modern Streetwear Silhouettes in Urban Culture
                 </h3>
               </div>
             </div>
 
-            <div className="lg:col-span-3 lg:border-l lg:border-r border-gray-200 px-0 lg:px-4 flex flex-col justify-between divide-y divide-gray-200">
+            <div className={`lg:col-span-3 lg:border-l lg:border-r px-0 lg:px-4 flex flex-col justify-between divide-y ${darkMode ? "border-neutral-800 divide-neutral-800" : "border-gray-200 divide-gray-200"}`}>
               {lifestyleColA.map((item) => (
                 <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
-                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                  <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex-1 space-y-1.5">
-                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
                     <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
@@ -1664,14 +1667,14 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="lg:col-span-3 flex flex-col justify-between divide-y divide-gray-200">
+            <div className={`lg:col-span-3 flex flex-col justify-between divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
               {lifestyleColB.map((item) => (
                 <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={`/article/${item.id}`}>
-                  <div className="w-[45%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100 border border-gray-200">
+                  <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex-1 space-y-1.5">
-                    <h4 className="text-[17px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                    <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
                     <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</p>
@@ -1684,47 +1687,47 @@ export default function Home() {
         </section>
 
         {/* ECONOMY & MARKETS WIDGET */}
-        <section className="pt-10 pb-8 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+        <section className={`pt-10 pb-8 border-t font-serif ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
+          <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? "border-neutral-700" : "border-black"}`}>
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 ECONOMY & MARKETS
               </h2>
             </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+            <a href="#" className={`text-xs font-mono font-bold tracking-widest uppercase ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-800 hover:text-black"}`}>
               All Markets &rarr;
             </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            <div className="lg:col-span-6 bg-white border border-gray-200 p-5 rounded-xs shadow-2xs space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                <div className="flex items-center space-x-2 font-sans font-bold text-sm text-gray-900">
+            <div className={`lg:col-span-6 border p-5 rounded-xs shadow-2xs space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-white border-gray-200 text-gray-900"}`}>
+              <div className={`flex items-center justify-between border-b pb-3 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+                <div className={`flex items-center space-x-2 font-sans font-bold text-sm ${darkMode ? "text-white" : "text-gray-900"}`}>
                   <svg className="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                   </svg>
                   <span>Markets</span>
                 </div>
-                <div className="flex space-x-3 font-mono text-[11px] text-gray-500 font-semibold">
-                  <span className="text-black border-b-2 border-red-600 pb-0.5 cursor-pointer">Currencies</span>
-                  <span className="hover:text-black cursor-pointer">Crypto</span>
-                  <span className="hover:text-black cursor-pointer">Forex</span>
-                  <span className="hover:text-black cursor-pointer">Commodities</span>
+                <div className={`flex space-x-3 font-mono text-[11px] font-semibold ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
+                  <span className={`border-b-2 border-red-600 pb-0.5 cursor-pointer ${darkMode ? "text-white" : "text-black"}`}>Currencies</span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Crypto</span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Forex</span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Commodities</span>
                 </div>
               </div>
 
               <div className="space-y-4 font-sans">
-                <div className="flex items-center justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 border-b px-2 rounded-xs ${darkMode ? "border-neutral-800 hover:bg-neutral-800/50" : "border-gray-100 hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xs font-mono">₿</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">BTC</h4>
-                      <p className="text-[11px] text-gray-500">Bitcoin</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>BTC</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Bitcoin</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">$67,432.12</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>$67,432.12</div>
                   <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+2.36%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1733,15 +1736,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 border-b px-2 rounded-xs ${darkMode ? "border-neutral-800 hover:bg-neutral-800/50" : "border-gray-100 hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold text-xs font-mono">Ξ</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">ETH</h4>
-                      <p className="text-[11px] text-gray-500">Ethereum</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>ETH</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Ethereum</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">$3,245.18</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>$3,245.18</div>
                   <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+1.82%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1750,15 +1753,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 border-b px-2 rounded-xs ${darkMode ? "border-neutral-800 hover:bg-neutral-800/50" : "border-gray-100 hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-red-500/10 text-red-600 flex items-center justify-center font-bold text-xs font-mono">€</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">EUR/USD</h4>
-                      <p className="text-[11px] text-gray-500">Euro / Dolar</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>EUR/USD</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Euro / Dolar</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">1.0824</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>1.0824</div>
                   <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+0.21%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1767,15 +1770,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 border-b px-2 rounded-xs ${darkMode ? "border-neutral-800 hover:bg-neutral-800/50" : "border-gray-100 hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-yellow-500/10 text-yellow-600 flex items-center justify-center font-bold text-xs font-mono">Au</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">XAU/USD</h4>
-                      <p className="text-[11px] text-gray-500">GOLD / Dolar</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>XAU/USD</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>GOLD / Dolar</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">2,345.60</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>2,345.60</div>
                   <div className="font-mono text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">-0.48%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-red-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1784,15 +1787,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between py-2 hover:bg-gray-50 px-2 rounded-xs">
+                <div className={`flex items-center justify-between py-2 px-2 rounded-xs ${darkMode ? "hover:bg-neutral-800/50" : "hover:bg-gray-50"}`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-xs font-mono">OIL</div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-900 leading-tight">Brent Oil</h4>
-                      <p className="text-[11px] text-gray-500">Brent Oil</p>
+                      <h4 className={`font-bold text-sm leading-tight ${darkMode ? "text-white" : "text-gray-900"}`}>Brent Oil</h4>
+                      <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Brent Oil</p>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-sm font-bold text-gray-900">82.31</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>82.31</div>
                   <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+0.73%</div>
                   <div className="w-20 text-right">
                     <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
@@ -1805,11 +1808,11 @@ export default function Home() {
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80" alt="Fed" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     How the Fed Interest Rate Decision Affects Markets
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">MARKETS</p>
@@ -1817,11 +1820,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" alt="Gold" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Gold Prices Continue to Rise
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">COMMODITIES</p>
@@ -1829,11 +1832,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=400&q=80" alt="Bitcoin" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Bitcoin Reaches New Record Highs
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">CRYPTO</p>
@@ -1841,11 +1844,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=400&q=80" alt="Oil" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     Oil Prices Are Rising Again
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ENERGY</p>
@@ -1853,11 +1856,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=400&q=80" alt="Dollar" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     The Dollar Index Crosses a Critical Threshold
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">CURRENCIES</p>
@@ -1865,11 +1868,11 @@ export default function Home() {
               </Link>
 
               <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
+                <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                   <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=400&q=80" alt="Global" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                  <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                    Risk Appetite Increases Across Global Markets
                   </h4>
                   <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ECONOMY</p>
@@ -1881,93 +1884,93 @@ export default function Home() {
         </section>
 
         {/* POETRY & HUMAN STORIES & 10'LÜ LATEST (MOST READ) SECTION */}
-        <section className="pt-10 pb-8 border-t-2 border-black font-serif">
+        <section className={`pt-10 pb-8 border-t-2 font-serif ${darkMode ? "border-neutral-700" : "border-black"}`}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-            <div className="lg:col-span-3 space-y-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
-              <div className="flex justify-between items-baseline border-b border-black pb-2">
+            <div className={`lg:col-span-3 space-y-6 border-b lg:border-b-0 lg:border-r pb-8 lg:pb-0 lg:pr-6 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+              <div className={`flex justify-between items-baseline border-b pb-2 ${darkMode ? "border-neutral-700" : "border-black"}`}>
                 <div className="flex items-center space-x-2">
                   <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-                  <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                  <h2 className={`text-2xl font-bold font-serif uppercase tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     POETRY
                   </h2>
                 </div>
-                <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
+                <a href="#" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                   ALL POEMS
                 </a>
               </div>
 
               <div className="space-y-4">
-                <div className="p-5 bg-[#f7f7f7] border border-gray-200 rounded-none space-y-3">
+                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
                     POEM OF THE MONTH
                   </span>
-                  <h3 className="text-xl font-serif italic font-normal text-gray-900 leading-snug">
+                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
                     &ldquo;The Wild Swans at Coole&rdquo;
                   </h3>
-                  <p className="text-sm text-gray-800 font-serif leading-relaxed italic border-l-2 border-gray-400 pl-3 py-1">
+                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
                     &ldquo;The trees are in their autumn beauty,<br />
                     The woodland paths are dry,<br />
                     Under the october twilight the water<br />
                     Mirrors a still sky...&rdquo;
                   </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase pt-1">
+                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                     BY W.B. YEATS
                   </p>
                 </div>
 
-                <div className="p-5 bg-[#f7f7f7] border border-gray-200 rounded-none space-y-3">
+                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
                     FEATURED SELECTION
                   </span>
-                  <h3 className="text-xl font-serif italic font-normal text-gray-900 leading-snug">
+                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
                     &ldquo;Notes on Silence&rdquo;
                   </h3>
-                  <p className="text-sm text-gray-800 font-serif leading-relaxed italic border-l-2 border-gray-400 pl-3 py-1">
+                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
                     &ldquo;In the quiet before the first snow falls,<br />
                     Echoes linger in empty halls...&rdquo;
                   </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase pt-1">
+                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                     BY MARGARET ATWOOD
                   </p>
                 </div>
 
-                <div className="p-5 bg-[#f7f7f7] border border-gray-200 rounded-none space-y-3">
+                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
                   <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
                     CLASSIC ESSAY POEM
                   </span>
-                  <h3 className="text-xl font-serif italic font-normal text-gray-900 leading-snug">
+                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
                     &ldquo;Unseen Constellations&rdquo;
                   </h3>
-                  <p className="text-sm text-gray-800 font-serif leading-relaxed italic border-l-2 border-gray-400 pl-3 py-1">
+                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
                     &ldquo;We chart the sky with ancient names,<br />
                     And watch the burning of distant flames...&rdquo;
                   </p>
-                  <p className="font-mono text-[10px] font-bold text-gray-900 uppercase pt-1">
+                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                     BY OCEAN VUONG
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-6 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:px-4">
-              <div className="flex justify-between items-baseline border-b border-black pb-2">
+            <div className={`lg:col-span-6 space-y-6 border-b lg:border-b-0 lg:border-r pb-8 lg:pb-0 lg:px-4 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
+              <div className={`flex justify-between items-baseline border-b pb-2 ${darkMode ? "border-neutral-700" : "border-black"}`}>
                 <div className="flex items-center space-x-2">
                   <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-                  <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                  <h2 className={`text-2xl font-bold font-serif uppercase tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     HUMAN STORIES
                   </h2>
                 </div>
-                <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
+                <a href="#" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                   See All
                 </a>
               </div>
 
-              <div className="space-y-5 divide-y divide-gray-200">
+              <div className={`space-y-5 divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
                 {humanStories.map((story, idx) => (
                   <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href="#">
                     <div className="grid grid-cols-12 gap-4 items-center">
-                      <div className={`col-span-5 overflow-hidden rounded-lg aspect-[16/10] relative shadow-sm border border-gray-200 ${story.bg}`}>
+                      <div className={`col-span-5 overflow-hidden rounded-lg aspect-[16/10] relative shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${story.bg}`}>
                         <img
                           src={story.img}
                           alt={story.title}
@@ -1979,10 +1982,10 @@ export default function Home() {
                         </span>
                       </div>
                       <div className="col-span-7 space-y-1">
-                        <h4 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
+                        <h4 className={`text-lg font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                           {story.title}
                         </h4>
-                        <p className="font-mono text-[10px] text-gray-900 uppercase font-bold pt-1">BY {story.author}</p>
+                        <p className={`font-mono text-[10px] uppercase font-bold pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>BY {story.author}</p>
                       </div>
                     </div>
                   </Link>
@@ -1990,28 +1993,28 @@ export default function Home() {
               </div>
             </div>
 
-            {/* SAĞ SÜTUN: AI Watchdog kaldırıldı, yerine 10'lu LATEST (Most Read) eklendi */}
+            {/* SAĞ SÜTUN: 10'lu LATEST (Most Read) */}
             <div className="lg:col-span-3 space-y-6 lg:pl-2">
               <div className="space-y-4">
-                <div className="flex justify-between items-baseline border-b border-black pb-2">
+                <div className={`flex justify-between items-baseline border-b pb-2 ${darkMode ? "border-neutral-700" : "border-black"}`}>
                   <div className="flex items-center space-x-2">
                     <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-                    <h2 className="text-2xl font-bold font-serif uppercase tracking-tight text-gray-900">
+                    <h2 className={`text-2xl font-bold font-serif uppercase tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       Latest
                     </h2>
                   </div>
-                  <a href="#" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-800 hover:underline">
+                  <a href="#" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                     Rankings
                   </a>
                 </div>
 
-                <div className="space-y-4 divide-y divide-gray-200 font-serif">
+                <div className={`space-y-4 divide-y font-serif ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
                   {latestMostRead.map((news) => (
                     <div key={news.id} className={`flex space-x-3 ${news.id === 1 ? "pt-0" : "pt-3"}`}>
                       <span className="text-red-600 font-serif italic font-normal text-2xl">{news.id}</span>
                       <div>
-                        <h4 className="text-base font-normal text-gray-900 hover:underline cursor-pointer leading-tight">{news.title}</h4>
-                        <p className="font-mono text-[9px] font-bold text-gray-500 uppercase mt-0.5">{news.tag}</p>
+                        <h4 className={`text-base font-normal hover:underline cursor-pointer leading-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>{news.title}</h4>
+                        <p className={`font-mono text-[9px] font-bold uppercase mt-0.5 ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{news.tag}</p>
                       </div>
                     </div>
                   ))}
@@ -2024,7 +2027,7 @@ export default function Home() {
 
       </main>
 
-      {/* FOOTER (world_page ile aynı yapıya güncellendi) */}
+      {/* FOOTER (World_page ile birebir aynı 20 başlıklı Explore ve tema yapısı) */}
       <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
         <div className="max-w-7xl mx-auto px-4 space-y-10">
           
@@ -2032,7 +2035,7 @@ export default function Home() {
             
             <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
-              <ul className={`grid grid-flow-col grid-rows-8 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+              <ul className={`grid grid-flow-col grid-rows-10 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 {exploreLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="hover:text-red-600 transition-colors">{link.label}</Link>
