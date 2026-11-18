@@ -49,6 +49,7 @@ export const categories = [
   { label: "Economy", href: "/category/economy" },
   { label: "Tv-series", href: "/category/tv-series" },
   { label: "Tv-shows", href: "/category/tv-shows" },
+  { label: "Entertainment", href: "/category/entertainment" },
   { label: "Poetry", href: "/category/poetry" },
   { label: "Gastronomy", href: "/category/gastronomy" },
   { label: "Travel", href: "/category/travel" },
@@ -59,6 +60,18 @@ export const categories = [
   { label: "Poets", href: "/category/poets" },
   { label: "The Feed", href: "/category/the-feed" }
 ];
+
+// Haber kartlarındaki kırmızı etiketin (örn. "POLITICS", "TV SERIES") kategori sayfasına yönlenmesi için.
+// Etiket, menüdeki bir kategori adıyla eşleşirse o kategorinin adresini verir; eşleşmezse null döner.
+const normalizeKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+export function categoryHrefForTag(tag: string): string | null {
+  const key = normalizeKey(tag);
+  if (!key) return null;
+  const found = categories.find(
+    (c) => normalizeKey(c.label) === key || normalizeKey(c.href.split("/").pop() || "") === key
+  );
+  return found ? found.href : null;
+}
 
 
 // Site genelindeki sayfa adresleri. Sayfayı oluşturunca adres burada hazır, sadece klasörü açman yeterli.
@@ -4595,6 +4608,307 @@ export const categoryContent: Record<string, CategoryContent> = {
           },
           {
             "articleId": "popular-economists-predict-moderate-growth-heading-into-next-year",
+            "date": "2026-11-17T14:48",
+            "tag": "FUTURE",
+            "title": "Economists Predict Moderate Growth Heading Into Next Year",
+            "img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=400&q=80"
+          }
+        ]
+      }
+    ]
+  },
+  "entertainment": {
+    "slug": "entertainment",
+    "title": "Entertainment",
+    "description": "Entertainment news, celebrities, music, streaming and pop culture coverage from The Vexia.",
+    "footerName": "Entertainment Group",
+    "videos": [
+      {
+        "id": 1,
+        "title": "Global Climate Summit Reaches Historic Agreement on Emission Targets",
+        "badge": "CLIMATE",
+        "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+        "bg": "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
+        "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "date": "2026-11-19T06:55"
+      },
+      {
+        "id": 2,
+        "title": "International Trade Negotiations Shift Dynamics in Trans-Atlantic Markets",
+        "badge": "TRADE",
+        "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80",
+        "bg": "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
+        "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "date": "2026-11-19T05:32"
+      },
+      {
+        "id": 3,
+        "title": "Diplomatic Breakthrough Achieved in Regional Peace Talks",
+        "badge": "DIPLOMACY",
+        "img": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80",
+        "bg": "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
+        "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "date": "2026-11-19T04:09"
+      },
+      {
+        "id": 4,
+        "title": "Global Supply Chain Resilience Tested by New Maritime Logistics Rules",
+        "badge": "LOGISTICS",
+        "img": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
+        "bg": "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
+        "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "date": "2026-11-19T02:46"
+      },
+      {
+        "id": 5,
+        "title": "Cross-Border Energy Grids Expand Across European and Asian Corridors",
+        "badge": "ENERGY",
+        "img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=80",
+        "bg": "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
+        "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "date": "2026-11-19T01:23"
+      },
+      {
+        "id": 6,
+        "title": "Metropolitan Megacities Invest Heavily in Sustainable Urban Infrastructure",
+        "badge": "URBAN",
+        "img": "https://images.unsplash.com/photo-1477959858617-67f30bc75b82?auto=format&fit=crop&w=600&q=80",
+        "bg": "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
+        "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        "date": "2026-11-19T00:00"
+      }
+    ],
+    "top": {
+      "leftA": {
+        "articleId": "entertainment-global-alliances-shift-as-diplomatic-summits-address-security-concerns",
+        "date": "2026-11-19T13:50",
+        "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Geopolitics",
+        "title": "Global Alliances Shift as Diplomatic Summits Address Security Concerns",
+        "tag": "GEOPOLITICS"
+      },
+      "leftB": {
+        "articleId": "entertainment-international-negotiators-reach-consensus-on-regional-trade-pacts",
+        "date": "2026-11-19T12:27",
+        "img": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80",
+        "alt": "Diplomacy",
+        "title": "International Negotiators Reach Consensus on Regional Trade Pacts",
+        "tag": "DIPLOMACY"
+      },
+      "hero": {
+        "articleId": "entertainment-the-new-global-architecture-navigating-economic-shifts-and-cross-border-security",
+        "date": "2026-11-19T11:04",
+        "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+        "alt": "World Affairs",
+        "title": "The New Global Architecture: Navigating Economic Shifts and Cross-Border Security",
+        "subtitle": "An in-depth look at how international institutions and leaders are confronting complex geopolitical challenges in 2026.",
+        "tag": "WORLD SPECIAL REPORT"
+      },
+      "rightA": {
+        "articleId": "entertainment-global-markets-respond-to-multilateral-financial-coordination",
+        "date": "2026-11-19T09:41",
+        "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80",
+        "alt": "Economy",
+        "title": "Global Markets Respond to Multilateral Financial Coordination",
+        "tag": "ECONOMY"
+      },
+      "rightB": {
+        "articleId": "entertainment-maritime-trade-routes-adapt-to-modern-logistics-protocols",
+        "date": "2026-11-19T08:18",
+        "img": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
+        "alt": "Supply Chain",
+        "title": "Maritime Trade Routes Adapt to Modern Logistics Protocols",
+        "tag": "LOGISTICS"
+      }
+    },
+    "spotlight": {
+      "articleId": "entertainment-shifting-alliances-how-modern-geopolitical-strategy-is-reshaping-international-b",
+      "date": "2026-11-18T22:37",
+      "tag": "GEOPOLITICS",
+      "title": "Shifting Alliances: How Modern Geopolitical Strategy Is Reshaping International Borders and Trade Routes",
+      "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=800&q=80"
+    },
+    "trending": [
+      {
+        "articleId": "entertainment-international-maritime-corridors-face-increased-security-oversight",
+        "date": "2026-11-18T21:14",
+        "title": "International Maritime Corridors Face Increased Security Oversight",
+        "tag": "MARITIME",
+        "img": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "articleId": "entertainment-global-foreign-ministers-meet-to-address-regional-stability",
+        "date": "2026-11-18T19:51",
+        "title": "Global Foreign Ministers Meet to Address Regional Stability",
+        "tag": "DIPLOMACY",
+        "img": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "articleId": "entertainment-cross-border-infrastructure-investments-reach-record-highs",
+        "date": "2026-11-18T18:28",
+        "title": "Cross-Border Infrastructure Investments Reach Record Highs",
+        "tag": "INFRASTRUCTURE",
+        "img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "person": {
+      "label": "ANALYST OF THE WEEK",
+      "img": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "alt": "Geopolitics Expert",
+      "name": "Dr. Henrik Lindqvist",
+      "role": "Global Affairs Analyst",
+      "bio": "Specializing in transatlantic security frameworks, international trade pacts, and diplomatic strategy..."
+    },
+    "blocks": [
+      {
+        "key": "geopolitics",
+        "reverse": false,
+        "big": [
+          {
+            "articleId": "entertainment-global-summits-focus-on-long-term-stability-and-regional-security",
+            "date": "2026-11-18T17:05",
+            "tag": "DIPLOMACY",
+            "title": "Global Summits Focus on Long-Term Stability and Regional Security",
+            "img": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "articleId": "entertainment-cross-border-defense-frameworks-modernize-for-digital-era-threats",
+            "date": "2026-11-18T15:42",
+            "tag": "SECURITY",
+            "title": "Cross-Border Defense Frameworks Modernize for Digital Era Threats",
+            "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
+          }
+        ],
+        "small": [
+          {
+            "articleId": "entertainment-new-bilateral-pacts-signed-in-european-capital-talks",
+            "date": "2026-11-18T14:19",
+            "tag": "TREATIES",
+            "title": "New Bilateral Pacts Signed in European Capital Talks",
+            "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-tariff-adjustments-impact-trans-atlantic-manufacturing-sectors",
+            "date": "2026-11-18T12:56",
+            "tag": "TRADE",
+            "title": "Tariff Adjustments Impact Trans-Atlantic Manufacturing Sectors",
+            "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-cross-border-pipelines-secure-alternative-supplies-for-winter",
+            "date": "2026-11-18T11:33",
+            "tag": "ENERGY",
+            "title": "Cross-Border Pipelines Secure Alternative Supplies for Winter",
+            "img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-global-accord-sets-ambitious-benchmarks-for-carbon-reduction",
+            "date": "2026-11-18T10:10",
+            "tag": "CLIMATE",
+            "title": "Global Accord Sets Ambitious Benchmarks for Carbon Reduction",
+            "img": "https://images.unsplash.com/photo-1477959858617-67f30bc75b82?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-strategic-partnerships-formed-to-counter-maritime-piracy",
+            "date": "2026-11-18T08:47",
+            "tag": "ALLIANCES",
+            "title": "Strategic Partnerships Formed to Counter Maritime Piracy",
+            "img": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-inflation-trends-diverge-across-major-global-economies",
+            "date": "2026-11-18T07:24",
+            "tag": "ECONOMY",
+            "title": "Inflation Trends Diverge Across Major Global Economies",
+            "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-g20-ministers-outline-priorities-for-financial-resilience",
+            "date": "2026-11-18T06:01",
+            "tag": "LEADERSHIP",
+            "title": "G20 Ministers Outline Priorities for Financial Resilience",
+            "img": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-immigration-frameworks-revised-across-western-nations",
+            "date": "2026-11-18T04:38",
+            "tag": "POLICY",
+            "title": "Immigration Frameworks Revised Across Western Nations",
+            "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80"
+          }
+        ]
+      },
+      {
+        "key": "economy",
+        "reverse": true,
+        "big": [
+          {
+            "articleId": "entertainment-central-banks-balance-interest-rates-against-growth-projections",
+            "date": "2026-11-18T03:15",
+            "tag": "ECONOMY",
+            "title": "Central Banks Balance Interest Rates Against Growth Projections",
+            "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "articleId": "entertainment-megaprojects-connect-transcontinental-freight-and-passenger-lines",
+            "date": "2026-11-18T01:52",
+            "tag": "INFRASTRUCTURE",
+            "title": "Megaprojects Connect Transcontinental Freight and Passenger Lines",
+            "img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80"
+          }
+        ],
+        "small": [
+          {
+            "articleId": "entertainment-tech-stocks-stabilize-following-global-regulatory-reviews",
+            "date": "2026-11-18T00:29",
+            "tag": "MARKETS",
+            "title": "Tech Stocks Stabilize Following Global Regulatory Reviews",
+            "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-port-authorities-upgrade-automation-to-ease-congestion",
+            "date": "2026-11-17T23:06",
+            "tag": "LOGISTICS",
+            "title": "Port Authorities Upgrade Automation to Ease Congestion",
+            "img": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-foreign-exchange-reserves-shift-amid-diversification-push",
+            "date": "2026-11-17T21:43",
+            "tag": "CURRENCY",
+            "title": "Foreign Exchange Reserves Shift Amid Diversification Push",
+            "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-renewable-energy-investments-outpace-fossil-fuels-globally",
+            "date": "2026-11-17T20:20",
+            "tag": "ENERGY",
+            "title": "Renewable Energy Investments Outpace Fossil Fuels Globally",
+            "img": "https://images.unsplash.com/photo-1477959858617-67f30bc75b82?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-semiconductor-manufacturing-hubs-spread-across-three-continents",
+            "date": "2026-11-17T18:57",
+            "tag": "TECH",
+            "title": "Semiconductor Manufacturing Hubs Spread Across Three Continents",
+            "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-economic-forum-highlights-need-for-resilient-supply-chains",
+            "date": "2026-11-17T17:34",
+            "tag": "SUMMIT",
+            "title": "Economic Forum Highlights Need for Resilient Supply Chains",
+            "img": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-remote-cross-border-work-policies-standardize-globally",
+            "date": "2026-11-17T16:11",
+            "tag": "LABOR",
+            "title": "Remote Cross-Border Work Policies Standardize Globally",
+            "img": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=400&q=80"
+          },
+          {
+            "articleId": "entertainment-economists-predict-moderate-growth-heading-into-next-year",
             "date": "2026-11-17T14:48",
             "tag": "FUTURE",
             "title": "Economists Predict Moderate Growth Heading Into Next Year",
