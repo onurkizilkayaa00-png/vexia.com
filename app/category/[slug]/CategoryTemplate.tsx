@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { categories, siteLinks, socialLinks, type CategoryContent, type Story } from './categoryData';
+import { categories, categoryHrefForTag, siteLinks, socialLinks, type CategoryContent, type Story } from './categoryData';
 import ShortsModal from './ShortsModal';
 
 // Haber detay sayfası: app/article/[id]
@@ -25,6 +25,31 @@ function NewsDate({ iso, darkMode = false, onDark = false, className = '' }: { i
     <time dateTime={iso} className={`block font-sans text-[11px] leading-none tabular-nums ${tone} ${className}`}>
       {formatNewsDate(iso)}
     </time>
+  );
+}
+
+// Haber kartlarındaki kategori etiketi. Etiket bir kategori adıyla eşleşiyorsa tıklanınca o kategoriye gider.
+// Kart zaten haber sayfasına giden bir link olduğu için iç içe <a> yerine tıklanabilir <p> kullanılır.
+function Tag({ tag, className }: { tag: string; className: string }) {
+  const router = useRouter();
+  const href = categoryHrefForTag(tag);
+  if (!href) return <p className={className}>{tag}</p>;
+  const go = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (href.startsWith('http')) window.open(href, '_blank', 'noopener,noreferrer');
+    else router.push(href);
+  };
+  return (
+    <p
+      role="link"
+      tabIndex={0}
+      onClick={go}
+      onKeyDown={(e) => { if (e.key === 'Enter') go(e); }}
+      className={`${className} cursor-pointer hover:underline`}
+    >
+      {tag}
+    </p>
   );
 }
 
@@ -95,7 +120,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
           {item.title}
         </h2>
         <div className="pt-2 space-y-2">
-          <p className="font-mono text-[13px] font-bold uppercase tracking-wider text-red-600">{item.tag}</p>
+          <Tag tag={item.tag} className="font-mono text-[13px] font-bold uppercase tracking-wider text-red-600" />
           <NewsDate iso={item.date} darkMode={darkMode} />
         </div>
       </article>
@@ -366,7 +391,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                     {top.hero.subtitle}
                   </p>
                   <div className="space-y-2">
-                    <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-red-600">{top.hero.tag}</p>
+                    <Tag tag={top.hero.tag} className="font-mono text-[13px] font-bold uppercase tracking-widest text-red-600" />
                     <NewsDate iso={top.hero.date} darkMode={darkMode} />
                   </div>
                 </div>
@@ -466,7 +491,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
               <Link href={articleHref(spotlight.articleId)} className="group cursor-pointer flex flex-col flex-1 gap-3">
                 <img src={spotlight.img} alt={spotlight.title} className="w-full h-[235px] object-cover object-top group-hover:opacity-90 transition-opacity" />
                 <h3 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{spotlight.title}</h3>
-                <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{spotlight.tag}</p>
+                <Tag tag={spotlight.tag} className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider" />
                 <NewsDate iso={spotlight.date} darkMode={darkMode} />
               </Link>
             </div>
@@ -482,7 +507,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                     <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
-                    <p className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider">{item.tag}</p>
+                    <Tag tag={item.tag} className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider" />
                     <NewsDate iso={item.date} darkMode={darkMode} />
                   </div>
                 </Link>
@@ -526,7 +551,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
             {block.big.map((item, idx) => (
               <Link key={item.articleId} href={articleHref(item.articleId)} className={`group block ${block.reverse ? (idx === 0 ? "lg:order-3" : "lg:order-4") : (idx === 0 ? "lg:order-1" : "lg:order-2")}`}>
                 <img src={item.img} alt={item.title} className={`w-full h-64 lg:h-[420px] object-cover object-top group-hover:opacity-90 transition-opacity ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`} />
-                <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-widest text-red-600">{item.tag}</p>
+                <Tag tag={item.tag} className="mt-3 font-mono text-[11px] font-bold uppercase tracking-widest text-red-600" />
                 <h3 className={`mt-2 text-[24px] font-normal leading-[1.25] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h3>
                 <NewsDate iso={item.date} darkMode={darkMode} className="mt-2" />
               </Link>
@@ -539,7 +564,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                     <img src={item.img} alt={item.title} className="w-28 h-28 object-cover object-top flex-shrink-0" />
                     <div className="space-y-1.5">
                       <h4 className={`text-[18px] font-normal leading-[1.3] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
-                      <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-red-600">{item.tag}</p>
+                      <Tag tag={item.tag} className="font-mono text-[10px] font-bold uppercase tracking-wider text-red-600" />
                       <NewsDate iso={item.date} darkMode={darkMode} />
                     </div>
                   </Link>
