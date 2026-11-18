@@ -1,7 +1,15 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation'; // Bunu ekliyoruz
 import Link from 'next/link';
+
+export default function StandardCategoryView() {
+  const params = useParams();
+  const slug = params?.slug as string;
+  
+  // Eğer doğrudan ana kategori sayfasındaysa slug boş gelebilir, güvenli kontrol:
+  const categoryTitle = slug ? slug.toUpperCase() : 'VEXIA';
 
 // Video veritabanı (Shorts videoları - Seyahat gündemi)
 const videoExplainers = [
