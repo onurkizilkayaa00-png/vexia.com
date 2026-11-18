@@ -9,13 +9,13 @@ import PoetryPage from '@/app/poetry/page';
 import PoetsPage from '@/app/poets/page';
 import VideoPage from '@/app/video/page';
 
-// Standart ortak kategoriler için geçici olarak doğrudan ortak sayfayı gösteriyoruz
-import StandardCategoryPage from '@/app/standardcategoryview/page';
+// Ortak şablon bileşenimiz
+import StandardCategoryView from '@/app/standardcategoryview/page';
 
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
 
-  // Gelen kategori adına göre özel sayfaları yönlendiriyoruz
+  // Gelen kategori adına göre hangi özel veya ortak tasarımın açılacağını yönetiyoruz
   switch (slug.toLowerCase()) {
     case 'biographies':
       return <BiographiesPage />;
@@ -39,7 +39,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       return <VideoPage />;
 
     default:
-      // Diğer tüm standart kategoriler (the-feed, travel, world vb.) doğrudan standart görünümü açar
-      return <StandardCategoryPage />;
+      // Diğer tüm standart kategoriler ortak şablona gider ve slug bilgisini alır
+      return <StandardCategoryView slug={slug} />;
   }
 }
