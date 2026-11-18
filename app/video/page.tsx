@@ -11,12 +11,9 @@ type VideoItem = {
   id: number;
   ytId: string;
   title: string;
-  channel: string;
-  views: string;
   ago: string;
   category: string;
   description: string;
-  likes: string;
 };
 
 // Replace these with your own database / API results.
@@ -25,11 +22,8 @@ const videos: VideoItem[] = [
     id: 1,
     ytId: 'WLdJh67rJIU',
     title: "EU and Canada 'stronger together' - Carney speaks to EU Parliament",
-    channel: 'The Vexia World',
-    views: '842.5K views',
     ago: '3 weeks ago',
     category: 'World',
-    likes: '12K',
     description:
       "Canada's prime minister addresses the European Parliament and makes the case for deeper transatlantic cooperation on trade, security and climate.",
   },
@@ -37,11 +31,8 @@ const videos: VideoItem[] = [
     id: 2,
     ytId: 'CP1SAz_OtpE',
     title: "'Send them back' chants in EU Parliament after anti-migrant bill passes",
-    channel: 'The Vexia Politics',
-    views: '1.2M views',
     ago: '1 month ago',
     category: 'Politics',
-    likes: '24K',
     description:
       'Scenes from the chamber after a controversial migration bill cleared its final vote, and what the result means for member states.',
   },
@@ -49,44 +40,32 @@ const videos: VideoItem[] = [
     id: 3,
     ytId: 'vFjWqlqLsiI',
     title: "European Parliament's Rima Hassan: I'm a target of 'political harassment'",
-    channel: 'The Vexia Human Stories',
-    views: '728K views',
     ago: '1 month ago',
     category: 'Human-Stories',
-    likes: '9.1K',
     description: 'An MEP speaks about the pressure she says she faces and why she keeps going.',
   },
   {
     id: 4,
     ytId: 'YBN9CHrkkWE',
     title: 'YouTuber Elected to EU Parliament: The Future of Politics?',
-    channel: 'The Vexia Tech',
-    views: '534K views',
     ago: '2 months ago',
     category: 'Tech',
-    likes: '7.4K',
     description: 'What happens when creators move from the feed to the chamber? A quick look at a new kind of politician.',
   },
   {
     id: 5,
     ytId: 'FhVvlVC6kjU',
     title: 'Is it true? The European Parliament on disinformation',
-    channel: 'The Vexia AI',
-    views: '812K views',
     ago: '2 months ago',
     category: 'AI',
-    likes: '10K',
     description: 'How lawmakers are tackling fake news, deepfakes and coordinated campaigns across the EU.',
   },
   {
     id: 6,
     ytId: 'zlel6omRx5M',
     title: 'Euronews Albania: Lajmet kryesore',
-    channel: 'The Vexia Shorts',
-    views: '320K views',
     ago: '3 months ago',
     category: 'Shorts Video',
-    likes: '3.2K',
     description: 'The top headlines of the day in a single short clip.',
   },
 ];
@@ -184,15 +163,16 @@ const ICONS = {
   ),
   fsEnter: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
   fsExit: <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />,
-  like: <path d="M7 11v9H4v-9h3zm0 0l4-8c1.5 0 2.5 1 2.5 2.5V9h5.2a1.8 1.8 0 011.8 2.2l-1.6 7A2 2 0 0117.9 20H7" />,
   share: <path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14" />,
-  save: <path d="M6 3h12v18l-6-4-6 4V3z" />,
   bell: <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" />,
   left: <path d="M15 19l-7-7 7-7" />,
   right: <path d="M9 5l7 7-7 7" />,
 };
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+
+// Hides the scrollbar but keeps scrolling working
+const HIDE_SCROLLBAR = '[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden';
 
 /* ------------------------------------------------------------------ */
 /*  PLAYER                                                             */
@@ -542,7 +522,7 @@ function VideoPlayer({
 /*  SMALL PIECES                                                       */
 /* ------------------------------------------------------------------ */
 
-function SectionTitle({ title, darkMode, href, linkLabel }: { title: string; darkMode: boolean; href?: string; linkLabel?: string }) {
+function SectionTitle({ title, darkMode }: { title: string; darkMode: boolean }) {
   return (
     <div className={`flex justify-between items-center pb-2 mb-6 border-b ${darkMode ? 'border-neutral-700' : 'border-black'}`}>
       <div className="flex items-center space-x-2">
@@ -551,11 +531,6 @@ function SectionTitle({ title, darkMode, href, linkLabel }: { title: string; dar
           {title}
         </h2>
       </div>
-      {href && (
-        <Link href={href} className={`text-xs font-mono font-bold tracking-widest uppercase ${darkMode ? 'text-neutral-400 hover:text-white' : 'text-gray-800 hover:text-black'}`}>
-          {linkLabel} &rarr;
-        </Link>
-      )}
     </div>
   );
 }
@@ -577,19 +552,69 @@ function VideoCard({
           alt={video.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        <span className="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-xs">
-          WATCH
-        </span>
       </div>
       <div className="space-y-1">
         <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{video.category}</span>
         <h3 className={`text-base font-normal font-serif group-hover:underline leading-snug line-clamp-2 ${darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'}`}>
           {video.title}
         </h3>
-        <p className={`text-[11px] font-sans ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>
-          {video.channel} &bull; {video.views} &bull; {video.ago}
-        </p>
+        <p className={`text-[11px] font-sans ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>{video.ago}</p>
       </div>
+    </div>
+  );
+}
+
+// Horizontal carousel: every video in the list is reachable with the arrows
+function VideoRow({
+  items,
+  darkMode,
+  onSelect,
+  emptyText,
+}: {
+  items: VideoItem[];
+  darkMode: boolean;
+  onSelect: (id: number) => void;
+  emptyText: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: 'left' | 'right') => {
+    const el = ref.current;
+    if (!el) return;
+    const amount = el.clientWidth * 0.75;
+    el.scrollTo({
+      left: direction === 'left' ? el.scrollLeft - amount : el.scrollLeft + amount,
+      behavior: 'smooth',
+    });
+  };
+
+  if (items.length === 0) {
+    return (
+      <p className={`text-sm font-sans py-10 text-center ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>{emptyText}</p>
+    );
+  }
+
+  const arrowCls = `absolute top-[35%] -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${
+    darkMode ? 'bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700' : 'bg-white/90 hover:bg-white text-black border border-gray-200'
+  }`;
+
+  return (
+    <div className="relative">
+      <button type="button" onClick={() => scroll('left')} aria-label="Scroll left" className={`${arrowCls} -left-3`}>
+        <SvgIcon size={18}>{ICONS.left}</SvgIcon>
+      </button>
+
+      <div ref={ref} className={`flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth pb-2 ${HIDE_SCROLLBAR}`}>
+        {items.map((v) => (
+          <div key={v.id} className="flex-none w-[240px] sm:w-[280px]">
+            <VideoCard video={v} darkMode={darkMode} onSelect={() => onSelect(v.id)} />
+          </div>
+        ))}
+      </div>
+
+      <button type="button" onClick={() => scroll('right')} aria-label="Scroll right" className={`${arrowCls} -right-3`}>
+        <SvgIcon size={18}>{ICONS.right}</SvgIcon>
+      </button>
     </div>
   );
 }
@@ -602,20 +627,31 @@ export default function VideoPage() {
   const chipsRef = useRef<HTMLDivElement>(null);
   const playerSectionRef = useRef<HTMLDivElement>(null);
 
+  const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
-  const [liked, setLiked] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [following, setFollowing] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<any>(null);
 
   const current = videos[currentIndex];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      if (y < 30) setScrollStage(0);
+      else if (y >= 30 && y < 100) setScrollStage(1);
+      else setScrollStage(2);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     try {
@@ -629,8 +665,7 @@ export default function VideoPage() {
   }, [darkMode]);
 
   useEffect(() => {
-    setLiked(false);
-    setSaved(false);
+    setFollowing(false);
     setShowMore(false);
   }, [currentIndex]);
 
@@ -677,8 +712,7 @@ export default function VideoPage() {
   };
 
   const q = query.trim().toLowerCase();
-  const matchesQuery = (v: VideoItem) =>
-    !q || v.title.toLowerCase().includes(q) || v.channel.toLowerCase().includes(q) || v.category.toLowerCase().includes(q);
+  const matchesQuery = (v: VideoItem) => !q || v.title.toLowerCase().includes(q) || v.category.toLowerCase().includes(q);
   const filtered = videos.filter((v) => (activeCategory === 'All' || v.category === activeCategory) && matchesQuery(v));
   const recommended = [...videos].reverse().filter(matchesQuery);
   const upNext = videos.filter((_, i) => i !== currentIndex);
@@ -693,85 +727,125 @@ export default function VideoPage() {
 
   return (
     <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? 'bg-[#0a0a0b] text-[#f3f1ee]' : 'bg-white text-gray-900'}`}>
-      {/* TOP STRIP */}
-      <div className="w-full bg-black h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* HEADER */}
-      <header className={`sticky top-[3px] z-40 w-full border-b transition-colors duration-300 ${darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center space-x-4">
-            <button
-              type="button"
-              aria-label="Menu"
-              onClick={() => setMenuOpen((v) => !v)}
-              className={`p-1 cursor-pointer focus:outline-none ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'}`}
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-            <Link href="/" className="flex items-center">
-              <img src={darkMode ? '/kırmızı_beyaz_logo.png' : '/logo.png'} alt="The Vexia" className="h-9 w-auto object-contain" />
-            </Link>
-            <span className="hidden md:inline text-[13px] tracking-wide font-semibold border-l pl-4 border-red-600">
-              Videos
-            </span>
-          </div>
+      {/* 1. TOP BLACK STRIP */}
+      <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-          <div className="flex-1 max-w-xl hidden sm:block">
-            <div className={`flex items-center rounded-full border px-4 py-2 ${darkMode ? 'bg-neutral-900 border-neutral-700' : 'bg-gray-50 border-gray-300'}`}>
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search videos..."
-                className={`flex-1 bg-transparent outline-none text-sm placeholder:text-gray-400 ${text}`}
-              />
-              <svg className={`w-4 h-4 ${muted}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+      {/* 2. HEADER */}
+      <header
+        className={`w-full transition-all duration-300 z-40 border-b ${
+          darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'
+        } ${
+          scrollStage === 2
+            ? 'fixed top-[3px] left-0 shadow-sm py-2'
+            : 'relative pt-4 pb-4 mt-[3px]'
+        }`}
+      >
+        <div className="w-full px-4 sm:px-8 relative">
+          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
+
+            {/* LEFT */}
+            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? 'bg-[#0a0a0b]' : 'bg-white'}`}>
+              <div
+                className={`transition-all duration-300 flex items-center overflow-hidden ${
+                  scrollStage === 2 ? 'w-6 opacity-100 mr-2' : 'w-0 opacity-0 pointer-events-none'
+                }`}
+              >
+                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+              </div>
+
+              <button
+                type="button"
+                aria-label="Menu"
+                onClick={() => { setMenuOpen((v) => !v); setSearchOpen(false); }}
+                className={`focus:outline-none cursor-pointer p-1 ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'}`}
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Search"
+                onClick={() => { setSearchOpen((v) => !v); setMenuOpen(false); }}
+                className={`focus:outline-none cursor-pointer p-1 ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'}`}
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
+
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? 'text-gray-300' : 'text-gray-900'}`}>Popular</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? 'text-gray-300' : 'text-gray-900'}`}>Latest</span>
+              <span className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? 'text-gray-300' : 'text-gray-900'}`}>Games</span>
             </div>
-          </div>
 
-          <div className="flex items-center space-x-4">
-            <button
-              type="button"
-              onClick={() => setDarkMode(!darkMode)}
-              className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'}`}
-              aria-label="Toggle Dark/Light Mode"
-            >
-              {darkMode ? (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                  <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-                </svg>
-              )}
-            </button>
-            <a href="#" className={`text-xs tracking-wide hidden sm:inline ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'}`}>Sign In</a>
-            <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+            {/* CENTER: LOGO */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
+              <div
+                className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
+                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                } ${
+                  scrollStage === 0
+                    ? 'h-20 md:h-36 opacity-100'
+                    : scrollStage === 1
+                    ? 'h-10 opacity-50 -translate-y-1'
+                    : 'h-0 opacity-0 overflow-hidden hidden'
+                }`}
+              >
+                <Link href="/" className="h-full">
+                  <img
+                    src={darkMode ? '/kırmızı_beyaz_logo.png' : '/logo.png'}
+                    alt="The Vexia Logo"
+                    className="h-full w-auto object-contain"
+                  />
+                </Link>
+              </div>
+
+              <div
+                className={`transition-all duration-300 px-4 pointer-events-auto ${
+                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                } ${
+                  scrollStage === 2 ? 'h-6 opacity-100 block -mt-11 sm:-mt-15' : 'h-0 opacity-0 overflow-hidden hidden'
+                }`}
+              >
+                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? 'brightness-200 invert' : ''}`} />
+              </div>
+            </div>
+
+            {/* RIGHT */}
+            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? 'bg-[#0a0a0b]' : 'bg-white'}`}>
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
+              </button>
+
+              <a href="#" className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'}`}>Sign In</a>
+              <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+            </div>
+
           </div>
         </div>
 
-        {/* Mobile search */}
-        <div className="sm:hidden px-4 pb-3">
-          <div className={`flex items-center rounded-full border px-4 py-2 ${darkMode ? 'bg-neutral-900 border-neutral-700' : 'bg-gray-50 border-gray-300'}`}>
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search videos..."
-              className={`flex-1 bg-transparent outline-none text-sm placeholder:text-gray-400 ${text}`}
-            />
-          </div>
-        </div>
-
-        {/* Category dropdown panel */}
+        {/* Menu panel (all categories) */}
         {menuOpen && (
-          <div className={`absolute left-0 right-0 top-full border-b shadow-lg ${darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'}`}>
+          <div className={`absolute left-0 right-0 top-full z-30 border-b shadow-lg ${darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-2.5 font-serif text-sm">
               {categories.map((c) => (
                 <Link key={c.label} href={c.href} onClick={() => setMenuOpen(false)} className="hover:text-red-600 transition-colors">
@@ -781,9 +855,35 @@ export default function VideoPage() {
             </div>
           </div>
         )}
+
+        {/* Search panel */}
+        {searchOpen && (
+          <div className={`absolute left-0 right-0 top-full z-30 border-b shadow-lg ${darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'}`}>
+            <div className="max-w-3xl mx-auto px-4 sm:px-8 py-4">
+              <div className={`flex items-center rounded-full border px-4 py-2 ${darkMode ? 'bg-neutral-900 border-neutral-700' : 'bg-gray-50 border-gray-300'}`}>
+                <input
+                  type="text"
+                  autoFocus
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search videos..."
+                  className={`flex-1 bg-transparent outline-none text-sm placeholder:text-gray-400 ${text}`}
+                />
+                {query && (
+                  <button type="button" onClick={() => setQuery('')} className={`text-xs font-mono font-bold uppercase cursor-pointer ${muted}`}>
+                    Clear
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 pt-6 pb-16 space-y-12">
+      {/* Header spacer */}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
+
+      <main className="max-w-7xl mx-auto px-4 pt-20 pb-16 space-y-12">
         {/* PLAYER + UP NEXT */}
         <div ref={playerSectionRef} className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6 scroll-mt-24">
           {/* LEFT: PLAYER */}
@@ -795,11 +895,14 @@ export default function VideoPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <img src="/logo-v.png" alt="Channel" className={`w-10 h-10 rounded-full object-contain p-1.5 border ${darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-gray-50 border-gray-200'}`} />
-                  <div>
-                    <p className={`text-sm font-bold ${text}`}>{current.channel}</p>
-                    <p className={`text-[11px] ${muted}`}>{current.views} &bull; {current.ago}</p>
-                  </div>
+                  <Link href="/" className="flex-shrink-0">
+                    <img
+                      src={darkMode ? '/kırmızı_beyaz_logo.png' : '/logo.png'}
+                      alt="The Vexia"
+                      className="h-10 w-auto object-contain"
+                    />
+                  </Link>
+                  <span className={`text-[11px] ${muted}`}>{current.ago}</span>
                   <button
                     type="button"
                     onClick={() => setFollowing((v) => !v)}
@@ -814,18 +917,10 @@ export default function VideoPage() {
                   </button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <button type="button" onClick={() => setLiked((v) => !v)} className={`${actionBtn} ${liked ? 'text-red-600 border-red-600' : ''}`}>
-                    <SvgIcon size={16}>{ICONS.like}</SvgIcon>
-                    {liked ? 'Liked' : current.likes}
-                  </button>
+                <div className="flex items-center gap-2">
                   <button type="button" onClick={share} className={actionBtn}>
                     <SvgIcon size={16}>{ICONS.share}</SvgIcon>
                     Share
-                  </button>
-                  <button type="button" onClick={() => setSaved((v) => !v)} className={`${actionBtn} ${saved ? 'text-red-600 border-red-600' : ''}`}>
-                    <SvgIcon size={16}>{ICONS.save}</SvgIcon>
-                    {saved ? 'Saved' : 'Save'}
                   </button>
                 </div>
               </div>
@@ -865,23 +960,23 @@ export default function VideoPage() {
               </label>
             </div>
 
-            <div className="space-y-3 max-h-[560px] overflow-y-auto pr-1">
+            <div className={`space-y-3 max-h-[560px] overflow-y-auto ${HIDE_SCROLLBAR}`}>
               <div className={`flex gap-3 p-2 rounded-xs border-l-2 border-red-600 ${darkMode ? 'bg-neutral-800/60' : 'bg-red-50'}`}>
                 <img src={thumb(current.ytId)} alt={current.title} className="w-32 aspect-video object-cover rounded-xs flex-shrink-0" />
                 <div className="min-w-0">
                   <p className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest">Now playing</p>
                   <h4 className={`text-sm font-serif leading-snug line-clamp-2 ${text}`}>{current.title}</h4>
-                  <p className={`text-[11px] mt-0.5 ${muted}`}>{current.channel}</p>
+                  <p className={`text-[11px] mt-0.5 ${muted}`}>{current.category}</p>
                 </div>
               </div>
 
               {upNext.map((v) => (
-                <div key={v.id} onClick={() => selectVideo(v.id)} className="group flex gap-3 p-2 cursor-pointer rounded-xs hover:bg-black/5">
+                <div key={v.id} onClick={() => selectVideo(v.id)} className={`group flex gap-3 p-2 cursor-pointer rounded-xs ${darkMode ? 'hover:bg-neutral-800/60' : 'hover:bg-black/5'}`}>
                   <img src={thumb(v.ytId)} alt={v.title} className="w-32 aspect-video object-cover rounded-xs flex-shrink-0" />
                   <div className="min-w-0">
                     <h4 className={`text-sm font-serif leading-snug line-clamp-2 group-hover:underline ${text}`}>{v.title}</h4>
-                    <p className={`text-[11px] mt-0.5 ${muted}`}>{v.channel}</p>
-                    <p className={`text-[11px] ${muted}`}>{v.views} &bull; {v.ago}</p>
+                    <p className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest mt-1">{v.category}</p>
+                    <p className={`text-[11px] ${muted}`}>{v.ago}</p>
                   </div>
                 </div>
               ))}
@@ -900,11 +995,7 @@ export default function VideoPage() {
             <SvgIcon size={16}>{ICONS.left}</SvgIcon>
           </button>
 
-          <div
-            ref={chipsRef}
-            className="flex gap-2 overflow-x-auto scroll-smooth px-1 py-1"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
+          <div ref={chipsRef} className={`flex gap-2 overflow-x-auto scroll-smooth px-1 py-1 ${HIDE_SCROLLBAR}`}>
             {['All', ...categories.map((c) => c.label)].map((label) => {
               const active = activeCategory === label;
               return (
@@ -939,38 +1030,17 @@ export default function VideoPage() {
         {/* TRENDING */}
         <section className={`pt-2 border-t font-serif ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
           <div className="pt-8">
-            <SectionTitle
-              title={activeCategory === 'All' ? 'Trending Videos' : activeCategory}
-              darkMode={darkMode}
-              href={categories.find((c) => c.label === activeCategory)?.href ?? '/the-feed'}
-              linkLabel="View all"
-            />
+            <SectionTitle title={activeCategory === 'All' ? 'Trending Videos' : activeCategory} darkMode={darkMode} />
           </div>
-          {filtered.length === 0 ? (
-            <p className={`text-sm font-sans py-10 text-center ${muted}`}>No videos in this category yet.</p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-8">
-              {filtered.map((v) => (
-                <VideoCard key={v.id} video={v} darkMode={darkMode} onSelect={() => selectVideo(v.id)} />
-              ))}
-            </div>
-          )}
+          <VideoRow items={filtered} darkMode={darkMode} onSelect={selectVideo} emptyText="No videos in this category yet." />
         </section>
 
         {/* RECOMMENDED */}
         <section className={`pt-2 border-t font-serif ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
           <div className="pt-8">
-            <SectionTitle title="Recommended For You" darkMode={darkMode} href="/the-feed" linkLabel="View all" />
+            <SectionTitle title="Recommended For You" darkMode={darkMode} />
           </div>
-          {recommended.length === 0 ? (
-            <p className={`text-sm font-sans py-10 text-center ${muted}`}>No videos match your search.</p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-8">
-              {recommended.map((v) => (
-                <VideoCard key={`rec-${v.id}`} video={v} darkMode={darkMode} onSelect={() => selectVideo(v.id)} />
-              ))}
-            </div>
-          )}
+          <VideoRow items={recommended} darkMode={darkMode} onSelect={selectVideo} emptyText="No videos match your search." />
         </section>
       </main>
 
