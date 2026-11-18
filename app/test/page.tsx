@@ -168,7 +168,7 @@ const latestMostRead = [
   { id: 10, title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
 ];
 
-// Kategoriler listesi
+// Kategoriler listesi (Games yok, yönlendirmeler tam istediğin gibi)
 const categories = [
   { label: "World", href: "/category/world" },
   { label: "Politics", href: "/category/politics" },
@@ -784,6 +784,7 @@ export default function Home() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeTimerRef = useRef<any>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -818,14 +819,14 @@ export default function Home() {
       {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
-      {/* 2. HEADER - Orijinal World sayfasından birebir kopyalanmış header */}
+      {/* 2. HEADER - Gönderdiğin görsellere ve World sayfasına tam uyumlu düzen */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
         } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
-            : "relative pt-4 pb-4 mt-[3px]"
+            : "relative pt-3 pb-3 mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
@@ -833,23 +834,78 @@ export default function Home() {
             
             {/* SOL KISIM: Menü, Arama ve Dark Mode Butonu */}
             <div className="flex items-center space-x-3 sm:space-x-4 z-10">
-              <button 
-                type="button" 
-                aria-label="Menu" 
-                onClick={() => setMenuOpen(!menuOpen)}
-                className={`focus:outline-none cursor-pointer p-1 flex items-center ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}
+              
+              {/* Menü Kutusu / Hover Alanı (Kesintisiz Mouse Geçişi için Gecikmeli Kapanma) */}
+              <div 
+                className="relative"
+                onMouseEnter={() => {
+                  if (window.innerWidth >= 768) {
+                    clearTimeout(closeTimerRef.current);
+                    setMenuOpen(true);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (window.innerWidth >= 768) {
+                    closeTimerRef.current = setTimeout(() => {
+                      setMenuOpen(false);
+                    }, 150);
+                  }
+                }}
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
+                <button 
+                  type="button" 
+                  aria-label="Menu" 
+                  onClick={() => {
+                    if (window.innerWidth < 768) setMenuOpen(!menuOpen);
+                  }}
+                  className={`focus:outline-none cursor-pointer p-1 flex items-center ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
 
+                {/* Açılır Yatay / Grid Menü Kutusu */}
+                {menuOpen && (
+                  <div 
+                    className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-6 w-[340px] sm:w-[620px] grid grid-cols-2 sm:grid-cols-3 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
+                    onMouseEnter={() => {
+                      if (window.innerWidth >= 768) {
+                        clearTimeout(closeTimerRef.current);
+                        setMenuOpen(true);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (window.innerWidth >= 768) {
+                        closeTimerRef.current = setTimeout(() => {
+                          setMenuOpen(false);
+                        }, 150);
+                      }
+                    }}
+                  >
+                    {categories.map((c) => (
+                      <Link 
+                        key={c.label} 
+                        href={c.href} 
+                        onClick={() => setMenuOpen(false)} 
+                        className="hover:text-red-600 transition-colors py-1.5 px-1.5 block font-serif text-sm"
+                        {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Arama İkonu */}
               <button type="button" aria-label="Search" className={`focus:outline-none cursor-pointer p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
 
+              {/* Dark Mode Butonu */}
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
@@ -871,19 +927,19 @@ export default function Home() {
               </button>
             </div>
 
-            {/* ORTA KISIM: Orijinal İki Logo Yapısı (Üstte büyük V, altta THE VEXIA metin logosu) */}
+            {/* ORTA KISIM: Büyük V Logosu ve Altındaki THE VEXIA Yazısı (Orijinal World Tasarımı) */}
             <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center justify-center pointer-events-auto space-y-1">
               <Link href="/" className="flex flex-col items-center group">
                 <img
                   src="/kırmızı_beyaz_logo.png"
                   alt="V Logo"
-                  className="w-12 sm:w-16 h-auto object-contain"
+                  className="w-16 sm:w-20 h-auto object-contain"
                   onError={(e) => { e.currentTarget.src = "/logo-v.png"; }}
                 />
                 <img
                   src="/logo-text.png"
                   alt="The Vexia Text"
-                  className={`h-3.5 sm:h-4 w-auto object-contain mt-0.5 ${darkMode ? "brightness-200 invert" : ""}`}
+                  className={`h-4 sm:h-5 w-auto object-contain mt-0.5 ${darkMode ? "brightness-200 invert" : ""}`}
                 />
               </Link>
             </div>
@@ -896,23 +952,6 @@ export default function Home() {
 
           </div>
         </div>
-
-        {/* Basit mobil/açılır menü çekmecesi */}
-        {menuOpen && (
-          <div className={`border-t px-4 py-4 grid grid-cols-2 sm:grid-cols-4 gap-3 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}>
-            {categories.map((c) => (
-              <Link 
-                key={c.label} 
-                href={c.href} 
-                onClick={() => setMenuOpen(false)} 
-                className="hover:text-red-600 transition-colors py-1 block"
-                {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                {c.label}
-              </Link>
-            ))}
-          </div>
-        )}
       </header>
 
       {/* Header sabitleme boşluğu */}
