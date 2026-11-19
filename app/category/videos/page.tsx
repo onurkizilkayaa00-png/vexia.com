@@ -610,14 +610,14 @@ function InlineVideo({ video, darkMode }: { video: VideoItem; darkMode: boolean 
       <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${video.title}`} className="group relative block w-full aspect-video cursor-pointer">
         <img src={thumb(video.ytId)} alt={video.title} className="absolute inset-0 w-full h-full object-cover" />
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="w-16 h-16 rounded-full bg-black/55 text-white flex items-center justify-center group-hover:bg-red-600 transition-colors">
-            <SvgIcon size={30}>{ICONS.play}</SvgIcon>
+          <span className="w-12 h-12 rounded-full bg-black/55 text-white flex items-center justify-center group-hover:bg-red-600 transition-colors">
+            <SvgIcon size={24}>{ICONS.play}</SvgIcon>
           </span>
         </span>
       </button>
-      <div className="h-[68px] px-4 flex flex-col justify-center text-white">
+      <div className="h-[68px] px-3 flex flex-col justify-center text-white">
         <p className="text-[10px] font-mono font-bold text-red-500 uppercase tracking-widest">{video.category}</p>
-        <h3 className="text-sm font-serif leading-snug line-clamp-1">{video.title}</h3>
+        <h3 className="text-[13px] font-serif leading-snug line-clamp-2">{video.title}</h3>
       </div>
     </div>
   );
@@ -641,11 +641,11 @@ export default function VideoPage() {
   const followRef = useRef<HTMLDivElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [rows, setRows] = useState(2); // alttaki video+short satır sayısı
   const [activeCategory, setActiveCategory] = useState('All');
   const [currentId, setCurrentId] = useState<number>(videos[0].id);
   const [shortModal, setShortModal] = useState<{ list: ShortCard[]; index: number } | null>(null);
-  const [shortW, setShortW] = useState(380); // sağdaki short sütununun genişliği (px)
+  const [shortW, setShortW] = useState(380); // üstteki büyük short sütununun genişliği (px)
+  const [miniW, setMiniW] = useState(430); // alttaki 2 küçük short'un toplam genişliği (px)
   const [autoplay, setAutoplay] = useState(true);
   const [following, setFollowing] = useState(false);
   const [showMore, setShowMore] = useState(false);
@@ -689,6 +689,11 @@ export default function VideoPage() {
     const update = () => {
       const c = el.clientWidth;
       setShortW(Math.round((81 * (c - 32) + 144 * 70) / 337));
+      // Alt satır: 2 küçük player + 2 küçük short, aralarında 16px boşluk, hepsinin yüksekliği eşit.
+      // p = tek player genişliği, sh = tek short genişliği (9:16, player + 70px alt çubuk yüksekliğinde)
+      const p = (c - 3 * 16 - 1.125 * 70) / (2 + 162 / 256);
+      const sh = (81 / 256) * p + (9 / 16) * 70;
+      setMiniW(Math.round(2 * sh + 16));
     };
     update();
     const ro = new ResizeObserver(update);
@@ -764,10 +769,8 @@ export default function VideoPage() {
   };
 
   // Alt bölüm: seçili kategorideki (üstte oynayan hariç) videolar ve (büyük short hariç) shortlar
-  const bottomVideos = filtered.filter((v) => v.id !== currentId);
-  const bottomShorts = shorts.slice(1);
-  const rowCount = Math.max(bottomVideos.length, bottomShorts.length);
-  const visibleRows = Math.min(rows, rowCount);
+  const bottomVideos = filtered.filter((v) => v.id !== currentId).slice(0, 2);
+  const bottomShorts = shorts.slice(1, 3);
 
   const share = async () => {
     const url = `https://www.youtube.com/watch?v=${current.ytId}`;
@@ -1034,7 +1037,7 @@ export default function VideoPage() {
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
       <main
-        style={{ '--shortw': `${shortW}px` } as React.CSSProperties}
+        style={{ '--shortw': `${shortW}px`, '--minishort': `${miniW}px` } as React.CSSProperties}
         className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-[50px] sm:pt-20 pb-16 space-y-8"
       >
         {/* ÜST: PLAYER (sol) + BÜYÜK SHORT (sağ, player yüksekliğinde) */}
@@ -1156,7 +1159,7 @@ export default function VideoPage() {
                 <button
                   key={label}
                   type="button"
-                  onClick={() => { setActiveCategory(label); setRows(2); }}
+                  onClick={() => setActiveCategory(label)}
                   className={`flex-none px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-colors cursor-pointer ${
                     active
                       ? 'bg-red-600 border-red-600 text-white'
@@ -1181,23 +1184,30 @@ export default function VideoPage() {
           </button>
         </div>
 
-        {/* ALT: seçili kategorinin videoları (sol, player) + shortları (sağ). Her satırda yükseklikler eşit. */}
-        <div className={`pt-8 border-t font-serif space-y-8 ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
+        {/* ALT: tek satır = 2 küçük player + 2 küçük short, yükseklikleri eşit (seçili kategoriye göre) */}
+        <div className={`pt-8 border-t font-serif space-y-6 ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
           <SectionTitle title={activeCategory === 'All' ? 'Trending' : activeCategory} darkMode={darkMode} />
 
-          {rowCount === 0 && (
+          {bottomVideos.length === 0 && bottomShorts.length === 0 ? (
             <p className={`text-sm font-sans py-10 text-center ${muted}`}>No more videos or shorts in this category yet.</p>
-          )}
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--minishort)] gap-4">
+              {/* 2 küçük player */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0 content-start">
+                {bottomVideos.map((v) => (
+                  <div key={v.id} className="min-w-0">
+                    <InlineVideo video={v} darkMode={darkMode} />
+                  </div>
+                ))}
+              </div>
 
-          {Array.from({ length: visibleRows }).map((_, i) => {
-            const v = bottomVideos[i];
-            const sh = bottomShorts[i];
-            return (
-              <div key={`${activeCategory}-${i}`} className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--shortw)] gap-x-8 gap-y-4">
-                <div className="min-w-0">{v && <InlineVideo key={v.id} video={v} darkMode={darkMode} />}</div>
-
-                {sh && (
-                  <div className={`order-last lg:order-none relative w-full max-w-[300px] mx-auto lg:max-w-none lg:mx-0 aspect-[9/16] ${v ? 'lg:aspect-auto' : ''}`}>
+              {/* 2 küçük short (player ile aynı yükseklikte) */}
+              <div className="grid grid-cols-2 gap-4 min-w-0">
+                {bottomShorts.map((sh, i) => (
+                  <div
+                    key={sh.id}
+                    className={`relative w-full aspect-[9/16] ${bottomVideos.length ? 'lg:aspect-auto' : ''}`}
+                  >
                     <button
                       type="button"
                       onClick={() => openShorts(shorts, i + 1)}
@@ -1210,35 +1220,21 @@ export default function VideoPage() {
                         className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none"></div>
-                      <span className="absolute top-3 left-3 bg-yellow-400 text-black text-[10px] font-black px-2 py-0.5 rounded-xs uppercase">
+                      <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
                         {sh.badge}
                       </span>
-                      <div className="absolute bottom-5 left-5 right-5 space-y-4 text-white font-sans">
-                        <p className="text-base xl:text-lg font-bold leading-snug line-clamp-3">{sh.title}</p>
-                        <div className="w-10 h-10 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                          <svg className="w-5 h-5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                      <div className="absolute bottom-3 left-3 right-3 space-y-2 text-white font-sans">
+                        <p className="text-xs xl:text-[13px] font-semibold leading-snug line-clamp-3">{sh.title}</p>
+                        <div className="w-7 h-7 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                          <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
                             <path d="M8 5v14l11-7z" />
                           </svg>
                         </div>
                       </div>
                     </button>
                   </div>
-                )}
+                ))}
               </div>
-            );
-          })}
-
-          {visibleRows < rowCount && (
-            <div className="flex justify-center">
-              <button
-                type="button"
-                onClick={() => setRows((r) => r + 2)}
-                className={`px-6 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-colors cursor-pointer ${
-                  darkMode ? 'border-neutral-700 text-neutral-200 hover:bg-neutral-800' : 'border-gray-300 text-gray-800 hover:bg-gray-100'
-                }`}
-              >
-                Show more
-              </button>
             </div>
           )}
         </div>
