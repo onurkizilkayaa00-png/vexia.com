@@ -451,9 +451,11 @@ function VideoPlayer({
           }}
         />
 
-        {playerState === 2 && !error && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-            <div className="w-16 h-16 rounded-full bg-black/55 text-white flex items-center justify-center">
+        {/* Duraklatılınca / bitince YouTube'un "More videos" önerilerini gizlemek için kareyi kapak görseliyle örter */}
+        {(playerState === 2 || playerState === 0) && !error && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none bg-black">
+            <img src={thumb(ytId)} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
+            <div className="relative w-16 h-16 rounded-full bg-black/55 text-white flex items-center justify-center">
               <SvgIcon size={30}>{ICONS.play}</SvgIcon>
             </div>
           </div>
