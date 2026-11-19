@@ -434,7 +434,7 @@ function VideoPlayer({
   return (
     <div
       ref={rootRef}
-      className={`relative flex flex-col bg-black overflow-hidden ${isFs ? 'h-screen' : 'rounded-xs'} ${
+      className={`relative flex flex-col bg-black overflow-hidden ${isFs ? 'h-screen' : 'rounded-2xl'} ${
         darkMode ? 'border border-neutral-800' : 'border border-gray-200'
       }`}
     >
@@ -601,6 +601,18 @@ function VideoCard({
   );
 }
 
+// Üstteki "Videos" / "Shorts" başlığı (iki sütunda da aynı yükseklikte)
+function PaneTitle({ title, darkMode }: { title: string; darkMode: boolean }) {
+  return (
+    <div className="flex items-center gap-2 h-8 mb-2">
+      <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+      <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'}`}>
+        {title}
+      </h2>
+    </div>
+  );
+}
+
 // Alttaki videolar: tıklayınca sayfa yukarı kayar ve video büyük playerda oynar
 function VideoTile({ video, darkMode, onSelect }: { video: VideoItem; darkMode: boolean; onSelect: () => void }) {
   return (
@@ -608,7 +620,7 @@ function VideoTile({ video, darkMode, onSelect }: { video: VideoItem; darkMode: 
       type="button"
       onClick={onSelect}
       aria-label={`Play: ${video.title}`}
-      className={`group relative flex flex-col w-full text-left bg-black overflow-hidden rounded-xs border cursor-pointer ${darkMode ? 'border-neutral-800' : 'border-gray-200'}`}
+      className={`group relative flex flex-col w-full text-left bg-black overflow-hidden rounded-2xl border cursor-pointer ${darkMode ? 'border-neutral-800' : 'border-gray-200'}`}
     >
       <span className="relative block w-full aspect-video">
         <img src={thumb(video.ytId)} alt={video.title} className="absolute inset-0 w-full h-full object-cover" />
@@ -618,7 +630,7 @@ function VideoTile({ video, darkMode, onSelect }: { video: VideoItem; darkMode: 
           </span>
         </span>
       </span>
-      <span className="h-[68px] px-3 flex flex-col justify-center text-white">
+      <span className="h-[70px] px-3 flex flex-col justify-center text-white">
         <span className="text-[10px] font-mono font-bold text-red-500 uppercase tracking-widest">{video.category}</span>
         <span className="text-[13px] font-serif leading-snug line-clamp-2 group-hover:underline">{video.title}</span>
       </span>
@@ -754,6 +766,16 @@ export default function VideoPage() {
     []
   );
 
+  // Kategori seçilince player da o kategorinin ilk videosuna geçer (shorts zaten kategoriye göre değişir)
+  const selectCategory = (label: string) => {
+    setActiveCategory(label);
+    if (label === 'All') return;
+    const inCategory = videos.filter((v) => sameLabel(v.category, label));
+    if (inCategory.length && !inCategory.some((v) => v.id === currentId)) {
+      setCurrentId(inCategory[0].id);
+    }
+  };
+
   const selectVideo = (id: number) => {
     setCurrentId(id);
     playerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -772,11 +794,11 @@ export default function VideoPage() {
   };
 
   // Alt bölüm: seçili kategorideki (üstte oynayan hariç) videolar ve (büyük short hariç) shortlar
-  const EXTRA_ROWS = 10; // ilk satırın altına eklenen satır sayısı
+  const ROWS = 4; // alt bölümde toplam satır sayısı (her satırda 2 video + 2 short)
   const bottomVideos = filtered.filter((v) => v.id !== currentId);
   const bottomShorts = shorts.slice(1);
   const rowCount = Math.min(
-    1 + EXTRA_ROWS,
+    ROWS,
     Math.max(Math.ceil(bottomVideos.length / 2), Math.ceil(bottomShorts.length / 2))
   );
 
@@ -1059,16 +1081,21 @@ export default function VideoPage() {
             className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--shortw)] gap-x-8 gap-y-4"
           >
             <div className="min-w-0">
+              <PaneTitle title="Videos" darkMode={darkMode} />
               <VideoPlayer ytId={current.ytId} autoplay={autoplay} onEnded={playNext} darkMode={darkMode} />
             </div>
 
             {featured && (
-              <div className="order-last lg:order-none relative w-full max-w-[300px] mx-auto lg:max-w-none lg:mx-0 aspect-[9/16] lg:aspect-auto">
+              <div className="order-last lg:order-none relative flex flex-col w-full max-w-[300px] mx-auto lg:max-w-none lg:mx-0">
+                {/* Videos ile Shorts arasındaki ayırıcı çizgi */}
+                <div className={`hidden lg:block absolute -left-4 top-0 bottom-0 w-px ${darkMode ? 'bg-neutral-700' : 'bg-gray-300'}`} />
+                <PaneTitle title="Shorts" darkMode={darkMode} />
+                <div className="relative w-full aspect-[9/16] lg:aspect-auto lg:flex-1">
                 <button
                   type="button"
                   onClick={() => openShorts(shorts.length ? shorts : allShorts, 0)}
                   aria-label={`Play short: ${featured.title}`}
-                  className="group/card absolute inset-0 overflow-hidden rounded-xs text-left cursor-pointer bg-black"
+                  className="group/card absolute inset-0 overflow-hidden rounded-2xl text-left cursor-pointer bg-black"
                 >
                   <img
                     src={featured.img}
@@ -1088,6 +1115,7 @@ export default function VideoPage() {
                     </div>
                   </div>
                 </button>
+                </div>
               </div>
             )}
 
@@ -1138,7 +1166,7 @@ export default function VideoPage() {
                 </div>
               </div>
 
-              <div className={`p-4 rounded-xs border text-sm font-serif leading-relaxed ${darkMode ? 'bg-neutral-900 border-neutral-800 text-neutral-300' : 'bg-[#f7f7f7] border-gray-200 text-gray-800'}`}>
+              <div className={`text-sm font-serif leading-relaxed ${darkMode ? 'text-neutral-300' : 'text-gray-800'}`}>
                 {currentCategory && (
                   <Link href={currentCategory.href} className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest hover:underline block mb-1.5">
                     {currentCategory.label}
@@ -1171,7 +1199,7 @@ export default function VideoPage() {
                 <button
                   key={label}
                   type="button"
-                  onClick={() => setActiveCategory(label)}
+                  onClick={() => selectCategory(label)}
                   className={`flex-none px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-colors cursor-pointer ${
                     active
                       ? 'bg-red-600 border-red-600 text-white'
@@ -1229,7 +1257,7 @@ export default function VideoPage() {
                             type="button"
                             onClick={() => openShorts(shorts, 1 + r * 2 + j)}
                             aria-label={`Play short: ${sh.title}`}
-                            className="group/card absolute inset-0 overflow-hidden rounded-xs text-left cursor-pointer bg-black"
+                            className="group/card absolute inset-0 overflow-hidden rounded-2xl text-left cursor-pointer bg-black"
                           >
                             <img
                               src={sh.img}
