@@ -585,61 +585,6 @@ function VideoCard({
   );
 }
 
-// Horizontal carousel: every video in the list is reachable with the arrows
-function VideoRow({
-  items,
-  darkMode,
-  onSelect,
-  emptyText,
-}: {
-  items: VideoItem[];
-  darkMode: boolean;
-  onSelect: (id: number) => void;
-  emptyText: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const scroll = (direction: 'left' | 'right') => {
-    const el = ref.current;
-    if (!el) return;
-    const amount = el.clientWidth * 0.75;
-    el.scrollTo({
-      left: direction === 'left' ? el.scrollLeft - amount : el.scrollLeft + amount,
-      behavior: 'smooth',
-    });
-  };
-
-  if (items.length === 0) {
-    return (
-      <p className={`text-sm font-sans py-10 text-center ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>{emptyText}</p>
-    );
-  }
-
-  const arrowCls = `absolute top-[35%] -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${
-    darkMode ? 'bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700' : 'bg-white/90 hover:bg-white text-black border border-gray-200'
-  }`;
-
-  return (
-    <div className="relative">
-      <button type="button" onClick={() => scroll('left')} aria-label="Scroll left" className={`${arrowCls} -left-3`}>
-        <SvgIcon size={18}>{ICONS.left}</SvgIcon>
-      </button>
-
-      <div ref={ref} className={`flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth pb-2 ${HIDE_SCROLLBAR}`}>
-        {items.map((v) => (
-          <div key={v.id} className="flex-none w-[240px] sm:w-[280px]">
-            <VideoCard video={v} darkMode={darkMode} onSelect={() => onSelect(v.id)} />
-          </div>
-        ))}
-      </div>
-
-      <button type="button" onClick={() => scroll('right')} aria-label="Scroll right" className={`${arrowCls} -right-3`}>
-        <SvgIcon size={18}>{ICONS.right}</SvgIcon>
-      </button>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /*  PAGE                                                               */
 /* ------------------------------------------------------------------ */
@@ -647,6 +592,7 @@ function VideoRow({
 export default function VideoPage() {
   const chipsRef = useRef<HTMLDivElement>(null);
   const playerSectionRef = useRef<HTMLDivElement>(null);
+  const topGridRef = useRef<HTMLDivElement>(null);
 
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
@@ -656,7 +602,8 @@ export default function VideoPage() {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [currentId, setCurrentId] = useState<number>(videos[0].id);
-  const [activeShort, setActiveShort] = useState<number | null>(null);
+  const [shortModal, setShortModal] = useState<{ list: ShortCard[]; index: number } | null>(null);
+  const [shortW, setShortW] = useState(380); // sağdaki short sütununun genişliği (px)
   const [autoplay, setAutoplay] = useState(true);
   const [following, setFollowing] = useState(false);
   const [showMore, setShowMore] = useState(false);
@@ -692,6 +639,21 @@ export default function VideoPage() {
     setShowMore(false);
   }, [currentId]);
 
+  // Büyük short'un yüksekliği player ile aynı olsun diye genişliği player'ın 16:9 oranına göre hesaplanır.
+  // 70 = player altındaki kontrol çubuğunun yüksekliği, 32 = iki sütun arası boşluk.
+  useEffect(() => {
+    const el = topGridRef.current;
+    if (!el) return;
+    const update = () => {
+      const c = el.clientWidth;
+      setShortW(Math.round((81 * (c - 32) + 144 * 70) / 337));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const showToast = (msg: string) => {
     setToast(msg);
     clearTimeout(toastTimer.current);
@@ -708,7 +670,8 @@ export default function VideoPage() {
   );
   const shortsPool = activeCategory === 'All' ? allShorts : shortsBySlug[slugOf(activeCategory)] ?? [];
   const shorts = shortsPool.filter((s) => matchesQuery(s.title, s.badge));
-  const recommended = [...videos].reverse().filter((v) => matchesQuery(v.title, v.category));
+  // Üstteki büyük short: seçili kategorinin ilk shortu (kategoride yoksa genel ilk short)
+  const featured = shorts[0] ?? allShorts[0];
   const currentCategory = categories.find((c) => sameLabel(c.label, current.category));
 
   // İçeriği olmayan kategorileri çip listesinde gösterme
@@ -956,17 +919,50 @@ export default function VideoPage() {
       {/* Header spacer */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
-      <main className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-20 pb-16 space-y-12">
-        {/* PLAYER (sol) + SHORTS (sağ) */}
-        <div
-          ref={playerSectionRef}
-          className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_460px] 2xl:grid-cols-[minmax(0,1fr)_520px] gap-6 lg:gap-8 scroll-mt-24"
-        >
-          {/* SOL: PLAYER */}
-          <div className="space-y-4 min-w-0">
-            <VideoPlayer ytId={current.ytId} autoplay={autoplay} onEnded={playNext} darkMode={darkMode} />
+      <main
+        style={{ '--shortw': `${shortW}px` } as React.CSSProperties}
+        className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-20 pb-16 space-y-8"
+      >
+        {/* ÜST: PLAYER (sol) + BÜYÜK SHORT (sağ, player yüksekliğinde) */}
+        <div ref={playerSectionRef} className="scroll-mt-24">
+          <div
+            ref={topGridRef}
+            className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--shortw)] gap-x-8 gap-y-4"
+          >
+            <div className="min-w-0">
+              <VideoPlayer ytId={current.ytId} autoplay={autoplay} onEnded={playNext} darkMode={darkMode} />
+            </div>
 
-            <div className="space-y-3">
+            {featured && (
+              <div className="order-last lg:order-none relative w-full max-w-[300px] mx-auto lg:max-w-none lg:mx-0 aspect-[9/16] lg:aspect-auto">
+                <button
+                  type="button"
+                  onClick={() => setShortModal({ list: shorts.length ? shorts : allShorts, index: 0 })}
+                  aria-label={`Play short: ${featured.title}`}
+                  className={`group/card absolute inset-0 overflow-hidden rounded-xs text-left cursor-pointer ${featured.bg}`}
+                >
+                  <img
+                    src={featured.img}
+                    alt={featured.title}
+                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                  />
+                  <div className="absolute inset-0 bg-black/25 pointer-events-none"></div>
+                  <span className="absolute top-3 left-3 bg-yellow-400 text-black text-[10px] font-black px-2 py-0.5 rounded-xs uppercase">
+                    {featured.badge}
+                  </span>
+                  <div className="absolute bottom-5 left-5 right-5 space-y-4 text-white font-sans">
+                    <p className="text-lg xl:text-xl font-bold leading-snug line-clamp-4">{featured.title}</p>
+                    <div className="w-12 h-12 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                      <svg className="w-6 h-6 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            )}
+
+            <div className="min-w-0 space-y-3 lg:col-start-1">
               <h1 className={`text-2xl sm:text-[28px] font-normal font-serif leading-tight ${text}`}>{current.title}</h1>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1026,55 +1022,9 @@ export default function VideoPage() {
               </div>
             </div>
           </div>
-
-          {/* SAĞ: SHORTS */}
-          <aside className={`rounded-xs border p-4 h-fit lg:sticky lg:top-24 ${darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-gray-200'}`}>
-            <div className={`flex items-center justify-between border-b pb-3 mb-3 ${border}`}>
-              <div className="flex items-center space-x-2">
-                <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-                <h2 className={`text-lg font-bold font-sans uppercase tracking-tight ${text}`}>Shorts</h2>
-              </div>
-              <span className={`text-[11px] font-mono font-bold uppercase ${muted}`}>
-                {activeCategory === 'All' ? 'All' : activeCategory}
-              </span>
-            </div>
-
-            {shorts.length === 0 ? (
-              <p className={`text-sm font-sans py-10 text-center ${muted}`}>No shorts in this category yet.</p>
-            ) : (
-              <div className={`grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 max-h-[560px] lg:max-h-[calc(100vh-11rem)] overflow-y-auto ${HIDE_SCROLLBAR}`}>
-                {shorts.map((s, i) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setActiveShort(i)}
-                    className={`group/card relative aspect-[9/16] overflow-hidden rounded-xs border text-left cursor-pointer ${darkMode ? 'border-neutral-800' : 'border-gray-200'} ${s.bg}`}
-                  >
-                    <img
-                      src={s.img}
-                      alt={s.title}
-                      className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                    />
-                    <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-                    <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                      {s.badge}
-                    </span>
-                    <div className="absolute bottom-3 left-3 right-3 space-y-2 text-white font-sans">
-                      <p className="text-xs sm:text-[13px] font-semibold leading-snug line-clamp-3">{s.title}</p>
-                      <div className="w-6 h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                        <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            )}
-          </aside>
         </div>
 
-        {/* CATEGORY CHIPS */}
+        {/* KATEGORİLER (player ve shortun hemen altında) */}
         <div className="relative">
           <button
             type="button"
@@ -1092,7 +1042,7 @@ export default function VideoPage() {
                 <button
                   key={label}
                   type="button"
-                  onClick={() => { setActiveCategory(label); setActiveShort(null); }}
+                  onClick={() => setActiveCategory(label)}
                   className={`flex-none px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-colors cursor-pointer ${
                     active
                       ? 'bg-red-600 border-red-600 text-white'
@@ -1117,26 +1067,62 @@ export default function VideoPage() {
           </button>
         </div>
 
-        {/* SEÇİLİ KATEGORİNİN VİDEOLARI */}
-        <section className={`pt-2 border-t font-serif ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
-          <div className="pt-8">
-            <SectionTitle title={activeCategory === 'All' ? 'Trending Videos' : activeCategory} darkMode={darkMode} />
-          </div>
-          <VideoRow items={filtered} darkMode={darkMode} onSelect={selectVideo} emptyText="No videos in this category yet." />
-        </section>
+        {/* ALT: VİDEOLAR (sol) + SHORTLAR (sağ) - seçili kategoriye göre */}
+        <div className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--shortw)] gap-x-8 gap-y-12 pt-8 border-t font-serif ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
+          <section className="min-w-0">
+            <SectionTitle title={activeCategory === 'All' ? 'Trending Videos' : `${activeCategory} Videos`} darkMode={darkMode} />
+            {filtered.length === 0 ? (
+              <p className={`text-sm font-sans py-10 text-center ${muted}`}>No videos in this category yet.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-8">
+                {filtered.map((v) => (
+                  <VideoCard key={v.id} video={v} darkMode={darkMode} onSelect={() => selectVideo(v.id)} />
+                ))}
+              </div>
+            )}
+          </section>
 
-        {/* RECOMMENDED */}
-        <section className={`pt-2 border-t font-serif ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
-          <div className="pt-8">
-            <SectionTitle title="Recommended For You" darkMode={darkMode} />
-          </div>
-          <VideoRow items={recommended} darkMode={darkMode} onSelect={selectVideo} emptyText="No videos match your search." />
-        </section>
+          <section className={`min-w-0 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto ${HIDE_SCROLLBAR}`}>
+            <SectionTitle title={activeCategory === 'All' ? 'Shorts' : `${activeCategory} Shorts`} darkMode={darkMode} />
+            {shorts.length === 0 ? (
+              <p className={`text-sm font-sans py-10 text-center ${muted}`}>No shorts in this category yet.</p>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
+                {shorts.map((sh, i) => (
+                  <button
+                    key={sh.id}
+                    type="button"
+                    onClick={() => setShortModal({ list: shorts, index: i })}
+                    className={`group/card relative aspect-[9/16] overflow-hidden rounded-xs text-left cursor-pointer ${sh.bg}`}
+                  >
+                    <img
+                      src={sh.img}
+                      alt={sh.title}
+                      className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                    />
+                    <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
+                    <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                      {sh.badge}
+                    </span>
+                    <div className="absolute bottom-3 left-3 right-3 space-y-2 text-white font-sans">
+                      <p className="text-xs font-semibold leading-snug line-clamp-3">{sh.title}</p>
+                      <div className="w-6 h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                        <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
       </main>
 
       {/* SHORTS: sayfanın ortasında açılan dikey oynatıcı (kategori sayfalarıyla aynı) */}
-      {activeShort !== null && shorts[activeShort] && (
-        <ShortsModal videos={shorts} startIndex={activeShort} onClose={() => setActiveShort(null)} />
+      {shortModal && (
+        <ShortsModal videos={shortModal.list} startIndex={shortModal.index} onClose={() => setShortModal(null)} />
       )}
 
       {/* TOAST */}
