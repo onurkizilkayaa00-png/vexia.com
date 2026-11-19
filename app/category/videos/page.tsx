@@ -601,25 +601,28 @@ function VideoCard({
   );
 }
 
-// Alttaki videolar: önce kapak görseli, tıklayınca aynı yerde player açılır (yükseklik player ile aynı)
-function InlineVideo({ video, darkMode }: { video: VideoItem; darkMode: boolean }) {
-  const [playing, setPlaying] = useState(false);
-  if (playing) return <VideoPlayer ytId={video.ytId} autoplay={false} onEnded={() => {}} darkMode={darkMode} />;
+// Alttaki videolar: tıklayınca sayfa yukarı kayar ve video büyük playerda oynar
+function VideoTile({ video, darkMode, onSelect }: { video: VideoItem; darkMode: boolean; onSelect: () => void }) {
   return (
-    <div className={`relative flex flex-col bg-black overflow-hidden rounded-xs border ${darkMode ? 'border-neutral-800' : 'border-gray-200'}`}>
-      <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${video.title}`} className="group relative block w-full aspect-video cursor-pointer">
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-label={`Play: ${video.title}`}
+      className={`group relative flex flex-col w-full text-left bg-black overflow-hidden rounded-xs border cursor-pointer ${darkMode ? 'border-neutral-800' : 'border-gray-200'}`}
+    >
+      <span className="relative block w-full aspect-video">
         <img src={thumb(video.ytId)} alt={video.title} className="absolute inset-0 w-full h-full object-cover" />
         <span className="absolute inset-0 flex items-center justify-center">
           <span className="w-12 h-12 rounded-full bg-black/55 text-white flex items-center justify-center group-hover:bg-red-600 transition-colors">
             <SvgIcon size={24}>{ICONS.play}</SvgIcon>
           </span>
         </span>
-      </button>
-      <div className="h-[68px] px-3 flex flex-col justify-center text-white">
-        <p className="text-[10px] font-mono font-bold text-red-500 uppercase tracking-widest">{video.category}</p>
-        <h3 className="text-[13px] font-serif leading-snug line-clamp-2">{video.title}</h3>
-      </div>
-    </div>
+      </span>
+      <span className="h-[68px] px-3 flex flex-col justify-center text-white">
+        <span className="text-[10px] font-mono font-bold text-red-500 uppercase tracking-widest">{video.category}</span>
+        <span className="text-[13px] font-serif leading-snug line-clamp-2 group-hover:underline">{video.title}</span>
+      </span>
+    </button>
   );
 }
 
@@ -769,8 +772,13 @@ export default function VideoPage() {
   };
 
   // Alt bölüm: seçili kategorideki (üstte oynayan hariç) videolar ve (büyük short hariç) shortlar
-  const bottomVideos = filtered.filter((v) => v.id !== currentId).slice(0, 2);
-  const bottomShorts = shorts.slice(1, 3);
+  const EXTRA_ROWS = 10; // ilk satırın altına eklenen satır sayısı
+  const bottomVideos = filtered.filter((v) => v.id !== currentId);
+  const bottomShorts = shorts.slice(1);
+  const rowCount = Math.min(
+    1 + EXTRA_ROWS,
+    Math.max(Math.ceil(bottomVideos.length / 2), Math.ceil(bottomShorts.length / 2))
+  );
 
   const share = async () => {
     const url = `https://www.youtube.com/watch?v=${current.ytId}`;
@@ -832,7 +840,9 @@ export default function VideoPage() {
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
                 }`}
               >
-                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+                <Link href="/" className="block">
+                  <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+                </Link>
               </div>
 
               {/* Menü: masaüstünde hover, mobilde tıklama */}
@@ -973,7 +983,9 @@ export default function VideoPage() {
                   scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
+                <Link href="/" className="block h-full">
+                  <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
+                </Link>
               </div>
             </div>
 
@@ -1184,57 +1196,65 @@ export default function VideoPage() {
           </button>
         </div>
 
-        {/* ALT: tek satır = 2 küçük player + 2 küçük short, yükseklikleri eşit (seçili kategoriye göre) */}
+        {/* ALT: her satırda 2 küçük video + 2 küçük short, yükseklikleri eşit (seçili kategoriye göre) */}
         <div className={`pt-8 border-t font-serif space-y-6 ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
           <SectionTitle title={activeCategory === 'All' ? 'Trending' : activeCategory} darkMode={darkMode} />
 
-          {bottomVideos.length === 0 && bottomShorts.length === 0 ? (
+          {rowCount === 0 ? (
             <p className={`text-sm font-sans py-10 text-center ${muted}`}>No more videos or shorts in this category yet.</p>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--minishort)] gap-4">
-              {/* 2 küçük player */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0 content-start">
-                {bottomVideos.map((v) => (
-                  <div key={v.id} className="min-w-0">
-                    <InlineVideo video={v} darkMode={darkMode} />
-                  </div>
-                ))}
-              </div>
-
-              {/* 2 küçük short (player ile aynı yükseklikte) */}
-              <div className="grid grid-cols-2 gap-4 min-w-0">
-                {bottomShorts.map((sh, i) => (
-                  <div
-                    key={sh.id}
-                    className={`relative w-full aspect-[9/16] ${bottomVideos.length ? 'lg:aspect-auto' : ''}`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => openShorts(shorts, i + 1)}
-                      aria-label={`Play short: ${sh.title}`}
-                      className="group/card absolute inset-0 overflow-hidden rounded-xs text-left cursor-pointer bg-black"
-                    >
-                      <img
-                        src={sh.img}
-                        alt={sh.title}
-                        className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none"></div>
-                      <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                        {sh.badge}
-                      </span>
-                      <div className="absolute bottom-3 left-3 right-3 space-y-2 text-white font-sans">
-                        <p className="text-xs xl:text-[13px] font-semibold leading-snug line-clamp-3">{sh.title}</p>
-                        <div className="w-7 h-7 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                          <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z" />
-                          </svg>
+            <div className="space-y-4">
+              {Array.from({ length: rowCount }).map((_, r) => {
+                const rowVideos = bottomVideos.slice(r * 2, r * 2 + 2);
+                const rowShorts = bottomShorts.slice(r * 2, r * 2 + 2);
+                return (
+                  <div key={`${activeCategory}-${r}`} className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--minishort)] gap-4">
+                    {/* 2 küçük video */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0 content-start">
+                      {rowVideos.map((v) => (
+                        <div key={v.id} className="min-w-0">
+                          <VideoTile video={v} darkMode={darkMode} onSelect={() => selectVideo(v.id)} />
                         </div>
-                      </div>
-                    </button>
+                      ))}
+                    </div>
+
+                    {/* 2 küçük short (videolarla aynı yükseklikte) */}
+                    <div className="grid grid-cols-2 gap-4 min-w-0">
+                      {rowShorts.map((sh, j) => (
+                        <div
+                          key={sh.id}
+                          className={`relative w-full aspect-[9/16] ${rowVideos.length ? 'lg:aspect-auto' : ''}`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => openShorts(shorts, 1 + r * 2 + j)}
+                            aria-label={`Play short: ${sh.title}`}
+                            className="group/card absolute inset-0 overflow-hidden rounded-xs text-left cursor-pointer bg-black"
+                          >
+                            <img
+                              src={sh.img}
+                              alt={sh.title}
+                              className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none"></div>
+                            <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
+                              {sh.badge}
+                            </span>
+                            <div className="absolute bottom-3 left-3 right-3 space-y-2 text-white font-sans">
+                              <p className="text-xs xl:text-[13px] font-semibold leading-snug line-clamp-3">{sh.title}</p>
+                              <div className="w-7 h-7 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                                <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                                  <path d="M8 5v14l11-7z" />
+                                </svg>
+                              </div>
+                            </div>
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
+                );
+              })}
             </div>
           )}
         </div>
