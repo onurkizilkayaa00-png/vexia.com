@@ -212,7 +212,7 @@ const siteLinks = {
   privacy: "/privacy-policy",
   terms: "/terms-of-service",
   cookies: "/cookie-preferences",
-  shorts: "/category/shorts-video"
+  shorts: "/category/videos"
 };
 
 // "Follow us" menüsü ve footer'daki sosyal medya linkleri.
@@ -967,7 +967,9 @@ export default function Home() {
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
                 }`}
               >
-                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+                <Link href="/" className="block">
+                  <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
+                </Link>
               </div>
 
               {/* Menü: masaüstünde hover, mobilde tıklama */}
@@ -1108,7 +1110,9 @@ export default function Home() {
                   scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
+                <Link href="/" className="block h-full">
+                  <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
+                </Link>
               </div>
             </div>
 
@@ -1294,7 +1298,7 @@ export default function Home() {
         <section className={`pt-8 border-t space-y-6 ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <Link href="/category/shorts-video" className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+            <Link href={siteLinks.shorts} className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
               Shorts Video
             </Link>
           </div>
@@ -1945,7 +1949,7 @@ export default function Home() {
                   <div className="flex items-center space-x-2">
                     <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
                     <h2 className={`text-2xl font-bold font-serif uppercase tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                      Latest
+                      <Link href={siteLinks.latest} className="hover:text-red-600 transition-colors">Latest</Link>
                     </h2>
                   </div>
                   <Link href={siteLinks.latest} className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
