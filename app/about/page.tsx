@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import StaticPage, { A, P, UL, type StaticSection } from '@/app/_components/StaticPage';
+import StaticPage, { A, P, UL, type StaticSection } from '../_components/StaticPage';
 import { categories } from '../category/[slug]/categoryData';
 
 export const metadata: Metadata = {
