@@ -602,13 +602,16 @@ function VideoCard({
 }
 
 // Üstteki "Videos" / "Shorts" başlığı (iki sütunda da aynı yükseklikte)
-function PaneTitle({ title, darkMode }: { title: string; darkMode: boolean }) {
+function PaneTitle({ title, darkMode, right }: { title: string; darkMode: boolean; right?: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 h-8 mb-2">
-      <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-      <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'}`}>
-        {title}
-      </h2>
+    <div className="flex items-center justify-between gap-2 h-8 mb-2">
+      <div className="flex items-center gap-2">
+        <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+        <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'}`}>
+          {title}
+        </h2>
+      </div>
+      {right}
     </div>
   );
 }
@@ -646,6 +649,9 @@ export default function VideoPage() {
   const chipsRef = useRef<HTMLDivElement>(null);
   const playerSectionRef = useRef<HTMLDivElement>(null);
   const topGridRef = useRef<HTMLDivElement>(null);
+  const shortsScrollRef = useRef<HTMLDivElement>(null);
+  const [shortsCanLeft, setShortsCanLeft] = useState(false);
+  const [shortsCanRight, setShortsCanRight] = useState(true);
 
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
@@ -696,16 +702,16 @@ export default function VideoPage() {
     setShowMore(false);
   }, [currentId]);
 
-  // Büyük short'un yüksekliği player ile aynı olsun diye genişliği player'ın 16:9 oranına göre hesaplanır.
-  // 70 = player altındaki kontrol çubuğunun yüksekliği, 32 = iki sütun arası boşluk.
+  // Shorts sütunu: yanyana 2 adet 9:16 kart görünür, kartların yüksekliği player (16:9 + 70px kontrol çubuğu) ile aynıdır.
+  // k = 9/16, n = görünen kart sayısı, g = kartlar arası boşluk, GAP = player ile shorts arası boşluk (gap-x-14 = 56px).
+  //   kartYüksekliği = k*(c - GAP - shortW) + 70,  shortW = n*k*kartYüksekliği + (n-1)*g   =>  shortW için çözüm:
   useEffect(() => {
     const el = topGridRef.current;
     if (!el) return;
     const update = () => {
       const c = el.clientWidth;
-      // Short sütunu genişliği: içerik genişliğinin ~%34'ü. Player daha dar olur, yükseklik azalır.
-      // (Short kartı 9:16'dan daha yatay kalır, görsel object-cover ile kırpılır.)
-      setShortW(Math.max(300, Math.round(c * 0.34)));
+      const k = 9 / 16, n = 2, g = 12, GAP = 56;
+      setShortW(Math.round((n * k * k * (c - GAP) + n * k * 70 + (n - 1) * g) / (1 + n * k * k)));
       // Alt satır: 2 küçük player + 2 küçük short, aralarında 16px boşluk, hepsinin yüksekliği eşit.
       // p = tek player genişliği, sh = tek short genişliği (9:16, player + 70px alt çubuk yüksekliğinde)
       const p = (c - 3 * 16 - 1.125 * 70) / (2 + 162 / 256);
@@ -750,8 +756,30 @@ export default function VideoPage() {
   );
   const shortsPool = activeCategory === 'All' ? allShorts : shortsBySlug[slugOf(activeCategory)] ?? [];
   const shorts = shortsPool;
-  // Üstteki büyük short: seçili kategorinin ilk shortu (kategoride yoksa genel ilk short)
-  const featured = shorts[0] ?? allShorts[0];
+  // Üstteki short kaydırıcısı: seçili kategorinin TÜM shortları (kategoride yoksa genel liste), sınır yok
+  const topShorts = shorts.length ? shorts : allShorts;
+
+  const updateShortsArrows = () => {
+    const el = shortsScrollRef.current;
+    if (!el) return;
+    setShortsCanLeft(el.scrollLeft > 4);
+    setShortsCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+  // Kategori değişince başa dön, ok durumlarını güncelle
+  useEffect(() => {
+    const el = shortsScrollRef.current;
+    if (el) el.scrollTo({ left: 0 });
+    updateShortsArrows();
+  }, [activeCategory, shortW]);
+
+  // Bir tıklamada bir kart kadar kayar (sağ ok: kartlar sağdan sola gelir)
+  const scrollShorts = (dir: 1 | -1) => {
+    const el = shortsScrollRef.current;
+    if (!el) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const step = first ? first.offsetWidth + 12 : el.clientWidth / 2;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
   const currentCategory = categories.find((c) => sameLabel(c.label, current.category));
 
   // İçeriği olmayan kategorileri çip listesinde gösterme
@@ -1087,43 +1115,78 @@ export default function VideoPage() {
         <div ref={playerSectionRef} className="scroll-mt-24">
           <div
             ref={topGridRef}
-            className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--shortw)] gap-x-8 gap-y-4"
+            className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--shortw)] gap-x-14 gap-y-4"
           >
             <div className="min-w-0">
               <PaneTitle title="Videos" darkMode={darkMode} />
               <VideoPlayer ytId={current.ytId} autoplay={autoplay} onEnded={playNext} darkMode={darkMode} />
             </div>
 
-            {featured && (
-              <div className="order-last lg:order-none relative flex flex-col w-full max-w-[300px] mx-auto lg:max-w-none lg:mx-0">
-                {/* Videos ile Shorts arasındaki ayırıcı çizgi */}
-                <div className={`hidden lg:block absolute -left-4 top-0 bottom-0 w-px ${darkMode ? 'bg-neutral-700' : 'bg-gray-300'}`} />
-                <PaneTitle title="Shorts" darkMode={darkMode} />
-                <div className="relative w-full aspect-[9/16] lg:aspect-auto lg:flex-1">
-                <button
-                  type="button"
-                  onClick={() => openShorts(shorts.length ? shorts : allShorts, 0)}
-                  aria-label={`Play short: ${featured.title}`}
-                  className="group/card absolute inset-0 overflow-hidden rounded-2xl text-left cursor-pointer bg-black"
-                >
-                  <img
-                    src={featured.img}
-                    alt={featured.title}
-                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none"></div>
-                  <span className="absolute top-3 left-3 bg-yellow-400 text-black text-[10px] font-black px-2 py-0.5 rounded-xs uppercase">
-                    {featured.badge}
-                  </span>
-                  <div className="absolute bottom-5 left-5 right-5 space-y-4 text-white font-sans">
-                    <p className="text-lg xl:text-xl font-bold leading-snug line-clamp-4">{featured.title}</p>
-                    <div className="w-12 h-12 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                      <svg className="w-6 h-6 fill-current text-white ml-0.5" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
+            {topShorts.length > 0 && (
+              <div className="order-last lg:order-none relative flex flex-col w-full min-w-0">
+                {/* Videos ile Shorts arasındaki ayırıcı çizgi (56px boşluğun ortasında) */}
+                <div className={`hidden lg:block absolute -left-7 top-0 bottom-0 w-px ${darkMode ? 'bg-neutral-700' : 'bg-gray-300'}`} />
+                <PaneTitle
+                  title="Shorts"
+                  darkMode={darkMode}
+                  right={
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => scrollShorts(-1)}
+                        disabled={!shortsCanLeft}
+                        aria-label="Previous shorts"
+                        className={`w-8 h-8 rounded-full border flex items-center justify-center transition-opacity cursor-pointer disabled:opacity-30 disabled:cursor-default ${darkMode ? 'border-neutral-700 text-white hover:bg-neutral-800' : 'border-gray-300 text-black hover:bg-gray-100'}`}
+                      >
+                        <SvgIcon size={16}>{ICONS.left}</SvgIcon>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => scrollShorts(1)}
+                        disabled={!shortsCanRight}
+                        aria-label="Next shorts"
+                        className={`w-8 h-8 rounded-full border flex items-center justify-center transition-opacity cursor-pointer disabled:opacity-30 disabled:cursor-default ${darkMode ? 'border-neutral-700 text-white hover:bg-neutral-800' : 'border-gray-300 text-black hover:bg-gray-100'}`}
+                      >
+                        <SvgIcon size={16}>{ICONS.right}</SvgIcon>
+                      </button>
                     </div>
+                  }
+                />
+                {/* Kaydırıcı: kartlar 9:16, yükseklik player ile aynı */}
+                <div className="relative w-full h-[440px] lg:h-auto lg:flex-1">
+                  <div
+                    ref={shortsScrollRef}
+                    onScroll={updateShortsArrows}
+                    className={`absolute inset-0 flex gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory ${HIDE_SCROLLBAR}`}
+                  >
+                    {topShorts.map((sh, i) => (
+                      <button
+                        key={`${sh.id}-${i}`}
+                        type="button"
+                        onClick={() => openShorts(topShorts, i)}
+                        aria-label={`Play short: ${sh.title}`}
+                        className="group/card relative h-full aspect-[9/16] flex-none snap-start overflow-hidden rounded-2xl text-left cursor-pointer bg-black"
+                      >
+                        <img
+                          src={sh.img}
+                          alt={sh.title}
+                          className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none"></div>
+                        <span className="absolute top-3 left-3 bg-yellow-400 text-black text-[10px] font-black px-2 py-0.5 rounded-xs uppercase">
+                          {sh.badge}
+                        </span>
+                        <div className="absolute bottom-4 left-4 right-4 space-y-3 text-white font-sans">
+                          <p className="text-sm font-bold leading-snug line-clamp-4">{sh.title}</p>
+                          <div className="w-10 h-10 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                            <svg className="w-5 h-5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </div>
+                        </div>
+                      </button>
+                    ))}
                   </div>
-                </button>
                 </div>
               </div>
             )}
