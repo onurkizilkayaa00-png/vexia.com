@@ -703,7 +703,9 @@ export default function VideoPage() {
     if (!el) return;
     const update = () => {
       const c = el.clientWidth;
-      setShortW(Math.round((81 * (c - 32) + 144 * 70) / 337));
+      // Short sütunu genişliği: içerik genişliğinin ~%34'ü. Player daha dar olur, yükseklik azalır.
+      // (Short kartı 9:16'dan daha yatay kalır, görsel object-cover ile kırpılır.)
+      setShortW(Math.max(300, Math.round(c * 0.34)));
       // Alt satır: 2 küçük player + 2 küçük short, aralarında 16px boşluk, hepsinin yüksekliği eşit.
       // p = tek player genişliği, sh = tek short genişliği (9:16, player + 70px alt çubuk yüksekliğinde)
       const p = (c - 3 * 16 - 1.125 * 70) / (2 + 162 / 256);
@@ -795,12 +797,19 @@ export default function VideoPage() {
 
   // Alt bölüm: seçili kategorideki (üstte oynayan hariç) videolar ve (büyük short hariç) shortlar
   const ROWS = 4; // alt bölümde toplam satır sayısı (her satırda 2 video + 2 short)
-  const bottomVideos = filtered.filter((v) => v.id !== currentId);
-  const bottomShorts = shorts.slice(1);
-  const rowCount = Math.min(
-    ROWS,
-    Math.max(Math.ceil(bottomVideos.length / 2), Math.ceil(bottomShorts.length / 2))
-  );
+  // Yeterli içerik yoksa mevcut olanlar başa dönülerek tekrarlanır; hiçbir yer boş kalmaz.
+  const fillTo = <T,>(pool: T[], count: number): T[] =>
+    pool.length === 0 ? [] : Array.from({ length: count }, (_, i) => pool[i % pool.length]);
+  const videoPool = (() => {
+    const others = filtered.filter((v) => v.id !== currentId);
+    if (others.length) return others;
+    if (filtered.length) return filtered;
+    return videos.filter((v) => v.id !== currentId);
+  })();
+  const shortPool = shorts.length > 1 ? shorts.slice(1) : shorts.length ? shorts : allShorts;
+  const bottomVideos = fillTo(videoPool, ROWS * 2);
+  const bottomShorts = fillTo(shortPool, ROWS * 2);
+  const rowCount = bottomVideos.length && bottomShorts.length ? ROWS : 0;
 
   const share = async () => {
     const url = `https://www.youtube.com/watch?v=${current.ytId}`;
@@ -1072,7 +1081,7 @@ export default function VideoPage() {
 
       <main
         style={{ '--shortw': `${shortW}px`, '--minishort': `${miniW}px` } as React.CSSProperties}
-        className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-[50px] sm:pt-20 pb-16 space-y-8"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-[50px] sm:pt-20 pb-16 space-y-8"
       >
         {/* ÜST: PLAYER (sol) + BÜYÜK SHORT (sağ, player yüksekliğinde) */}
         <div ref={playerSectionRef} className="scroll-mt-24">
@@ -1239,8 +1248,8 @@ export default function VideoPage() {
                   <div key={`${activeCategory}-${r}`} className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--minishort)] gap-4">
                     {/* 2 küçük video */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0 content-start">
-                      {rowVideos.map((v) => (
-                        <div key={v.id} className="min-w-0">
+                      {rowVideos.map((v, i) => (
+                        <div key={`${v.id}-${r}-${i}`} className="min-w-0">
                           <VideoTile video={v} darkMode={darkMode} onSelect={() => selectVideo(v.id)} />
                         </div>
                       ))}
@@ -1250,12 +1259,15 @@ export default function VideoPage() {
                     <div className="grid grid-cols-2 gap-4 min-w-0">
                       {rowShorts.map((sh, j) => (
                         <div
-                          key={sh.id}
+                          key={`${sh.id}-${r}-${j}`}
                           className={`relative w-full aspect-[9/16] ${rowVideos.length ? 'lg:aspect-auto' : ''}`}
                         >
                           <button
                             type="button"
-                            onClick={() => openShorts(shorts, 1 + r * 2 + j)}
+                            onClick={() => {
+                              const list = shorts.length ? shorts : allShorts;
+                              openShorts(list, (1 + r * 2 + j) % list.length);
+                            }}
                             aria-label={`Play short: ${sh.title}`}
                             className="group/card absolute inset-0 overflow-hidden rounded-2xl text-left cursor-pointer bg-black"
                           >
