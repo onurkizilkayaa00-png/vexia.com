@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { categories, categoryContent, siteLinks, socialLinks } from '../[slug]/categoryData';
 import ShortsModal from '../[slug]/ShortsModal';
 
@@ -138,6 +139,15 @@ function loadYouTubeApi(): Promise<any> {
     document.head.appendChild(tag);
   });
   return ytApiPromise;
+}
+
+// Sayfada birden fazla oynatıcı var: biri başlayınca diğerleri durur.
+const activePlayers = new Set<any>();
+let lastActivePlayer: any = null;
+function pauseAllPlayers() {
+  activePlayers.forEach((o) => {
+    try { o.pauseVideo(); } catch {}
+  });
 }
 
 function formatTime(s: number) {
@@ -317,6 +327,7 @@ function VideoPlayer({
           events: {
             onReady: (e: any) => {
               setReady(true);
+              activePlayers.add(e.target);
               e.target.unMute?.();
               e.target.playVideo();
               // Browsers may block autoplay with sound: fall back to muted
@@ -335,6 +346,10 @@ function VideoPlayer({
               const s = e.data;
               setPlayerState(s);
               if (s === 1) {
+                lastActivePlayer = e.target;
+                activePlayers.forEach((o) => {
+                  if (o !== e.target) { try { o.pauseVideo(); } catch {} }
+                });
                 setError(false);
                 try { e.target.setPlaybackRate(speedRef.current); } catch {}
               } else if (s === 0) {
@@ -352,6 +367,7 @@ function VideoPlayer({
       .catch(() => {});
     return () => {
       cancelled = true;
+      activePlayers.delete(playerRef.current);
       try { playerRef.current?.destroy(); } catch {}
       playerRef.current = null;
     };
@@ -399,7 +415,7 @@ function VideoPlayer({
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       const p = playerRef.current;
-      if (!p) return;
+      if (!p || p !== lastActivePlayer) return;
       if (e.key === 'k' || e.key === 'K') { e.preventDefault(); togglePlay(); }
       else if (e.key === 'm' || e.key === 'M') toggleMute();
       else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
@@ -585,6 +601,28 @@ function VideoCard({
   );
 }
 
+// Alttaki videolar: önce kapak görseli, tıklayınca aynı yerde player açılır (yükseklik player ile aynı)
+function InlineVideo({ video, darkMode }: { video: VideoItem; darkMode: boolean }) {
+  const [playing, setPlaying] = useState(false);
+  if (playing) return <VideoPlayer ytId={video.ytId} autoplay={false} onEnded={() => {}} darkMode={darkMode} />;
+  return (
+    <div className={`relative flex flex-col bg-black overflow-hidden rounded-xs border ${darkMode ? 'border-neutral-800' : 'border-gray-200'}`}>
+      <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${video.title}`} className="group relative block w-full aspect-video cursor-pointer">
+        <img src={thumb(video.ytId)} alt={video.title} className="absolute inset-0 w-full h-full object-cover" />
+        <span className="absolute inset-0 flex items-center justify-center">
+          <span className="w-16 h-16 rounded-full bg-black/55 text-white flex items-center justify-center group-hover:bg-red-600 transition-colors">
+            <SvgIcon size={30}>{ICONS.play}</SvgIcon>
+          </span>
+        </span>
+      </button>
+      <div className="h-[68px] px-4 flex flex-col justify-center text-white">
+        <p className="text-[10px] font-mono font-bold text-red-500 uppercase tracking-widest">{video.category}</p>
+        <h3 className="text-sm font-serif leading-snug line-clamp-1">{video.title}</h3>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  PAGE                                                               */
 /* ------------------------------------------------------------------ */
@@ -596,10 +634,14 @@ export default function VideoPage() {
 
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeTimerRef = useRef<any>(null);
   const [followOpen, setFollowOpen] = useState(false);
+  const followRef = useRef<HTMLDivElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [rows, setRows] = useState(2); // alttaki video+short satır sayısı
   const [activeCategory, setActiveCategory] = useState('All');
   const [currentId, setCurrentId] = useState<number>(videos[0].id);
   const [shortModal, setShortModal] = useState<{ list: ShortCard[]; index: number } | null>(null);
@@ -654,22 +696,38 @@ export default function VideoPage() {
     return () => ro.disconnect();
   }, []);
 
+  // "Follow us" menüsü dışarı tıklanınca kapansın
+  useEffect(() => {
+    if (!followOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (followRef.current && !followRef.current.contains(e.target as Node)) setFollowOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [followOpen]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) return;
+    setSearchOpen(false);
+    setQuery('');
+    router.push(`${siteLinks.search}?q=${encodeURIComponent(q)}`);
+  };
+
   const showToast = (msg: string) => {
     setToast(msg);
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 2000);
   };
 
-  const q = query.trim().toLowerCase();
-  const matchesQuery = (title: string, category = '') =>
-    !q || title.toLowerCase().includes(q) || category.toLowerCase().includes(q);
 
   // Seçili kategorinin videoları ve shortları
   const filtered = videos.filter(
-    (v) => (activeCategory === 'All' || sameLabel(v.category, activeCategory)) && matchesQuery(v.title, v.category)
+    (v) => activeCategory === 'All' || sameLabel(v.category, activeCategory)
   );
   const shortsPool = activeCategory === 'All' ? allShorts : shortsBySlug[slugOf(activeCategory)] ?? [];
-  const shorts = shortsPool.filter((s) => matchesQuery(s.title, s.badge));
+  const shorts = shortsPool;
   // Üstteki büyük short: seçili kategorinin ilk shortu (kategoride yoksa genel ilk short)
   const featured = shorts[0] ?? allShorts[0];
   const currentCategory = categories.find((c) => sameLabel(c.label, current.category));
@@ -699,6 +757,17 @@ export default function VideoPage() {
     const pos = filtered.findIndex((v) => v.id === currentId);
     setCurrentId(filtered[(pos + 1) % filtered.length].id);
   };
+
+  const openShorts = (list: ShortCard[], index: number) => {
+    pauseAllPlayers();
+    setShortModal({ list, index });
+  };
+
+  // Alt bölüm: seçili kategorideki (üstte oynayan hariç) videolar ve (büyük short hariç) shortlar
+  const bottomVideos = filtered.filter((v) => v.id !== currentId);
+  const bottomShorts = shorts.slice(1);
+  const rowCount = Math.max(bottomVideos.length, bottomShorts.length);
+  const visibleRows = Math.min(rows, rowCount);
 
   const share = async () => {
     const url = `https://www.youtube.com/watch?v=${current.ytId}`;
@@ -737,76 +806,157 @@ export default function VideoPage() {
   return (
     <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? 'bg-[#0a0a0b] text-[#f3f1ee]' : 'bg-white text-gray-900'}`}>
 
-      {/* 1. TOP BLACK STRIP */}
+      {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
       {/* 2. HEADER */}
       <header
         className={`w-full transition-all duration-300 z-40 border-b ${
-          darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'
+          darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"
         } ${
           scrollStage === 2
-            ? 'fixed top-[3px] left-0 shadow-sm py-2'
-            : 'relative pt-4 pb-4 mt-[3px]'
+            ? "fixed top-[3px] left-0 shadow-sm py-2"
+            : "relative pt-4 pb-4 mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
-          <div className="max-w-[1600px] mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
+          <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
 
-            {/* LEFT */}
-            <div className={`flex items-center space-x-5 pr-4 py-1 z-10 font-sans ${darkMode ? 'bg-[#0a0a0b]' : 'bg-white'}`}>
+            {/* SOL KISIM */}
+            <div className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 ${menuOpen ? "z-30" : "z-10"} font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
-                  scrollStage === 2 ? 'w-6 opacity-100 mr-2' : 'w-0 opacity-0 pointer-events-none'
+                  scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"
                 }`}
               >
-                <Link href="/" className="block">
-                  <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
-                </Link>
+                <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain" />
               </div>
 
-              <button
-                type="button"
-                aria-label="Menu"
-                onClick={() => { setMenuOpen((v) => !v); setSearchOpen(false); }}
-                className={`focus:outline-none cursor-pointer p-1 ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'}`}
+              {/* Menü: masaüstünde hover, mobilde tıklama */}
+              <div
+                className="relative"
+                onMouseEnter={() => {
+                  if (window.innerWidth >= 768) {
+                    clearTimeout(closeTimerRef.current);
+                    setMenuOpen(true);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (window.innerWidth >= 768) {
+                    closeTimerRef.current = setTimeout(() => {
+                      setMenuOpen(false);
+                    }, 150);
+                  }
+                }}
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
+                <button
+                  type="button"
+                  aria-label="Menu"
+                  onClick={() => {
+                    if (window.innerWidth < 768) setMenuOpen(!menuOpen);
+                  }}
+                  className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}
+                >
+                  <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
 
-              <button
-                type="button"
-                aria-label="Search"
-                onClick={() => { setSearchOpen((v) => !v); setMenuOpen(false); }}
-                className={`focus:outline-none cursor-pointer p-1 ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'}`}
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {menuOpen && (
+                  <div
+                    className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-5 w-[340px] sm:w-[300px] md:w-[280px] lg:w-[320px] xl:w-[470px] grid grid-cols-2 xl:grid-cols-3 gap-x-2 gap-y-0.5 font-serif text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}
+                    onMouseEnter={() => {
+                      if (window.innerWidth >= 768) {
+                        clearTimeout(closeTimerRef.current);
+                        setMenuOpen(true);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (window.innerWidth >= 768) {
+                        closeTimerRef.current = setTimeout(() => {
+                          setMenuOpen(false);
+                        }, 150);
+                      }
+                    }}
+                  >
+                    {categories.map((c) => (
+                      <Link
+                        key={c.label}
+                        href={c.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="hover:text-red-600 transition-colors py-1.5 px-1.5 block font-serif text-sm"
+                        {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button type="button" aria-label="Search" aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)} className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>
+                <svg className="w-3.5 h-3.5 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
 
-              <Link href={siteLinks.popular} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? 'text-gray-300' : 'text-gray-900'}`}>Popular</Link>
-              <Link href={siteLinks.latest} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? 'text-gray-300' : 'text-gray-900'}`}>Latest</Link>
+              {searchOpen && (
+                <form onSubmit={handleSearch} className="flex items-center">
+                  <input
+                    autoFocus
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Escape') { setSearchOpen(false); setQuery(''); } }}
+                    placeholder="Search..."
+                    aria-label="Search The Vexia"
+                    className={`w-28 sm:w-36 md:w-44 text-[13px] bg-transparent border-b outline-none py-0.5 ${darkMode ? "border-neutral-600 text-gray-200 placeholder-neutral-500" : "border-gray-400 text-gray-900 placeholder-gray-400"}`}
+                  />
+                </form>
+              )}
+
+
+              {/* Dark mode (mobil: solda, arama ikonunun yanında) */}
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                className={`md:hidden w-5 h-5 p-0 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
+                }`}
+                aria-label="Toggle Dark/Light Mode"
+              >
+                {darkMode ? (
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                  </svg>
+                )}
+              </button>
+
+              {!searchOpen && <Link href={siteLinks.popular} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</Link>}
+              {!searchOpen && <Link href={siteLinks.latest} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</Link>}
             </div>
 
-            {/* CENTER: LOGO */}
+            {/* ORTA KISIM: LOGO */}
             <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
               <div
                 className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
-                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
                   scrollStage === 0
-                    ? 'h-20 md:h-36 opacity-100'
+                    ? "h-20 md:h-36 opacity-100"
                     : scrollStage === 1
-                    ? 'h-10 opacity-50 -translate-y-1'
-                    : 'h-0 opacity-0 overflow-hidden hidden'
+                    ? "h-10 opacity-50 -translate-y-1"
+                    : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                <Link href="/" className="h-full">
+                <Link href="/" className="block h-full">
                   <img
-                    src={darkMode ? '/kırmızı_beyaz_logo.png' : '/logo.png'}
+                    src={darkMode ? "/kırmızı_beyaz_logo.png" : "/logo.png"}
                     alt="The Vexia Logo"
                     className="h-full w-auto object-contain"
                   />
@@ -815,24 +965,22 @@ export default function VideoPage() {
 
               <div
                 className={`transition-all duration-300 px-4 pointer-events-auto ${
-                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                  darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
-                  scrollStage === 2 ? 'h-6 opacity-100 block -mt-11 sm:-mt-15' : 'h-0 opacity-0 overflow-hidden hidden'
+                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
-                <Link href="/" className="block h-full">
-                  <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? 'brightness-200 invert' : ''}`} />
-                </Link>
+                <img src="/logo-text.png" alt="The Vexia Text" className={`h-full w-auto object-contain ${darkMode ? "brightness-200 invert" : ""}`} />
               </div>
             </div>
 
-            {/* RIGHT */}
-            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? 'bg-[#0a0a0b]' : 'bg-white'}`}>
+            {/* SAĞ KISIM */}
+            <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
-                className={`p-1 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
-                  darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'
+                className={`p-1 hidden md:flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                  darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
                 aria-label="Toggle Dark/Light Mode"
               >
@@ -848,20 +996,28 @@ export default function VideoPage() {
                 )}
               </button>
 
-              <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'}`}>Sign In</Link>
-              <div className="relative">
+              <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</Link>
+              <div ref={followRef} className="relative">
                 <button
                   type="button"
-                  onClick={() => setFollowOpen((v) => !v)}
+                  aria-haspopup="true"
                   aria-expanded={followOpen}
-                  className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs cursor-pointer"
+                  onClick={() => setFollowOpen((v) => !v)}
+                  className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs cursor-pointer"
                 >
                   Follow us
                 </button>
                 {followOpen && (
-                  <div className={`absolute right-0 top-full mt-2 z-50 w-44 border shadow-xl rounded-md py-2 font-serif text-sm ${darkMode ? 'bg-[#0a0a0b] border-neutral-800 text-white' : 'bg-white border-gray-200 text-gray-900'}`}>
+                  <div className={`absolute right-0 top-full mt-2 z-50 w-44 border shadow-2xl rounded-md py-2 font-sans text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}>
                     {socialLinks.map((s) => (
-                      <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" onClick={() => setFollowOpen(false)} className="block px-4 py-1.5 hover:text-red-600 transition-colors">
+                      <a
+                        key={s.label}
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setFollowOpen(false)}
+                        className="block px-4 py-2 hover:text-red-600 transition-colors"
+                      >
                         {s.label}
                       </a>
                     ))}
@@ -872,56 +1028,14 @@ export default function VideoPage() {
 
           </div>
         </div>
-
-        {/* Menu panel (all categories) */}
-        {menuOpen && (
-          <div className={`absolute left-0 right-0 top-full z-30 border-b shadow-lg ${darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'}`}>
-            <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-2.5 font-serif text-sm">
-              {categories.map((c) => (
-                <Link
-                  key={c.label}
-                  href={c.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="hover:text-red-600 transition-colors"
-                  {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  {c.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Search panel */}
-        {searchOpen && (
-          <div className={`absolute left-0 right-0 top-full z-30 border-b shadow-lg ${darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'}`}>
-            <div className="max-w-3xl mx-auto px-4 sm:px-8 py-4">
-              <div className={`flex items-center rounded-full border px-4 py-2 ${darkMode ? 'bg-neutral-900 border-neutral-700' : 'bg-gray-50 border-gray-300'}`}>
-                <input
-                  type="text"
-                  autoFocus
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search videos..."
-                  className={`flex-1 bg-transparent outline-none text-sm placeholder:text-gray-400 ${text}`}
-                />
-                {query && (
-                  <button type="button" onClick={() => setQuery('')} className={`text-xs font-mono font-bold uppercase cursor-pointer ${muted}`}>
-                    Clear
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
       </header>
 
-      {/* Header spacer */}
+      {/* Header sabitleme boşluğu */}
       {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
       <main
         style={{ '--shortw': `${shortW}px` } as React.CSSProperties}
-        className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-20 pb-16 space-y-8"
+        className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-[50px] sm:pt-20 pb-16 space-y-8"
       >
         {/* ÜST: PLAYER (sol) + BÜYÜK SHORT (sağ, player yüksekliğinde) */}
         <div ref={playerSectionRef} className="scroll-mt-24">
@@ -937,16 +1051,16 @@ export default function VideoPage() {
               <div className="order-last lg:order-none relative w-full max-w-[300px] mx-auto lg:max-w-none lg:mx-0 aspect-[9/16] lg:aspect-auto">
                 <button
                   type="button"
-                  onClick={() => setShortModal({ list: shorts.length ? shorts : allShorts, index: 0 })}
+                  onClick={() => openShorts(shorts.length ? shorts : allShorts, 0)}
                   aria-label={`Play short: ${featured.title}`}
-                  className={`group/card absolute inset-0 overflow-hidden rounded-xs text-left cursor-pointer ${featured.bg}`}
+                  className="group/card absolute inset-0 overflow-hidden rounded-xs text-left cursor-pointer bg-black"
                 >
                   <img
                     src={featured.img}
                     alt={featured.title}
-                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-black/25 pointer-events-none"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none"></div>
                   <span className="absolute top-3 left-3 bg-yellow-400 text-black text-[10px] font-black px-2 py-0.5 rounded-xs uppercase">
                     {featured.badge}
                   </span>
@@ -1042,7 +1156,7 @@ export default function VideoPage() {
                 <button
                   key={label}
                   type="button"
-                  onClick={() => setActiveCategory(label)}
+                  onClick={() => { setActiveCategory(label); setRows(2); }}
                   className={`flex-none px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-colors cursor-pointer ${
                     active
                       ? 'bg-red-600 border-red-600 text-white'
@@ -1067,56 +1181,66 @@ export default function VideoPage() {
           </button>
         </div>
 
-        {/* ALT: VİDEOLAR (sol) + SHORTLAR (sağ) - seçili kategoriye göre */}
-        <div className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--shortw)] gap-x-8 gap-y-12 pt-8 border-t font-serif ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
-          <section className="min-w-0">
-            <SectionTitle title={activeCategory === 'All' ? 'Trending Videos' : `${activeCategory} Videos`} darkMode={darkMode} />
-            {filtered.length === 0 ? (
-              <p className={`text-sm font-sans py-10 text-center ${muted}`}>No videos in this category yet.</p>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-8">
-                {filtered.map((v) => (
-                  <VideoCard key={v.id} video={v} darkMode={darkMode} onSelect={() => selectVideo(v.id)} />
-                ))}
-              </div>
-            )}
-          </section>
+        {/* ALT: seçili kategorinin videoları (sol, player) + shortları (sağ). Her satırda yükseklikler eşit. */}
+        <div className={`pt-8 border-t font-serif space-y-8 ${darkMode ? 'border-neutral-800' : 'border-gray-300'}`}>
+          <SectionTitle title={activeCategory === 'All' ? 'Trending' : activeCategory} darkMode={darkMode} />
 
-          <section className={`min-w-0 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto ${HIDE_SCROLLBAR}`}>
-            <SectionTitle title={activeCategory === 'All' ? 'Shorts' : `${activeCategory} Shorts`} darkMode={darkMode} />
-            {shorts.length === 0 ? (
-              <p className={`text-sm font-sans py-10 text-center ${muted}`}>No shorts in this category yet.</p>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
-                {shorts.map((sh, i) => (
-                  <button
-                    key={sh.id}
-                    type="button"
-                    onClick={() => setShortModal({ list: shorts, index: i })}
-                    className={`group/card relative aspect-[9/16] overflow-hidden rounded-xs text-left cursor-pointer ${sh.bg}`}
-                  >
-                    <img
-                      src={sh.img}
-                      alt={sh.title}
-                      className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
-                    />
-                    <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-                    <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                      {sh.badge}
-                    </span>
-                    <div className="absolute bottom-3 left-3 right-3 space-y-2 text-white font-sans">
-                      <p className="text-xs font-semibold leading-snug line-clamp-3">{sh.title}</p>
-                      <div className="w-6 h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
-                        <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
+          {rowCount === 0 && (
+            <p className={`text-sm font-sans py-10 text-center ${muted}`}>No more videos or shorts in this category yet.</p>
+          )}
+
+          {Array.from({ length: visibleRows }).map((_, i) => {
+            const v = bottomVideos[i];
+            const sh = bottomShorts[i];
+            return (
+              <div key={`${activeCategory}-${i}`} className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--shortw)] gap-x-8 gap-y-4">
+                <div className="min-w-0">{v && <InlineVideo key={v.id} video={v} darkMode={darkMode} />}</div>
+
+                {sh && (
+                  <div className={`order-last lg:order-none relative w-full max-w-[300px] mx-auto lg:max-w-none lg:mx-0 aspect-[9/16] ${v ? 'lg:aspect-auto' : ''}`}>
+                    <button
+                      type="button"
+                      onClick={() => openShorts(shorts, i + 1)}
+                      aria-label={`Play short: ${sh.title}`}
+                      className="group/card absolute inset-0 overflow-hidden rounded-xs text-left cursor-pointer bg-black"
+                    >
+                      <img
+                        src={sh.img}
+                        alt={sh.title}
+                        className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none"></div>
+                      <span className="absolute top-3 left-3 bg-yellow-400 text-black text-[10px] font-black px-2 py-0.5 rounded-xs uppercase">
+                        {sh.badge}
+                      </span>
+                      <div className="absolute bottom-5 left-5 right-5 space-y-4 text-white font-sans">
+                        <p className="text-base xl:text-lg font-bold leading-snug line-clamp-3">{sh.title}</p>
+                        <div className="w-10 h-10 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
+                          <svg className="w-5 h-5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </div>
                       </div>
-                    </div>
-                  </button>
-                ))}
+                    </button>
+                  </div>
+                )}
               </div>
-            )}
-          </section>
+            );
+          })}
+
+          {visibleRows < rowCount && (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setRows((r) => r + 2)}
+                className={`px-6 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-colors cursor-pointer ${
+                  darkMode ? 'border-neutral-700 text-neutral-200 hover:bg-neutral-800' : 'border-gray-300 text-gray-800 hover:bg-gray-100'
+                }`}
+              >
+                Show more
+              </button>
+            </div>
+          )}
         </div>
       </main>
 
@@ -1133,18 +1257,20 @@ export default function VideoPage() {
       )}
 
       {/* FOOTER */}
-      <footer className={`w-full font-serif border-t-4 border-red-600 mt-8 pt-14 pb-10 ${darkMode ? 'bg-neutral-950 text-neutral-200' : 'bg-neutral-100 text-neutral-900'}`}>
-        <div className="max-w-[1600px] mx-auto px-4 space-y-10">
-          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? 'border-neutral-800' : 'border-neutral-300'}`}>
+      <footer className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${darkMode ? "bg-neutral-950 text-neutral-200" : "bg-neutral-100 text-neutral-900"}`}>
+        <div className="max-w-7xl mx-auto px-4 space-y-10">
+          
+          <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
+            
             <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
-              <ul className={`grid grid-flow-col grid-rows-10 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
-                {categories.slice(0, 20).map((link) => (
+              <ul className={`grid grid-flow-col grid-rows-10 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
+                {categories.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      href={link.href}
+                    <Link 
+                      href={link.href} 
                       className="hover:text-red-600 transition-colors"
-                      {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      {...(link.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {link.label}
                     </Link>
@@ -1155,14 +1281,14 @@ export default function VideoPage() {
 
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
-              <ul className={`space-y-2.5 text-sm ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
-              <ul className={`space-y-2.5 text-sm ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">About Us</Link></li>
                 <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">Editorial Standards</Link></li>
                 <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">Contact Us</Link></li>
@@ -1171,7 +1297,7 @@ export default function VideoPage() {
 
             <div className="space-y-4">
               <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
-              <ul className={`space-y-2.5 text-sm ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 {socialLinks.map((s) => (
                   <li key={s.label}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">{s.label}</a>
@@ -1180,35 +1306,38 @@ export default function VideoPage() {
               </ul>
             </div>
 
-            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-300'}`}>
+            <div className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-300"}`}>
               <div className="space-y-4">
                 <div className="flex flex-col items-center space-y-2">
                   <img src="/logo-v.png" alt="V Logo" className="w-14 h-auto object-contain" />
-                  <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? 'brightness-200 invert' : 'brightness-0'}`} />
+                  <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
                 </div>
-                <p className={`text-sm leading-relaxed italic ${darkMode ? 'text-neutral-400' : 'text-neutral-700'}`}>
+                <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
                   &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
                 </p>
               </div>
-              <div className={`pt-3 border-t ${darkMode ? 'border-neutral-800' : 'border-neutral-200'}`}>
-                <span className={`text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? 'text-neutral-400' : 'text-gray-900'}`}>
+              <div className={`pt-3 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
+                <span className={`text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
                   ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
                 </span>
               </div>
             </div>
+
           </div>
 
-          <div className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? 'text-neutral-400' : 'text-neutral-700'}`}>
+          <div className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
             <div className="flex items-center space-x-3">
               <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
-              <span>&copy; {new Date().getFullYear()} The VEXIA World News Group. All Rights Reserved.</span>
+              <span>&copy; {new Date().getFullYear()} The VEXIA Video Group. All Rights Reserved.</span>
             </div>
+
             <div className="flex space-x-6 text-xs font-bold">
               <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">Privacy Policy</Link>
               <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">Terms of Service</Link>
               <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">Cookie Preferences</Link>
             </div>
           </div>
+
         </div>
       </footer>
     </div>
