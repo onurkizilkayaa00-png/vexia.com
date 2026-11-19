@@ -87,7 +87,7 @@ export const siteLinks = {
   privacy: "/privacy-policy",          // app/privacy-policy/page.tsx
   terms: "/terms-of-service",          // app/terms-of-service/page.tsx
   cookies: "/cookie-preferences",      // app/cookie-preferences/page.tsx
-  shorts: "/category/shorts-video"     // app/category/shorts-video/page.tsx
+  shorts: "/category/videos"           // app/category/videos/page.tsx
 };
 
 // "Follow us" menüsü ve footer'daki sosyal medya linkleri.
