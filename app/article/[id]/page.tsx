@@ -130,7 +130,6 @@ type ArticleRecord = {
 const MIN_SUMMARY_CHARS = 450;
 const MAX_SUMMARY_CHARS = 550;
 
-// Her zaman boşluklar dahil 450-550 karakter arasında İngilizce haber özeti üretir
 function buildSummaryText(rawSummary: string, paragraphs: string[]): string {
   const backupSummary =
     "This report examines how shifting diplomatic rhetoric, public exchanges, and strategic disagreements are reshaping alliances and policy priorities. Drawing on recent developments and institutional reactions, it highlights the core tensions driving the debate and outlines what observers are watching next as events continue to unfold across diplomatic and political channels.";
@@ -916,7 +915,7 @@ export default function ArticleDetail() {
 
   const articleSectionRef = useRef<HTMLDivElement>(null);
   const articleEndRef = useRef<HTMLDivElement>(null);
-  const summaryEndRef = useRef<HTMLDivElement>(null);
+  const summaryBlockRef = useRef<HTMLDivElement>(null);
   const fullStoryRef = useRef<HTMLDivElement>(null);
   const videoScrollRef = useRef<HTMLDivElement>(null);
 
@@ -965,10 +964,10 @@ export default function ArticleDetail() {
   };
 
   // Kırmızı okuma çubuğu:
-  // - Her zaman haberin tamamı baz alınarak hesaplanır.
-  // - Özet sonuna gelindiğinde, özetin tam haber içindeki % payına denk gelen noktada durur.
-  // - Devam edilince haberin sonuna (articleEndRef) gelindiğinde %100 olur.
-  // - Haber alanı (articleSectionRef) ekrandan çıkıp alt bölümlere geçildiğinde çubuk gizlenir.
+  // Tam haber başından sonuna kadar hesaplanır.
+  // Özet kısmı başından sonuna kadar tam haberin ne kadarına geliyorsa (%30, %50 vb.),
+  // özet bitişine gelindiğinde çubuk o yüzdeye ulaşır.
+  // Devam et denildiğinde aşağı scroll ettikçe artar; haber sonu gözüktüğünde %100 olur.
   useEffect(() => {
     const updateReadingBar = () => {
       const container = articleSectionRef.current;
@@ -979,51 +978,46 @@ export default function ArticleDetail() {
       const endRect = endEl.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
       const headerClearance = 80;
-      const anchorY = Math.min(viewportHeight * 0.25, 160);
 
-      // Kullanıcı haberin sonunu geçip alt bölümlere indiğinde çubuğu gösterme
-      const outOfArticleBelow = endRect.top < headerClearance;
-      const beforeArticleTop = rect.bottom < headerClearance;
-      setShowReadingBar(!outOfArticleBelow && !beforeArticleTop);
+      // Haberin sonunu geçip alt bölümlere inildiğinde çubuğu gösterme
+      const pastArticleEnd = endRect.bottom < headerClearance;
+      const beforeArticleStart = rect.bottom < headerClearance;
+      setShowReadingBar(!pastArticleEnd && !beforeArticleStart);
 
-      const fullStoryHeight = fullStoryRef.current ? fullStoryRef.current.scrollHeight : 0;
-      const renderedTotalHeight = rect.height;
-      const totalFullArticleHeight = Math.max(
-        1,
-        isExpanded ? renderedTotalHeight : renderedTotalHeight + fullStoryHeight
-      );
-
-      // Haber sonu görünür alana girdiğinde çubuğu %100'e tamamla
-      if (endRect.top <= viewportHeight - 24) {
+      // Haberin sonu ekranda gözükmeye başladığında %100
+      if (endRect.top <= viewportHeight) {
         setReadingProgress(100);
         return;
       }
 
-      const currentScrollThroughArticle = Math.max(0, anchorY - rect.top);
-      const rawFullRatio = Math.min(1, currentScrollThroughArticle / totalFullArticleHeight);
+      // Tam haberin toplam uzunluğu (başlık + görsel + özet + devam metni)
+      const fullStoryHeight = fullStoryRef.current ? fullStoryRef.current.scrollHeight : 0;
+      const totalArticleSpan = Math.max(
+        1,
+        endRect.bottom - rect.top + (isExpanded ? 0 : fullStoryHeight)
+      );
+
+      // Ekranın alt kenarının haber başlangıcından ne kadar aşağıda olduğu
+      const traveledFromStart = Math.max(0, viewportHeight - rect.top);
+      const rawRatio = Math.min(1, traveledFromStart / totalArticleSpan);
 
       if (isExpanded) {
-        setReadingProgress(Math.min(100, Math.max(0, rawFullRatio * 100)));
+        setReadingProgress(Math.min(100, Math.max(0, rawRatio * 100)));
         return;
       }
 
-      const summaryEndEl = summaryEndRef.current;
-      const summaryEndOffsetInArticle = summaryEndEl
-        ? summaryEndEl.getBoundingClientRect().bottom - rect.top
-        : renderedTotalHeight * 0.35;
+      // Özet kısmının başından sonuna kadar olan bitiş noktası ve tam haber içindeki yüzdesi
+      const summaryEndBottom = summaryBlockRef.current
+        ? summaryBlockRef.current.getBoundingClientRect().bottom
+        : rect.top + totalArticleSpan * 0.35;
 
-      const summaryShareInFullArticle = Math.min(
-        0.95,
-        Math.max(0.05, summaryEndOffsetInArticle / totalFullArticleHeight)
-      );
+      const summaryEndOffset = Math.max(1, summaryEndBottom - rect.top);
+      const summaryShareRatio = Math.min(0.95, Math.max(0.05, summaryEndOffset / totalArticleSpan));
 
-      const progressUntilSummaryEnd =
-        summaryEndOffsetInArticle > 0
-          ? Math.min(1, currentScrollThroughArticle / summaryEndOffsetInArticle)
-          : 0;
+      const progressWithinSummaryStage = Math.min(1, traveledFromStart / summaryEndOffset);
+      const computedPercent = progressWithinSummaryStage * summaryShareRatio * 100;
 
-      const cappedProgress = progressUntilSummaryEnd * summaryShareInFullArticle * 100;
-      setReadingProgress(Math.min(summaryShareInFullArticle * 100, Math.max(0, cappedProgress)));
+      setReadingProgress(Math.min(summaryShareRatio * 100, Math.max(0, computedPercent)));
     };
 
     updateReadingBar();
@@ -1309,7 +1303,7 @@ export default function ArticleDetail() {
           </div>
         </header>
 
-        {/* HABER BAŞLIĞINDAN HABER SONUNA KADAR UZANAN ALAN (KIRMIZI ÇİZGİ SADECE BU ALANDA) */}
+        {/* HABER BAŞLIĞINDAN HABER SONUNA KADAR UZANAN ALAN */}
         <div ref={articleSectionRef} className="relative">
           {/* SAĞ TARAFTAKİ DİKEY OKUMA İLERLEME ÇUBUĞU */}
           <div
@@ -1421,15 +1415,22 @@ export default function ArticleDetail() {
             </div>
           </section>
 
-          {/* ARTICLE BODY: TIRNAKLI 450-550 KARAKTER ÖZET + UFUKTAN SOLUK DETAY ÖNİZLEME + READ FULL STORY */}
+          {/* ARTICLE BODY: KIRMIZI ÖZET BAŞLIĞI + TIRNAKLI 450-550 KARAKTER ÖZET + READ FULL STORY */}
           <main className="max-w-3xl mx-auto px-4 pb-12">
-            <blockquote
-              className={`text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif italic mb-6 pl-4 border-l-2 ${
-                darkMode ? 'text-neutral-200 border-neutral-700' : 'text-gray-900 border-gray-300'
-              }`}
-            >
-              &ldquo;{article.summary}&rdquo;
-            </blockquote>
+            <div ref={summaryBlockRef} className="mb-6">
+              <div className="mb-2">
+                <span className="text-[11px] font-sans font-bold tracking-widest text-red-600 uppercase">
+                  SUMMARY
+                </span>
+              </div>
+              <blockquote
+                className={`text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif italic pl-4 border-l-2 ${
+                  darkMode ? 'text-neutral-200 border-neutral-700' : 'text-gray-900 border-gray-300'
+                }`}
+              >
+                &ldquo;{article.summary}&rdquo;
+              </blockquote>
+            </div>
 
             {!isExpanded && (
               <div className="space-y-4">
@@ -1458,7 +1459,7 @@ export default function ArticleDetail() {
                   </p>
                 </div>
 
-                <div ref={summaryEndRef} className="flex items-center justify-between pt-2">
+                <div className="flex items-center justify-between pt-2">
                   <button
                     type="button"
                     onClick={() => setIsExpanded(true)}
@@ -1507,7 +1508,7 @@ export default function ArticleDetail() {
               })}
             </div>
 
-            {/* HABER SONU REFERANSI (OKUNMA ÇUBUĞUNUN %100'E TAMAMLANDIĞI NOKTA) */}
+            {/* HABER SONU REFERANSI */}
             <div ref={articleEndRef} className="my-12 text-center">
               <button
                 type="button"
