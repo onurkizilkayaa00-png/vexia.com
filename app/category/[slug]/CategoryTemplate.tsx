@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { categories, categoryHrefForTag, personArticleId, siteLinks, socialLinks, type CategoryContent, type Story } from './categoryData';
+import { categories, categoryHrefForTag, personHref, siteLinks, socialLinks, type CategoryContent, type Story } from './categoryData';
 import ShortsModal from './ShortsModal';
 
 // Haber detay sayfası: app/article/[id]
@@ -520,9 +520,9 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
           </div>
 
           {/* CARD 3: Person of the week */}
-          {/* Kartın tamamı tıklanabilir: kişinin biyografisi haber detay sayfasında açılır (/article/bio-...) */}
+          {/* Kartın tamamı tıklanabilir: kişinin biyografisi açılır (/biography/isim-soyisim) */}
           <Link
-            href={articleHref(personArticleId(person))}
+            href={personHref(person)}
             aria-label={`${person.name} biography`}
             className={`group block lg:col-span-3 relative rounded-2xl border cursor-pointer transition-shadow hover:shadow-md ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}
           >
