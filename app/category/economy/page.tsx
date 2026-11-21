@@ -11,6 +11,8 @@ import { siteLinks, slugify } from "../[slug]/categoryData";
 // Header + footer: app/_components/SiteShell.tsx (tüm sitede ortak)
 // Haberler /article/<başlıktan-adres> sayfasına gider.
 const articleHref = (title: string) => `/article/${slugify(title)}`;
+// "More →" linkleri ilgili konuyu arama sayfasında açar (ör. /search?q=central%20banks)
+const searchHref = (q: string) => `${siteLinks.search}?q=${encodeURIComponent(q.replace(/&/g, "and").toLowerCase())}`;
 
 /* ============================================================
    THE VEXIA — ECONOMY PAGE  (tek dosya, page.tsx)
@@ -2435,7 +2437,7 @@ export default function EconomyPage() {
               <p className="vx-eyebrow vx-red">Latest</p>
               <h2 className="vx-sec-title">More from Economy</h2>
             </div>
-            <Link className="vx-more" href={siteLinks.latest}>
+            <Link className="vx-more" href={searchHref("economy")}>
               All stories →
             </Link>
           </div>
@@ -2543,7 +2545,7 @@ export default function EconomyPage() {
               <div key={t.key}>
                 <div className="vx-theme-head">
                   <h3>{t.title}</h3>
-                  <Link className="vx-more" href={siteLinks.latest}>
+                  <Link className="vx-more" href={searchHref(t.title)}>
                     More →
                   </Link>
                 </div>
