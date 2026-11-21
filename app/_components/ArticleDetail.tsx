@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useDarkMode } from './useDarkMode';
 import { useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
 // Ortak haber / biyografi detay tasarımı.
@@ -925,7 +926,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
   const [readingProgress, setReadingProgress] = useState(0);
   const [showReadingBar, setShowReadingBar] = useState(true);
 
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useDarkMode(); // koyu mod tüm sayfalarda ortak
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
   const [searchOpen, setSearchOpen] = useState(false);
