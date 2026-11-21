@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useDarkMode } from '../../_components/useDarkMode';
 import { useRouter } from 'next/navigation';
 // Ortak menü / footer linkleri ve arama adresi (diğer kategori sayfalarıyla aynı kaynak)
 // Bu dosya: app/category/biographies/page.tsx
@@ -14,7 +15,7 @@ const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 export default function BiographyPage() {
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useDarkMode(); // koyu mod tüm sayfalarda ortak
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
