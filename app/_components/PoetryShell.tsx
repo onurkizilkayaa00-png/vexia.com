@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { readDarkPref, saveDarkPref } from './useDarkMode';
 import { categories, siteLinks, socialLinks } from '../category/[slug]/categoryData';
 import { POETRY_HREF, POETS_HREF } from './poetryData';
 
@@ -51,6 +52,16 @@ export default function PoetryShell({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Koyu mod tercihi tüm sitede ortak: önceki sayfada açıldıysa burada da açık gelsin
+  useEffect(() => {
+    if (readDarkPref() && !darkMode) setDarkMode(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const toggleDark = (v: boolean) => {
+    setDarkMode(v);
+    saveDarkPref(v);
+  };
 
   // "Follow us" menüsü dışarı tıklanınca kapansın
   useEffect(() => {
@@ -190,7 +201,7 @@ export default function PoetryShell({
               {/* Dark mode (mobil: solda, arama ikonunun yanında) */}
               <button
                 type="button"
-                onClick={() => setDarkMode(!darkMode)}
+                onClick={() => toggleDark(!darkMode)}
                 className={`md:hidden w-5 h-5 p-0 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
                   darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
@@ -268,7 +279,7 @@ export default function PoetryShell({
             <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <button
                 type="button"
-                onClick={() => setDarkMode(!darkMode)}
+                onClick={() => toggleDark(!darkMode)}
                 className={`p-1 hidden md:flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
                   darkMode ? "text-gray-300 hover:text-white" : "text-gray-800 hover:text-black"
                 }`}
