@@ -123,9 +123,11 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
       .map((item) => ({ item, score: scoreItem(item, tokens, phrase) }))
       .filter((r) => r.score > 0);
     scored.sort((a, b) => {
-      if (sort === 'newest') return b.item.date.localeCompare(a.item.date);
-      if (sort === 'oldest') return a.item.date.localeCompare(b.item.date);
-      return b.score - a.score || b.item.date.localeCompare(a.item.date);
+      const da = a.item.date || '';
+      const db = b.item.date || '';
+      if (sort === 'newest') return db.localeCompare(da);
+      if (sort === 'oldest') return (da || '9999').localeCompare(db || '9999');
+      return b.score - a.score || db.localeCompare(da);
     });
     return scored.map((r) => r.item);
   }, [indexed, input, sort]);
@@ -520,19 +522,23 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
                       )}
                       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
                         <span className={strong}>{item.category}</span>
-                        <time dateTime={item.date} className="text-red-600">
-                          {formatResultDate(item.date)}
-                        </time>
+                        {item.date && (
+                          <time dateTime={item.date} className="text-red-600">
+                            {formatResultDate(item.date)}
+                          </time>
+                        )}
                       </div>
                     </div>
-                    <div className={`flex-none w-[110px] h-[74px] sm:w-[189px] sm:h-[126px] overflow-hidden ${darkMode ? 'bg-neutral-900' : 'bg-gray-100'}`}>
-                      <img
-                        src={item.img}
-                        alt={item.alt || item.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-top group-hover:opacity-90 transition-opacity"
-                      />
-                    </div>
+                    {item.img && (
+                      <div className={`flex-none w-[110px] h-[74px] sm:w-[189px] sm:h-[126px] overflow-hidden ${darkMode ? 'bg-neutral-900' : 'bg-gray-100'}`}>
+                        <img
+                          src={item.img}
+                          alt={item.alt || item.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top group-hover:opacity-90 transition-opacity"
+                        />
+                      </div>
+                    )}
                   </Link>
                 </li>
               ))}
