@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import CategoryTemplate from './CategoryTemplate';
 import { categoryContent } from './categoryData';
+import { breadcrumbLd, ldJson } from '../../_components/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,5 +34,13 @@ export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
   const content = categoryContent[slug];
   if (!content) notFound();
-  return <CategoryTemplate content={content} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: 'Home', path: '/' }, { name: content.title, path: `/category/${slug}` }])) }}
+      />
+      <CategoryTemplate content={content} />
+    </>
+  );
 }
