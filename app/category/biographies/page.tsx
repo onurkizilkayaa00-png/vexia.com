@@ -5,23 +5,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 // Ortak menü / footer linkleri ve arama adresi (diğer kategori sayfalarıyla aynı kaynak)
 // Bu dosya: app/category/biographies/page.tsx
-import { categories, siteLinks, socialLinks } from '../[slug]/categoryData';
+import { categories, siteLinks, socialLinks, biographyPeople, biographyArticleId } from '../[slug]/categoryData';
 
-// Biografi verileri (Görseldeki tasarımı birebir yansıtacak şekilde)
-const biographiesData = [
-  { id: 1, name: "Adam Driver", profession: "Actor", birthYear: "1983", country: "USA", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
-  { id: 2, name: "Amber Heard", profession: "Actor", birthYear: "1986", country: "USA", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
-  { id: 3, name: "Al Pacino", profession: "Actor", birthYear: "1940", country: "USA", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" },
-  { id: 4, name: "Audrey Hepburn", profession: "Actor", birthYear: "1929", country: "Belgium", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" },
-  { id: 5, name: "Brad Pitt", profession: "Actor", birthYear: "1963", country: "USA", img: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80" },
-  { id: 6, name: "Beyoncé", profession: "Singer", birthYear: "1981", country: "USA", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
-  { id: 7, name: "Cristiano Ronaldo", profession: "Athlete", birthYear: "1985", country: "Portugal", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
-  { id: 8, name: "Cem Yılmaz", profession: "Actor / Comedian", birthYear: "1973", country: "Turkey", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
-  { id: 9, name: "Cate Blanchett", profession: "Actor", birthYear: "1969", country: "Australia", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
-  { id: 10, name: "Christopher Nolan", profession: "Director", birthYear: "1970", country: "United Kingdom", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80" },
-  { id: 11, name: "Dua Lipa", profession: "Singer", birthYear: "1995", country: "United Kingdom", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
-  { id: 12, name: "Serena Williams", profession: "Athlete", birthYear: "1981", country: "USA", img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80" }
-];
+// Kişi listesi categoryData.ts içindeki biographyPeople'dan gelir (kartlar detay sayfasında biyografi açar)
+const biographiesData = biographyPeople;
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -384,9 +371,11 @@ export default function BiographyPage() {
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredBiographies.length > 0 ? (
             filteredBiographies.map((person) => (
-              <div 
+              <Link
                 key={person.id}
-                className={`group rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between ${
+                href={`/article/${biographyArticleId(person)}`}
+                aria-label={`${person.name} biography`}
+                className={`group cursor-pointer rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between ${
                   darkMode ? "bg-neutral-900/70 border-neutral-800" : "bg-white border-gray-200 shadow-xs"
                 }`}
               >
@@ -439,7 +428,7 @@ export default function BiographyPage() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))
           ) : (
             <div className="col-span-full py-20 text-center space-y-3">
