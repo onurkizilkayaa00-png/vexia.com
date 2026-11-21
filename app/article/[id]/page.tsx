@@ -1786,4 +1786,3 @@ export default function ArticleDetail() {
     </div>
   );
 }
-```[cite: 7, 8, 9]
