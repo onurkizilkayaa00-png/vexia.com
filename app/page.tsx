@@ -4,6 +4,11 @@ import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
+// Menü, footer, arama ve sosyal medya linkleri tüm sitede tek yerden gelir.
+// Bu dosya: app/page.tsx
+import { categories, siteLinks, socialLinks } from './category/[slug]/categoryData';
+// Poetry bölümündeki şiirler ve şiir detay adresleri (/poem/[slug])
+import { getPoem, poemHref, POETRY_HREF, POEMS_HREF, type Poem } from './_components/poetryData';
 
 // Video veritabanı (hepsi YouTube Shorts / dikey videolar)
 const videoExplainers = [
@@ -114,17 +119,17 @@ const entertainmentVerticals = [
 
 // Lifestyle sağ sütunlar
 const lifestyleColA = [
-  { id: "style-1", date: "2026-11-19T10:40", title: "Nordic Culinary Trends Shaping Fine Dining", tag: "GASTRONOMY", alt: "Gastronomy", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" },
-  { id: "style-2", date: "2026-11-18T18:25", title: "Hidden Coastal Retreats of Southern Europe", tag: "TRAVEL", alt: "Travel", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" },
-  { id: "style-3", date: "2026-11-18T12:10", title: "Minimalist Tech Innovations in 2026", tag: "TECH", alt: "Tech Gadgets", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" },
-  { id: "style-4", date: "2026-11-17T20:35", title: "Living Spaces & Interior Art Trends", tag: "CULTURE", alt: "Art & Living", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" }
+  { id: "style-1", articleId: "nordic-culinary-trends-shaping-fine-dining", date: "2026-11-19T10:40", title: "Nordic Culinary Trends Shaping Fine Dining", tag: "GASTRONOMY", alt: "Gastronomy", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-2", articleId: "hidden-coastal-retreats-of-southern-europe", date: "2026-11-18T18:25", title: "Hidden Coastal Retreats of Southern Europe", tag: "TRAVEL", alt: "Travel", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-3", articleId: "minimalist-tech-innovations-in-2026", date: "2026-11-18T12:10", title: "Minimalist Tech Innovations in 2026", tag: "TECH", alt: "Tech Gadgets", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" },
+  { id: "style-4", articleId: "living-spaces-and-interior-art-trends", date: "2026-11-17T20:35", title: "Living Spaces & Interior Art Trends", tag: "CULTURE", alt: "Art & Living", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" }
 ];
 
 const lifestyleColB = [
-  { id: "high-1", date: "2026-11-19T09:05", title: "Modern Workspace Culture Evolving Globally", tag: "LIFESTYLE", alt: "Workspace", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" },
-  { id: "high-2", date: "2026-11-18T16:50", title: "Urban Architecture Redefining Skylines", tag: "ARCHITECTURE", alt: "Architecture", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
-  { id: "high-3", date: "2026-11-17T13:30", title: "Sustainable Homes and Green Architecture", tag: "DESIGN", alt: "Eco Living", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" },
-  { id: "high-4", date: "2026-11-16T19:20", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
+  { id: "high-1", articleId: "modern-workspace-culture-evolving-globally", date: "2026-11-19T09:05", title: "Modern Workspace Culture Evolving Globally", tag: "LIFESTYLE", alt: "Workspace", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-2", articleId: "urban-architecture-redefining-skylines", date: "2026-11-18T16:50", title: "Urban Architecture Redefining Skylines", tag: "ARCHITECTURE", alt: "Architecture", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-3", articleId: "sustainable-homes-and-green-architecture", date: "2026-11-17T13:30", title: "Sustainable Homes and Green Architecture", tag: "DESIGN", alt: "Eco Living", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" },
+  { id: "high-4", articleId: "electric-luxury-vehicles-redefining-roads", date: "2026-11-16T19:20", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
 ];
 
 // Sports haberleri
@@ -147,18 +152,18 @@ const feedItems = [
 
 // THE FEED sağ blok
 const feedPosters = [
-  { id: "feed-poster-1", date: "2026-11-19T12:30", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Leonardo_DiCaprio_-_BFI_Southbank.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
-  { id: "feed-poster-2", date: "2026-11-18T17:55", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
-  { id: "feed-poster-3", date: "2026-11-17T11:45", tag: "WEEKEND READ", title: "Why Short Escapes Are the New Travel Status Symbol", alt: "Weekend Escape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" }
+  { id: "feed-poster-1", articleId: "the-viral-challenge-taking-over-feeds-worldwide", date: "2026-11-19T12:30", tag: "GOING VIRAL", title: "The Viral Challenge Taking Over Feeds Worldwide", alt: "Viral Challenge", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Leonardo_DiCaprio_-_BFI_Southbank.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original" },
+  { id: "feed-poster-2", articleId: "inside-the-algorithms-quietly-shaping-what-we-watch", date: "2026-11-18T17:55", tag: "DIGITAL LIFE", title: "Inside the Algorithms Quietly Shaping What We Watch", alt: "Algorithms", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" },
+  { id: "feed-poster-3", articleId: "why-short-escapes-are-the-new-travel-status-symbol", date: "2026-11-17T11:45", tag: "WEEKEND READ", title: "Why Short Escapes Are the New Travel Status Symbol", alt: "Weekend Escape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" }
 ];
 
 // Human Stories
 const humanStories = [
-  { id: 1, articleId: "human-oleshky", date: "2026-11-19T06:30", title: "What You Are About to See From Oleshky Is a Lie", author: "ZARINA ZABRISKY", badge: "JOURNEY", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[0].bg },
-  { id: 2, articleId: "human-millennial-mom-pants", date: "2026-11-18T13:20", title: "The Pants That Define the Cool Millennial Mom", author: "LILY MEYER", badge: "ESSAY", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[1].bg },
-  { id: 3, articleId: "human-book-adaptation", date: "2026-11-17T17:05", title: "The Best Kind of Book Adaptation", author: "TALYA ZAX", badge: "CULTURE", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[2].bg },
-  { id: 4, articleId: "human-american-girl-doll", date: "2026-11-16T15:40", title: "How American Girl Doll Lost Its Way", author: "HILLARY KELLY", badge: "MEMOIR", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[3].bg },
-  { id: 5, articleId: "human-ice-maga-supporter", date: "2026-11-16T10:25", title: "When ICE Comes for a MAGA Supporter", author: "CONOR FRIEDERSDORF", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
+  { id: 1, articleId: "human-oleshky", date: "2026-11-19T06:30", title: "What You Are About to See From Oleshky Is a Lie", badge: "JOURNEY", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[0].bg },
+  { id: 2, articleId: "human-millennial-mom-pants", date: "2026-11-18T13:20", title: "The Pants That Define the Cool Millennial Mom", badge: "ESSAY", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[1].bg },
+  { id: 3, articleId: "human-book-adaptation", date: "2026-11-17T17:05", title: "The Best Kind of Book Adaptation", badge: "CULTURE", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[2].bg },
+  { id: 4, articleId: "human-american-girl-doll", date: "2026-11-16T15:40", title: "How American Girl Doll Lost Its Way", badge: "MEMOIR", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[3].bg },
+  { id: 5, articleId: "human-ice-maga-supporter", date: "2026-11-16T10:25", title: "When ICE Comes for a MAGA Supporter", badge: "POLITICS", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", bg: videoExplainers[4].bg }
 ];
 
 // Most Read 10 Haber Listesi
@@ -168,61 +173,11 @@ const latestMostRead = [
   { id: 3, articleId: "politics-big-truck-vote", date: "2026-11-18T23:30", title: "Losing the ‘Big-Ass Truck’ Vote", tag: "POLITICS" },
   { id: 4, articleId: "sports-osimhen", date: "2026-11-18T22:45", title: "Osimhen Double Fires Galatasaray Past Fenerbahçe", tag: "SPORTS" },
   { id: 5, articleId: "culture-halloween-myth", date: "2026-11-18T08:20", title: "A Halloween Myth That Can Finally Die", tag: "CULTURE" },
-  { id: 6, articleId: "style-3", date: "2026-11-18T12:10", title: "Minimalist Tech Innovations in 2026", tag: "TECH" },
+  { id: 6, articleId: "minimalist-tech-innovations-in-2026", date: "2026-11-18T12:10", title: "Minimalist Tech Innovations in 2026", tag: "TECH" },
   { id: 7, articleId: "eco-central-banks-coordinate", date: "2026-11-18T07:45", title: "Global Central Banks Coordinate Monetary Policies", tag: "ECONOMY" },
   { id: 8, articleId: "security-european-defense-framework", date: "2026-11-17T22:00", title: "European Defense Framework Enters New Phase", tag: "SECURITY" },
   { id: 9, articleId: "feed-cottagecore-2", date: "2026-11-19T11:25", title: "The Rise of Cottagecore 2.0 Aesthetic", tag: "INTERNET CULTURE" },
   { id: 10, articleId: "ent-nolan-imax-epic", date: "2026-11-19T11:50", title: "Christopher Nolan Announces Next IMAX Epic", tag: "FILM INSIDER" }
-];
-
-// Kategoriler listesi (Games yok, yönlendirmeler tam istediğin gibi)
-const categories = [
-  { label: "World", href: "/category/world" },
-  { label: "Politics", href: "/category/politics" },
-  { label: "Tech", href: "/category/tech" },
-  { label: "Sports", href: "https://vexiasports.com" },
-  { label: "Lifestyle", href: "/category/lifestyle" },
-  { label: "Art-Culture", href: "/category/art-culture" },
-  { label: "Biographies", href: "/category/biographies" },
-  { label: "Economy", href: "/category/economy" },
-  { label: "Tv-series", href: "/category/tv-series" },
-  { label: "Tv-shows", href: "/category/tv-shows" },
-  { label: "Entertainment", href: "/category/entertainment" },
-  { label: "Poetry", href: "/category/poetry" },
-  { label: "Gastronomy", href: "/category/gastronomy" },
-  { label: "Travel", href: "/category/travel" },
-  { label: "AI", href: "/category/ai" },
-  { label: "Human-Stories", href: "/category/human-stories" },
-  { label: "Movies", href: "/category/movies" },
-  { label: "Poems", href: "/category/poems" },
-  { label: "Poets", href: "/category/poets" },
-  { label: "The Feed", href: "/category/the-feed" }
-];
-
-// Site genelindeki sayfa adresleri (kategori sayfalarındaki categoryData.ts ile aynı).
-// Sayfası henüz yoksa adres 404 verir; sayfayı oluşturunca otomatik çalışır.
-const siteLinks = {
-  popular: "/category/popular",
-  latest: "/category/latest",
-  search: "/search",                   // ?q=aranan-kelime ile gelir
-  signIn: "/sign-in",
-  about: "/about",
-  editorial: "/editorial-standards",
-  contact: "/contact",
-  privacy: "/privacy-policy",
-  terms: "/terms-of-service",
-  cookies: "/cookie-preferences",
-  shorts: "/category/videos"
-};
-
-// "Follow us" menüsü ve footer'daki sosyal medya linkleri.
-// DİKKAT: Geçici ana sayfa adresleri. Kendi hesap adreslerinle değiştir (örnek: "https://x.com/thevexia").
-const socialLinks = [
-  { label: "X (Twitter)", href: "https://x.com" },
-  { label: "Instagram", href: "https://www.instagram.com" },
-  { label: "YouTube", href: "https://www.youtube.com" },
-  { label: "Facebook", href: "https://www.facebook.com" },
-  { label: "TikTok", href: "https://www.tiktok.com" }
 ];
 
 // Haber listeleri (Entertainment & Economy sağ blok)
@@ -243,6 +198,15 @@ const economyList = [
   { articleId: "eco-dollar-index-threshold", date: "2026-11-17T19:30", title: "The Dollar Index Crosses a Critical Threshold", tag: "CURRENCIES", alt: "Dollar", img: "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=400&q=80" },
   { articleId: "eco-risk-appetite-global", date: "2026-11-17T12:05", title: "Risk Appetite Increases Across Global Markets", tag: "ECONOMY", alt: "Global", img: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=400&q=80" }
 ];
+
+// Ana sayfadaki Poetry kutuları (poetryData.ts içindeki şiirler). Değiştirmek için slug'ı değiştir.
+const homePoems: { label: string; poem: Poem }[] = [
+  { label: "POEM OF THE MONTH", slug: "the-wild-swans-at-coole" },
+  { label: "FEATURED SELECTION", slug: "hope-is-the-thing-with-feathers" },
+  { label: "CLASSIC VERSE", slug: "the-road-not-taken" },
+]
+  .map((h) => ({ label: h.label, poem: getPoem(h.slug) as Poem }))
+  .filter((h) => h.poem);
 
 // Haber detay sayfası: app/article/[id]
 const articleHref = (id: string) => `/article/${id}`;
@@ -1439,7 +1403,7 @@ export default function Home() {
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {feedPosters.map((item) => (
-                  <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href={articleHref(item.id)}>
+                  <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href={articleHref(item.articleId)}>
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img
                         src={item.img}
@@ -1667,7 +1631,7 @@ export default function Home() {
 
             <div className={`lg:col-span-3 lg:border-l lg:border-r px-0 lg:px-4 flex flex-col justify-between divide-y ${darkMode ? "border-neutral-800 divide-neutral-800" : "border-gray-200 divide-gray-200"}`}>
               {lifestyleColA.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.id)}>
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.articleId)}>
                   <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
@@ -1684,7 +1648,7 @@ export default function Home() {
 
             <div className={`lg:col-span-3 flex flex-col justify-between divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
               {lifestyleColB.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.id)}>
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.articleId)}>
                   <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
@@ -1839,65 +1803,36 @@ export default function Home() {
               <div className={`flex justify-between items-baseline border-b pb-2 ${darkMode ? "border-neutral-700" : "border-black"}`}>
                 <div className="flex items-center space-x-2">
                   <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-                  <Link href="/category/poetry" className={`text-2xl font-bold font-serif uppercase tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                  <Link href={POETRY_HREF} className={`text-2xl font-bold font-serif uppercase tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                     POETRY
                   </Link>
                 </div>
-                <Link href="/category/poems" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
+                <Link href={POEMS_HREF} className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
                   ALL POEMS
                 </Link>
               </div>
 
               <div className="space-y-4">
-                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
-                    POEM OF THE MONTH
-                  </span>
-                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
-                    &ldquo;The Wild Swans at Coole&rdquo;
-                  </h3>
-                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
-                    &ldquo;The trees are in their autumn beauty,<br />
-                    The woodland paths are dry,<br />
-                    Under the october twilight the water<br />
-                    Mirrors a still sky...&rdquo;
-                  </p>
-                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
-                    BY W.B. YEATS
-                  </p>
-                </div>
-
-                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
-                    FEATURED SELECTION
-                  </span>
-                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
-                    &ldquo;Notes on Silence&rdquo;
-                  </h3>
-                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
-                    &ldquo;In the quiet before the first snow falls,<br />
-                    Echoes linger in empty halls...&rdquo;
-                  </p>
-                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
-                    BY MARGARET ATWOOD
-                  </p>
-                </div>
-
-                <div className={`p-5 border rounded-none space-y-3 ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee]" : "bg-[#f7f7f7] border-gray-200 text-gray-900"}`}>
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
-                    CLASSIC ESSAY POEM
-                  </span>
-                  <h3 className={`text-xl font-serif italic font-normal leading-snug ${darkMode ? "text-white" : "text-gray-900"}`}>
-                    &ldquo;Unseen Constellations&rdquo;
-                  </h3>
-                  <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
-                    &ldquo;We chart the sky with ancient names,<br />
-                    And watch the burning of distant flames...&rdquo;
-                  </p>
-                  <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
-                    BY OCEAN VUONG
-                  </p>
-                </div>
+                {homePoems.map(({ label, poem }) => (
+                  <Link
+                    key={poem.slug}
+                    href={poemHref(poem.slug)}
+                    className={`group block p-5 border rounded-none space-y-3 transition-colors ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee] hover:border-neutral-600" : "bg-[#f7f7f7] border-gray-200 text-gray-900 hover:border-gray-400"}`}
+                  >
+                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
+                      {label}
+                    </span>
+                    <h3 className={`text-xl font-serif italic font-normal leading-snug group-hover:text-red-600 transition-colors ${darkMode ? "text-white" : "text-gray-900"}`}>
+                      &ldquo;{poem.title}&rdquo;
+                    </h3>
+                    <p className={`text-sm font-serif leading-relaxed italic border-l-2 pl-3 py-1 whitespace-pre-line line-clamp-4 ${darkMode ? "text-neutral-300 border-neutral-600" : "text-gray-800 border-gray-400"}`}>
+                      {poem.lines}
+                    </p>
+                    <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
+                      BY {poem.poet}
+                    </p>
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -1933,7 +1868,7 @@ export default function Home() {
                         <h4 className={`text-lg font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                           {story.title}
                         </h4>
-                        <p className={`font-mono text-[10px] uppercase font-bold pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>BY {story.author}</p>
+                        <p className="font-mono text-[10px] uppercase font-bold pt-1 text-red-600">{story.badge}</p>
                         <NewsDate iso={story.date} darkMode={darkMode} className="pt-1" />
                       </div>
                     </div>
