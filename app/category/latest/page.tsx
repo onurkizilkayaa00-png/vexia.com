@@ -717,6 +717,7 @@ export default function LatestNewsPage() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const router = useRouter();
+  const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
@@ -727,6 +728,18 @@ export default function LatestNewsPage() {
 
   // Default olarak 40 haber göster, load more ile 40'ar artır
   const [visibleCount, setVisibleCount] = useState(40);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      if (y < 30) setScrollStage(0);
+      else if (y >= 30 && y < 100) setScrollStage(1);
+      else setScrollStage(2);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // "Follow us" menüsü dışarı tıklanınca kapansın
   useEffect(() => {
@@ -759,8 +772,12 @@ export default function LatestNewsPage() {
 
       {/* HEADER (ANASAYFA İLE BİREBİR AYNI YAPI, DESKTOP & MOBILE AYNI) */}
       <header
-        className={`w-full transition-all duration-300 z-40 border-b sticky top-[3px] shadow-xs py-2 ${
+        className={`w-full transition-all duration-300 z-40 border-b ${
           darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'
+        } ${
+          scrollStage === 2
+            ? 'fixed top-[3px] left-0 shadow-sm py-2'
+            : 'relative pt-4 pb-4 mt-[3px]'
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
@@ -772,7 +789,11 @@ export default function LatestNewsPage() {
                 darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
               }`}
             >
-              <div className="transition-all duration-300 flex items-center overflow-hidden w-6 opacity-100 mr-2">
+              <div
+                className={`transition-all duration-300 flex items-center overflow-hidden ${
+                  scrollStage === 2 ? 'w-6 opacity-100 mr-2' : 'w-0 opacity-0 pointer-events-none'
+                }`}
+              >
                 <Link href="/" className="block">
                   <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain cursor-pointer" />
                 </Link>
@@ -924,19 +945,43 @@ export default function LatestNewsPage() {
               )}
             </div>
 
-            {/* ORTA KISIM: TEXT LOGO (ANASAYFAYA YÖNLENİR) */}
-            <div
-              className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center px-4 pointer-events-auto h-6 opacity-100 z-10 ${
-                darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
-              }`}
-            >
-              <Link href="/" className="block h-full">
-                <img
-                  src="/logo-text.png"
-                  alt="The Vexia Text"
-                  className={`h-full w-auto object-contain cursor-pointer ${darkMode ? 'brightness-200 invert' : ''}`}
-                />
-              </Link>
+            {/* ORTA KISIM: LOGO */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16 sm:mt-25">
+              <div
+                className={`transition-all duration-300 flex items-center justify-center px-6 py-1 pointer-events-auto ${
+                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                } ${
+                  scrollStage === 0
+                    ? 'h-20 md:h-36 opacity-100'
+                    : scrollStage === 1
+                    ? 'h-10 opacity-50 -translate-y-1'
+                    : 'h-0 opacity-0 overflow-hidden hidden'
+                }`}
+              >
+                <Link href="/" className="block h-full">
+                  <img
+                    src={darkMode ? '/kırmızı_beyaz_logo.png' : '/logo.png'}
+                    alt="The Vexia Logo"
+                    className="h-full w-auto object-contain"
+                  />
+                </Link>
+              </div>
+
+              <div
+                className={`transition-all duration-300 px-4 pointer-events-auto ${
+                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                } ${
+                  scrollStage === 2 ? 'h-6 opacity-100 block -mt-11 sm:-mt-15' : 'h-0 opacity-0 overflow-hidden hidden'
+                }`}
+              >
+                <Link href="/" className="block h-full">
+                  <img
+                    src="/logo-text.png"
+                    alt="The Vexia Text"
+                    className={`h-full w-auto object-contain ${darkMode ? 'brightness-200 invert' : ''}`}
+                  />
+                </Link>
+              </div>
             </div>
 
             {/* SAĞ KISIM */}
@@ -1005,6 +1050,9 @@ export default function LatestNewsPage() {
           </div>
         </div>
       </header>
+
+      {/* Header sabitleme boşluğu */}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
 
       {/* MAIN CONTAINER */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-[50px] sm:pt-12 pb-16 space-y-10">
