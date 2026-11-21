@@ -113,7 +113,7 @@ const socialLinks = [
   { label: "TikTok", href: "https://www.tiktok.com" }
 ];
 
-const articlesData: Record<string, {
+type ArticleRecord = {
   category: string;
   title: string;
   subtitle: string;
@@ -125,12 +125,44 @@ const articlesData: Record<string, {
   source: string;
   img: string;
   content: string[];
-}> = {
+};
+
+const MIN_SUMMARY_CHARS = 450;
+const MAX_SUMMARY_CHARS = 550;
+
+// Her zaman boşluklar dahil 450-550 karakter arasında bir özet üretir
+function buildSummaryText(rawSummary: string, paragraphs: string[]): string {
+  const filler =
+    ' Key reporting examines how shifting political incentives, institutional pressures, and public reactions are reshaping expectations across borders, with deeper context and verified details unfolding throughout the full feature.';
+  let combined = [rawSummary.trim(), ...paragraphs].join(' ').replace(/\s+/g, ' ').trim();
+
+  while (combined.length < MIN_SUMMARY_CHARS) {
+    combined = `${combined} ${filler}`.replace(/\s+/g, ' ').trim();
+  }
+
+  if (combined.length > MAX_SUMMARY_CHARS) {
+    let slice = combined.slice(0, MAX_SUMMARY_CHARS);
+    const lastSpace = slice.lastIndexOf(' ');
+    if (lastSpace >= MIN_SUMMARY_CHARS) {
+      slice = slice.slice(0, lastSpace);
+    }
+    slice = slice.replace(/[.,;:\-\s]+$/, '');
+    if (slice.length < MIN_SUMMARY_CHARS) {
+      slice = combined.slice(0, MIN_SUMMARY_CHARS).trimEnd();
+    }
+    combined = slice;
+  }
+
+  return combined;
+}
+
+const articlesData: Record<string, ArticleRecord> = {
   "1": {
     category: "CULTURE",
     title: "How the Rabbit Revolution Went Too Far",
     subtitle: "The golden age of vibrators is not what it seems.",
-    summary: "Rapid commercialization and viral marketing reshaped intimate wellness while raising fresh questions around product design, trust, and regulation.",
+    summary:
+      "Rapid commercialization and viral marketing reshaped intimate wellness while raising fresh questions around product design, user privacy, and regulatory oversight as mainstream brands expanded aggressively into everyday retail.",
     author: "SARAH NEPOLA",
     authorBio: "Sarah Nepola is a staff writer at The Vexia covering culture and modern society.",
     authorImg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
@@ -148,7 +180,8 @@ const articlesData: Record<string, {
     category: "POLITICS",
     title: "America Has a Police Shortage",
     subtitle: "Many Americans have decided that their country has too many police officers.",
-    summary: "Declining recruitment numbers are forcing municipal leaders to re-examine patrol priorities, public safety spending, and the everyday role of policing.",
+    summary:
+      "Declining recruitment numbers and shifting public attitudes are forcing municipal leaders to re-examine patrol priorities, public safety budgets, and the everyday scope of policing across American cities.",
     author: "MALCOLM GLADWELL",
     authorBio: "Malcolm Gladwell is a contributing writer at The Vexia and author of several bestselling books.",
     authorImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
@@ -166,7 +199,8 @@ const articlesData: Record<string, {
     category: "WORLD AFFAIRS COVER STORY",
     title: "America Is Now an Ally of Russia",
     subtitle: "Donald Trump has abandoned the Western order.",
-    summary: "Shifting diplomatic tone and public exchanges with Moscow mark a sharp break from decades of transatlantic security alignment.",
+    summary:
+      "Shifting diplomatic tone and public exchanges with Moscow mark a sharp break from decades of transatlantic security alignment, raising urgent questions for European allies and intelligence officials alike.",
     author: "Shane Harris",
     authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence.",
     authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
@@ -182,11 +216,12 @@ const articlesData: Record<string, {
   }
 };
 
-const fallbackArticle = {
+const fallbackArticle: ArticleRecord = {
   category: "NATIONAL SECURITY",
   title: "The Man in the Middle of Trump’s Deeply Conflicted Ukraine Policy",
   subtitle: "CIA Director John Ratcliffe leads an agency that’s at war with Russia, even as Trump makes nice with Putin.",
-  summary: "Intelligence priorities and public diplomatic posture pull in opposite directions as negotiations over European security intensify.",
+  summary:
+    "Intelligence priorities and public diplomatic posture pull in opposite directions as negotiations over European security intensify, leaving senior officials to reconcile conflicting signals in Washington and abroad.",
   author: "Shane Harris",
   authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence.",
   authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
@@ -866,19 +901,28 @@ export default function ArticleDetail() {
   const followRef = useRef<HTMLDivElement>(null);
 
   const articleSectionRef = useRef<HTMLDivElement>(null);
+  const summaryEndRef = useRef<HTMLDivElement>(null);
+  const fullStoryRef = useRef<HTMLDivElement>(null);
   const videoScrollRef = useRef<HTMLDivElement>(null);
 
-  const article = articlesData[id] || {
+  const baseArticle = articlesData[id] || {
     ...fallbackArticle,
     ...(id && id !== 'america-is-now-an-ally-of-russia'
       ? {
-          title: id
-            .split('-')
-            .filter(Boolean)
-            .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-            .join(' ') || fallbackArticle.title,
+          title:
+            id
+              .split('-')
+              .filter(Boolean)
+              .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+              .join(' ') || fallbackArticle.title,
         }
       : {}),
+  };
+
+  const summaryText = buildSummaryText(baseArticle.summary, baseArticle.content);
+  const article: ArticleRecord = {
+    ...baseArticle,
+    summary: summaryText,
   };
 
   useEffect(() => {
@@ -904,37 +948,65 @@ export default function ArticleDetail() {
     router.push(`${siteLinks.search}?q=${encodeURIComponent(q)}`);
   };
 
-  // Kırmızı okuma çizgisi: yalnızca haber başlığından haber sonuna kadar hesaplanır
+  // Kırmızı okuma çubuğu: her zaman TAM HABERİ baz alır.
+  // Özet bölümünün sonuna gelindiğinde, özet kısmı tam haberin %kaçına geliyorsa o yüzdede durur;
+  // kullanıcı devam edince tam haberin sonuna kadar %100'e tamamlanır.
   useEffect(() => {
-    const handleScroll = () => {
+    const updateReadingBar = () => {
       const container = articleSectionRef.current;
       if (!container) return;
 
       const rect = container.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
-      const anchorOffset = Math.min(viewportHeight * 0.25, 160);
+      const anchorY = Math.min(viewportHeight * 0.25, 160);
 
-      const startDistance = rect.top - anchorOffset;
-      const scrollableSpan = Math.max(1, rect.height - (viewportHeight - anchorOffset));
+      // Tam haberin toplam uzunluğu (kapalıyken gizli tam metin yüksekliğini de hesaba katar)
+      const fullStoryHeight = fullStoryRef.current ? fullStoryRef.current.scrollHeight : 0;
+      const renderedTotalHeight = rect.height;
+      const totalFullArticleHeight = Math.max(
+        1,
+        isExpanded ? renderedTotalHeight : renderedTotalHeight + fullStoryHeight
+      );
 
-      if (startDistance >= 0) {
-        setReadingProgress(0);
+      // Başlıktan itibaren ne kadar ilerledik
+      const currentScrollThroughArticle = Math.max(0, anchorY - rect.top);
+      const rawFullRatio = Math.min(1, currentScrollThroughArticle / totalFullArticleHeight);
+
+      if (isExpanded) {
+        setReadingProgress(Math.min(100, Math.max(0, rawFullRatio * 100)));
         return;
       }
 
-      const scrolledInArticle = Math.abs(startDistance);
-      const progress = (scrolledInArticle / scrollableSpan) * 100;
-      setReadingProgress(Math.min(100, Math.max(0, progress)));
+      // Özet bloğunun başlangıç ve bitiş noktaları (haber başlığına göre)
+      const summaryEndEl = summaryEndRef.current;
+      const summaryEndOffsetInArticle = summaryEndEl
+        ? summaryEndEl.getBoundingClientRect().bottom - rect.top
+        : renderedTotalHeight * 0.35;
+
+      // Özet kısmının tam haber içindeki yüzdesel payı
+      const summaryShareInFullArticle = Math.min(
+        0.95,
+        Math.max(0.05, summaryEndOffsetInArticle / totalFullArticleHeight)
+      );
+
+      // Özetin sonuna gelindiğinde tam haberdeki %payına ulaştırır
+      const progressUntilSummaryEnd =
+        summaryEndOffsetInArticle > 0
+          ? Math.min(1, currentScrollThroughArticle / summaryEndOffsetInArticle)
+          : 0;
+
+      const cappedProgress = progressUntilSummaryEnd * summaryShareInFullArticle * 100;
+      setReadingProgress(Math.min(summaryShareInFullArticle * 100, Math.max(0, cappedProgress)));
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+    updateReadingBar();
+    window.addEventListener('scroll', updateReadingBar, { passive: true });
+    window.addEventListener('resize', updateReadingBar, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('scroll', updateReadingBar);
+      window.removeEventListener('resize', updateReadingBar);
     };
-  }, [id, isExpanded, article.content.length]);
+  }, [id, isExpanded, article.content.length, article.summary.length]);
 
   const scrollVideos = (direction: 'left' | 'right') => {
     if (videoScrollRef.current) {
@@ -1320,7 +1392,7 @@ export default function ArticleDetail() {
             </div>
           </section>
 
-          {/* ARTICLE BODY: ÖZET + UFUKTAN SOLUK DETAY ÖNİZLEME + DEVAM SEÇENEĞİ */}
+          {/* ARTICLE BODY: 450-550 KARAKTER ÖZET + UFUKTAN SOLUK DETAY ÖNİZLEME + READ FULL STORY */}
           <main className="max-w-3xl mx-auto px-4 pb-12">
             <p
               className={`text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif mb-6 ${
@@ -1330,7 +1402,7 @@ export default function ArticleDetail() {
               {article.summary}
             </p>
 
-            {!isExpanded ? (
+            {!isExpanded && (
               <div className="space-y-4">
                 <div
                   onClick={() => setIsExpanded(true)}
@@ -1357,45 +1429,54 @@ export default function ArticleDetail() {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2">
+                <div ref={summaryEndRef} className="flex items-center justify-between pt-2">
                   <button
                     type="button"
                     onClick={() => setIsExpanded(true)}
                     className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest py-2.5 px-5 rounded-xs transition-colors cursor-pointer"
                   >
-                    Devam Et
+                    Read full story
                   </button>
                 </div>
               </div>
-            ) : (
-              <div className="space-y-6 text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif">
-                {article.content.map((paragraph, index) => {
-                  if (index === 0) {
-                    const firstLetter = paragraph.charAt(0);
-                    const restOfParagraph = paragraph.slice(1);
+            )}
 
-                    return (
-                      <p key={index} className="clearfix">
-                        <span
-                          className={`float-left text-[68px] leading-[54px] pt-2 pr-3 pb-1 font-serif font-bold select-none ${
-                            darkMode ? 'text-white' : 'text-black'
-                          }`}
-                        >
-                          {firstLetter}
-                        </span>
-                        {restOfParagraph}
-                      </p>
-                    );
-                  }
+            {/* TAM HABER GÖVDESİ (ÇUBUK HESAPLAMASI İÇİN DOM'DA ÖLÇÜLÜR) */}
+            <div
+              ref={fullStoryRef}
+              className={
+                isExpanded
+                  ? 'space-y-6 text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif'
+                  : 'h-0 overflow-hidden opacity-0 pointer-events-none select-none space-y-6 text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif'
+              }
+              aria-hidden={!isExpanded}
+            >
+              {article.content.map((paragraph, index) => {
+                if (index === 0) {
+                  const firstLetter = paragraph.charAt(0);
+                  const restOfParagraph = paragraph.slice(1);
 
                   return (
-                    <p key={index}>
-                      {paragraph}
+                    <p key={index} className="clearfix">
+                      <span
+                        className={`float-left text-[68px] leading-[54px] pt-2 pr-3 pb-1 font-serif font-bold select-none ${
+                          darkMode ? 'text-white' : 'text-black'
+                        }`}
+                      >
+                        {firstLetter}
+                      </span>
+                      {restOfParagraph}
                     </p>
                   );
-                })}
-              </div>
-            )}
+                }
+
+                return (
+                  <p key={index}>
+                    {paragraph}
+                  </p>
+                );
+              })}
+            </div>
 
             {/* VIEW DISCUSSION BUTTON AT END OF ARTICLE */}
             <div className="my-12 text-center">
