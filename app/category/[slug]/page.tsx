@@ -1,37 +1,24 @@
-import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import CategoryTemplate from './CategoryTemplate';
-import { categoryContent } from './categoryData';
+import SearchClient from './SearchClient';
+import { buildSearchIndex } from '../category/[slug]/categoryData';
 
-type Props = { params: Promise<{ slug: string }> };
+// app/search/page.tsx  ->  /search?q=aranan-kelime
+// Header'daki arama kutusundan yazılan her kelime bu sayfaya gelir.
 
-// Sadece categoryData.ts içinde tanımlı kategoriler oluşturulur; diğer adresler 404 verir.
-export const dynamicParams = false;
+export const metadata: Metadata = {
+  title: 'Search | The Vexia',
+  description: 'Search The Vexia for news, analysis and biographies.',
+  alternates: { canonical: '/search' },
+  robots: { index: false, follow: true },
+};
 
-export function generateStaticParams() {
-  return Object.keys(categoryContent).map((slug) => ({ slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const content = categoryContent[slug];
-  if (!content) return {};
-  return {
-    title: `${content.title} | The Vexia`,
-    description: content.description,
-    alternates: { canonical: `/category/${slug}` },
-    openGraph: {
-      title: `${content.title} | The Vexia`,
-      description: content.description,
-      url: `/category/${slug}`,
-      type: 'website',
-    },
-  };
-}
-
-export default async function CategoryPage({ params }: Props) {
-  const { slug } = await params;
-  const content = categoryContent[slug];
-  if (!content) notFound();
-  return <CategoryTemplate content={content} />;
+export default function SearchPage() {
+  // Arama listesi sunucuda bir kez hazırlanır, tarayıcıya sadece gerekli alanlar gider
+  const items = buildSearchIndex();
+  return (
+    <Suspense fallback={null}>
+      <SearchClient items={items} />
+    </Suspense>
+  );
 }
