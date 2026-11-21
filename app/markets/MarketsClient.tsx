@@ -30,7 +30,15 @@ type RawAsset = {
   cap?: number;         // piyasa değeri (USD)
   color: string;        // ikon rengi
   regions?: RegionKey[];// hangi bölgede "yerel piyasa" olarak öne çıkar
+  img?: string;         // logo (kripto paralarda CoinGecko'dan gelir)
+  spark?: number[];     // son 7 günün fiyatları (CoinGecko)
+  rank?: number;        // piyasa değeri sıralaması
+  high?: number;        // 24 saatlik en yüksek
+  low?: number;         // 24 saatlik en düşük
 };
+
+// CoinGecko'dan gelen kripto verisi (app/markets/page.tsx sunucuda çeker ve buraya iletir)
+export type LiveCoin = RawAsset;
 
 const ASSETS: RawAsset[] = [
   // Endeksler
@@ -152,6 +160,10 @@ function seeded(str: string) {
 
 // Son 7 güne ait çizgi: başlangıçtan bugünkü değere doğru dalgalı bir yol
 function series(a: RawAsset, n = 28) {
+  if (a.spark && a.spark.length > 1) {
+    const step = Math.max(1, Math.floor(a.spark.length / 42));
+    return a.spark.filter((_, i) => i % step === 0 || i === a.spark!.length - 1);
+  }
   const r = seeded(a.id);
   const pct = isBond(a) ? a.d7 / 100 / a.price : a.d7 / 100;
   const start = a.price / (1 + pct || 1);
@@ -179,6 +191,9 @@ function Spark({ data, up, w = 120, h = 36 }: { data: number[]; up: boolean; w?:
 }
 
 function Icon({ a }: { a: RawAsset }) {
+  if (a.img) {
+    return <img src={a.img} alt="" width={28} height={28} loading="lazy" className="flex-none w-7 h-7 rounded-full bg-white object-contain" />;
+  }
   const txt = a.sym.replace(/[^A-Z0-9]/g, '').slice(0, a.cat === 'currencies' ? 3 : 2);
   return (
     <span
@@ -193,6 +208,9 @@ function Icon({ a }: { a: RawAsset }) {
 
 // Günün en düşük / en yüksek aralığında fiyatın yeri
 function dayRange(a: RawAsset) {
+  if (a.high && a.low && a.high > a.low) {
+    return { low: a.low, high: a.high, pos: Math.min(1, Math.max(0, (a.price - a.low) / (a.high - a.low))) };
+  }
   const r = seeded(a.id + 'r');
   const move = Math.abs(isBond(a) ? a.d1 / 100 / a.price : a.d1 / 100);
   const low = a.price * (1 - move * (0.6 + r() * 0.6) - 0.002);
@@ -204,7 +222,14 @@ function dayRange(a: RawAsset) {
 /* SAYFA                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function MarketsClient({ country }: { country: string }) {
+const PAGE_SIZE = 50;
+const isStable = (a: RawAsset) => a.cat === 'crypto' && a.price > 0.97 && a.price < 1.03 && Math.abs(a.d7) < 1;
+
+export default function MarketsClient({ country, crypto }: { country: string; crypto?: LiveCoin[] | null }) {
+  // Kripto: CoinGecko'dan ilk 200 coin geldiyse onlar, gelmediyse yedek liste kullanılır
+  const live = !!(crypto && crypto.length);
+  const assets = useMemo(() => (live ? [...ASSETS.filter((a) => a.cat !== 'crypto'), ...crypto!] : ASSETS), [live, crypto]);
+  const [page, setPage] = useState(0);
   const [darkMode, setDarkMode] = useState(false);
   const region = regionFor(country);
   const regionLabel = REGION_LABEL[region];
@@ -238,11 +263,13 @@ export default function MarketsClient({ country }: { country: string }) {
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let list = ASSETS.filter((a) => {
+    let list = assets.filter((a) => {
       if (cat === 'favorites' && !favs.includes(a.id)) return false;
       if (cat === 'local' && !isLocal(a)) return false;
       if (cat !== 'all' && cat !== 'favorites' && cat !== 'local' && a.cat !== cat) return false;
       if (q && !(`${a.sym} ${a.name}`.toLowerCase().includes(q))) return false;
+      // "All" sekmesinde sadece ilk 10 kripto; tamamı Crypto sekmesinde
+      if (cat === 'all' && !q && a.cat === 'crypto' && (a.rank ?? 0) > 10) return false;
       return true;
     });
     if (sort) {
@@ -258,17 +285,25 @@ export default function MarketsClient({ country }: { country: string }) {
     }
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cat, query, sort, favs, period, region]);
+  }, [cat, query, sort, favs, period, region, assets]);
+
+  // Liste değişince ilk sayfaya dön
+  useEffect(() => { setPage(0); }, [cat, query, sort]);
+  const pageCount = Math.ceil(rows.length / PAGE_SIZE);
+  const pageRows = rows.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const showsCrypto = rows.some((a) => a.cat === 'crypto');
 
   const toggleSort = (key: SortKey) =>
     setSort((s) => (!s || s.key !== key ? { key, dir: -1 } : s.dir === -1 ? { key, dir: 1 } : null));
 
   // Üst özet kartları
-  const tradable = ASSETS.filter((a) => a.cat !== 'bonds' && !['usdt', 'usdc'].includes(a.id));
-  const topList = regionLabel ? [...ASSETS.filter(isLocal).slice(0, 2), ASSETS.find((a) => a.id === 'btc')!] : ['spx', 'xau', 'btc'].map((id) => ASSETS.find((a) => a.id === id)!);
+  // Kazanan / kaybedenler: tahviller, sabit coinler ve ilk 100 dışındaki küçük coinler hariç
+  const tradable = assets.filter((a) => a.cat !== 'bonds' && !isStable(a) && (a.rank ?? 0) <= 100);
+  const btc = assets.find((a) => a.cat === 'crypto' && a.sym === 'BTC')!;
+  const topList = regionLabel ? [...assets.filter(isLocal).slice(0, 2), btc] : [assets.find((a) => a.id === 'spx')!, assets.find((a) => a.id === 'xau')!, btc];
   const gainers = [...tradable].sort((a, b) => chgPct(b) - chgPct(a)).slice(0, 3);
   const losers = [...tradable].sort((a, b) => chgPct(a) - chgPct(b)).slice(0, 3);
-  const active = [...ASSETS].filter((a) => a.vol).sort((a, b) => (b.vol || 0) - (a.vol || 0)).slice(0, 3);
+  const active = [...assets].filter((a) => a.vol).sort((a, b) => (b.vol || 0) - (a.vol || 0)).slice(0, 3);
 
   const indicesHeat = ASSETS.filter((a) => a.cat === 'indices');
 
@@ -399,7 +434,7 @@ export default function MarketsClient({ country }: { country: string }) {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((a) => {
+                {pageRows.map((a) => {
                   const c = chgOf(a);
                   const good = isBond(a) ? c <= 0 : c >= 0;
                   const rg = dayRange(a);
@@ -418,6 +453,7 @@ export default function MarketsClient({ country }: { country: string }) {
                       </td>
                       <td className="py-3 px-2">
                         <div className="flex items-center gap-3">
+                          {a.rank && cat === 'crypto' && <span className={`font-mono text-[11px] w-6 text-right ${muted}`}>{a.rank}</span>}
                           <Icon a={a} />
                           <div className="font-sans leading-tight">
                             <span className={`font-semibold text-[14px] ${strong}`}>{a.sym}</span>{' '}
@@ -449,6 +485,29 @@ export default function MarketsClient({ country }: { country: string }) {
                 })}
               </tbody>
             </table>
+            {pageCount > 1 && (
+              <nav className="flex items-center justify-center gap-1.5 pt-6 font-mono text-xs" aria-label="Pages">
+                <button type="button" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} className={`w-9 h-9 rounded-lg border cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${line}`} aria-label="Previous page">‹</button>
+                {Array.from({ length: pageCount }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setPage(i)}
+                    aria-current={i === page ? 'page' : undefined}
+                    className={`w-9 h-9 rounded-lg font-bold cursor-pointer ${i === page ? 'bg-red-600 text-white' : `border ${line} ${muted} hover:text-red-600`}`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+                <button type="button" onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))} disabled={page === pageCount - 1} className={`w-9 h-9 rounded-lg border cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${line}`} aria-label="Next page">›</button>
+              </nav>
+            )}
+            {showsCrypto && live && (
+              <p className={`pt-4 text-right font-sans text-[11px] ${muted}`}>
+                Crypto data provided by{' '}
+                <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer" className="underline hover:text-red-600">CoinGecko</a>
+              </p>
+            )}
             {rows.length === 0 && (
               <p className={`py-14 text-center font-sans text-sm ${muted}`}>
                 {cat === 'favorites' ? 'Tap the ☆ next to a market to add it to your favorites.' : `No markets match “${query}”.`}
