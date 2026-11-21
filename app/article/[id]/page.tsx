@@ -4,6 +4,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
+// Biyografi sayfaları (ANALYST OF THE WEEK kartından gelir: /article/bio-...)
+// Bu dosya app/article/[id]/page.tsx, categoryData ise app/category/[slug]/categoryData.ts konumunda.
+import { getPersonBiography } from '../../category/[slug]/categoryData';
 
 const videoExplainers = [
   {
@@ -130,8 +133,24 @@ type ArticleRecord = {
 const MIN_SUMMARY_CHARS = 450;
 const MAX_SUMMARY_CHARS = 550;
 
-function buildSummaryText(rawSummary: string, paragraphs: string[]): string {
+// "2026-11-19T11:04" -> "NOVEMBER 19, 2026, 11:04 AM ET"
+const FULL_MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+function formatArticleDate(iso: string): string {
+  const [d, t = ''] = iso.split('T');
+  const [y, m, day] = d.split('-').map(Number);
+  if (!y || !m || !day) return '';
+  let time = '';
+  if (t) {
+    const [hh, mm] = t.split(':').map(Number);
+    const h12 = hh % 12 === 0 ? 12 : hh % 12;
+    time = `, ${h12}${mm ? `:${String(mm).padStart(2, '0')}` : ''} ${hh < 12 ? 'AM' : 'PM'} ET`;
+  }
+  return `${FULL_MONTHS[m - 1]} ${day}, ${y}${time}`;
+}
+
+function buildSummaryText(rawSummary: string, paragraphs: string[], backupOverride?: string): string {
   const backupSummary =
+    backupOverride?.trim() ||
     "This report examines how shifting diplomatic rhetoric, public exchanges, and strategic disagreements are reshaping alliances and policy priorities. Drawing on recent developments and institutional reactions, it highlights the core tensions driving the debate and outlines what observers are watching next as events continue to unfold across diplomatic and political channels.";
 
   let text = [rawSummary.trim(), paragraphs[0]?.trim() || '', backupSummary]
@@ -922,7 +941,25 @@ export default function ArticleDetail() {
   const seenAtExpandRef = useRef(0);
   const videoScrollRef = useRef<HTMLDivElement>(null);
 
-  const baseArticle = articlesData[id] || {
+  // Kişi biyografisi mi? (ANALYST / VISIONARY OF THE WEEK kartından gelen adresler)
+  const bio = articlesData[id] ? null : getPersonBiography(id);
+  const bioArticle: ArticleRecord | null = bio
+    ? {
+        category: `BIOGRAPHY · ${bio.person.label}`,
+        title: bio.person.name,
+        subtitle: bio.subtitle,
+        summary: bio.person.bio.replace(/(\.\.\.|…)\s*$/, '').trim() + '.',
+        author: 'The Vexia',
+        authorBio: '',
+        authorImg: '',
+        date: formatArticleDate(bio.date),
+        source: bio.source,
+        img: bio.person.img,
+        content: bio.content,
+      }
+    : null;
+
+  const baseArticle = articlesData[id] || bioArticle || {
     ...fallbackArticle,
     ...(id && id !== 'america-is-now-an-ally-of-russia'
       ? {
@@ -936,7 +973,12 @@ export default function ArticleDetail() {
       : {}),
   };
 
-  const summaryText = buildSummaryText(baseArticle.summary, baseArticle.content);
+  // Biyografilerde özet, diplomasi metniyle değil biyografinin kendi paragraflarıyla tamamlanır
+  const summaryText = buildSummaryText(
+    baseArticle.summary,
+    baseArticle.content,
+    bio ? baseArticle.content.slice(1).join(' ') : undefined
+  );
   const article: ArticleRecord = {
     ...baseArticle,
     summary: summaryText,
@@ -1376,7 +1418,7 @@ export default function ArticleDetail() {
                 alt={article.title}
                 width={993}
                 height={442}
-                className="w-full h-full object-cover"
+                className={`w-full h-full object-cover ${bio ? 'object-[center_25%]' : ''}`}
               />
             </div>
             <p className={`text-[10px] font-sans tracking-wide mt-2 ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>
