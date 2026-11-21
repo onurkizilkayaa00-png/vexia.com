@@ -5027,6 +5027,38 @@ export function getPersonBiography(id: string): PersonBiography | null {
       content
     };
   }
+
+  // Biographies sayfasındaki kişi kartları (biographyPeople)
+  const entry = biographyPeople.find((b) => biographyArticleId(b) === id);
+  if (entry) {
+    const person: Person = {
+      label: entry.profession.toUpperCase(),
+      img: entry.img,
+      alt: entry.name,
+      name: entry.name,
+      role: entry.profession,
+      bio: `${entry.profession}, born ${entry.birthYear} in ${entry.country}`
+    };
+    const extra = personBiographies[id];
+    return {
+      id,
+      person,
+      categoryTitle: "Biographies",
+      categorySlug: "biographies",
+      subtitle: extra?.subtitle || `${entry.profession} · Born ${entry.birthYear} · ${entry.country}`,
+      date: extra?.date || categoryContent["biographies"]?.top.hero.date || "",
+      source: extra?.source || `${entry.name} / The Vexia`,
+      content: extra?.content?.length
+        ? extra.content
+        : entry.biography?.length
+        ? entry.biography
+        : [
+            `${entry.name} is featured in The Vexia's Biographies collection. Born in ${entry.birthYear} in ${entry.country}, ${entry.name} is known for work as ${withArticle(entry.profession.toLowerCase())}.`,
+            `This profile brings together the key facts about ${entry.name}'s life and career, from early years in ${entry.country} to the work that made ${entry.name} a widely recognized name.`,
+            `The Vexia's biography pages are updated as new information becomes available, offering readers a clear starting point for learning about the people shaping culture, sport and entertainment.`
+          ]
+    };
+  }
   return null;
 }
 
@@ -5095,5 +5127,57 @@ export function buildSearchIndex(): SearchItem[] {
       }
     }
   }
+
+  // Biographies sayfasındaki kişiler
+  for (const b of biographyPeople) {
+    const bio = getPersonBiography(biographyArticleId(b));
+    if (!bio) continue;
+    add({
+      articleId: bio.id,
+      title: b.name,
+      subtitle: bio.subtitle,
+      tag: b.profession.toUpperCase(),
+      category: "Biographies",
+      categorySlug: "biographies",
+      img: b.img,
+      alt: b.name,
+      date: bio.date
+    });
+  }
   return items;
 }
+
+
+// =====================================================================
+// BIOGRAPHIES SAYFASI KİŞİ KARTLARI (app/category/biographies)
+// Kart tıklanınca /article/bio-<isim-slug> adresinde biyografi açılır.
+// Uzun metin için "biography" alanına paragraf ekle ya da personBiographies'e kayıt ekle.
+// =====================================================================
+
+export type BiographyEntry = {
+  id: number;
+  name: string;
+  profession: string;
+  birthYear: string;
+  country: string;
+  img: string;
+  articleId?: string;
+  biography?: string[];
+};
+
+export const biographyArticleId = (b: BiographyEntry) => b.articleId || `bio-${slugify(b.name)}`;
+
+export const biographyPeople: BiographyEntry[] = [
+  { id: 1, name: "Adam Driver", profession: "Actor", birthYear: "1983", country: "USA", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+  { id: 2, name: "Amber Heard", profession: "Actor", birthYear: "1986", country: "USA", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+  { id: 3, name: "Al Pacino", profession: "Actor", birthYear: "1940", country: "USA", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" },
+  { id: 4, name: "Audrey Hepburn", profession: "Actor", birthYear: "1929", country: "Belgium", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" },
+  { id: 5, name: "Brad Pitt", profession: "Actor", birthYear: "1963", country: "USA", img: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80" },
+  { id: 6, name: "Beyoncé", profession: "Singer", birthYear: "1981", country: "USA", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
+  { id: 7, name: "Cristiano Ronaldo", profession: "Athlete", birthYear: "1985", country: "Portugal", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
+  { id: 8, name: "Cem Yılmaz", profession: "Actor / Comedian", birthYear: "1973", country: "Turkey", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
+  { id: 9, name: "Cate Blanchett", profession: "Actor", birthYear: "1969", country: "Australia", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
+  { id: 10, name: "Christopher Nolan", profession: "Director", birthYear: "1970", country: "United Kingdom", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80" },
+  { id: 11, name: "Dua Lipa", profession: "Singer", birthYear: "1995", country: "United Kingdom", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+  { id: 12, name: "Serena Williams", profession: "Athlete", birthYear: "1981", country: "USA", img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80" }
+];
