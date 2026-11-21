@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PoemDetail from '../../_components/PoemDetail';
-import { ALL_POEMS, getPoem } from '../../_components/poetryData';
+import { ALL_POEMS, POETRY_HREF, getPoem } from '../../_components/poetryData';
+import { breadcrumbLd, ldJson } from '../../_components/seo';
 
 // app/poem/[slug]/page.tsx  ->  /poem/the-raven
 // Tasarım: app/_components/PoemDetail.tsx · Veri: app/_components/poetryData.ts
@@ -62,7 +63,7 @@ export default async function PoemPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: ldJson([jsonLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Poetry', path: POETRY_HREF }, { name: poem.title, path: `/poem/${slug}` }])]) }}
       />
       <PoemDetail slug={slug} />
     </>
