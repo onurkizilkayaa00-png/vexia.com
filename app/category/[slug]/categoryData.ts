@@ -5200,5 +5200,14 @@ export const biographyPeople: BiographyEntry[] = [
   { id: 9, name: "Cate Blanchett", profession: "Actor", birthYear: "1969", country: "Australia", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
   { id: 10, name: "Christopher Nolan", profession: "Director", birthYear: "1970", country: "United Kingdom", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80" },
   { id: 11, name: "Dua Lipa", profession: "Singer", birthYear: "1995", country: "United Kingdom", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
-  { id: 12, name: "Serena Williams", profession: "Athlete", birthYear: "1981", country: "USA", img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80" }
+  { id: 12, name: "Serena Williams", profession: "Athlete", birthYear: "1981", country: "USA", img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80" },
+  {
+    id: 13, name: "Timothée Chalamet", profession: "Actor", birthYear: "1995", country: "USA",
+    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    biography: [
+      "Timothée Chalamet is an American actor born in 1995 in New York City. He studied at the Fiorello H. LaGuardia High School of Music & Art and Performing Arts before building a career that moved quickly from television roles to leading parts in film.",
+      "His breakthrough came with Call Me by Your Name (2017), which earned him an Academy Award nomination for Best Actor. He followed it with acclaimed performances in Lady Bird and Little Women, establishing himself as one of the most closely watched actors of his generation.",
+      "Chalamet stepped into blockbuster territory as Paul Atreides in Denis Villeneuve's Dune and Dune: Part Two, and took the title role in Wonka. Balancing large-scale franchises with character-driven work, he has become a defining leading man in contemporary Hollywood."
+    ]
+  }
 ];
