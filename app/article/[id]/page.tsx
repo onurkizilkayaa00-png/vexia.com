@@ -966,18 +966,25 @@ export default function ArticleDetail() {
     router.push(`${siteLinks.search}?q=${encodeURIComponent(q)}`);
   };
 
-  // Haberin devamını aç; o anki okuma ilerlemesini taban olarak kaydet (çubuk aynı yerde kalsın)
+  // Haberin devamını aç. Sayfa olduğu yerde (özette) kalsın, devam alttan açılsın.
+  const scrollYBeforeExpandRef = useRef(0);
   const expandStory = () => {
-    const c = articleSectionRef.current;
-    seenAtExpandRef.current = c ? Math.max(0, window.innerHeight - c.getBoundingClientRect().top) : 0;
+    scrollYBeforeExpandRef.current = window.scrollY;
     setIsExpanded(true);
   };
+  useEffect(() => {
+    if (!isExpanded) return;
+    const y = scrollYBeforeExpandRef.current;
+    // Tarayıcı kaydırmayı kaydırsa bile tıklama anındaki konuma geri dön
+    window.scrollTo({ top: y, behavior: 'auto' });
+    const raf = requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
+    return () => cancelAnimationFrame(raf);
+  }, [isExpanded]);
 
-  // Kırmızı okuma çubuğu (tam haberin uzunluğuna göre):
-  //  - Başlık + görsel + özet, tam haberin belli bir yüzdesidir (örn. %30). Özet kapalıyken scroll ettikçe
-  //    çubuk sadece o yüzdeye kadar dolar ve orada KALIR; devam açılmadan asla %100 olmaz.
-  //  - "Read full story" ile devam açılınca çubuk aynı yerde kalır (zıplamaz). Sonra scroll ettikçe
-  //    haberin devamı ne kadar görünürse çubuk o kadar iner.
+  // Kırmızı okuma çubuğu: haberin NERESİNDE olduğumuzu gösterir (tam haberin uzunluğuna göre).
+  //  - Başlık + görsel + özet, tam haberin belli bir yüzdesidir (örn. %30).
+  //  - Devam kapalıyken çubuk en fazla özetin yüzdesine kadar gider ve orada kalır.
+  //  - Devam açıkken çubuk, ekranın haberde bulunduğu yere göre hem iner hem çıkar (yukarı çıkınca geri çekilir).
   //  - Haberin sonu ekranda göründüğü anda %100 olur.
   useEffect(() => {
     const updateReadingBar = () => {
@@ -1009,27 +1016,12 @@ export default function ArticleDetail() {
       }
       endOffset = Math.max(summaryEndOffset / 0.95, endOffset);
 
-      // Özetin tam haber içindeki payı (örn. 0.30)
-      const share = summaryEndOffset / endOffset;
-
-      // Ekranın alt kenarı haber alanının başından ne kadar aşağıda
+      // Ekranın alt kenarı haber alanının başından ne kadar aşağıda: haberin neresindeyiz
       const seen = Math.max(0, viewportHeight - rect.top);
+      let ratio = Math.min(1, seen / endOffset);
 
-      let ratio: number;
-      if (seen <= summaryEndOffset) {
-        // Başlık, görsel, özet: scroll ettikçe artar
-        ratio = seen / endOffset;
-      } else if (!isExpanded) {
-        // Devam kapalı: özetin payında sabit kalır
-        ratio = share;
-      } else {
-        // Devam açık: tıklama anındaki konumdan itibaren, haber sonu görünene kadar share -> %100
-        const base = Math.max(summaryEndOffset, seenAtExpandRef.current);
-        if (seen <= base) ratio = share;
-        else ratio = share + (1 - share) * Math.min(1, (seen - base) / Math.max(1, endOffset - base));
-      }
-      // Haberin sonu ekranda görününce kesin %100
-      if (isExpanded && endRect.top <= viewportHeight) ratio = 1;
+      // Devam kapalıyken özetin payını aşma
+      if (!isExpanded) ratio = Math.min(ratio, summaryEndOffset / endOffset);
 
       setReadingProgress(Math.min(100, Math.max(0, ratio * 100)));
     };
@@ -1318,20 +1310,23 @@ export default function ArticleDetail() {
         </header>
 
         {/* HABER BAŞLIĞINDAN HABER SONUNA KADAR UZANAN ALAN */}
-        <div ref={articleSectionRef} className="relative">
+        <div ref={articleSectionRef} className="relative" style={{ overflowAnchor: 'none' }}>
           {/* SAĞ TARAFTAKİ DİKEY OKUMA İLERLEME ÇUBUĞU */}
-          <div
-            aria-hidden="true"
-            className={`hidden xl:block pointer-events-none absolute right-64 top-10 bottom-10 w-[3px] z-20 transition-opacity duration-200 ${
-              showReadingBar ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <div className={`w-full h-full rounded-full relative ${darkMode ? 'bg-neutral-800' : 'bg-gray-200'}`}>
-              <div
-                className="bg-red-600 w-full transition-all duration-150 ease-out relative rounded-full"
-                style={{ height: `${readingProgress}%` }}
-              >
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 bg-red-600 rounded-full shadow-md"></div>
+          {/* Haber alanı boyunca uzanan şerit; içindeki çubuk ekrana yapışık (sticky) olduğundan
+              çizginin başı ve sonu kullanıcı nerede olursa olsun ekranda görünür */}
+          <div aria-hidden="true" className="hidden xl:block pointer-events-none absolute right-64 top-0 bottom-0 w-[3px] z-20">
+            <div
+              className={`sticky top-28 h-[calc(100vh-9rem)] transition-opacity duration-200 ${
+                showReadingBar ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <div className={`w-full h-full rounded-full relative ${darkMode ? 'bg-neutral-800' : 'bg-gray-200'}`}>
+                <div
+                  className="bg-red-600 w-full transition-all duration-150 ease-out relative rounded-full"
+                  style={{ height: `${readingProgress}%` }}
+                >
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 bg-red-600 rounded-full shadow-md"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -1431,14 +1426,14 @@ export default function ArticleDetail() {
 
           {/* ARTICLE BODY: KIRMIZI ÖZET BAŞLIĞI + TIRNAKLI 450-550 KARAKTER ÖZET + READ FULL STORY */}
           <main className="max-w-3xl mx-auto px-4 pb-12">
-            <div ref={summaryBlockRef} className="mb-6">
+            <div ref={summaryBlockRef} className="mb-8">
               <div className="mb-2">
-                <span className="text-[11px] font-sans font-bold tracking-widest text-red-600 uppercase">
+                <span className="text-[14px] sm:text-[15px] font-sans font-bold tracking-[0.25em] text-red-600 uppercase">
                   THE BRIEF
                 </span>
               </div>
               <blockquote
-                className={`text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif italic pl-4 border-l-2 ${
+                className={`text-[23px] sm:text-[27px] leading-[34px] sm:leading-[41px] font-serif italic pl-5 border-l-[3px] ${
                   darkMode ? 'text-neutral-200 border-neutral-700' : 'text-gray-900 border-gray-300'
                 }`}
               >
