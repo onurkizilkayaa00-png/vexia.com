@@ -9,6 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { categories, siteLinks, socialLinks } from '../category/[slug]/categoryData';
+import { useDarkMode } from './useDarkMode';
 
 // ---------- İçerik yardımcıları (sayfa dosyalarında kullanılır) ----------
 
@@ -70,7 +71,7 @@ export default function StaticPage({ eyebrow, title, intro, updated, sections = 
   const [followOpen, setFollowOpen] = useState(false);
   const followRef = useRef<HTMLDivElement>(null);
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useDarkMode();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
 
