@@ -99,13 +99,13 @@ const ASSETS: RawAsset[] = [
   { id: 'tr10', sym: 'TR10Y', name: 'Turkey 10-year bond', cat: 'bonds', price: 30.85, d1: -12, d7: -35, d30: -88, dec: 2, color: '#e11d48', regions: ['TR'] },
 ];
 
-const CATS: { key: 'all' | 'favorites' | 'local' | Cat; label: string }[] = [
-  { key: 'all', label: 'All' },
+// Sekme sırası: en çok ilgi gören Crypto başta. "Local" sekmesi ziyaretçinin ülkesinin adıyla görünür (ör. Turkey).
+const CATS: { key: 'favorites' | 'local' | Cat; label: string }[] = [
+  { key: 'crypto', label: 'Crypto' },
   { key: 'local', label: 'Local' },
   { key: 'indices', label: 'Indices' },
   { key: 'commodities', label: 'Commodities' },
   { key: 'currencies', label: 'Currencies' },
-  { key: 'crypto', label: 'Crypto' },
   { key: 'bonds', label: 'Bonds' },
   { key: 'favorites', label: '★ Favorites' },
 ];
@@ -222,20 +222,18 @@ function dayRange(a: RawAsset) {
 /* SAYFA                                                                */
 /* ------------------------------------------------------------------ */
 
-const PAGE_SIZE = 50;
 const isStable = (a: RawAsset) => a.cat === 'crypto' && a.price > 0.97 && a.price < 1.03 && Math.abs(a.d7) < 1;
 
 export default function MarketsClient({ country, crypto }: { country: string; crypto?: LiveCoin[] | null }) {
   // Kripto: CoinGecko'dan ilk 200 coin geldiyse onlar, gelmediyse yedek liste kullanılır
   const live = !!(crypto && crypto.length);
   const assets = useMemo(() => (live ? [...ASSETS.filter((a) => a.cat !== 'crypto'), ...crypto!] : ASSETS), [live, crypto]);
-  const [page, setPage] = useState(0);
   const [darkMode, setDarkMode] = useState(false);
   const region = regionFor(country);
   const regionLabel = REGION_LABEL[region];
   const isLocal = (a: RawAsset) => !!a.regions?.includes(region);
 
-  const [cat, setCat] = useState<(typeof CATS)[number]['key']>('all');
+  const [cat, setCat] = useState<(typeof CATS)[number]['key']>('crypto');
   const [period, setPeriod] = useState<Period>('d1');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
@@ -266,10 +264,8 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
     let list = assets.filter((a) => {
       if (cat === 'favorites' && !favs.includes(a.id)) return false;
       if (cat === 'local' && !isLocal(a)) return false;
-      if (cat !== 'all' && cat !== 'favorites' && cat !== 'local' && a.cat !== cat) return false;
+      if (cat !== 'favorites' && cat !== 'local' && a.cat !== cat) return false;
       if (q && !(`${a.sym} ${a.name}`.toLowerCase().includes(q))) return false;
-      // "All" sekmesinde sadece ilk 10 kripto; tamamı Crypto sekmesinde
-      if (cat === 'all' && !q && a.cat === 'crypto' && (a.rank ?? 0) > 10) return false;
       return true;
     });
     if (sort) {
@@ -279,18 +275,11 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
         const a = val(x), b = val(y);
         return (typeof a === 'string' ? a.localeCompare(b as string) : (a as number) - (b as number)) * sort.dir;
       });
-    } else if (cat === 'all' && regionLabel) {
-      // Varsayılan: yerel piyasalar en üstte
-      list = [...list.filter(isLocal), ...list.filter((a) => !isLocal(a))];
     }
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cat, query, sort, favs, period, region, assets]);
 
-  // Liste değişince ilk sayfaya dön
-  useEffect(() => { setPage(0); }, [cat, query, sort]);
-  const pageCount = Math.ceil(rows.length / PAGE_SIZE);
-  const pageRows = rows.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
   const showsCrypto = rows.some((a) => a.cat === 'crypto');
 
   const toggleSort = (key: SortKey) =>
@@ -434,7 +423,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                 </tr>
               </thead>
               <tbody>
-                {pageRows.map((a) => {
+                {rows.map((a) => {
                   const c = chgOf(a);
                   const good = isBond(a) ? c <= 0 : c >= 0;
                   const rg = dayRange(a);
@@ -485,23 +474,6 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                 })}
               </tbody>
             </table>
-            {pageCount > 1 && (
-              <nav className="flex items-center justify-center gap-1.5 pt-6 font-mono text-xs" aria-label="Pages">
-                <button type="button" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} className={`w-9 h-9 rounded-lg border cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${line}`} aria-label="Previous page">‹</button>
-                {Array.from({ length: pageCount }, (_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setPage(i)}
-                    aria-current={i === page ? 'page' : undefined}
-                    className={`w-9 h-9 rounded-lg font-bold cursor-pointer ${i === page ? 'bg-red-600 text-white' : `border ${line} ${muted} hover:text-red-600`}`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
-                <button type="button" onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))} disabled={page === pageCount - 1} className={`w-9 h-9 rounded-lg border cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${line}`} aria-label="Next page">›</button>
-              </nav>
-            )}
             {showsCrypto && live && (
               <p className={`pt-4 text-right font-sans text-[11px] ${muted}`}>
                 Crypto data provided by{' '}
