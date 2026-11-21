@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useDarkMode } from '../../_components/useDarkMode';
 import { useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
 
@@ -718,7 +719,7 @@ export default function LatestNewsPage() {
 
   const router = useRouter();
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useDarkMode(); // koyu mod tüm sayfalarda ortak
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
   const [searchOpen, setSearchOpen] = useState(false);
