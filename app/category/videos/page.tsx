@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { categories, categoryContent, siteLinks, socialLinks } from '../[slug]/categoryData';
 import ShortsModal from '../[slug]/ShortsModal';
+import { useDarkMode } from '../../_components/useDarkMode';
 
 /* ------------------------------------------------------------------ */
 /*  DATA                                                               */
@@ -656,7 +657,7 @@ export default function VideoPage() {
   const [shortsCanRight, setShortsCanRight] = useState(true);
 
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useDarkMode();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
@@ -687,17 +688,6 @@ export default function VideoPage() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('vexia-theme');
-      if (saved === 'dark') setDarkMode(true);
-    } catch {}
-  }, []);
-
-  useEffect(() => {
-    try { localStorage.setItem('vexia-theme', darkMode ? 'dark' : 'light'); } catch {}
-  }, [darkMode]);
 
   useEffect(() => {
     setFollowing(false);
