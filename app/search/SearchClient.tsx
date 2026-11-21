@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useDarkMode } from '../_components/useDarkMode';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { categories, siteLinks, socialLinks, type SearchItem } from '../category/[slug]/categoryData';
 
@@ -62,7 +63,7 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Header (sayfanın diğer sayfalarla ortak üst kısmı)
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useDarkMode(); // koyu mod tüm sayfalarda ortak
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
   const [searchOpen, setSearchOpen] = useState(false);
