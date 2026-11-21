@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useDarkMode } from '../../_components/useDarkMode';
 import { useRouter } from 'next/navigation';
 import { categories, categoryHrefForTag, personHref, siteLinks, socialLinks, type CategoryContent, type Story } from './categoryData';
 import ShortsModal from './ShortsModal';
@@ -62,7 +63,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
   const [followOpen, setFollowOpen] = useState(false);
   const followRef = useRef<HTMLDivElement>(null);
   const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useDarkMode(); // koyu mod tüm sayfalarda ortak
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
 
