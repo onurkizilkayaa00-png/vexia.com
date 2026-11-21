@@ -2,85 +2,125 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { createPortal } from 'react-dom';
 
-// Video Story Veritabanı
+// Video veritabanı (anasayfa.tsx ile uyumlu)
 const videoExplainers = [
   {
     id: 1,
-    title: "European Security Council: New idea or a repackaged hybrid toolbox?",
-    duration: "02:29",
-    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    date: "2026-11-19T08:45",
+    title: "EU and Canada 'stronger together' - Carney speaks to EU Parliament",
+    img: "https://i.ytimg.com/vi/WLdJh67rJIU/hqdefault.jpg",
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/WLdJh67rJIU"
   },
   {
     id: 2,
-    title: "The EU agrees on new Return Order, longer detention and return hubs",
-    duration: "02:42",
-    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    date: "2026-11-19T07:20",
+    title: "'Send them back' chants in EU Parliament after anti-migrant bill passes",
+    img: "https://i.ytimg.com/vi/CP1SAz_OtpE/hqdefault.jpg",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/CP1SAz_OtpE"
   },
   {
     id: 3,
-    title: "What does it mean to be an ‘associate member’ of the EU?",
-    duration: "02:36",
-    img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    date: "2026-11-18T19:10",
+    title: "European Parliament's Rima Hassan: I'm a target of 'political harassment'",
+    img: "https://i.ytimg.com/vi/vFjWqlqLsiI/hqdefault.jpg",
     bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/vFjWqlqLsiI"
   },
   {
     id: 4,
-    title: "The 'EU Kids Act' targets addictive apps to protect children online",
-    duration: "02:14",
-    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    date: "2026-11-18T15:35",
+    title: "YouTuber Elected to EU Parliament: The Future of Politics?",
+    img: "https://i.ytimg.com/vi/YBN9CHrkkWE/hqdefault.jpg",
     bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/YBN9CHrkkWE"
   },
   {
     id: 5,
-    title: "EU digital wallet: 24 members will miss deadline",
-    duration: "02:43",
-    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
-    badge: "EUXL",
+    date: "2026-11-18T11:00",
+    title: "Is it true? The European Parliament on disinformation",
+    img: "https://i.ytimg.com/vi/FhVvlVC6kjU/hqdefault.jpg",
     bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/FhVvlVC6kjU"
   },
   {
     id: 6,
-    title: "Quantum computing breakthrough in European research centers",
-    duration: "03:10",
-    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    badge: "TECH",
+    date: "2026-11-17T22:15",
+    title: "Euronews Albania: Lajmet kryesore",
+    img: "https://i.ytimg.com/vi/zlel6omRx5M/hqdefault.jpg",
     bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    embedUrl: "https://www.youtube.com/shorts/zlel6omRx5M"
   }
 ];
 
-// Haber Veritabanı
-const articlesData: Record<string, {
+const categories = [
+  { label: "World", href: "/category/world" },
+  { label: "Politics", href: "/category/politics" },
+  { label: "Tech", href: "/category/tech" },
+  { label: "Sports", href: "https://vexiasports.com" },
+  { label: "Lifestyle", href: "/category/lifestyle" },
+  { label: "Art-Culture", href: "/category/art-culture" },
+  { label: "Biographies", href: "/category/biographies" },
+  { label: "Economy", href: "/category/economy" },
+  { label: "Tv-series", href: "/category/tv-series" },
+  { label: "Tv-shows", href: "/category/tv-shows" },
+  { label: "Entertainment", href: "/category/entertainment" },
+  { label: "Poetry", href: "/category/poetry" },
+  { label: "Gastronomy", href: "/category/gastronomy" },
+  { label: "Travel", href: "/category/travel" },
+  { label: "AI", href: "/category/ai" },
+  { label: "Human-Stories", href: "/category/human-stories" },
+  { label: "Movies", href: "/category/movies" },
+  { label: "Poems", href: "/category/poems" },
+  { label: "Poets", href: "/category/poets" },
+  { label: "The Feed", href: "/category/the-feed" }
+];
+
+const siteLinks = {
+  popular: "/category/popular",
+  latest: "/category/latest",
+  search: "/search",
+  signIn: "/sign-in",
+  about: "/about",
+  editorial: "/editorial-standards",
+  contact: "/contact",
+  privacy: "/privacy-policy",
+  terms: "/terms-of-service",
+  cookies: "/cookie-preferences",
+  shorts: "/category/videos"
+};
+
+const socialLinks = [
+  { label: "X (Twitter)", href: "https://x.com" },
+  { label: "Instagram", href: "https://www.instagram.com" },
+  { label: "YouTube", href: "https://www.youtube.com" },
+  { label: "Facebook", href: "https://www.facebook.com" },
+  { label: "TikTok", href: "https://www.tiktok.com" }
+];
+
+type ArticleRecord = {
   category: string;
   title: string;
   subtitle: string;
+  summary: string;
   author: string;
-  authorBio: string;
-  authorImg: string;
   date: string;
   source: string;
   img: string;
   content: string[];
-}> = {
+};
+
+const articlesData: Record<string, ArticleRecord> = {
   "1": {
     category: "CULTURE",
     title: "How the Rabbit Revolution Went Too Far",
     subtitle: "The golden age of vibrators is not what it seems.",
+    summary: "A look at how rapid commercialization and viral marketing transformed intimate wellness while creating new design, trust, and regulatory questions.",
     author: "SARAH NEPOLA",
-    authorBio: "Sarah Nepola is a staff writer at The Vexia covering culture and modern society.",
-    authorImg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
     date: "OCTOBER 23, 2026, 7 AM ET",
     source: "Illustration by Adam Maida / The Vexia",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=1600&q=80",
@@ -95,9 +135,8 @@ const articlesData: Record<string, {
     category: "POLITICS",
     title: "America Has a Police Shortage",
     subtitle: "Many Americans have decided that their country has too many police officers.",
+    summary: "Falling recruitment numbers are forcing cities to reconsider patrol priorities, public safety budgets, and what communities actually expect from policing.",
     author: "MALCOLM GLADWELL",
-    authorBio: "Malcolm Gladwell is a contributing writer at The Vexia and author of several bestselling books.",
-    authorImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
     date: "OCTOBER 22, 2026, 11 AM ET",
     source: "Bloomberg / Getty",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80",
@@ -107,30 +146,799 @@ const articlesData: Record<string, {
       "In cities across the country, recruitment numbers continue to plunge, prompting departments to rethink patrol strategies and administrative duties.",
       "This shortage, while viewed by some as a crisis in civic order, is seen by others as a unique historic opportunity to restructure civil governance from the ground up."
     ]
+  },
+  "america-is-now-an-ally-of-russia": {
+    category: "WORLD AFFAIRS COVER STORY",
+    title: "America Is Now an Ally of Russia",
+    subtitle: "Donald Trump has abandoned the Western order.",
+    summary: "Shifting diplomatic rhetoric and public exchanges with Moscow signal a sharp break from decades of transatlantic security alignment.",
+    author: "SHANE HARRIS",
+    date: "NOVEMBER 19, 2026, 12:05 PM ET",
+    source: "Mikhail Metzel / Sputnik / Kremlin via Reuters",
+    img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    content: [
+      "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as “more difficult to deal with” than Vladimir Putin. He accused Zelensky of prolonging Ukraine’s war with Russia. “He says he wants to settle, but he doesn’t,” Trump told Newsmax, without mentioning that it was Putin who started the war nearly five years ago. “Zelensky is not a good guy for us to deal with.”",
+      "Finally, at a press conference this afternoon, he broke character. The exchange drew immediate scrutiny from allies across Europe who have long treated postwar security commitments as a shared baseline rather than a transactional negotiation.",
+      "Behind the scenes, intelligence officials and national security advisors are attempting to navigate an unprecedented policy divide. While official posture remains committed to NATO frameworks, executive directives frequently challenge established intelligence assessments.",
+      "The result is a national security apparatus operating on dual tracks: routine defense cooperation continues uninterrupted on paper, while high-level diplomatic channels signal potential retreats from long-standing European commitments."
+    ]
   }
 };
 
+const defaultArticle: ArticleRecord = {
+  category: "NATIONAL SECURITY",
+  title: "The Man in the Middle of Trump’s Deeply Conflicted Ukraine Policy",
+  subtitle: "CIA Director John Ratcliffe leads an agency that’s at war with Russia, even as Trump makes nice with Putin.",
+  summary: "Intelligence priorities and public diplomatic posture increasingly pull in opposite directions as negotiations over European security intensify.",
+  author: "SHANE HARRIS",
+  date: "OCTOBER 23, 2026, 7 AM ET",
+  source: "Illustration by The Vexia*",
+  img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  content: [
+    "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as “more difficult to deal with” than Vladimir Putin. He accused Zelensky of prolonging Ukraine’s war with Russia.",
+    "Finally, at a press conference this afternoon, he broke character. Asked directly about past controversies and current diplomacy, the remarks underscored how rapidly established talking points are giving way to improvised messaging.",
+    "Behind the scenes, intelligence officials and national security advisors are attempting to navigate an unprecedented policy divide. While official posture remains committed to NATO frameworks, executive directives frequently challenge established intelligence assessments.",
+    "As military analysts evaluate the winter readiness of frontline forces, political observers in Washington and European capitals remain glued to every shift in administration rhetoric."
+  ]
+};
+
+function buildArticleFromId(id: string): ArticleRecord {
+  if (articlesData[id]) return articlesData[id];
+  const readableTitle = id
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+
+  const baseParagraphs = [
+    `${readableTitle.toUpperCase()} has become a central point of debate among analysts, policymakers, and readers following the latest developments across the sector.`,
+    `Finally, at a press conference this afternoon, key figures addressed lingering questions around timeline, accountability, and what comes next once initial reactions settle.`,
+    `Observers point out that short-term headlines often obscure structural shifts taking place beneath the surface, where institutions and everyday participants adjust to new realities.`,
+    `Further reporting continues as new details emerge, with full context and supporting analysis updated alongside ongoing coverage.`
+  ];
+
+  return {
+    category: "THE VEXIA REPORT",
+    title: readableTitle || defaultArticle.title,
+    subtitle: `Key context, background, and analysis behind "${readableTitle || defaultArticle.title}".`,
+    summary: `A concise briefing on ${readableTitle || 'this story'}, highlighting why it matters now and the main points shaping the conversation.`,
+    author: "THE VEXIA EDITORIAL",
+    date: "NOVEMBER 19, 2026, 12:00 PM ET",
+    source: "The Vexia Archive & Wire",
+    img: defaultArticle.img,
+    content: baseParagraphs
+  };
+}
+
+const popularFeaturedCards = [
+  {
+    id: "eco-central-banks-coordinate",
+    tag: "ECONOMY",
+    title: "How Central Banks Are Re-Engineering Global Inflation Controls",
+    img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: "tech-money-age-of-ai",
+    tag: "TECH & AI",
+    title: "What Should You Do With Your Money in the Age of AI?",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: "world-eastern-europe-shifts",
+    tag: "WORLD AFFAIRS",
+    title: "The Silent Diplomatic Shifts Reshaping Eastern Europe",
+    img: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80"
+  }
+];
+
+const popularCompactList = [
+  {
+    id: "human-ice-maga-supporter",
+    title: "When ICE Comes for a MAGA Supporter",
+    author: "CONOR FRIEDERSDORF",
+    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "human-millennial-mom-pants",
+    title: "The Pants That Define the Cool Millennial Mom",
+    author: "LILY MEYER",
+    img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "world-israeli-election-results",
+    title: "Israeli Election Results Hazy, Try Again",
+    author: "GRAEME WOOD",
+    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "society-men-not-working",
+    title: "Why So Many Men Aren’t Working Anymore",
+    author: "KEITH HUMPHREYS",
+    img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "geo-collapse-of-cuba",
+    title: "The Collapse of Cuba and What Comes Next",
+    author: "ROBERT F. WORTH",
+    img: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "media-radical-transparency",
+    title: "The Limits of ‘Radical Transparency’ in Modern Media",
+    author: "MARK LEIBOVICH",
+    img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80"
+  }
+];
+
+const articleHref = (id: string | number) => `/article/${id}`;
+
+const SHORTS_LOGO = '/kırmızı_beyaz_logo.png';
+const SHORTS_LOGO_FALLBACK = '/logo-v.png';
+
+let ytApiPromise: Promise<any> | null = null;
+function loadYouTubeApi(): Promise<any> {
+  if (typeof window === 'undefined') return Promise.reject();
+  const w = window as any;
+  if (w.YT && w.YT.Player) return Promise.resolve(w.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    const prev = w.onYouTubeIframeAPIReady;
+    w.onYouTubeIframeAPIReady = () => {
+      if (prev) prev();
+      resolve(w.YT);
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  });
+  return ytApiPromise;
+}
+
+function getYouTubeId(url: string) {
+  const m = url.match(/(?:embed\/|shorts\/|youtu\.be\/|[?&]v=)([\w-]{11})/);
+  return m ? m[1] : '';
+}
+
+function formatTime(s: number) {
+  if (!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+
+function SvgIcon({ children, size = 20 }: { children: React.ReactNode; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+const ICONS = {
+  play: <path d="M8 5v14l11-7z" fill="currentColor" />,
+  pause: (
+    <>
+      <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+      <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  volume: (
+    <>
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
+    </>
+  ),
+  mute: (
+    <>
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M22 9l-6 6M16 9l6 6" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="8" cy="17" r="2" />
+    </>
+  ),
+  share: <path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14" />,
+  fsEnter: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
+  fsExit: <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  up: <path d="M6 15l6-6 6 6" />,
+  down: <path d="M6 9l6 6 6-6" />,
+};
+
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+const HEADER_H = 76;
+const WIDTH_FACTOR = 1.15;
+const FOOTER_H = 120;
+
+type ShortItem = { id: number; title: string; embedUrl: string };
+
+function ShortsModal({
+  videos,
+  startIndex,
+  onClose,
+}: {
+  videos: ShortItem[];
+  startIndex: number;
+  onClose: () => void;
+}) {
+  const [index, setIndex] = useState(startIndex);
+  const indexRef = useRef(startIndex);
+  const playerRef = useRef<any>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const seekRef = useRef<HTMLDivElement>(null);
+  const lastNavRef = useRef(0);
+  const dirRef = useRef<1 | -1>(1);
+  const touchY = useRef<number | null>(null);
+  const swipedRef = useRef(false);
+  const speedRef = useRef(1);
+  const errTimer = useRef<any>(null);
+  const toastTimer = useRef<any>(null);
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  const onErrorRef = useRef<() => void>(() => {});
+
+  const [ready, setReady] = useState(false);
+  const [playerState, setPlayerState] = useState<number>(-1);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [buffered, setBuffered] = useState(0);
+  const [scrubFrac, setScrubFrac] = useState<number | null>(null);
+  const [speed, setSpeed] = useState(1);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isFs, setIsFs] = useState(false);
+  const [error, setError] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const current = videos[index];
+  const currentId = getYouTubeId(current.embedUrl);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 2000);
+  };
+
+  const go = (dir: 1 | -1) => {
+    const now = Date.now();
+    if (now - lastNavRef.current < 600) return;
+    const next = indexRef.current + dir;
+    if (next < 0 || next >= videos.length) return;
+    lastNavRef.current = now;
+    dirRef.current = dir;
+    indexRef.current = next;
+    setMenuOpen(false);
+    setIndex(next);
+  };
+
+  const togglePlay = () => {
+    const p = playerRef.current;
+    if (!p || typeof p.getPlayerState !== 'function') return;
+    const st = p.getPlayerState();
+    if (st === 1 || st === 3) p.pauseVideo();
+    else p.playVideo();
+  };
+
+  const toggleMute = () => {
+    const p = playerRef.current;
+    if (!p) return;
+    if (p.isMuted()) p.unMute();
+    else p.mute();
+    setMuted(p.isMuted());
+  };
+
+  const seekBy = (delta: number) => {
+    const p = playerRef.current;
+    if (!p || typeof p.getCurrentTime !== 'function') return;
+    const d = p.getDuration() || 0;
+    const t = Math.max(0, Math.min(d || Infinity, p.getCurrentTime() + delta));
+    p.seekTo(t, true);
+    setTime(t);
+  };
+
+  const changeSpeed = (r: number) => {
+    const p = playerRef.current;
+    try { p?.setPlaybackRate(r); } catch {}
+    speedRef.current = r;
+    setSpeed(r);
+    setMenuOpen(false);
+  };
+
+  const toggleFullscreen = () => {
+    const el: any = rootRef.current;
+    const doc: any = document;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      (doc.exitFullscreen || doc.webkitExitFullscreen)?.call(doc);
+      return;
+    }
+    const req = el?.requestFullscreen || el?.webkitRequestFullscreen;
+    if (req) req.call(el);
+    else showToast('Tam ekran bu tarayıcıda desteklenmiyor');
+  };
+
+  const share = async () => {
+    const url = `https://www.youtube.com/shorts/${currentId}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: current.title, url });
+        return;
+      }
+    } catch (e: any) {
+      if (e?.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Bağlantı kopyalandı');
+    } catch {
+      window.open(url, '_blank', 'noopener');
+    }
+  };
+
+  const fracFromX = (clientX: number) => {
+    const el = seekRef.current;
+    if (!el) return 0;
+    const rect = el.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+  };
+  const onSeekDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setScrubFrac(fracFromX(e.clientX));
+  };
+  const onSeekMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubFrac !== null) setScrubFrac(fracFromX(e.clientX));
+  };
+  const onSeekUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubFrac === null) return;
+    const f = fracFromX(e.clientX);
+    const p = playerRef.current;
+    const d = p?.getDuration?.() || duration;
+    if (p && d) {
+      p.seekTo(f * d, true);
+      setTime(f * d);
+    }
+    setScrubFrac(null);
+  };
+
+  useEffect(() => {
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 15) return;
+      go(e.deltaY > 0 ? 1 : -1);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+
+  keyRef.current = (e: KeyboardEvent) => {
+    switch (e.key) {
+      case 'ArrowDown': e.preventDefault(); go(1); break;
+      case 'ArrowUp': e.preventDefault(); go(-1); break;
+      case 'ArrowRight': e.preventDefault(); seekBy(5); break;
+      case 'ArrowLeft': e.preventDefault(); seekBy(-5); break;
+      case ' ':
+      case 'k':
+      case 'K': e.preventDefault(); togglePlay(); break;
+      case 'm':
+      case 'M': toggleMute(); break;
+      case 'f':
+      case 'F': toggleFullscreen(); break;
+      case 'Escape': if (!(document as any).fullscreenElement) onClose(); break;
+    }
+  };
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => keyRef.current(e);
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+
+  useEffect(() => {
+    const onFs = () => setIsFs(!!((document as any).fullscreenElement || (document as any).webkitFullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('webkitfullscreenchange', onFs);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      document.removeEventListener('webkitfullscreenchange', onFs);
+      if ((document as any).fullscreenElement) (document as any).exitFullscreen?.();
+    };
+  }, []);
+
+  onErrorRef.current = () => {
+    setError(true);
+    setPlayerState(-1);
+    const next = indexRef.current + dirRef.current;
+    if (next >= 0 && next < videos.length) {
+      clearTimeout(errTimer.current);
+      errTimer.current = setTimeout(() => {
+        lastNavRef.current = 0;
+        go(dirRef.current);
+      }, 1800);
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    loadYouTubeApi().then((YT) => {
+      if (cancelled || !hostRef.current) return;
+      const holder = document.createElement('div');
+      hostRef.current.appendChild(holder);
+      playerRef.current = new YT.Player(holder, {
+        width: '100%',
+        height: '100%',
+        videoId: getYouTubeId(videos[indexRef.current].embedUrl),
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          cc_load_policy: 0,
+          origin: window.location.origin,
+        },
+        events: {
+          onReady: (e: any) => {
+            setReady(true);
+            e.target.unMute?.();
+            e.target.playVideo();
+            setTimeout(() => {
+              const p = playerRef.current;
+              if (!p || typeof p.getPlayerState !== 'function') return;
+              const st = p.getPlayerState();
+              if (st !== 1 && st !== 3) {
+                p.mute();
+                setMuted(true);
+                p.playVideo();
+              }
+            }, 1200);
+          },
+          onStateChange: (e: any) => {
+            const s = e.data;
+            setPlayerState(s);
+            if (s === 1) {
+              setError(false);
+              try { e.target.setPlaybackRate(speedRef.current); } catch {}
+            } else if (s === 0) {
+              e.target.seekTo(0, true);
+              e.target.playVideo();
+            }
+          },
+          onError: () => onErrorRef.current(),
+        },
+      });
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+      clearTimeout(errTimer.current);
+      clearTimeout(toastTimer.current);
+      try { playerRef.current?.destroy(); } catch {}
+      playerRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const t = setInterval(() => {
+      const p = playerRef.current;
+      if (!p || typeof p.getCurrentTime !== 'function') return;
+      setTime(p.getCurrentTime() || 0);
+      setDuration(p.getDuration() || 0);
+      setBuffered(p.getVideoLoadedFraction?.() || 0);
+      setMuted(!!p.isMuted?.());
+    }, 250);
+    return () => clearInterval(t);
+  }, [ready]);
+
+  useEffect(() => {
+    clearTimeout(errTimer.current);
+    setError(false);
+    setTime(0);
+    setDuration(0);
+    setBuffered(0);
+    const p = playerRef.current;
+    if (p && typeof p.loadVideoById === 'function') {
+      p.loadVideoById(getYouTubeId(videos[index].embedUrl));
+    }
+  }, [index, videos]);
+
+  const isPlaying = playerState === 1 || playerState === 3;
+  const frac = scrubFrac ?? (duration ? Math.min(1, time / duration) : 0);
+  const shownTime = scrubFrac !== null ? scrubFrac * duration : time;
+
+  const arrowBtn = 'w-10 h-10 rounded-full bg-black/50 sm:bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer';
+  const ctrlBtn = 'w-9 h-9 rounded-full text-white hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer';
+
+  return createPortal(
+    <div
+      ref={rootRef}
+      className={`fixed inset-0 z-50 flex items-center justify-center overscroll-contain ${isFs ? 'bg-black' : 'bg-black/90'}`}
+      style={{ touchAction: 'none', transform: 'translateZ(0)' }}
+    >
+      <div
+        className="relative bg-black rounded-2xl shadow-2xl border border-gray-800 flex flex-col"
+        style={{
+          ['--h' as any]: isFs ? '100vh' : 'min(92vh, 860px)',
+          height: 'var(--h)',
+          width: `calc((var(--h) - ${HEADER_H + FOOTER_H}px) * 9 / 16 * ${WIDTH_FACTOR})`,
+          minWidth: 280,
+        }}
+      >
+        <div className="flex-none flex items-center justify-center bg-black rounded-t-2xl" style={{ height: HEADER_H }}>
+          <img
+            src={SHORTS_LOGO}
+            alt="The Vexia"
+            className="h-11 w-auto object-contain"
+            onError={(e) => {
+              const t = e.currentTarget;
+              if (!t.dataset.fb) { t.dataset.fb = '1'; t.src = SHORTS_LOGO_FALLBACK; }
+            }}
+          />
+        </div>
+
+        <div className="relative flex-1 min-h-0 bg-black overflow-hidden">
+          <div
+            ref={hostRef}
+            className="absolute left-0 top-1/2 w-full -translate-y-1/2 pointer-events-none [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
+            style={{ aspectRatio: '9 / 16' }}
+          />
+          <div
+            className="absolute inset-0 z-10 cursor-pointer"
+            onClick={() => {
+              if (swipedRef.current) { swipedRef.current = false; return; }
+              if (menuOpen) { setMenuOpen(false); return; }
+              togglePlay();
+            }}
+            onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
+            onTouchEnd={(e) => {
+              if (touchY.current === null) return;
+              const dy = touchY.current - e.changedTouches[0].clientY;
+              touchY.current = null;
+              if (Math.abs(dy) > 50) {
+                swipedRef.current = true;
+                setTimeout(() => { swipedRef.current = false; }, 400);
+                go(dy > 0 ? 1 : -1);
+              }
+            }}
+          />
+
+          {playerState === 2 && !error && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+              <div className="w-16 h-16 rounded-full bg-black/55 text-white flex items-center justify-center">
+                <SvgIcon size={30}>{ICONS.play}</SvgIcon>
+              </div>
+            </div>
+          )}
+
+          {playerState === 3 && !error && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+              <div className="w-10 h-10 rounded-full border-4 border-white/25 border-t-white animate-spin" />
+            </div>
+          )}
+
+          {error && (
+            <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white font-sans gap-3">
+              <p className="text-sm font-semibold">Bu video şu anda oynatılamıyor</p>
+              <a
+                href={`https://www.youtube.com/shorts/${currentId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
+              >
+                YouTube&apos;da aç
+              </a>
+            </div>
+          )}
+
+          {toast && (
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-white/90 text-black text-xs font-sans font-medium px-3 py-1.5 rounded-full shadow">
+              {toast}
+            </div>
+          )}
+        </div>
+
+        <div
+          className="relative flex-none bg-black rounded-b-2xl px-3 pt-2 pb-2 flex flex-col justify-between text-white font-sans select-none"
+          style={{ height: FOOTER_H }}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-semibold truncate">{current.title}</p>
+            <span className="text-[11px] text-white/70 tabular-nums flex-none">
+              {formatTime(shownTime)} / {formatTime(duration)}
+            </span>
+          </div>
+
+          <div
+            ref={seekRef}
+            role="slider"
+            aria-label="Video ilerleme"
+            aria-valuemin={0}
+            aria-valuemax={Math.round(duration)}
+            aria-valuenow={Math.round(shownTime)}
+            className="relative h-6 flex items-center cursor-pointer group/seek"
+            style={{ touchAction: 'none' }}
+            onPointerDown={onSeekDown}
+            onPointerMove={onSeekMove}
+            onPointerUp={onSeekUp}
+            onPointerCancel={() => setScrubFrac(null)}
+          >
+            <div className="relative w-full h-1 group-hover/seek:h-1.5 rounded-full bg-white/25 transition-all">
+              <div className="absolute inset-y-0 left-0 rounded-full bg-white/30" style={{ width: `${buffered * 100}%` }} />
+              <div className="absolute inset-y-0 left-0 rounded-full bg-red-600" style={{ width: `${frac * 100}%` }} />
+              <div
+                className="absolute top-1/2 w-3 h-3 -translate-y-1/2 -translate-x-1/2 rounded-full bg-red-600 shadow"
+                style={{ left: `${frac * 100}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1">
+              <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Duraklat' : 'Oynat'} className={ctrlBtn}>
+                <SvgIcon>{isPlaying ? ICONS.pause : ICONS.play}</SvgIcon>
+              </button>
+              <button type="button" onClick={toggleMute} aria-label={muted ? 'Sesi aç' : 'Sesi kapat'} className={ctrlBtn}>
+                <SvgIcon>{muted ? ICONS.mute : ICONS.volume}</SvgIcon>
+              </button>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label="Ayarlar"
+                aria-expanded={menuOpen}
+                className={`${ctrlBtn} ${menuOpen ? 'bg-white/20' : ''}`}
+              >
+                <SvgIcon>{ICONS.settings}</SvgIcon>
+              </button>
+              <button type="button" onClick={share} aria-label="Paylaş" className={ctrlBtn}>
+                <SvgIcon>{ICONS.share}</SvgIcon>
+              </button>
+              <button type="button" onClick={toggleFullscreen} aria-label="Tam ekran" className={ctrlBtn}>
+                <SvgIcon>{isFs ? ICONS.fsExit : ICONS.fsEnter}</SvgIcon>
+              </button>
+            </div>
+          </div>
+
+          {menuOpen && (
+            <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
+              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide">Oynatma hızı</p>
+              {SPEEDS.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => changeSpeed(r)}
+                  className="w-full flex items-center justify-between px-3 py-1.5 text-sm text-white hover:bg-white/10 cursor-pointer"
+                >
+                  <span>{r === 1 ? 'Normal' : `${r}x`}</span>
+                  {speed === r && <span className="text-red-500">✓</span>}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="absolute z-20 top-0 h-full flex flex-col items-center justify-between py-1 right-2 sm:right-auto sm:left-full sm:ml-3 pointer-events-none">
+          <button type="button" onClick={onClose} aria-label="Kapat" className={`${arrowBtn} pointer-events-auto`}>
+            <SvgIcon>{ICONS.close}</SvgIcon>
+          </button>
+          <div className="flex flex-col items-center gap-3 pointer-events-auto">
+            <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Önceki video" className={arrowBtn}>
+              <SvgIcon>{ICONS.up}</SvgIcon>
+            </button>
+            <span className="text-white/70 text-xs font-sans tabular-nums">{index + 1}/{videos.length}</span>
+            <button type="button" onClick={() => go(1)} disabled={index === videos.length - 1} aria-label="Sonraki video" className={arrowBtn}>
+              <SvgIcon>{ICONS.down}</SvgIcon>
+            </button>
+          </div>
+          <div className="h-10" />
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 export default function ArticleDetail({ params }: { params: { id: string } }) {
   const { id } = params;
+  const router = useRouter();
+
+  const article = buildArticleFromId(id);
+
+  // Header & UI states (anasayfa.tsx ile birebir aynı mantık)
+  const [darkMode, setDarkMode] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeTimerRef = useRef<any>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [followOpen, setFollowOpen] = useState(false);
+  const followRef = useRef<HTMLDivElement>(null);
+
+  // Haber detayı: önce özet + ufaktan soluklaşan detay önizlemesi, tıklayınca tam detay
+  const [isExpanded, setIsExpanded] = useState(false);
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
-  const [activeVideo, setActiveVideo] = useState<{ title: string; embedUrl: string } | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
+
+  // Kırmızı okuma çubuğu: sadece haber başlığından haber sonuna kadar hesaplanır
+  const articleTrackRef = useRef<HTMLDivElement>(null);
+  const [readingProgress, setReadingProgress] = useState(0);
 
   const videoScrollRef = useRef<HTMLDivElement>(null);
 
-  // Sağ kenar okuma takip çubuğu hesaplaması
   useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const currentProgress = (window.scrollY / totalHeight) * 100;
-        setScrollProgress(Math.min(100, Math.max(0, currentProgress)));
+    setIsExpanded(false);
+    setReadingProgress(0);
+  }, [id]);
+
+  useEffect(() => {
+    if (!followOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (followRef.current && !followRef.current.contains(e.target as Node)) setFollowOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [followOpen]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) return;
+    setSearchOpen(false);
+    setQuery('');
+    router.push(`${siteLinks.search}?q=${encodeURIComponent(q)}`);
+  };
+
+  // Haber başlığından (articleTrackRef üstü) haber sonuna (articleTrackRef altı) kadar oranlama
+  useEffect(() => {
+    const updateProgress = () => {
+      const el = articleTrackRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      // Okuma referans çizgisi (ekranın üstünden %25 veya 120px aşağısı)
+      const anchorY = Math.min(viewportHeight * 0.25, 180);
+
+      const startY = rect.top - anchorY;
+      const totalArticleSpan = Math.max(1, rect.height - (viewportHeight - anchorY));
+
+      // Haber başlığı anchorY'ye ulaşmadan önce %0
+      if (startY >= 0) {
+        setReadingProgress(0);
+        return;
       }
+
+      // 2000 karakterlik veya uzun metinlerde yüksekliğe göre orantılı ilerleme
+      const traveled = Math.abs(startY);
+      const pct = (traveled / totalArticleSpan) * 100;
+      setReadingProgress(Math.min(100, Math.max(0, pct)));
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, [id, isExpanded, article.content.length]);
 
   const scrollVideos = (direction: 'left' | 'right') => {
     if (videoScrollRef.current) {
@@ -143,386 +951,661 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
     }
   };
 
-  // Varsayılan Makale
-  const article = articlesData[id] || {
-    category: "NATIONAL SECURITY",
-    title: "The Man in the Middle of Trump’s Deeply Conflicted Ukraine Policy",
-    subtitle: "CIA Director John Ratcliffe leads an agency that’s at war with Russia, even as Trump makes nice with Putin.",
-    author: "Shane Harris",
-    authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence.",
-    authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
-    date: "OCTOBER 23, 2026, 7 AM ET",
-    source: "Illustration by The Vexia*",
-    img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
-    content: [
-      "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as “more difficult to deal with” than Vladimir Putin. He accused Zelensky of prolonging Ukraine’s war with Russia. “He says he wants to settle, but he doesn’t,” Trump told Newsmax, without mentioning that it was Putin who started the war nearly five years ago. “Zelensky is not a good guy for us to deal with.”",
-      "Behind the scenes, intelligence officials and national security advisors are attempting to navigate an unprecedented policy divide. While official posture remains committed to NATO frameworks, executive directives frequently challenge established intelligence assessments.",
-      "The result is a national security apparatus operating on dual tracks: routine defense cooperation continues uninterrupted on paper, while high-level diplomatic channels signal potential retreats from long-standing European commitments.",
-      "As military analysts evaluate the winter readiness of frontline forces, political observers in Washington and European capitals remain glued to every shift in administration rhetoric, wondering whether the foundation of post-WWII security can survive another season of turbulence."
-    ]
-  };
+  // Ufaktan görünen soluk önizleme metni
+  const teaserText = article.content[1] || article.content[0] || '';
+  const visibleFullParagraphs = isExpanded ? article.content : [];
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-serif antialiased relative selection:bg-red-600 selection:text-white">
-
-      {/* SAĞ TARAFTAKİ DİKEY OKUMA İLERLEME ÇUBUĞU (RED SIDE READING BAR) */}
-      <div className="fixed right-64 top-32 w-[3px] h-[80vh] bg-gray-200 z-50 hidden xl:block rounded-full overflow-visible">
-        <div 
-          className="bg-red-600 w-full transition-all duration-150 ease-out relative rounded-full"
-          style={{ height: `${scrollProgress}%` }}
-        >
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 bg-red-600 rounded-full shadow-md"></div>
-        </div>
-      </div>
+    <div
+      className={`min-h-screen font-serif antialiased relative selection:bg-red-600 selection:text-white transition-colors duration-300 ${
+        darkMode ? 'bg-[#0a0a0b] text-[#f3f1ee]' : 'bg-white text-gray-900'
+      }`}
+    >
+      {/* ÜST SİYAH ŞERİT */}
+      <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
       {/* BLURRED BACKGROUND CONTAINER WHEN COMMENTS OPEN */}
       <div className={`transition-all duration-300 ${isCommentsOpen ? 'filter blur-md pointer-events-none select-none' : ''}`}>
-        
-        {/* PERSISTENT HEADER (ANA SAYFADAKİ SCROLL SONRASI MENÜ İLE BİREBİR AYNI YAPIDA) */}
-        <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-40 py-2 shadow-xs">
+
+        {/* HEADER (ANASAYFA İLE BİREBİR AYNI YAPI, DESKTOP & MOBILE AYNI) */}
+        <header
+          className={`w-full transition-all duration-300 z-40 border-b sticky top-[3px] shadow-xs py-2 ${
+            darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'
+          }`}
+        >
           <div className="w-full px-4 sm:px-8 relative">
             <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
-              
+
               {/* SOL KISIM */}
-              <div className="flex items-center space-x-5 bg-white pr-4 py-1 z-10 font-sans">
-                <div className="flex items-center overflow-hidden w-6 opacity-100 mr-2">
-                  <Link href="/" className="flex items-center">
+              <div
+                className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 ${menuOpen ? 'z-30' : 'z-10'} font-sans ${
+                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                }`}
+              >
+                <div className="transition-all duration-300 flex items-center overflow-hidden w-6 opacity-100 mr-2">
+                  <Link href="/" className="block">
                     <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain cursor-pointer" />
                   </Link>
                 </div>
 
-                <button type="button" aria-label="Menu" className="text-gray-800 hover:text-black focus:outline-none cursor-pointer">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                </button>
+                {/* Menü: masaüstünde hover, mobilde tıklama */}
+                <div
+                  className="relative"
+                  onMouseEnter={() => {
+                    if (window.innerWidth >= 768) {
+                      clearTimeout(closeTimerRef.current);
+                      setMenuOpen(true);
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    if (window.innerWidth >= 768) {
+                      closeTimerRef.current = setTimeout(() => {
+                        setMenuOpen(false);
+                      }, 150);
+                    }
+                  }}
+                >
+                  <button
+                    type="button"
+                    aria-label="Menu"
+                    onClick={() => {
+                      if (window.innerWidth < 768) setMenuOpen(!menuOpen);
+                    }}
+                    className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${
+                      darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'
+                    }`}
+                  >
+                    <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                  </button>
 
-                <button type="button" aria-label="Search" className="text-gray-800 hover:text-black focus:outline-none cursor-pointer">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  {menuOpen && (
+                    <div
+                      className={`absolute left-0 top-full mt-2 z-50 border shadow-2xl rounded-md p-5 w-[340px] sm:w-[300px] md:w-[280px] lg:w-[320px] xl:w-[470px] grid grid-cols-2 xl:grid-cols-3 gap-x-2 gap-y-0.5 font-serif text-sm ${
+                        darkMode ? 'bg-[#0a0a0b] border-neutral-800 text-white' : 'bg-white border-gray-200 text-gray-900'
+                      }`}
+                      onMouseEnter={() => {
+                        if (window.innerWidth >= 768) {
+                          clearTimeout(closeTimerRef.current);
+                          setMenuOpen(true);
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (window.innerWidth >= 768) {
+                          closeTimerRef.current = setTimeout(() => {
+                            setMenuOpen(false);
+                          }, 150);
+                        }
+                      }}
+                    >
+                      {categories.map((c) => (
+                        <Link
+                          key={c.label}
+                          href={c.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="hover:text-red-600 transition-colors py-1.5 px-1.5 block font-serif text-sm"
+                          {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  aria-label="Search"
+                  aria-expanded={searchOpen}
+                  onClick={() => setSearchOpen((v) => !v)}
+                  className={`focus:outline-none cursor-pointer flex items-center justify-center w-5 h-5 md:w-auto md:h-auto p-0 md:p-1 ${
+                    darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'
+                  }`}
+                >
+                  <svg className="w-3.5 h-3.5 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
                 </button>
 
-                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Popular</span>
-                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">Latest</span>
-                <span className="text-[13px] font-normal tracking-wide text-gray-900 cursor-pointer hover:opacity-75 hidden md:inline">GAMES</span>
+                {searchOpen && (
+                  <form onSubmit={handleSearch} className="flex items-center">
+                    <input
+                      autoFocus
+                      type="search"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setSearchOpen(false);
+                          setQuery('');
+                        }
+                      }}
+                      placeholder="Search..."
+                      aria-label="Search The Vexia"
+                      className={`w-28 sm:w-36 md:w-44 text-[13px] bg-transparent border-b outline-none py-0.5 ${
+                        darkMode
+                          ? 'border-neutral-600 text-gray-200 placeholder-neutral-500'
+                          : 'border-gray-400 text-gray-900 placeholder-gray-400'
+                      }`}
+                    />
+                  </form>
+                )}
+
+                {/* Dark mode (mobil) */}
+                <button
+                  type="button"
+                  onClick={() => setDarkMode(!darkMode)}
+                  className={`md:hidden w-5 h-5 p-0 flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                    darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'
+                  }`}
+                  aria-label="Toggle Dark/Light Mode"
+                >
+                  {darkMode ? (
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                    </svg>
+                  ) : (
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                  )}
+                </button>
+
+                {!searchOpen && (
+                  <Link
+                    href={siteLinks.popular}
+                    className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${
+                      darkMode ? 'text-gray-300' : 'text-gray-900'
+                    }`}
+                  >
+                    Popular
+                  </Link>
+                )}
+                {!searchOpen && (
+                  <Link
+                    href={siteLinks.latest}
+                    className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${
+                      darkMode ? 'text-gray-300' : 'text-gray-900'
+                    }`}
+                  >
+                    Latest
+                  </Link>
+                )}
               </div>
 
-              {/* ORTA KISIM: TEXT LOGO */}
-              <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center bg-white px-4 pointer-events-auto h-6 opacity-100 z-10">
-                <Link href="/" className="block">
-                  <img src="/logo-text.png" alt="The Vexia Text" className="h-5 w-auto object-contain" />
+              {/* ORTA KISIM: LOGO-TEXT (ANASAYFAYA YÖNLENİR) */}
+              <div
+                className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center px-4 pointer-events-auto h-6 opacity-100 z-10 ${
+                  darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
+                }`}
+              >
+                <Link href="/" aria-label="The Vexia Home" className="block h-full">
+                  <img
+                    src="/logo-text.png"
+                    alt="The Vexia Text"
+                    className={`h-full w-auto object-contain cursor-pointer ${darkMode ? 'brightness-200 invert' : ''}`}
+                  />
                 </Link>
               </div>
 
               {/* SAĞ KISIM */}
-              <div className="flex items-center space-x-5 bg-white pl-4 py-1 z-10 font-sans">
-                <a href="#" className="text-xs font-normal tracking-wide text-gray-900 hover:opacity-75 hidden sm:inline">Sign In</a>
-                <a href="#" className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-4 py-2 rounded-xs">Follow us</a>
+              <div className={`flex items-center space-x-4 pl-4 py-1 z-10 font-sans ${darkMode ? 'bg-[#0a0a0b]' : 'bg-white'}`}>
+                <button
+                  type="button"
+                  onClick={() => setDarkMode(!darkMode)}
+                  className={`p-1 hidden md:flex items-center justify-center focus:outline-none transition-colors cursor-pointer ${
+                    darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-800 hover:text-black'
+                  }`}
+                  aria-label="Toggle Dark/Light Mode"
+                >
+                  {darkMode ? (
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                    </svg>
+                  ) : (
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                  )}
+                </button>
+
+                <Link
+                  href={siteLinks.signIn}
+                  className={`text-xs font-normal tracking-wide hidden sm:inline ${
+                    darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'
+                  }`}
+                >
+                  Sign In
+                </Link>
+                <div ref={followRef} className="relative">
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={followOpen}
+                    onClick={() => setFollowOpen((v) => !v)}
+                    className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs cursor-pointer"
+                  >
+                    Follow us
+                  </button>
+                  {followOpen && (
+                    <div
+                      className={`absolute right-0 top-full mt-2 z-50 w-44 border shadow-2xl rounded-md py-2 font-sans text-sm ${
+                        darkMode ? 'bg-[#0a0a0b] border-neutral-800 text-white' : 'bg-white border-gray-200 text-gray-900'
+                      }`}
+                    >
+                      {socialLinks.map((s) => (
+                        <a
+                          key={s.label}
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setFollowOpen(false)}
+                          className="block px-4 py-2 hover:text-red-600 transition-colors"
+                        >
+                          {s.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
 
             </div>
           </div>
         </header>
 
-        {/* TOP SECTION: NARROW CONTAINER FOR TITLE */}
-        <section className="max-w-3xl mx-auto px-4 pt-10 pb-6">
-          <div className="mb-4">
-            <span className="text-[11px] font-sans font-bold tracking-widest text-red-600 uppercase">
-              {article.category}
-            </span>
+        {/* HABER BAŞLIĞINDAN HABER SONUNA UZANAN KISIM (KIRMIZI ÇİZGİ SADECE BU ALAN İÇİNDE) */}
+        <div ref={articleTrackRef} className="relative">
+          {/* SAĞ KIRMIZI OKUMA ÇİZGİSİ — SADECE HABER BAŞLIĞINDAN HABER SONUNA KADAR */}
+          <div
+            aria-hidden="true"
+            className="hidden xl:block pointer-events-none absolute right-12 top-10 bottom-12 w-[3px] z-20"
+          >
+            <div className={`w-full h-full rounded-full relative ${darkMode ? 'bg-neutral-800' : 'bg-gray-200'}`}>
+              <div
+                className="bg-red-600 w-full transition-all duration-150 ease-out relative rounded-full"
+                style={{ height: `${readingProgress}%` }}
+              >
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2.5 h-2.5 bg-red-600 rounded-full shadow-sm" />
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-4">
-            <h1 className="text-[36px] sm:text-[46px] font-normal text-gray-900 leading-[1.12] tracking-tight">
-              {article.title}
-            </h1>
+          {/* TOP SECTION: BAŞLIK & ALT BAŞLIK */}
+          <section className="max-w-3xl mx-auto px-4 pt-10 pb-6">
+            <div className="mb-4">
+              <span className="text-[11px] font-sans font-bold tracking-widest text-red-600 uppercase">
+                {article.category}
+              </span>
+            </div>
 
-            <p className="text-[20px] sm:text-[23px] leading-[28px] sm:leading-[32px] text-gray-800 font-normal">
-              {article.subtitle}
+            <div className="space-y-4">
+              <h1
+                className={`text-[36px] sm:text-[46px] font-normal leading-[1.12] tracking-tight ${
+                  darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
+                }`}
+              >
+                {article.title}
+              </h1>
+
+              <p
+                className={`text-[20px] sm:text-[23px] leading-[28px] sm:leading-[32px] font-normal ${
+                  darkMode ? 'text-neutral-300' : 'text-gray-800'
+                }`}
+              >
+                {article.subtitle}
+              </p>
+
+              <div className="pt-2">
+                <p className={`font-sans text-[14px] font-semibold ${darkMode ? 'text-neutral-200' : 'text-gray-900'}`}>
+                  By {article.author}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* GÖRSEL BÖLÜMÜ (993x442 BOYUTUNDA) */}
+          <section className="max-w-[993px] mx-auto px-4 mb-6">
+            <div
+              className={`w-full max-w-[993px] h-[442px] mx-auto overflow-hidden shadow-sm ${
+                darkMode ? 'bg-neutral-900' : 'bg-gray-100'
+              }`}
+            >
+              <img
+                src={article.img}
+                alt={article.title}
+                width={993}
+                height={442}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <p className={`text-[10px] font-sans tracking-wide mt-2 ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>
+              {article.source}
             </p>
 
-            <div className="pt-2">
-              <p className="font-sans text-[14px] font-semibold text-gray-900">
-                By {article.author}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* WIDE IMAGE SECTION */}
-        <section className="max-w-5xl mx-auto px-4 mb-8">
-          <div className="overflow-hidden bg-gray-100 shadow-sm">
-            <img 
-              src={article.img} 
-              alt={article.title} 
-              className="w-full h-auto max-h-[620px] object-cover" 
-            />
-          </div>
-          <p className="text-[10px] text-gray-500 font-sans tracking-wide mt-2">
-            {article.source}
-          </p>
-
-          {/* DATE & DISCUSS BAR */}
-          <div className="border-y border-gray-200 py-3 mt-4 flex flex-wrap items-center justify-between text-[11px] font-sans text-gray-700 font-medium tracking-wider">
-            <div className="uppercase">
-              {article.date}
-            </div>
-
-            <div className="flex items-center space-x-6 uppercase">
-              <button type="button" className="hover:text-black flex items-center space-x-1 cursor-pointer">
-                <span>SHARE</span>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-                </svg>
-              </button>
-
-              <button 
-                type="button" 
-                onClick={() => setIsCommentsOpen(true)}
-                className="hover:text-black flex items-center space-x-1 cursor-pointer bg-gray-100 px-2 py-1 rounded border border-gray-300"
-              >
-                <span>DISCUSS</span>
-                <span className="bg-black text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold">42</span>
-              </button>
-
-              <button type="button" className="hover:text-black flex items-center space-x-1 cursor-pointer">
-                <span>SAVE</span>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* ARTICLE BODY */}
-        <main className="max-w-3xl mx-auto px-4 pb-12">
-          <div className="space-y-6 text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] text-gray-900 font-serif">
-            {article.content.map((paragraph, index) => {
-              if (index === 0) {
-                const firstLetter = paragraph.charAt(0);
-                const restOfParagraph = paragraph.slice(1);
-
-                return (
-                  <p key={index} className="clearfix">
-                    <span className="float-left text-[68px] leading-[54px] pt-2 pr-3 pb-1 font-serif font-bold text-black select-none">
-                      {firstLetter}
-                    </span>
-                    {restOfParagraph}
-                  </p>
-                );
-              }
-
-              return (
-                <p key={index}>
-                  {paragraph}
-                </p>
-              );
-            })}
-          </div>
-
-          {/* VIEW DISCUSSION BUTTON AT END OF ARTICLE */}
-          <div className="my-12 text-center">
-            <button
-              type="button"
-              onClick={() => setIsCommentsOpen(true)}
-              className="w-full bg-[#222] hover:bg-black text-white font-sans text-xs font-bold uppercase tracking-widest py-3 px-6 rounded transition-colors flex items-center justify-center space-x-3 cursor-pointer"
+            {/* DATE & DISCUSS BAR */}
+            <div
+              className={`border-y py-3 mt-4 flex flex-wrap items-center justify-between text-[11px] font-sans font-medium tracking-wider ${
+                darkMode ? 'border-neutral-800 text-neutral-300' : 'border-gray-200 text-gray-700'
+              }`}
             >
-              <span>View Discussion</span>
-              <span className="bg-white text-black px-2 py-0.5 rounded-full text-[11px] font-bold">42</span>
-            </button>
-          </div>
-        </main>
+              <div className="uppercase">{article.date}</div>
 
-        {/* MOST POPULAR SECTION */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 border-t border-gray-300 font-serif">
-          <div className="flex justify-between items-center pb-2 mb-6 border-b border-black">
+              <div className="flex items-center space-x-6 uppercase">
+                <button
+                  type="button"
+                  className={`flex items-center space-x-1 cursor-pointer ${
+                    darkMode ? 'hover:text-white' : 'hover:text-black'
+                  }`}
+                >
+                  <span>SHARE</span>
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsCommentsOpen(true)}
+                  className={`flex items-center space-x-1 cursor-pointer px-2 py-1 rounded border ${
+                    darkMode
+                      ? 'bg-neutral-900 border-neutral-700 hover:text-white'
+                      : 'bg-gray-100 border-gray-300 hover:text-black'
+                  }`}
+                >
+                  <span>DISCUSS</span>
+                  <span className="bg-black text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold">42</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`flex items-center space-x-1 cursor-pointer ${
+                    darkMode ? 'hover:text-white' : 'hover:text-black'
+                  }`}
+                >
+                  <span>SAVE</span>
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ÖZET PARAGRAF + UFUKTAN SOLUK DETAY ÖNİZLEMESİ + DEVAM SEÇENEĞİ */}
+          <main className="max-w-3xl mx-auto px-4 pb-12">
+            {/* Kısa Özet Paragraf */}
+            <p
+              className={`text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif mb-6 ${
+                darkMode ? 'text-neutral-200' : 'text-gray-900'
+              }`}
+            >
+              {article.summary}
+            </p>
+
+            {/* Kapalıyken: Ufaktan soluklaşan detay bloğu ve Devam seçeneği */}
+            {!isExpanded ? (
+              <div className="space-y-4">
+                <div
+                  onClick={() => setIsExpanded(true)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setIsExpanded(true);
+                    }
+                  }}
+                  className="relative cursor-pointer select-none pt-1"
+                  aria-label="Read full article details"
+                >
+                  <p
+                    className={`text-[18px] sm:text-[19px] leading-[30px] font-serif line-clamp-3 ${
+                      darkMode ? 'text-neutral-300/60' : 'text-gray-700/55'
+                    }`}
+                    style={{
+                      WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.08) 100%)',
+                      maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.08) 100%)'
+                    }}
+                  >
+                    {teaserText}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-b py-3 border-gray-200 dark:border-neutral-800">
+                  <span className={`text-xs font-mono uppercase tracking-wider ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>
+                    Story Summary &amp; Preview
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setIsExpanded(true)}
+                    className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-xs transition-colors cursor-pointer"
+                  >
+                    Continue Reading &darr;
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* Açıldığında: Tüm haber detayları */
+              <div className="space-y-6 text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif">
+                {visibleFullParagraphs.map((paragraph, index) => {
+                  if (index === 0) {
+                    const firstLetter = paragraph.charAt(0);
+                    const restOfParagraph = paragraph.slice(1);
+
+                    return (
+                      <p key={index} className="clearfix">
+                        <span
+                          className={`float-left text-[68px] leading-[54px] pt-2 pr-3 pb-1 font-serif font-bold select-none ${
+                            darkMode ? 'text-white' : 'text-black'
+                          }`}
+                        >
+                          {firstLetter}
+                        </span>
+                        {restOfParagraph}
+                      </p>
+                    );
+                  }
+
+                  return <p key={index}>{paragraph}</p>;
+                })}
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsExpanded(false);
+                      articleTrackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className={`font-sans text-xs font-bold uppercase tracking-widest underline cursor-pointer ${
+                      darkMode ? 'text-neutral-400 hover:text-white' : 'text-gray-600 hover:text-black'
+                    }`}
+                  >
+                    Collapse to summary
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* VIEW DISCUSSION BUTTON */}
+            <div className="my-10 text-center">
+              <button
+                type="button"
+                onClick={() => setIsCommentsOpen(true)}
+                className="w-full bg-[#222] hover:bg-black text-white font-sans text-xs font-bold uppercase tracking-widest py-3 px-6 rounded transition-colors flex items-center justify-center space-x-3 cursor-pointer"
+              >
+                <span>View Discussion</span>
+                <span className="bg-white text-black px-2 py-0.5 rounded-full text-[11px] font-bold">42</span>
+              </button>
+            </div>
+          </main>
+        </div>
+
+        {/* MOST POPULAR SECTION (/category/popular) */}
+        <section
+          className={`max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 border-t font-serif ${
+            darkMode ? 'border-neutral-800' : 'border-gray-300'
+          }`}
+        >
+          <div
+            className={`flex justify-between items-center pb-2 mb-6 border-b ${
+              darkMode ? 'border-neutral-700' : 'border-black'
+            }`}
+          >
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <h2 className="text-xl font-bold font-sans tracking-tight uppercase text-gray-900">
+              <Link
+                href={siteLinks.popular}
+                className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${
+                  darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
+                }`}
+              >
                 MOST POPULAR
-              </h2>
+              </Link>
             </div>
-            <a href="#" className="text-xs font-mono font-bold tracking-widest text-gray-800 hover:text-black uppercase">
+            <Link
+              href={siteLinks.popular}
+              className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${
+                darkMode ? 'text-neutral-400' : 'text-gray-800'
+              }`}
+            >
               VIEW ALL &rarr;
-            </a>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            
-            {/* SOL BLOK: 3 DİKEY ÖNE ÇIKAN KART (MOBİLDE GİZLENDİ: 'hidden sm:grid') */}
-            <div className="hidden sm:grid lg:col-span-6 grid-cols-1 sm:grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r border-gray-200 pb-8 lg:pb-0 lg:pr-6">
-              <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                  <img 
-                    src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" 
-                    alt="Global Economics" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">ECONOMY</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    How Central Banks Are Re-Engineering Global Inflation Controls
-                  </h3>
-                </div>
-              </div>
-
-              <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                  <img 
-                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" 
-                    alt="Artificial Intelligence" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">TECH & AI</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    What Should You Do With Your Money in the Age of AI?
-                  </h3>
-                </div>
-              </div>
-
-              <div className="space-y-3 group cursor-pointer">
-                <div className="overflow-hidden rounded-lg bg-gray-900 border border-gray-200 h-[380px] shadow-xs">
-                  <img 
-                    src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80" 
-                    alt="Geopolitics" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">WORLD AFFAIRS</span>
-                  <h3 className="text-lg font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    The Silent Diplomatic Shifts Reshaping Eastern Europe
-                  </h3>
-                </div>
-              </div>
+            {/* SOL BLOK: 3 DİKEY KART */}
+            <div
+              className={`hidden sm:grid lg:col-span-6 grid-cols-1 sm:grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r pb-8 lg:pb-0 lg:pr-6 ${
+                darkMode ? 'border-neutral-800' : 'border-gray-200'
+              }`}
+            >
+              {popularFeaturedCards.map((card) => (
+                <Link key={card.id} href={articleHref(card.id)} className="space-y-3 group cursor-pointer block">
+                  <div
+                    className={`overflow-hidden rounded-lg bg-gray-900 border h-[380px] shadow-xs ${
+                      darkMode ? 'border-neutral-800' : 'border-gray-200'
+                    }`}
+                  >
+                    <img
+                      src={card.img}
+                      alt={card.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
+                      {card.tag}
+                    </span>
+                    <h3
+                      className={`text-lg font-normal font-serif group-hover:underline leading-snug ${
+                        darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
+                      }`}
+                    >
+                      {card.title}
+                    </h3>
+                  </div>
+                </Link>
+              ))}
             </div>
 
-            {/* SAĞ BLOK: 6'LI IZGARA HABER LİSTESİ */}
+            {/* SAĞ BLOK: 6'LI HABER LİSTESİ */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Immigration Reform" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    When ICE Comes for a MAGA Supporter
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">CONOR FRIEDERSDORF</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" alt="Aviation Tech" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    The Pants That Define the Cool Millennial Mom
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">LILY MEYER</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" alt="Elections" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Israeli Election Results Hazy, Try Again
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">GRAEME WOOD</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80" alt="Workplace" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    Why So Many Men Aren’t Working Anymore
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">KEITH HUMPHREYS</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=400&q=80" alt="Diplomacy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    The Collapse of Cuba and What Comes Next
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">ROBERT F. WORTH</p>
-                </div>
-              </Link>
-
-              <Link className="group flex gap-4 items-stretch min-h-[150px]" href="#">
-                <div className="relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs bg-gray-100">
-                  <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80" alt="Leadership" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex-1 flex flex-col justify-start space-y-1.5">
-                  <h4 className="text-[18px] font-normal font-serif text-gray-900 group-hover:underline leading-snug">
-                    The Limits of ‘Radical Transparency’ in Modern Media
-                  </h4>
-                  <p className="font-mono text-[10px] text-red-600 uppercase font-bold">MARK LEIBOVICH</p>
-                </div>
-              </Link>
+              {popularCompactList.map((item) => (
+                <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href={articleHref(item.id)}>
+                  <div
+                    className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${
+                      darkMode ? 'bg-neutral-900' : 'bg-gray-100'
+                    }`}
+                  >
+                    <img
+                      src={item.img}
+                      alt={item.title}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="flex-1 flex flex-col justify-start space-y-1.5">
+                    <h4
+                      className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${
+                        darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
+                      }`}
+                    >
+                      {item.title}
+                    </h4>
+                    <p className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.author}</p>
+                  </div>
+                </Link>
+              ))}
             </div>
-
           </div>
         </section>
 
-        {/* SHORTS VIDEO BÖLÜMÜ */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-12 border-t border-gray-300 space-y-6">
-          <div className="flex items-center space-x-2">
-            <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-sans text-gray-900 tracking-tight">
-              Shorts Video
-            </h2>
+        {/* SHORTS VIDEO BÖLÜMÜ (/category/videos) */}
+        <section
+          className={`max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-12 border-t space-y-6 ${
+            darkMode ? 'border-neutral-800' : 'border-gray-300'
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
+              <Link
+                href={siteLinks.shorts}
+                className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight hover:text-red-600 ${
+                  darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
+                }`}
+              >
+                Shorts Video
+              </Link>
+            </div>
+            <Link
+              href={siteLinks.shorts}
+              className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${
+                darkMode ? 'text-neutral-400' : 'text-gray-800'
+              }`}
+            >
+              ALL SHORTS &rarr;
+            </Link>
           </div>
 
           <div className="relative group">
             <button
               type="button"
               onClick={() => scrollVideos('left')}
-              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              aria-label="Previous videos"
+              className={`absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${
+                darkMode
+                  ? 'bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700'
+                  : 'bg-white/90 hover:bg-white text-black border border-gray-200'
+              }`}
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
 
-            <div 
+            <div
               ref={videoScrollRef}
               className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              {videoExplainers.map((video) => (
-                <div 
-                  key={video.id} 
-                  onClick={() => setActiveVideo({ title: video.title, embedUrl: video.embedUrl })}
-                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border border-gray-200 ${video.bg}`}
+              {videoExplainers.map((video, vIdx) => (
+                <div
+                  key={video.id}
+                  onClick={() => setActiveVideoIndex(vIdx)}
+                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border ${
+                    darkMode ? 'border-neutral-800' : 'border-gray-200'
+                  } ${video.bg}`}
                 >
-                  <img 
-                    src={video.img} 
-                    alt={video.title} 
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
+                  <img
+                    src={video.img}
+                    alt={video.title}
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-
-                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">
-                    <span className="bg-yellow-400 text-black text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-xs uppercase">
-                      {video.badge}
-                    </span>
-                  </div>
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
                     <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
@@ -543,7 +1626,12 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             <button
               type="button"
               onClick={() => scrollVideos('right')}
-              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+              aria-label="Next videos"
+              className={`absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${
+                darkMode
+                  ? 'bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700'
+                  : 'bg-white/90 hover:bg-white text-black border border-gray-200'
+              }`}
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -552,66 +1640,110 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="w-full bg-neutral-100 text-neutral-900 font-serif border-t-4 border-red-600 mt-16 pt-16 pb-12">
-          <div className="max-w-7xl mx-auto px-4 space-y-12">
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-neutral-300">
-              
-              <div className="space-y-4">
-                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Explore</h4>
-                <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                  <li><a href="#" className="hover:text-black transition-colors">World</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Politics</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Business</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Tech</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Sports</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Lifestyle</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Culture</a></li>
+        {/* FOOTER (ANASAYFA İLE BİREBİR AYNI YAPI) */}
+        <footer
+          className={`w-full font-serif border-t-4 border-red-600 mt-16 pt-14 pb-10 ${
+            darkMode ? 'bg-neutral-950 text-neutral-200' : 'bg-neutral-100 text-neutral-900'
+          }`}
+        >
+          <div className="max-w-7xl mx-auto px-4 space-y-10">
+
+            <div
+              className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${
+                darkMode ? 'border-neutral-800' : 'border-neutral-300'
+              }`}
+            >
+
+              <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
+                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
+                <ul
+                  className={`grid grid-flow-col grid-rows-10 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${
+                    darkMode ? 'text-neutral-300' : 'text-neutral-800'
+                  }`}
+                >
+                  {categories.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="hover:text-red-600 transition-colors"
+                        {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch & Listen</h4>
-                <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                  <li><a href="#" className="hover:text-black transition-colors">Video Explainers</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Podcasts</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">The Feed</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Radio VEXIA</a></li>
+                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
+                <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                  <li>
+                    <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">
+                      Shorts Video
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
               <div className="space-y-4">
                 <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
-                <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                  <li><a href="#" className="hover:text-black transition-colors">About Us</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Editorial Standards</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Contact Us</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Careers</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Press Inquiries</a></li>
+                <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                  <li>
+                    <Link href={siteLinks.about} className="hover:text-red-600 transition-colors">
+                      About Us
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">
+                      Editorial Standards
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">
+                      Contact Us
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
               <div className="space-y-4">
                 <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
-                <ul className="space-y-2.5 text-sm font-serif text-neutral-800">
-                  <li><a href="#" className="hover:text-black transition-colors">X (Twitter)</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Instagram</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">YouTube</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">LinkedIn</a></li>
-                  <li><a href="#" className="hover:text-black transition-colors">Spotify</a></li>
+                <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                  {socialLinks.map((s) => (
+                    <li key={s.label}>
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
-              <div className="lg:col-span-2 flex flex-col justify-between p-6 bg-white border border-neutral-300 rounded-none shadow-2xs space-y-4">
-                <div className="space-y-3">
-                  <img src="/logo.png" alt="The VEXIA Logo" className="h-16 w-auto object-contain ml-30" />
-                  <p className="text-sm font-serif text-neutral-700 leading-relaxed italic">
+              <div
+                className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${
+                  darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-300'
+                }`}
+              >
+                <div className="space-y-4">
+                  <div className="flex flex-col items-center space-y-2">
+                    <img src="/logo-v.png" alt="V Logo" className="w-14 h-auto object-contain" />
+                    <img
+                      src="/logo-text.png"
+                      alt="The VEXIA Text"
+                      className={`h-3 w-auto object-contain ${darkMode ? 'brightness-200 invert' : 'brightness-0'}`}
+                    />
+                  </div>
+                  <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? 'text-neutral-400' : 'text-neutral-700'}`}>
                     &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
                   </p>
                 </div>
-                <div className="pt-2 border-t border-neutral-200">
-                  <span className="text-xs font-mono font-bold text-gray-900 uppercase tracking-widest">
+                <div className={`pt-3 border-t ${darkMode ? 'border-neutral-800' : 'border-neutral-200'}`}>
+                  <span
+                    className={`text-xs font-mono font-bold uppercase tracking-widest ${
+                      darkMode ? 'text-neutral-400' : 'text-gray-900'
+                    }`}
+                  >
                     ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
                   </span>
                 </div>
@@ -619,16 +1751,26 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
 
             </div>
 
-            <div className="flex flex-col md:flex-row items-center justify-between pt-2 text-xs font-mono text-neutral-700 space-y-4 md:space-y-0">
+            <div
+              className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${
+                darkMode ? 'text-neutral-400' : 'text-neutral-700'
+              }`}
+            >
               <div className="flex items-center space-x-3">
                 <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
-                <span>&copy; {new Date().getFullYear()} The VEXIA Publishing Group. All Rights Reserved.</span>
+                <span>&copy; {new Date().getFullYear()} The VEXIA World News Group. All Rights Reserved.</span>
               </div>
 
               <div className="flex space-x-6 text-xs font-bold">
-                <a href="#" className="hover:text-red-600 transition-colors">Privacy Policy</a>
-                <a href="#" className="hover:text-red-600 transition-colors">Terms of Service</a>
-                <a href="#" className="hover:text-red-600 transition-colors">Cookie Preferences</a>
+                <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">
+                  Privacy Policy
+                </Link>
+                <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">
+                  Terms of Service
+                </Link>
+                <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">
+                  Cookie Preferences
+                </Link>
               </div>
             </div>
 
@@ -640,14 +1782,14 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
       {/* RIGHT SIDE COMMENTS SLIDE-OVER DRAWER */}
       {isCommentsOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
-          <div 
+          <div
             className="fixed inset-0 bg-black/20 backdrop-blur-xs transition-opacity"
             onClick={() => setIsCommentsOpen(false)}
           ></div>
 
-          <div className="relative w-full max-w-md bg-white h-full shadow-2xl z-10 flex flex-col justify-between p-8 font-sans overflow-y-auto">
-            <button 
-              type="button" 
+          <div className="relative w-full max-w-md bg-white h-full shadow-2xl z-10 flex flex-col justify-between p-8 font-sans overflow-y-auto text-gray-900">
+            <button
+              type="button"
               onClick={() => setIsCommentsOpen(false)}
               className="absolute top-4 right-4 text-gray-500 hover:text-black p-2 cursor-pointer"
             >
@@ -659,7 +1801,12 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             <div className="space-y-8 mt-8 text-center flex flex-col items-center">
               <div className="w-32 h-32 flex items-center justify-center">
                 <svg className="w-28 h-28 text-black" viewBox="0 0 100 100" fill="currentColor">
-                  <path d="M50 10 C30 10 15 22 15 38 C15 48 22 56 32 61 L28 75 L42 67 C45 68 47 68 50 68 C70 68 85 56 85 38 C85 22 70 10 50 10 Z" fill="none" stroke="black" strokeWidth="3" />
+                  <path
+                    d="M50 10 C30 10 15 22 15 38 C15 48 22 56 32 61 L28 75 L42 67 C45 68 47 68 50 68 C70 68 85 56 85 38 C85 22 70 10 50 10 Z"
+                    fill="none"
+                    stroke="black"
+                    strokeWidth="3"
+                  />
                   <circle cx="35" cy="38" r="4" fill="black" />
                   <circle cx="50" cy="38" r="4" fill="black" />
                   <circle cx="65" cy="38" r="4" fill="black" />
@@ -677,13 +1824,13 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             </div>
 
             <div className="space-y-3 w-full mt-8">
-              <button 
+              <button
                 type="button"
                 className="w-full bg-black hover:bg-gray-800 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xs transition-colors cursor-pointer"
               >
                 Get started
               </button>
-              <button 
+              <button
                 type="button"
                 className="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xs transition-colors cursor-pointer"
               >
@@ -695,30 +1842,12 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
       )}
 
       {/* YOUTUBE SHORTS MODAL PLAYER */}
-      {activeVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-[360px] h-[640px] bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col">
-            <button 
-              type="button" 
-              onClick={() => setActiveVideo(null)}
-              className="absolute top-4 right-4 z-30 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
-            >
-              ✕
-            </button>
-            <div className="absolute top-4 left-4 right-12 z-20 font-sans text-white text-xs font-semibold drop-shadow-md line-clamp-1">
-              {activeVideo.title}
-            </div>
-            <div className="w-full h-full relative bg-gray-900 flex items-center justify-center">
-              <iframe
-                src={`${activeVideo.embedUrl}?autoplay=1&mute=0`}
-                title={activeVideo.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-          </div>
-        </div>
+      {activeVideoIndex !== null && (
+        <ShortsModal
+          videos={videoExplainers}
+          startIndex={activeVideoIndex}
+          onClose={() => setActiveVideoIndex(null)}
+        />
       )}
 
     </div>
