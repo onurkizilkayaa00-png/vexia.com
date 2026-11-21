@@ -1428,12 +1428,12 @@ export default function ArticleDetail() {
           <main className="max-w-3xl mx-auto px-4 pb-12">
             <div ref={summaryBlockRef} className="mb-8">
               <div className="mb-2">
-                <span className="text-[14px] sm:text-[15px] font-sans font-bold tracking-[0.25em] text-red-600 uppercase">
+                <span className="text-[18px] sm:text-[20px] font-sans font-bold tracking-[0.25em] text-red-600 uppercase">
                   THE BRIEF
                 </span>
               </div>
               <blockquote
-                className={`text-[23px] sm:text-[27px] leading-[34px] sm:leading-[41px] font-serif italic pl-5 border-l-[3px] ${
+                className={`text-[19px] sm:text-[22px] leading-[30px] sm:leading-[35px] font-serif italic pl-5 border-l-[3px] ${
                   darkMode ? 'text-neutral-200 border-neutral-700' : 'text-gray-900 border-gray-300'
                 }`}
               >
