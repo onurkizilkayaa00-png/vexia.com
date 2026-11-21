@@ -918,6 +918,8 @@ export default function ArticleDetail() {
   const summaryBlockRef = useRef<HTMLDivElement>(null);
   const fullStoryRef = useRef<HTMLDivElement>(null);
   const previewBlockRef = useRef<HTMLDivElement>(null);
+  // "Read full story"ye basıldığı anda ekranda görünen kısım (çubuğun zıplamaması için taban)
+  const seenAtExpandRef = useRef(0);
   const videoScrollRef = useRef<HTMLDivElement>(null);
 
   const baseArticle = articlesData[id] || {
@@ -964,17 +966,25 @@ export default function ArticleDetail() {
     router.push(`${siteLinks.search}?q=${encodeURIComponent(q)}`);
   };
 
-  // Kırmızı okuma çubuğu:
-  // İlerleme her zaman TAM haberin uzunluğuna göre hesaplanır (başlık + görsel + özet + haberin devamı).
-  // Haberin devamı henüz açılmamış olsa bile, açılmış olsaydı haber sonu nerede olacaksa o noktaya göre
-  // ölçülür; bu yüzden ilk açılışta çubuk %100'e değil, özetin haberin neresinde kaldığına denk gelen
-  // bir yüzdeye kadar gider. "Read full story" ile açılınca aynı ölçü devam eder ve haberin sonu
-  // ekranda göründüğü anda %100 olur.
+  // Haberin devamını aç; o anki okuma ilerlemesini taban olarak kaydet (çubuk aynı yerde kalsın)
+  const expandStory = () => {
+    const c = articleSectionRef.current;
+    seenAtExpandRef.current = c ? Math.max(0, window.innerHeight - c.getBoundingClientRect().top) : 0;
+    setIsExpanded(true);
+  };
+
+  // Kırmızı okuma çubuğu (tam haberin uzunluğuna göre):
+  //  - Başlık + görsel + özet, tam haberin belli bir yüzdesidir (örn. %30). Özet kapalıyken scroll ettikçe
+  //    çubuk sadece o yüzdeye kadar dolar ve orada KALIR; devam açılmadan asla %100 olmaz.
+  //  - "Read full story" ile devam açılınca çubuk aynı yerde kalır (zıplamaz). Sonra scroll ettikçe
+  //    haberin devamı ne kadar görünürse çubuk o kadar iner.
+  //  - Haberin sonu ekranda göründüğü anda %100 olur.
   useEffect(() => {
     const updateReadingBar = () => {
       const container = articleSectionRef.current;
       const endEl = articleEndRef.current;
-      if (!container || !endEl) return;
+      const summaryEl = summaryBlockRef.current;
+      if (!container || !endEl || !summaryEl) return;
 
       const rect = container.getBoundingClientRect();
       const endRect = endEl.getBoundingClientRect();
@@ -986,22 +996,42 @@ export default function ArticleDetail() {
       const beforeArticleStart = rect.bottom < headerClearance;
       setShowReadingBar(!pastArticleEnd && !beforeArticleStart);
 
-      // Haber sonunun, haber alanının üstünden uzaklığı (açık haldeki yerleşime göre).
-      // Kapalıyken: devam metninin yüksekliği eklenir, yerini alacağı önizleme + buton yüksekliği çıkarılır.
+      // Özetin bittiği nokta (haber alanının üstünden uzaklık) — açık/kapalı durumda aynıdır
+      const summaryEndOffset = Math.max(1, summaryEl.getBoundingClientRect().bottom - rect.top);
+
+      // Haber sonunun uzaklığı, devam AÇIKMIŞ gibi: kapalıyken devamın yüksekliği eklenir,
+      // yerini alacağı önizleme + buton yüksekliği çıkarılır.
       let endOffset = endRect.top - rect.top;
       if (!isExpanded) {
         const fullStoryHeight = fullStoryRef.current ? fullStoryRef.current.scrollHeight : 0;
         const previewHeight = previewBlockRef.current ? previewBlockRef.current.offsetHeight : 0;
         endOffset += fullStoryHeight - previewHeight;
       }
-      endOffset = Math.max(1, endOffset);
+      endOffset = Math.max(summaryEndOffset / 0.95, endOffset);
 
-      // Ekranın alt kenarı haber alanının başından ne kadar aşağıda: "görülen" kısım
+      // Özetin tam haber içindeki payı (örn. 0.30)
+      const share = summaryEndOffset / endOffset;
+
+      // Ekranın alt kenarı haber alanının başından ne kadar aşağıda
       const seen = Math.max(0, viewportHeight - rect.top);
 
-      // Haber sonu görünür olunca (seen >= endOffset) %100
-      const percent = Math.min(100, Math.max(0, (seen / endOffset) * 100));
-      setReadingProgress(percent);
+      let ratio: number;
+      if (seen <= summaryEndOffset) {
+        // Başlık, görsel, özet: scroll ettikçe artar
+        ratio = seen / endOffset;
+      } else if (!isExpanded) {
+        // Devam kapalı: özetin payında sabit kalır
+        ratio = share;
+      } else {
+        // Devam açık: tıklama anındaki konumdan itibaren, haber sonu görünene kadar share -> %100
+        const base = Math.max(summaryEndOffset, seenAtExpandRef.current);
+        if (seen <= base) ratio = share;
+        else ratio = share + (1 - share) * Math.min(1, (seen - base) / Math.max(1, endOffset - base));
+      }
+      // Haberin sonu ekranda görününce kesin %100
+      if (isExpanded && endRect.top <= viewportHeight) ratio = 1;
+
+      setReadingProgress(Math.min(100, Math.max(0, ratio * 100)));
     };
 
     updateReadingBar();
@@ -1419,13 +1449,13 @@ export default function ArticleDetail() {
             {!isExpanded && (
               <div ref={previewBlockRef} className="space-y-4">
                 <div
-                  onClick={() => setIsExpanded(true)}
+                  onClick={() => expandStory()}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setIsExpanded(true);
+                      expandStory();
                     }
                   }}
                   className="cursor-pointer select-none"
@@ -1446,7 +1476,7 @@ export default function ArticleDetail() {
                 <div className="flex items-center justify-between pt-2">
                   <button
                     type="button"
-                    onClick={() => setIsExpanded(true)}
+                    onClick={() => expandStory()}
                     className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest py-2.5 px-5 rounded-xs transition-colors cursor-pointer"
                   >
                     Read full story
