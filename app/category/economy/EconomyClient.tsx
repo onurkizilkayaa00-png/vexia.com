@@ -2533,9 +2533,9 @@ export default function EconomyClient({ country }: { country: string }) {
           <div className="vx-strip-head">
             <span className="vx-eyebrow">Markets</span>
             <span className="vx-note">Illustrative data · 6 Nov 2026, 22:45 (UTC+3)</span>
-            <a className="vx-more" href="#vx-glance">
+            <Link className="vx-more" href="/markets">
               View all markets →
-            </a>
+            </Link>
           </div>
           <div className="vx-strip">
             {stripAssets.map((a) => (
