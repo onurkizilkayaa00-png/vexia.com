@@ -20,6 +20,20 @@ export type Video = {
   date: string;
 };
 
+// "ANALYST / VISIONARY OF THE WEEK" kartı.
+// Kart tıklanınca /article/bio-<isim-slug> adresinde biyografi açılır (ör. /article/bio-dr-henrik-lindqvist).
+// İstersen "articleId" ile adresi elle verebilirsin; uzun biyografi metni için aşağıdaki "personBiographies"e ekle.
+export type Person = {
+  label: string;
+  img: string;
+  alt: string;
+  name: string;
+  role: string;
+  bio: string;
+  articleId?: string;    // isteğe bağlı: biyografi sayfasının adresi (/article/[articleId])
+  biography?: string[];  // isteğe bağlı: biyografi paragrafları (personBiographies'te yoksa bu kullanılır)
+};
+
 export type CategoryContent = {
   slug: string;
   title: string;        // sayfa başlığı (SEO)
@@ -33,7 +47,7 @@ export type CategoryContent = {
   };
   spotlight: Story;
   trending: Story[];
-  person: { label: string; img: string; alt: string; name: string; role: string; bio: string };
+  person: Person;
   blocks: { key: string; reverse: boolean; big: Story[]; small: Story[] }[];
 };
 
@@ -4919,3 +4933,167 @@ export const categoryContent: Record<string, CategoryContent> = {
     ]
   }
 };
+
+
+// =====================================================================
+// BİYOGRAFİ SAYFALARI (ANALYST / VISIONARY OF THE WEEK)
+// =====================================================================
+
+// "Dr. Henrik Lindqvist" -> "dr-henrik-lindqvist" (Türkçe karakterler de dönüştürülür)
+export function slugify(s: string): string {
+  return s
+    .replace(/İ/g, "i").replace(/I/g, "i").replace(/ı/g, "i")
+    .replace(/ğ/gi, "g").replace(/ü/gi, "u").replace(/ş/gi, "s").replace(/ö/gi, "o").replace(/ç/gi, "c")
+    .toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// Kişinin biyografi sayfasının id'si: /article/[id]
+export const personArticleId = (p: Person) => p.articleId || `bio-${slugify(p.name)}`;
+
+// Uzun biyografi metinleri. Anahtar = personArticleId (ör. "bio-dr-henrik-lindqvist").
+// Burada kaydı olmayan kişiler için kartındaki bilgilerden otomatik bir biyografi oluşturulur,
+// yani yeni bir kişi eklediğinde sayfası hemen çalışır.
+export const personBiographies: Record<string, { subtitle?: string; date?: string; source?: string; content: string[] }> = {
+  "bio-dr-henrik-lindqvist": {
+    subtitle: "The analyst who reads alliances the way others read balance sheets.",
+    content: [
+      "Dr. Henrik Lindqvist has spent more than two decades studying how alliances are built, strained and quietly rebuilt. Trained in international relations and economic history, he moved early in his career between research institutes and advisory roles, developing a reputation for explaining complex security arrangements in plain language.",
+      "His work centers on transatlantic security frameworks and the trade agreements that sit beneath them. Lindqvist argues that defense commitments and commercial ties are rarely separate conversations, and that the most durable partnerships are those in which both move in the same direction.",
+      "In recent years he has focused on how middle powers navigate pressure from larger states, how sanctions regimes reshape supply chains, and why diplomatic signals sent in public often differ from the commitments made in private negotiations.",
+      "At The Vexia, Lindqvist's analysis appears across World and Politics coverage, where he breaks down summits, treaties and policy shifts for readers who want to understand not only what happened, but what is likely to come next."
+    ]
+  },
+  "bio-dr-aris-thorne": {
+    subtitle: "Building reasoning systems that can plan, check their own work and collaborate.",
+    content: [
+      "Dr. Aris Thorne is a computer scientist whose research sits at the intersection of machine reasoning, distributed systems and quantum computing. After early work on large-scale optimization, Thorne turned to the question of how software agents can break down problems and coordinate with one another.",
+      "As Chief AI Architect, Thorne leads teams designing multi-agent architectures in which specialized models divide a task, verify each other's output and escalate uncertainty instead of hiding it. The approach has become a reference point in discussions about reliable AI in enterprise settings.",
+      "Thorne is also known for exploring how emerging quantum hardware might eventually accelerate parts of the AI pipeline, while cautioning that practical gains depend on error correction and engineering progress that is still underway.",
+      "In conversations with The Vexia, Thorne returns often to one theme: capability matters, but so do transparency, evaluation and the ability of people to understand what these systems are doing and why."
+    ]
+  }
+};
+
+export type PersonBiography = {
+  id: string;
+  person: Person;
+  categoryTitle: string;
+  categorySlug: string;
+  subtitle: string;
+  date: string;   // "2026-11-19T11:04"
+  source: string;
+  content: string[];
+};
+
+const cleanBio = (s: string) => s.replace(/(\.\.\.|…)\s*$/, "").trim();
+const withArticle = (word: string) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
+
+// Kartta yalnızca kısa bilgi varsa kullanılacak otomatik biyografi metni
+function autoBiography(p: Person, categoryTitle: string): string[] {
+  const bio = cleanBio(p.bio);
+  const focus = bio ? bio.charAt(0).toLowerCase() + bio.slice(1) : "";
+  return [
+    `${p.name} is ${withArticle(p.role)} featured by The Vexia as ${p.label.toLowerCase()} in our ${categoryTitle} coverage. ${bio ? `${bio}.` : ""}`.trim(),
+    `Over the course of a career built on research, reporting and close observation, ${p.name} has become a recognized voice in the field, known for turning complex developments into clear, practical insight for a wide audience.`,
+    focus
+      ? `Much of ${p.name}'s recent work has concentrated on ${focus.replace(/^(specializing|focusing|pioneering|working)\s+(in|on)?\s*/i, "")}, an area where new decisions and debates continue to shape what comes next.`
+      : `Much of ${p.name}'s recent work has concentrated on the questions that define the field today and the decisions that will shape what comes next.`,
+    `At The Vexia, ${p.name}'s perspective appears alongside our ${categoryTitle} reporting, offering readers context on the people, ideas and turning points behind the headlines.`
+  ];
+}
+
+// /article/[id] sayfası bu id bir kişiye aitse biyografiyi döndürür; değilse null.
+export function getPersonBiography(id: string): PersonBiography | null {
+  for (const c of Object.values(categoryContent)) {
+    const p = c.person;
+    if (!p || personArticleId(p) !== id) continue;
+    const extra = personBiographies[id];
+    const content = extra?.content?.length
+      ? extra.content
+      : p.biography?.length
+      ? p.biography
+      : autoBiography(p, c.title);
+    return {
+      id,
+      person: p,
+      categoryTitle: c.title,
+      categorySlug: c.slug,
+      subtitle: extra?.subtitle || `${p.role}. ${cleanBio(p.bio)}${cleanBio(p.bio) ? "." : ""}`,
+      date: extra?.date || c.top.hero.date,
+      source: extra?.source || `${p.alt} / The Vexia`,
+      content
+    };
+  }
+  return null;
+}
+
+
+// =====================================================================
+// ARAMA (app/search)
+// =====================================================================
+
+export type SearchItem = {
+  articleId: string;
+  title: string;
+  subtitle?: string;
+  tag: string;
+  category: string;      // kategori adı (ör. "World")
+  categorySlug: string;
+  img: string;
+  alt?: string;
+  date: string;          // "2026-11-19T14:30"
+};
+
+// Tüm kategorilerdeki haberler + biyografiler tek listede. Aynı başlık birden fazla kategoride varsa bir kez eklenir.
+export function buildSearchIndex(): SearchItem[] {
+  const items: SearchItem[] = [];
+  const seenIds = new Set<string>();
+  const seenTitles = new Set<string>();
+
+  const add = (item: SearchItem) => {
+    const titleKey = slugify(item.title);
+    if (seenIds.has(item.articleId) || seenTitles.has(titleKey)) return;
+    seenIds.add(item.articleId);
+    seenTitles.add(titleKey);
+    items.push(item);
+  };
+
+  for (const c of Object.values(categoryContent)) {
+    const fromStory = (s: Story & { subtitle?: string }): SearchItem => ({
+      articleId: s.articleId,
+      title: s.title,
+      subtitle: s.subtitle,
+      tag: s.tag,
+      category: c.title,
+      categorySlug: c.slug,
+      img: s.img,
+      alt: s.alt,
+      date: s.date
+    });
+
+    const { top, spotlight, trending, blocks, person } = c;
+    [top.hero, top.leftA, top.leftB, top.rightA, top.rightB, spotlight, ...trending].forEach((s) => add(fromStory(s)));
+    blocks.forEach((b) => [...b.big, ...b.small].forEach((s) => add(fromStory(s))));
+
+    if (person) {
+      const bio = getPersonBiography(personArticleId(person));
+      if (bio) {
+        add({
+          articleId: bio.id,
+          title: person.name,
+          subtitle: bio.subtitle,
+          tag: "BIOGRAPHY",
+          category: "Biographies",
+          categorySlug: "biographies",
+          img: person.img,
+          alt: person.alt,
+          date: bio.date
+        });
+      }
+    }
+  }
+  return items;
+}
