@@ -5209,5 +5209,14 @@ export const biographyPeople: BiographyEntry[] = [
       "His breakthrough came with Call Me by Your Name (2017), which earned him an Academy Award nomination for Best Actor. He followed it with acclaimed performances in Lady Bird and Little Women, establishing himself as one of the most closely watched actors of his generation.",
       "Chalamet stepped into blockbuster territory as Paul Atreides in Denis Villeneuve's Dune and Dune: Part Two, and took the title role in Wonka. Balancing large-scale franchises with character-driven work, he has become a defining leading man in contemporary Hollywood."
     ]
+  },
+  {
+    id: 14, name: "Pedro Pascal", profession: "Actor", birthYear: "1975", country: "Chile",
+    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    biography: [
+      "Pedro Pascal is a Chilean-American actor born in 1975 in Santiago, Chile. His family left Chile when he was a child, eventually settling in the United States, where he grew up in Texas and California before training at New York University's Tisch School of the Arts.",
+      "After years of stage and guest television work, his international breakthrough came as Oberyn Martell in Game of Thrones. He followed it with the role of DEA agent Javier Peña in Narcos, which confirmed him as a compelling dramatic lead.",
+      "Pascal became one of television's most recognizable faces with the title role in The Mandalorian and as Joel in HBO's The Last of Us, a performance that drew widespread critical acclaim and major award nominations."
+    ]
   }
 ];
