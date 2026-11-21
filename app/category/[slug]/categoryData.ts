@@ -21,8 +21,8 @@ export type Video = {
 };
 
 // "ANALYST / VISIONARY OF THE WEEK" kartı.
-// Kart tıklanınca /article/bio-<isim-slug> adresinde biyografi açılır (ör. /article/bio-dr-henrik-lindqvist).
-// İstersen "articleId" ile adresi elle verebilirsin; uzun biyografi metni için aşağıdaki "personBiographies"e ekle.
+// Kart tıklanınca /biography/<isim-slug> adresinde biyografi açılır (ör. /biography/dr-henrik-lindqvist).
+// İstersen "slug" ile adresi elle verebilirsin; uzun biyografi metni için aşağıdaki "personBiographies"e ekle.
 export type Person = {
   label: string;
   img: string;
@@ -30,7 +30,7 @@ export type Person = {
   name: string;
   role: string;
   bio: string;
-  articleId?: string;    // isteğe bağlı: biyografi sayfasının adresi (/article/[articleId])
+  slug?: string;         // isteğe bağlı: biyografi adresi (/biography/[slug]); boşsa isimden oluşur
   biography?: string[];  // isteğe bağlı: biyografi paragrafları (personBiographies'te yoksa bu kullanılır)
 };
 
@@ -4936,7 +4936,9 @@ export const categoryContent: Record<string, CategoryContent> = {
 
 
 // =====================================================================
-// BİYOGRAFİ SAYFALARI (ANALYST / VISIONARY OF THE WEEK)
+// BİYOGRAFİ SAYFALARI  ->  /biography/[slug]   (app/biography/[slug]/page.tsx)
+// Kaynaklar: 1) kategori sayfalarındaki "ANALYST / VISIONARY OF THE WEEK" kişileri
+//            2) Biographies sayfasındaki kişi kartları (biographyPeople)
 // =====================================================================
 
 // "Dr. Henrik Lindqvist" -> "dr-henrik-lindqvist" (Türkçe karakterler de dönüştürülür)
@@ -4945,19 +4947,36 @@ export function slugify(s: string): string {
     .replace(/İ/g, "i").replace(/I/g, "i").replace(/ı/g, "i")
     .replace(/ğ/gi, "g").replace(/ü/gi, "u").replace(/ş/gi, "s").replace(/ö/gi, "o").replace(/ç/gi, "c")
     .toLowerCase()
-    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
 
-// Kişinin biyografi sayfasının id'si: /article/[id]
-export const personArticleId = (p: Person) => p.articleId || `bio-${slugify(p.name)}`;
+export const BIOGRAPHY_BASE = "/biography";
 
-// Uzun biyografi metinleri. Anahtar = personArticleId (ör. "bio-dr-henrik-lindqvist").
-// Burada kaydı olmayan kişiler için kartındaki bilgilerden otomatik bir biyografi oluşturulur,
-// yani yeni bir kişi eklediğinde sayfası hemen çalışır.
-export const personBiographies: Record<string, { subtitle?: string; date?: string; source?: string; content: string[] }> = {
-  "bio-dr-henrik-lindqvist": {
+// Biographies sayfasındaki kişi kartı
+export type BiographyEntry = {
+  id: number;
+  name: string;
+  profession: string;
+  birthYear: string;
+  country: string;
+  img: string;
+  slug?: string;         // isteğe bağlı: adres; boşsa isimden oluşur
+  biography?: string[];  // isteğe bağlı: biyografi paragrafları
+};
+
+type BiographyExtra = { subtitle?: string; date?: string; source?: string; content: string[] };
+
+export const personSlug = (p: Person) => p.slug || slugify(p.name);
+export const biographySlug = (b: BiographyEntry) => b.slug || slugify(b.name);
+export const personHref = (p: Person) => `${BIOGRAPHY_BASE}/${personSlug(p)}`;
+export const biographyHref = (b: BiographyEntry) => `${BIOGRAPHY_BASE}/${biographySlug(b)}`;
+
+// Uzun biyografi metinleri. Anahtar = adres slug'ı (ör. "dr-henrik-lindqvist", "adam-driver").
+// Kaydı olmayan kişiler için kısa bilgilerden otomatik metin oluşturulur, sayfası yine çalışır.
+export const personBiographies: Record<string, BiographyExtra> = {
+  "dr-henrik-lindqvist": {
     subtitle: "The analyst who reads alliances the way others read balance sheets.",
     content: [
       "Dr. Henrik Lindqvist has spent more than two decades studying how alliances are built, strained and quietly rebuilt. Trained in international relations and economic history, he moved early in his career between research institutes and advisory roles, developing a reputation for explaining complex security arrangements in plain language.",
@@ -4966,7 +4985,7 @@ export const personBiographies: Record<string, { subtitle?: string; date?: strin
       "At The Vexia, Lindqvist's analysis appears across World and Politics coverage, where he breaks down summits, treaties and policy shifts for readers who want to understand not only what happened, but what is likely to come next."
     ]
   },
-  "bio-dr-aris-thorne": {
+  "dr-aris-thorne": {
     subtitle: "Building reasoning systems that can plan, check their own work and collaborate.",
     content: [
       "Dr. Aris Thorne is a computer scientist whose research sits at the intersection of machine reasoning, distributed systems and quantum computing. After early work on large-scale optimization, Thorne turned to the question of how software agents can break down problems and coordinate with one another.",
@@ -4978,8 +4997,11 @@ export const personBiographies: Record<string, { subtitle?: string; date?: strin
 };
 
 export type PersonBiography = {
-  id: string;
+  slug: string;
+  href: string;
   person: Person;
+  birthYear?: string;
+  country?: string;
   categoryTitle: string;
   categorySlug: string;
   subtitle: string;
@@ -4991,8 +5013,8 @@ export type PersonBiography = {
 const cleanBio = (s: string) => s.replace(/(\.\.\.|…)\s*$/, "").trim();
 const withArticle = (word: string) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
 
-// Kartta yalnızca kısa bilgi varsa kullanılacak otomatik biyografi metni
-function autoBiography(p: Person, categoryTitle: string): string[] {
+// Kategori kartındaki kişi için otomatik metin
+function autoPersonBiography(p: Person, categoryTitle: string): string[] {
   const bio = cleanBio(p.bio);
   const focus = bio ? bio.charAt(0).toLowerCase() + bio.slice(1) : "";
   return [
@@ -5005,61 +5027,67 @@ function autoBiography(p: Person, categoryTitle: string): string[] {
   ];
 }
 
-// /article/[id] sayfası bu id bir kişiye aitse biyografiyi döndürür; değilse null.
-export function getPersonBiography(id: string): PersonBiography | null {
+// Biographies kartındaki kişi için otomatik metin
+function autoEntryBiography(e: BiographyEntry): string[] {
+  return [
+    `${e.name} is featured in The Vexia's Biographies collection. Born in ${e.birthYear} in ${e.country}, ${e.name} is known for work as ${withArticle(e.profession.toLowerCase())}.`,
+    `This profile brings together the key facts about ${e.name}'s life and career, from early years in ${e.country} to the work that made ${e.name} a widely recognized name.`,
+    `The Vexia's biography pages are updated as new information becomes available, offering readers a clear starting point for learning about the people shaping culture, sport and entertainment.`
+  ];
+}
+
+// /biography/[slug] sayfası için biyografi; yoksa null
+export function getBiography(slug: string): PersonBiography | null {
+  const extra = personBiographies[slug];
+
   for (const c of Object.values(categoryContent)) {
     const p = c.person;
-    if (!p || personArticleId(p) !== id) continue;
-    const extra = personBiographies[id];
-    const content = extra?.content?.length
-      ? extra.content
-      : p.biography?.length
-      ? p.biography
-      : autoBiography(p, c.title);
+    if (!p || personSlug(p) !== slug) continue;
     return {
-      id,
+      slug,
+      href: personHref(p),
       person: p,
       categoryTitle: c.title,
       categorySlug: c.slug,
       subtitle: extra?.subtitle || `${p.role}. ${cleanBio(p.bio)}${cleanBio(p.bio) ? "." : ""}`,
       date: extra?.date || c.top.hero.date,
       source: extra?.source || `${p.alt} / The Vexia`,
-      content
+      content: extra?.content?.length ? extra.content : p.biography?.length ? p.biography : autoPersonBiography(p, c.title)
     };
   }
 
-  // Biographies sayfasındaki kişi kartları (biographyPeople)
-  const entry = biographyPeople.find((b) => biographyArticleId(b) === id);
-  if (entry) {
-    const person: Person = {
-      label: entry.profession.toUpperCase(),
-      img: entry.img,
-      alt: entry.name,
-      name: entry.name,
-      role: entry.profession,
-      bio: `${entry.profession}, born ${entry.birthYear} in ${entry.country}`
-    };
-    const extra = personBiographies[id];
+  const e = biographyPeople.find((b) => biographySlug(b) === slug);
+  if (e) {
     return {
-      id,
-      person,
+      slug,
+      href: biographyHref(e),
+      person: {
+        label: e.profession.toUpperCase(),
+        img: e.img,
+        alt: e.name,
+        name: e.name,
+        role: e.profession,
+        bio: `${e.profession}, born ${e.birthYear} in ${e.country}`
+      },
+      birthYear: e.birthYear,
+      country: e.country,
       categoryTitle: "Biographies",
       categorySlug: "biographies",
-      subtitle: extra?.subtitle || `${entry.profession} · Born ${entry.birthYear} · ${entry.country}`,
+      subtitle: extra?.subtitle || `${e.profession} · Born ${e.birthYear} · ${e.country}`,
       date: extra?.date || categoryContent["biographies"]?.top.hero.date || "",
-      source: extra?.source || `${entry.name} / The Vexia`,
-      content: extra?.content?.length
-        ? extra.content
-        : entry.biography?.length
-        ? entry.biography
-        : [
-            `${entry.name} is featured in The Vexia's Biographies collection. Born in ${entry.birthYear} in ${entry.country}, ${entry.name} is known for work as ${withArticle(entry.profession.toLowerCase())}.`,
-            `This profile brings together the key facts about ${entry.name}'s life and career, from early years in ${entry.country} to the work that made ${entry.name} a widely recognized name.`,
-            `The Vexia's biography pages are updated as new information becomes available, offering readers a clear starting point for learning about the people shaping culture, sport and entertainment.`
-          ]
+      source: extra?.source || `${e.name} / The Vexia`,
+      content: extra?.content?.length ? extra.content : e.biography?.length ? e.biography : autoEntryBiography(e)
     };
   }
   return null;
+}
+
+// Tüm biyografi adresleri (generateStaticParams için)
+export function allBiographySlugs(): string[] {
+  const set = new Set<string>();
+  Object.values(categoryContent).forEach((c) => c.person && set.add(personSlug(c.person)));
+  biographyPeople.forEach((b) => set.add(biographySlug(b)));
+  return Array.from(set);
 }
 
 
@@ -5068,7 +5096,7 @@ export function getPersonBiography(id: string): PersonBiography | null {
 // =====================================================================
 
 export type SearchItem = {
-  articleId: string;
+  href: string;          // tıklanınca gidilecek adres
   title: string;
   subtitle?: string;
   tag: string;
@@ -5082,20 +5110,20 @@ export type SearchItem = {
 // Tüm kategorilerdeki haberler + biyografiler tek listede. Aynı başlık birden fazla kategoride varsa bir kez eklenir.
 export function buildSearchIndex(): SearchItem[] {
   const items: SearchItem[] = [];
-  const seenIds = new Set<string>();
+  const seenHrefs = new Set<string>();
   const seenTitles = new Set<string>();
 
   const add = (item: SearchItem) => {
     const titleKey = slugify(item.title);
-    if (seenIds.has(item.articleId) || seenTitles.has(titleKey)) return;
-    seenIds.add(item.articleId);
+    if (seenHrefs.has(item.href) || seenTitles.has(titleKey)) return;
+    seenHrefs.add(item.href);
     seenTitles.add(titleKey);
     items.push(item);
   };
 
   for (const c of Object.values(categoryContent)) {
     const fromStory = (s: Story & { subtitle?: string }): SearchItem => ({
-      articleId: s.articleId,
+      href: `/article/${s.articleId}`,
       title: s.title,
       subtitle: s.subtitle,
       tag: s.tag,
@@ -5106,41 +5134,23 @@ export function buildSearchIndex(): SearchItem[] {
       date: s.date
     });
 
-    const { top, spotlight, trending, blocks, person } = c;
+    const { top, spotlight, trending, blocks } = c;
     [top.hero, top.leftA, top.leftB, top.rightA, top.rightB, spotlight, ...trending].forEach((s) => add(fromStory(s)));
     blocks.forEach((b) => [...b.big, ...b.small].forEach((s) => add(fromStory(s))));
-
-    if (person) {
-      const bio = getPersonBiography(personArticleId(person));
-      if (bio) {
-        add({
-          articleId: bio.id,
-          title: person.name,
-          subtitle: bio.subtitle,
-          tag: "BIOGRAPHY",
-          category: "Biographies",
-          categorySlug: "biographies",
-          img: person.img,
-          alt: person.alt,
-          date: bio.date
-        });
-      }
-    }
   }
 
-  // Biographies sayfasındaki kişiler
-  for (const b of biographyPeople) {
-    const bio = getPersonBiography(biographyArticleId(b));
+  for (const slug of allBiographySlugs()) {
+    const bio = getBiography(slug);
     if (!bio) continue;
     add({
-      articleId: bio.id,
-      title: b.name,
+      href: bio.href,
+      title: bio.person.name,
       subtitle: bio.subtitle,
-      tag: b.profession.toUpperCase(),
+      tag: "BIOGRAPHY",
       category: "Biographies",
       categorySlug: "biographies",
-      img: b.img,
-      alt: b.name,
+      img: bio.person.img,
+      alt: bio.person.alt,
       date: bio.date
     });
   }
@@ -5150,22 +5160,9 @@ export function buildSearchIndex(): SearchItem[] {
 
 // =====================================================================
 // BIOGRAPHIES SAYFASI KİŞİ KARTLARI (app/category/biographies)
-// Kart tıklanınca /article/bio-<isim-slug> adresinde biyografi açılır.
+// Kart tıklanınca /biography/<isim-slug> adresinde biyografi açılır.
 // Uzun metin için "biography" alanına paragraf ekle ya da personBiographies'e kayıt ekle.
 // =====================================================================
-
-export type BiographyEntry = {
-  id: number;
-  name: string;
-  profession: string;
-  birthYear: string;
-  country: string;
-  img: string;
-  articleId?: string;
-  biography?: string[];
-};
-
-export const biographyArticleId = (b: BiographyEntry) => b.articleId || `bio-${slugify(b.name)}`;
 
 export const biographyPeople: BiographyEntry[] = [
   { id: 1, name: "Adam Driver", profession: "Actor", birthYear: "1983", country: "USA", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
