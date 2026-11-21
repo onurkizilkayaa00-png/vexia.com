@@ -1,23 +1,33 @@
 "use client";
 /* eslint-disable @next/next/no-img-element, @typescript-eslint/no-unused-vars */
-import { useEffect, useRef, useState, type FormEvent } from "react";
+/* Economy kategori sayfası (özel tasarım). Header/footer ortak SiteShell bileşeninden gelir. */
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import SiteShell from "../../_components/SiteShell";
+import ShortsModal from "../[slug]/ShortsModal";
+import { siteLinks, slugify } from "../[slug]/categoryData";
+
+// app/category/economy/page.tsx
+// Header + footer: app/_components/SiteShell.tsx (tüm sitede ortak)
+// Haberler /article/<başlıktan-adres> sayfasına gider.
+const articleHref = (title: string) => `/article/${slugify(title)}`;
 
 /* ============================================================
    THE VEXIA — ECONOMY PAGE  (tek dosya, page.tsx)
    Tum class isimleri "vx-" ile baslar, global stillerinizle cakismaz.
    ============================================================ */
 
-const CSS = String.raw`@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap");
+const CSS = String.raw`
 /* The Vexia - Economy. Tum class isimleri "vx-" ile baslar */
 .vx{
   --ink:#ffffff; --panel:#f6f6f8; --panel-2:#eeeef1; --line:#e6e6ea; --line-2:#d0d0d6;
   --fg:#0a0a0b; --fg-dim:#55555c; --fg-mute:#85858d;
   --red:#f7071f; --red-deep:#b30015;
   --up:#0f9d62; --down:#e0283c; --amber:#d99a1c; --blue:#2f7fe0;
-  --serif:'Newsreader',Georgia,'Times New Roman',serif;
-  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --tech:'Chakra Petch','Arial Narrow',system-ui,sans-serif;
+  /* Sitenin geri kalanıyla aynı yazı tipleri (Tailwind font-serif / font-sans / font-mono) */
+  --serif:var(--font-serif,Georgia,'Times New Roman',serif);
+  --sans:var(--font-sans,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);
+  --tech:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);
   color-scheme:light;
 }
 .vx,.vx *{box-sizing:border-box}
@@ -265,8 +275,40 @@ canvas.vx-art{display:block;width:100%;height:100%;object-fit:cover}
 .vx-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;color:var(--fg-dim)}
 .vx-foot ul a:hover{color:var(--fg)}
 @media(max-width:800px){.vx-foot{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-foot>div:first-child{grid-column:1/-1}}
-.vx{background:var(--ink);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
+.vx{background:var(--ink);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .vx::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+/* ===== Yeni bloklar: piyasa özeti, faiz-enflasyon tablosu, tema blokları ===== */
+.vx-sec{padding-top:40px}
+.vx-glance-val{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vx-glance-val b{font:600 clamp(1.4rem,2.4vw,1.8rem)/1 var(--tech);font-variant-numeric:tabular-nums}
+.vx-glance-tabs{flex-wrap:wrap}
+.vx-glance-tabs button{padding:8px 10px;font-size:11px}
+.vx-rates table{min-width:0}
+.vx-rates td,.vx-rates th{padding-left:6px;padding-right:6px}
+.vx-rates td:first-child b{display:block;font:600 14px/1.2 var(--sans)}
+.vx-rates td:first-child span{font:500 11px var(--tech);color:var(--fg-mute)}
+.vx-rates td.vx-meet{font-size:12px;color:var(--fg-dim)}
+.vx-rates-note{margin-top:12px}
+.vx-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 36px}
+@media(max-width:1000px){.vx-themes{grid-template-columns:minmax(0,1fr)}}
+.vx-theme-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--fg);padding-bottom:8px;margin-bottom:16px}
+.vx-theme-head h3{display:flex;align-items:center;gap:8px;font:700 18px/1.1 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
+.vx-theme-head h3::before{content:"";width:4.5px;height:18px;background:var(--red);transform:skewX(-12deg);display:inline-block}
+.vx-theme-head a:hover h3{color:var(--red)}
+.vx-theme-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+@media(max-width:560px){.vx-theme-body{grid-template-columns:minmax(0,1fr)}}
+.vx-theme-lead{display:flex;flex-direction:column;min-width:0}
+.vx-theme-lead .vx-thumb{aspect-ratio:16/10;margin-bottom:12px}
+.vx-theme-lead h4{font:500 22px/1.15 var(--serif);letter-spacing:-.01em;margin:8px 0 8px;text-wrap:balance}
+.vx-theme-lead p.vx-dek{font-size:14px;margin-bottom:10px}
+.vx-theme-list{display:flex;flex-direction:column}
+.vx-theme-item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.vx-theme-item:first-child{padding-top:0}
+.vx-theme-item:last-child{border-bottom:0;padding-bottom:0}
+.vx-theme-item .vx-thumb{aspect-ratio:1}
+.vx-theme-item h5{font:500 16px/1.2 var(--serif);margin:0 0 6px;text-wrap:balance}
+.vx-theme-lead:hover h4,.vx-theme-item:hover h5{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
+.vx-crypto table{min-width:480px}
 /* ===== tvshows ile ayni menu + footer (vx-tv-*) ===== */
 .vx-tv-bar{position:fixed;top:0;left:0;z-index:60;width:100%;height:3px;background:#000}
 .vx-tv-head{--tvbg:#fff;--tvfg:#1f2937;--tvline:#e5e7eb;width:100%;z-index:50;border-bottom:1px solid var(--tvline);background:var(--tvbg);transition:all .3s;font-family:var(--font-sans,ui-sans-serif,system-ui,sans-serif);color:var(--tvfg)}
@@ -2112,6 +2154,74 @@ function EcoTicker() {
   );
 }
 
+/* Piyasa özeti sekmeleri */
+const GLANCE = ["spx", "ndx", "xau", "brent", "eur", "try"];
+const GLANCE_LABEL: Record<string, string> = { spx: "S&P 500", ndx: "Nasdaq", xau: "Gold", brent: "Brent", eur: "EUR/USD", try: "USD/TRY" };
+
+/* Faiz ve enflasyon tablosu: [ekonomi, merkez bankası, politika faizi %, yıllık enflasyon %, sonraki toplantı] */
+const RATES: [string, string, number, number, string][] = [
+  ["United States", "Fed", 3.75, 3.0, "Dec 9–10"],
+  ["Euro area", "ECB", 2.0, 2.1, "Dec 17–18"],
+  ["Britain", "BoE", 3.75, 3.4, "Dec 18"],
+  ["Japan", "BoJ", 0.75, 2.6, "Dec 18–19"],
+  ["Turkey", "CBRT", 31.0, 32.9, "Dec 11"],
+];
+
+/* Tema blokları: lead = [gorsel, sis, seed, kategori, baslik, aciklama, sure] · items = [gorsel, sis, seed, baslik, sure] */
+type Theme = { key: string; title: string; lead: [string, string, number, string, string, string, string]; items: [string, string, number, string, string][] };
+const THEMES: Theme[] = [
+  {
+    key: "central-banks",
+    title: "Central banks",
+    lead: ["press", "TL", 61, "Central banks", "Why the next rate cut is harder than the last", "Sticky services prices and a cooling jobs market leave policymakers with few easy choices.", "6 min read"],
+    items: [
+      ["bankfront", "BL", 62, "The ECB makes its quiet case for patience", "4 min read"],
+      ["columns", "LT", 63, "What a weaker yen means for the Bank of Japan", "5 min read"],
+      ["podium", "L", 64, "Turkey's central bank weighs the pace of easing", "5 min read"],
+    ],
+  },
+  {
+    key: "trade",
+    title: "Trade",
+    lead: ["ship", "LT", 65, "Trade", "Shipping lanes reroute as tariffs redraw the trade map", "Exporters chase new markets while importers rethink where they buy.", "7 min read"],
+    items: [
+      ["summit", "XL", 66, "Can the trade truce survive another deadline?", "5 min read"],
+      ["podium", "BL", 67, "Who really pays for tariffs at the checkout", "6 min read"],
+      ["ship", "TL", 68, "Ports race to automate as volumes recover", "4 min read"],
+    ],
+  },
+  {
+    key: "banking",
+    title: "Banking & finance",
+    lead: ["bankfront", "BL", 69, "Banking", "Big lenders brace for a tougher capital regime", "Higher buffers could squeeze lending just as growth slows.", "6 min read"],
+    items: [
+      ["floor", "L", 70, "Private credit's boom draws closer scrutiny", "5 min read"],
+      ["bull", "LT", 71, "Why bank stocks are lagging the wider rally", "4 min read"],
+      ["coin", "LB", 72, "Stablecoins edge into the payments mainstream", "5 min read"],
+    ],
+  },
+  {
+    key: "ai-economy",
+    title: "The AI economy",
+    lead: ["chip", "LT", 73, "Technology", "AI spending is propping up growth. Can it last?", "Data-centre investment now rivals housing as a driver of output.", "7 min read"],
+    items: [
+      ["screens", "L", 74, "Will AI finally lift productivity figures?", "6 min read"],
+      ["bull", "BL", 75, "The handful of firms carrying the stock market", "5 min read"],
+      ["chip", "TL", 76, "Chip export curbs test supply chains again", "4 min read"],
+    ],
+  },
+];
+
+/* Shorts videoları (dikey YouTube Shorts) */
+const ECO_SHORTS = [
+  { id: 1, date: "2026-11-19T08:45", title: "EU and Canada 'stronger together' - Carney speaks to EU Parliament", img: "https://i.ytimg.com/vi/WLdJh67rJIU/hqdefault.jpg", bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85", embedUrl: "https://www.youtube.com/shorts/WLdJh67rJIU" },
+  { id: 2, date: "2026-11-19T07:20", title: "'Send them back' chants in EU Parliament after anti-migrant bill passes", img: "https://i.ytimg.com/vi/CP1SAz_OtpE/hqdefault.jpg", bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65", embedUrl: "https://www.youtube.com/shorts/CP1SAz_OtpE" },
+  { id: 3, date: "2026-11-18T19:10", title: "European Parliament's Rima Hassan: I'm a target of 'political harassment'", img: "https://i.ytimg.com/vi/vFjWqlqLsiI/hqdefault.jpg", bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60", embedUrl: "https://www.youtube.com/shorts/vFjWqlqLsiI" },
+  { id: 4, date: "2026-11-18T15:35", title: "YouTuber Elected to EU Parliament: The Future of Politics?", img: "https://i.ytimg.com/vi/YBN9CHrkkWE/hqdefault.jpg", bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60", embedUrl: "https://www.youtube.com/shorts/YBN9CHrkkWE" },
+  { id: 5, date: "2026-11-18T11:00", title: "Is it true? The European Parliament on disinformation", img: "https://i.ytimg.com/vi/FhVvlVC6kjU/hqdefault.jpg", bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60", embedUrl: "https://www.youtube.com/shorts/FhVvlVC6kjU" },
+  { id: 6, date: "2026-11-17T22:15", title: "Euronews Albania: Lajmet kryesore", img: "https://i.ytimg.com/vi/zlel6omRx5M/hqdefault.jpg", bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60", embedUrl: "https://www.youtube.com/shorts/zlel6omRx5M" },
+];
+
 const MONTHS = ["Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26"];
 const TEN = ["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "20Y", "30Y"];
 
@@ -2154,38 +2264,20 @@ const H_BTC = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 
 /* SAYFA                                                                */
 /* ------------------------------------------------------------------ */
 export default function EconomyPage() {
-  const [range, setRange] = useState<RangeKey>("1D");
-  const [email, setEmail] = useState("");
-  const [msg, setMsg] = useState("");
-  const trackRef = useRef<HTMLDivElement>(null);
+  const [glance, setGlance] = useState("spx");
+  const [activeShort, setActiveShort] = useState<number | null>(null);
+  const shortsRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
   const heroPause = useRef(false);
   const [dark, setDark] = useState(false);
-  const [scrollStage, setScrollStage] = useState<0 | 1 | 2>(0);
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      if (y < 30) {
-        setScrollStage(0);
-      } else if (y >= 30 && y < 100) {
-        setScrollStage(1);
-      } else {
-        setScrollStage(2);
-      }
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   Object.assign(C, dark ? THEME_DARK : THEME_LIGHT);
   useEffect(() => {
     try {
       if (window.localStorage.getItem("vx-theme") === "dark") setDark(true);
     } catch (e) {}
   }, []);
-  const toggleDark = () => {
-    const n = !dark;
+  const setDarkMode = (n: boolean) => {
     setDark(n);
     setSlide(0);
     try {
@@ -2213,119 +2305,16 @@ export default function EconomyPage() {
     }, 5000);
     return () => window.clearInterval(id);
   }, []);
-  const R = RANGES[range];
-
-  const drawBtc = (host: HTMLDivElement) => {
-    const d = btcData(range);
-    lineChart(host, {
-      h: H_BTC(),
-      label: "Bitcoin price chart",
-      x: d.x,
-      xs: d.xs,
-      vol: d.vol,
-      series: [{ name: "BTC/USD", color: C.up, data: d.data, area: true, w: 2.2 }],
-      pre: "$",
-      dec: 0,
-      ticks: 5,
-      endDot: true,
-    });
-  };
-
-  const onSubscribe = (e: FormEvent) => {
-    e.preventDefault();
-    const v = email.trim();
-    setMsg(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? "Preview only: nothing was submitted." : "Enter a valid email address.");
-  };
-
-  const scrollTrack = (dx: number) => trackRef.current?.scrollBy({ left: dx, behavior: "smooth" });
+  const scrollShorts = (dx: number) => shortsRef.current?.scrollBy({ left: dx, behavior: "smooth" });
+  const ga = MK.filter((m) => m.id === glance)[0];
 
   return (
+    <SiteShell darkMode={dark} setDarkMode={setDarkMode} footerName="Economy Group">
     <div className={"vx" + (dark ? " vx-dark" : "")} id="vx-top">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
-      {/* 1. ÜST SİYAH ŞERİT */}
-      <div className="vx-tv-bar"></div>
-
-      {/* ---------- HEADER (tvshows ile birebir aynı yapı) ---------- */}
-      <header className={"vx-tv-head " + (scrollStage === 2 ? "is-fixed" : "is-top")}>
-        <div className="vx-tv-pad">
-          <div className="vx-tv-in">
-
-            {/* SOL KISIM */}
-            <div className="vx-tv-left">
-              <div className={"vx-tv-vlogo" + (scrollStage === 2 ? " on" : "")}>
-                <img src="/logo-v.png" alt="V Logo" />
-              </div>
-
-              <button type="button" aria-label="Menu" className="vx-tv-ib">
-                <svg className="ic-menu" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-
-              <button type="button" aria-label="Search" className="vx-tv-ib">
-                <svg className="ic-search" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
-
-              {/* Mobil: dark mode butonu arama butonunun yanında */}
-              <button type="button" onClick={toggleDark} className="vx-tv-ib dm-m" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}>
-                {dark ? (
-                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-                  </svg>
-                ) : (
-                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-                  </svg>
-                )}
-              </button>
-
-              <span className="vx-tv-txt">Popular</span>
-              <span className="vx-tv-txt">Latest</span>
-              <span className="vx-tv-txt">Games</span>
-            </div>
-
-            {/* ORTA KISIM: LOGO */}
-            <div className="vx-tv-mid">
-              <div className={"vx-tv-logo " + (scrollStage === 0 ? "s0" : scrollStage === 1 ? "s1" : "s2")}>
-                {/* Dark modda kırmızı-beyaz logo, light modda normal logo */}
-                <img src={dark ? "/kırmızı_beyaz_logo.png" : "/logo.png"} alt="The Vexia Logo" />
-              </div>
-
-              <div className={"vx-tv-word" + (scrollStage === 2 ? " on" : "")}>
-                <img src="/logo-text.png" alt="The Vexia Text" />
-              </div>
-            </div>
-
-            {/* SAĞ KISIM */}
-            <div className="vx-tv-right">
-              {/* Renksiz (tek renk) Dark / Light Mode Butonu */}
-              <button type="button" onClick={toggleDark} className="vx-tv-ib dm-d" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}>
-                {dark ? (
-                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-                  </svg>
-                ) : (
-                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-                  </svg>
-                )}
-              </button>
-
-              <a href="#" className="vx-tv-signin">Sign In</a>
-              <a href="#" className="vx-tv-follow">Follow us</a>
-            </div>
-
-          </div>
-        </div>
-      </header>
-
-      {/* Header sabitleme boşluğu + logonun taştığı alan */}
-      <div className="vx-tv-gap" style={{ height: (scrollStage === 2 ? 60 : 24) + 80 }} />
+      {/* Büyük logonun taştığı alan (diğer kategori sayfalarıyla aynı) */}
+      <div className="h-[50px] sm:h-20" />
 
       <main key={dark ? "dark" : "light"}>
         {/* ---------- HERO (slider) ---------- */}
@@ -2335,7 +2324,7 @@ export default function EconomyPage() {
             <div className="vx-hs-track" ref={heroRef} onScroll={onHeroScroll}>
               {HERO.map((s, i) => (
                 <article className="vx-hs-card" key={s[4]} role="group" aria-roledescription="slide" aria-label={i + 1 + " of " + HERO.length}>
-                  <a className="vx-hs-link" href="#vx-latest">
+                  <Link className="vx-hs-link" href={articleHref(s[4])}>
                     <div className="vx-hs-img">
                       <Art kind={s[0]} paint={s[1]} seed={s[2]} w={909} h={494} label={s[4]} />
                       <div className="vx-hs-shade" />
@@ -2354,7 +2343,7 @@ export default function EconomyPage() {
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -2379,27 +2368,27 @@ export default function EconomyPage() {
           <div className="vx-hs-strip">
             <div className="vx-hs-strip-item">
               <Art kind="bankfront" paint="BL" seed={120} w={454} h={170} label="Banking and finance" />
-              <a className="vx-hs-strip-link" href="#vx-latest">
+              <Link className="vx-hs-strip-link" href={articleHref("Lenders weigh thinner margins as credit conditions tighten")}>
                 <div className="vx-hs-strip-copy">
                   <p className="vx-eyebrow">Banking &amp; finance</p>
                   <h3>Lenders weigh thinner margins as credit conditions tighten</h3>
                 </div>
-              </a>
+              </Link>
             </div>
             <div className="vx-hs-strip-item">
               <Art kind="chip" paint="LT" seed={121} w={454} h={170} label="Technology" />
-              <a className="vx-hs-strip-link" href="#vx-latest">
+              <Link className="vx-hs-strip-link" href={articleHref("Chipmakers ride the AI boom as export curbs loom")}>
                 <div className="vx-hs-strip-copy">
                   <p className="vx-eyebrow">Technology</p>
                   <h3>Chipmakers ride the AI boom as export curbs loom</h3>
                 </div>
-              </a>
+              </Link>
             </div>
           </div>
           </div>
           <aside className="vx-rail" aria-label="More top stories">
             {RAIL.map((s) => (
-              <article className="vx-rail-item" key={s[4]}>
+              <Link className="vx-rail-item" key={s[4]} href={articleHref(s[4])}>
                 <div>
                   <p className="vx-eyebrow">{s[3]}</p>
                   <h3>{s[4]}</h3>
@@ -2409,7 +2398,7 @@ export default function EconomyPage() {
                   </span>
                 </div>
                 <Thumb kind={s[0]} paint={s[1]} seed={s[2]} label={s[4]} />
-              </article>
+              </Link>
             ))}
           </aside>
         </section>
@@ -2420,7 +2409,7 @@ export default function EconomyPage() {
           <div className="vx-strip-head">
             <span className="vx-eyebrow">Markets</span>
             <span className="vx-note">Illustrative data · 6 Nov 2026, 22:45 (UTC+3)</span>
-            <a className="vx-more" href="#vx-assets">
+            <a className="vx-more" href="#vx-glance">
               View all markets →
             </a>
           </div>
@@ -2439,39 +2428,167 @@ export default function EconomyPage() {
           </div>
         </section>
 
-        {/* ---------- CRYPTO ---------- */}
-        <section className="vx-wrap vx-sec" id="vx-crypto">
+        {/* ---------- LATEST ---------- */}
+        <section className="vx-wrap vx-sec" id="vx-latest">
           <div className="vx-sec-head">
             <div>
-              <p className="vx-eyebrow vx-red">Crypto</p>
-              <h2 className="vx-sec-title">Bitcoin</h2>
+              <p className="vx-eyebrow vx-red">Latest</p>
+              <h2 className="vx-sec-title">More from Economy</h2>
             </div>
-            <a className="vx-more" href="#vx-crypto">
-              All crypto markets →
-            </a>
+            <Link className="vx-more" href={siteLinks.latest}>
+              All stories →
+            </Link>
+          </div>
+          <div className="vx-stories">
+            {ST.map((s) => (
+              <article className="vx-story" key={s[4]}>
+                <Link href={articleHref(s[4])}>
+                  <Thumb kind={s[0]} paint={s[1]} seed={s[2]} label={s[4]} />
+                  <p className="vx-eyebrow">{s[3]}</p>
+                  <h3>{s[4]}</h3>
+                  <span className="vx-read">
+                    <Clock />
+                    {s[5]}
+                  </span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+
+        {/* ---------- PİYASA ÖZETİ + FAİZ / ENFLASYON ---------- */}
+        <section className="vx-wrap vx-sec" id="vx-glance">
+          <div className="vx-sec-head">
+            <div>
+              <p className="vx-eyebrow vx-red">Markets</p>
+              <h2 className="vx-sec-title">Markets at a glance</h2>
+            </div>
+            <p className="vx-note">30-day charts · hover for values</p>
           </div>
           <div className="vx-grid12">
-            <div className="vx-c6 vx-panel">
+            <div className="vx-c7 vx-panel">
               <div className="vx-chart-top">
                 <div>
-                  <div className="vx-px">
-                    <span className="vx-btc-px">$98,440</span>
-                    <span className="vx-chg vx-up">▲ {R.chg.toFixed(2)}%</span>
+                  <p className="vx-panel-title" style={{ marginBottom: 8 }}>{ga.name} · {ga.sub}</p>
+                  <div className="vx-glance-val">
+                    <b>{valText(ga)}</b>
+                    <span className={"vx-chg " + (dir(ga) ? "vx-up" : "vx-down")}>{chgText(ga)}</span>
                   </div>
-                  <p className="vx-sub">{R.sub} · BTC/USD</p>
                 </div>
-                <div className="vx-tabs" role="tablist" aria-label="Chart range">
-                  {RANGE_KEYS.map((k) => (
-                    <button key={k} type="button" role="tab" aria-selected={k === range} onClick={() => setRange(k)}>
-                      {k}
+                <div className="vx-tabs vx-glance-tabs" role="tablist" aria-label="Choose market">
+                  {GLANCE.map((id) => (
+                    <button key={id} type="button" role="tab" aria-selected={id === glance} onClick={() => setGlance(id)}>
+                      {GLANCE_LABEL[id]}
                     </button>
                   ))}
                 </div>
               </div>
-              <Mount className="vx-chart" sig={range} draw={drawBtc} />
+              <Mount
+                className="vx-chart"
+                sig={glance}
+                draw={(host) =>
+                  lineChart(host, {
+                    h: 170,
+                    label: ga.name + " 30-day chart",
+                    x: stamps(30, 86400000).map((d) => F_DM.format(d)),
+                    series: [{ name: ga.name, color: dir(ga) ? C.up : C.down, data: s30(ga), area: true, w: 2 }],
+                    pre: ga.pre,
+                    suf: ga.suf,
+                    dec: ga.dec,
+                    ydec: ga.dec > 2 ? 3 : ga.dec > 0 && ga.v < 100 ? 1 : 0,
+                    ticks: 4,
+                    endDot: true,
+                    xn: 5,
+                  })
+                }
+              />
             </div>
-            <div className="vx-c6 vx-panel">
-              <h3 className="vx-panel-title">Top assets by market value</h3>
+            <div className="vx-c5 vx-panel vx-rates">
+              <h3 className="vx-panel-title">Rates &amp; inflation</h3>
+              <div className="vx-tbl-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Economy</th>
+                      <th>Policy rate</th>
+                      <th>Inflation</th>
+                      <th>Next meeting</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {RATES.map((r) => (
+                      <tr key={r[1]}>
+                        <td>
+                          <b>{r[0]}</b>
+                          <span>{r[1]}</span>
+                        </td>
+                        <td>{r[2].toFixed(2)}%</td>
+                        <td>{r[3].toFixed(1)}%</td>
+                        <td className="vx-meet">{r[4]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="vx-note vx-rates-note">Policy rate and consumer prices, % change on a year earlier</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- TEMA BLOKLARI ---------- */}
+        <section className="vx-wrap vx-sec" id="vx-themes">
+          <div className="vx-themes">
+            {THEMES.map((t) => (
+              <div key={t.key}>
+                <div className="vx-theme-head">
+                  <h3>{t.title}</h3>
+                  <Link className="vx-more" href={siteLinks.latest}>
+                    More →
+                  </Link>
+                </div>
+                <div className="vx-theme-body">
+                  <Link className="vx-theme-lead" href={articleHref(t.lead[4])}>
+                    <Thumb kind={t.lead[0]} paint={t.lead[1]} seed={t.lead[2]} label={t.lead[4]} w={640} h={400} cut={false} />
+                    <p className="vx-eyebrow vx-red">{t.lead[3]}</p>
+                    <h4>{t.lead[4]}</h4>
+                    <p className="vx-dek">{t.lead[5]}</p>
+                    <span className="vx-read">
+                      <Clock />
+                      {t.lead[6]}
+                    </span>
+                  </Link>
+                  <div className="vx-theme-list">
+                    {t.items.map((it) => (
+                      <Link className="vx-theme-item" key={it[3]} href={articleHref(it[3])}>
+                        <Thumb kind={it[0]} paint={it[1]} seed={it[2]} label={it[3]} w={200} h={200} cut={false} />
+                        <div>
+                          <h5>{it[3]}</h5>
+                          <span className="vx-read">
+                            <Clock />
+                            {it[4]}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- KRİPTO + YIL BAŞINDAN BERİ ---------- */}
+        <section className="vx-wrap vx-sec" id="vx-crypto">
+          <div className="vx-sec-head">
+            <div>
+              <p className="vx-eyebrow vx-red">Crypto &amp; performance</p>
+              <h2 className="vx-sec-title">Crypto and the year so far</h2>
+            </div>
+          </div>
+          <div className="vx-grid12">
+            <div className="vx-c7 vx-panel vx-crypto">
+              <h3 className="vx-panel-title">Top crypto assets by market value</h3>
               <div className="vx-tbl-wrap">
                 <table>
                   <thead>
@@ -2480,12 +2597,11 @@ export default function EconomyPage() {
                       <th>Price</th>
                       <th>24h</th>
                       <th>7d</th>
-                      <th>Market cap</th>
                       <th>Last 7 days</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {CR.map((r) => (
+                    {CR.slice(0, 5).map((r) => (
                       <tr key={r[0]}>
                         <td>
                           <div className="vx-coin">
@@ -2500,7 +2616,6 @@ export default function EconomyPage() {
                         <td>{r[2]}</td>
                         {pctCell(r[3])}
                         {pctCell(r[4])}
-                        <td>{r[5]}</td>
                         <td>
                           <Mount className="vx-row-spark" draw={(h) => spark(h, walk(r[6], 28, 100, 100 * (1 + r[4] / 100), 0.012), r[4] >= 0 ? C.up : C.down)} />
                         </td>
@@ -2510,400 +2625,91 @@ export default function EconomyPage() {
                 </table>
               </div>
             </div>
-          </div>
-          <div className="vx-grid12 vx-gap-top">
-              <div className="vx-c4 vx-panel">
-                <h3 className="vx-panel-title">Key figures</h3>
-                <dl className="vx-kv">
-                  {BTC_KV.map((r) => (
-                    <div key={r[0]}>
-                      <dt>{r[0]}</dt>
-                      <dd>{r[1]}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <div className="vx-c4 vx-panel">
-                <h3 className="vx-panel-title">Fear &amp; Greed index</h3>
-                <Mount className="vx-gauge" draw={(h) => gauge(h, 61)} />
-                <p className="vx-gauge-read">
-                  <b>61</b>Greed
-                </p>
-              </div>
-            <a className="vx-c4 vx-feature" href="#vx-crypto">
-              <Thumb kind="coin" paint="BL" seed={8} w={800} h={600} label="Coins with painted red strokes" />
-              <p className="vx-eyebrow vx-red" style={{ marginTop: 16 }}>
-                Crypto
-              </p>
-              <h3>{"Bitcoin's long road from fringe asset to portfolio line item"}</h3>
-              <p className="vx-dek">Funds, regulators and a stubborn price range shape what comes next for the oldest digital asset.</p>
-              <span className="vx-read">
-                <Clock />6 min read
-              </span>
-            </a>
-          </div>
-        </section>
-
-        {/* ---------- ASSETS ---------- */}
-        <section className="vx-wrap vx-sec" id="vx-assets">
-          <div className="vx-sec-head">
-            <div>
-              <p className="vx-eyebrow vx-red">Assets</p>
-              <h2 className="vx-sec-title">Stocks, metals, oil and currencies</h2>
-            </div>
-            <p className="vx-note">30-day charts · hover for values</p>
-          </div>
-          <div className="vx-cards3">
-            {CARDS.map((id) => {
-              const a = MK.filter((m) => m.id === id)[0];
-              return (
-                <div className="vx-panel" key={id}>
-                  <div className="vx-card-top">
-                    <div>
-                      <h3>{a.name}</h3>
-                      <p>{a.sub} · 30 days</p>
-                    </div>
-                    <div className="vx-card-val">
-                      {valText(a)}
-                      <span className={dir(a) ? "vx-up" : "vx-down"}>{chgText(a)}</span>
-                    </div>
-                  </div>
-                  <Mount
-                    className="vx-chart"
-                    draw={(host) =>
-                      lineChart(host, {
-                        h: 140,
-                        label: a.name + " 30-day chart",
-                        x: stamps(30, 86400000).map((d) => F_DM.format(d)),
-                        series: [{ name: a.name, color: dir(a) ? C.up : C.down, data: s30(a), area: true }],
-                        pre: a.pre,
-                        suf: a.suf,
-                        dec: a.dec,
-                        ydec: a.dec > 2 ? 3 : a.dec > 0 && a.v < 100 ? 1 : 0,
-                        ticks: 3,
-                        endDot: true,
-                        xn: 3,
-                      })
-                    }
-                  />
-                </div>
-              );
-            })}
-          </div>
-          <div className="vx-grid12 vx-gap-top">
-            <div className="vx-c7 vx-panel">
+            <div className="vx-c5 vx-panel">
               <h3 className="vx-panel-title">Year to date, by asset</h3>
               <Mount
                 className="vx-chart"
                 draw={(host) =>
                   bars(host, YTD, {
+                    rh: 26,
                     fmt: (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%",
                     label: "Year-to-date performance by asset",
                   })
                 }
               />
             </div>
-            <div className="vx-c5 vx-panel">
-              <h3 className="vx-panel-title">US sectors today</h3>
-              <div className="vx-heat">
-                {SEC.map((s, i) => {
-                  const v = s[1],
-                    al = (0.16 + Math.min(1, Math.abs(v) / 1.3) * 0.5).toFixed(2),
-                    bg = v >= 0 ? C.heatUp + al + ")" : C.heatDown + al + ")";
-                  return (
-                    <div key={s[0]} className={HEAT_CLS[i]} style={{ background: bg }}>
-                      <span>{s[0]}</span>
-                      <b>
-                        {v >= 0 ? "+" : "−"}
-                        {Math.abs(v).toFixed(1)}%
-                      </b>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* ---------- MACRO ---------- */}
-        <section className="vx-wrap vx-sec" id="vx-macro">
+        {/* ---------- SHORTS VIDEO ---------- */}
+        <section className="vx-wrap vx-sec" id="vx-shorts">
           <div className="vx-sec-head">
             <div>
-              <p className="vx-eyebrow vx-red">Central banks and prices</p>
-              <h2 className="vx-sec-title">What policymakers are looking at</h2>
+              <p className="vx-eyebrow vx-red">Watch</p>
+              <h2 className="vx-sec-title">
+                <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts Video</Link>
+              </h2>
             </div>
-            <p className="vx-note">Illustrative sample data</p>
+            <Link className="vx-more" href={siteLinks.shorts}>
+              All videos →
+            </Link>
           </div>
-          <div className="vx-grid12">
-            <div className="vx-c5 vx-panel">
-              <h3 className="vx-panel-title">Consumer prices, % change on a year earlier</h3>
-              <div className="vx-legend">
-                <span>
-                  <i style={{ background: C.white }} />
-                  United States
-                </span>
-                <span>
-                  <i style={{ background: C.blue }} />
-                  Euro area
-                </span>
-                <span>
-                  <i style={{ background: C.amber }} />
-                  Britain
-                </span>
-                <span>
-                  <i style={{ background: "#f7071f" }} />
-                  Japan
-                </span>
-              </div>
-              <Mount
-                className="vx-chart"
-                draw={(host) =>
-                  lineChart(host, {
-                    h: 200,
-                    label: "Consumer price inflation",
-                    x: MONTHS,
-                    suf: "%",
-                    dec: 1,
-                    ticks: 4,
-                    min: 1,
-                    max: 4,
-                    series: [
-                      { name: "United States", color: C.white, data: [3.0, 3.0, 2.9, 2.8, 2.9, 3.1, 3.0, 2.9, 2.9, 3.0, 3.1, 3.0] },
-                      { name: "Euro area", color: C.blue, data: [2.2, 2.1, 2.0, 2.1, 2.0, 1.9, 2.0, 2.1, 2.2, 2.1, 2.0, 2.1] },
-                      { name: "Britain", color: C.amber, data: [3.6, 3.5, 3.4, 3.5, 3.4, 3.3, 3.4, 3.5, 3.6, 3.5, 3.4, 3.4] },
-                      { name: "Japan", color: "#f7071f", data: [2.9, 3.0, 2.8, 2.7, 2.7, 2.6, 2.5, 2.6, 2.7, 2.8, 2.7, 2.6] },
-                    ],
-                  })
-                }
-              />
-            </div>
-            <div className="vx-c3 vx-panel">
-              <h3 className="vx-panel-title">Policy interest rates, %</h3>
-              <Mount
-                className="vx-chart"
-                draw={(host) =>
-                  bars(
-                    host,
-                    [
-                      { name: "Fed", v: 3.75 },
-                      { name: "ECB", v: 2.0 },
-                      { name: "BoE", v: 3.75 },
-                      { name: "BoJ", v: 0.75 },
-                      { name: "CBRT", v: 31.0 },
-                    ].map((r) => ({ ...r, color: C.grey })),
-                    { fmt: (v) => v.toFixed(2), label: "Central bank policy rates", labW: 52, valW: 50, rh: 32 }
-                  )
-                }
-              />
-            </div>
-            <div className="vx-c4 vx-panel">
-              <h3 className="vx-panel-title">US Treasury yield curve</h3>
-              <div className="vx-legend">
-                <span>
-                  <i style={{ background: C.white }} />
-                  Today
-                </span>
-                <span>
-                  <i style={{ background: "#74737a" }} />
-                  One month ago
-                </span>
-              </div>
-              <Mount
-                className="vx-chart"
-                draw={(host) =>
-                  lineChart(host, {
-                    h: 200,
-                    label: "US Treasury yield curve",
-                    x: TEN,
-                    suf: "%",
-                    dec: 2,
-                    ydec: 1,
-                    ticks: 4,
-                    dots: true,
-                    series: [
-                      { name: "One month ago", color: MUTE, dash: "5 4", data: [3.92, 3.88, 3.8, 3.72, 3.66, 3.7, 3.86, 4.04, 4.2, 4.74, 4.8], w: 1.6 },
-                      { name: "Today", color: C.white, data: [3.78, 3.74, 3.66, 3.58, 3.52, 3.55, 3.7, 3.88, 4.08, 4.62, 4.7] },
-                    ],
-                  })
-                }
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- LATEST ---------- */}
-        <section className="vx-wrap vx-sec" id="vx-latest">
-          <div className="vx-sec-head">
-            <div>
-              <p className="vx-eyebrow vx-red">Latest</p>
-              <h2 className="vx-sec-title">More from Economy</h2>
-            </div>
-            <a className="vx-more" href="#vx-latest">
-              All stories →
-            </a>
-          </div>
-          <div className="vx-stories">
-            {ST.map((s) => (
-              <article className="vx-story" key={s[4]}>
-                <a href="#vx-latest">
-                  <Thumb kind={s[0]} paint={s[1]} seed={s[2]} label={s[4]} />
-                  <p className="vx-eyebrow">{s[3]}</p>
-                  <h3>{s[4]}</h3>
-                  <span className="vx-read">
-                    <Clock />
-                    {s[5]}
-                  </span>
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* ---------- THE BRIEFING ---------- */}
-        <section className="vx-wrap vx-sec" id="vx-briefing">
-          <div className="vx-sec-head">
-            <div>
-              <p className="vx-eyebrow vx-red">Weekly show</p>
-              <h2 className="vx-sec-title">The Briefing</h2>
-              <p className="vx-sec-sub">Our editors discuss the trends reshaping the world economy.</p>
-            </div>
-            <p className="vx-note">Weekly show at 9pm GMT+3</p>
-          </div>
-          <div className="vx-rowbox">
-            <button className="vx-arrow vx-prev" type="button" aria-label="Previous episodes" onClick={() => scrollTrack(-400)}>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 2 4 7l5 5" />
+          <div className="relative">
+            <button
+              type="button"
+              aria-label="Scroll left"
+              onClick={() => scrollShorts(-400)}
+              className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+            >
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
-            <div className="vx-track" ref={trackRef}>
-              {EP.map((e) => (
-                <article className="vx-ep" key={e[3]}>
-                  <Thumb kind={e[0]} paint={e[1]} seed={e[2]} label={e[3]} w={640} h={360} cut={false} />
-                  <div className="vx-ep-body">
-                    <p className="vx-eyebrow vx-red">The Briefing</p>
-                    <h3>{e[3]}</h3>
-                    <p className="vx-dek">{e[4]}</p>
-                    <p className="vx-rec">Recorded on {e[5]}</p>
-                    <span className="vx-read">
-                      <span className="vx-play">
-                        <PlayIcon />
-                      </span>
-                      {e[6]}
-                    </span>
+            <div ref={shortsRef} className="flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth pb-2" style={{ scrollbarWidth: "none" }}>
+              {ECO_SHORTS.map((v, i) => (
+                <div
+                  key={v.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={"Play: " + v.title}
+                  onClick={() => setActiveShort(i)}
+                  onKeyDown={(e) => { if (e.key === "Enter") setActiveShort(i); }}
+                  className={`flex-none w-[150px] h-[240px] sm:w-[220px] sm:h-[350px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm ${v.bg}`}
+                >
+                  <img src={v.img} alt={v.title} className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" />
+                  <div className="absolute inset-0 bg-black/20 pointer-events-none" />
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-2 text-white">
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">{v.title}</p>
+                    <div className="w-6 h-6 bg-white/30 rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
                   </div>
-                </article>
+                </div>
               ))}
             </div>
-            <button className="vx-arrow vx-next" type="button" aria-label="Next episodes" onClick={() => scrollTrack(400)}>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="m5 2 5 5-5 5" />
+            <button
+              type="button"
+              aria-label="Scroll right"
+              onClick={() => scrollShorts(400)}
+              className="absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 hover:bg-white text-black rounded-full shadow-md flex items-center justify-center border border-gray-200 transition-all cursor-pointer"
+            >
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
               </svg>
             </button>
-          </div>
-        </section>
-
-        {/* ---------- NEWSLETTER ---------- */}
-        <section className="vx-wrap" id="vx-newsletter">
-          <div className="vx-news vx-cut">
-            <Art kind="screens" paint="L" seed={21} w={1400} h={520} />
-            <div className="vx-news-shade" />
-            <div className="vx-news-in">
-              <p className="vx-eyebrow vx-red">Newsletter</p>
-              <h2>The Daily Close, in your inbox</h2>
-              <p className="vx-dek">Markets, Bitcoin and the numbers that moved the day, in five minutes.</p>
-              <form onSubmit={onSubscribe} noValidate>
-                <input type="email" placeholder="Email address" autoComplete="email" aria-label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} />
-                <button type="submit">Subscribe</button>
-              </form>
-              <p className="vx-news-msg" role="status">
-                {msg}
-              </p>
-            </div>
           </div>
         </section>
       </main>
 
-      {/* ---------- FOOTER (tvshows ile birebir aynı yapı) ---------- */}
-      <footer className="vx-tv-foot">
-        <div className="vx-tv-foot-in">
-
-          <div className="vx-tv-grid">
-
-            {/* EXPLORE (2 sütun, başlık ortalı) */}
-            <div className="vx-tv-col span">
-              <h4 className="c">Explore</h4>
-              <ul className="two">
-                {exploreLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* WATCH & LISTEN */}
-            <div className="vx-tv-col">
-              <h4>Watch &amp; Listen</h4>
-              <ul className="list">
-                <li><a href="#">Shorts Video</a></li>
-              </ul>
-            </div>
-
-            {/* ABOUT */}
-            <div className="vx-tv-col">
-              <h4>About</h4>
-              <ul className="list">
-                <li><a href="#">About Us</a></li>
-                <li><a href="#">Editorial Standards</a></li>
-                <li><a href="#">Contact Us</a></li>
-              </ul>
-            </div>
-
-            {/* FOLLOW */}
-            <div className="vx-tv-col fol">
-              <h4>Follow</h4>
-              <ul className="list wrap">
-                <li><a href="#">X (Twitter)</a></li>
-                <li><a href="#">Instagram</a></li>
-                <li><a href="#">YouTube</a></li>
-                <li><a href="#">Facebook</a></li>
-                <li><a href="#">Tiktok</a></li>
-              </ul>
-            </div>
-
-            {/* MARKA KARTI (yatay) */}
-            <div className="vx-tv-card span">
-              <div>
-                <div className="brand">
-                  <img className="v" src="/logo-v.png" alt="V Logo" />
-                  <img className="t" src="/logo-text.png" alt="The VEXIA Text" />
-                </div>
-                <p className="quote">
-                  &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
-                </p>
-              </div>
-              <div className="est">ESTABLISHED 2026 &bull; GLOBAL EDITORIAL</div>
-            </div>
-
-          </div>
-
-          <div className="vx-tv-bottom">
-            <div className="l">
-              <img src="/logo-v.png" alt="VEXIA" />
-              <span>&copy; {new Date().getFullYear()} The VEXIA Entertainment Group. All Rights Reserved.</span>
-            </div>
-
-            <div className="r">
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms of Service</a>
-              <a href="#">Cookie Preferences</a>
-            </div>
-          </div>
-
-        </div>
-      </footer>
-
       <EcoTicker />
     </div>
+
+      {/* YOUTUBE SHORTS OYNATICI (ana sayfadakiyle aynı) */}
+      {activeShort !== null && (
+        <ShortsModal videos={ECO_SHORTS} startIndex={activeShort} onClose={() => setActiveShort(null)} />
+      )}
+    </SiteShell>
   );
 }
