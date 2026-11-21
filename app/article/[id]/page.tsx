@@ -130,30 +130,43 @@ type ArticleRecord = {
 const MIN_SUMMARY_CHARS = 450;
 const MAX_SUMMARY_CHARS = 550;
 
-// Her zaman boşluklar dahil 450-550 karakter arasında bir özet üretir
+// Her zaman boşluklar dahil 450-550 karakter arasında İngilizce haber özeti üretir
 function buildSummaryText(rawSummary: string, paragraphs: string[]): string {
-  const filler =
-    ' Key reporting examines how shifting political incentives, institutional pressures, and public reactions are reshaping expectations across borders, with deeper context and verified details unfolding throughout the full feature.';
-  let combined = [rawSummary.trim(), ...paragraphs].join(' ').replace(/\s+/g, ' ').trim();
+  const backupSummary =
+    "This report examines how shifting diplomatic rhetoric, public exchanges, and strategic disagreements are reshaping alliances and policy priorities. Drawing on recent developments and institutional reactions, it highlights the core tensions driving the debate and outlines what observers are watching next as events continue to unfold across diplomatic and political channels.";
 
-  while (combined.length < MIN_SUMMARY_CHARS) {
-    combined = `${combined} ${filler}`.replace(/\s+/g, ' ').trim();
+  let text = [rawSummary.trim(), paragraphs[0]?.trim() || '', backupSummary]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  while (text.length < MIN_SUMMARY_CHARS) {
+    text = `${text} ${backupSummary}`.replace(/\s+/g, ' ').trim();
   }
 
-  if (combined.length > MAX_SUMMARY_CHARS) {
-    let slice = combined.slice(0, MAX_SUMMARY_CHARS);
+  if (text.length > MAX_SUMMARY_CHARS) {
+    let slice = text.slice(0, MAX_SUMMARY_CHARS);
     const lastSpace = slice.lastIndexOf(' ');
     if (lastSpace >= MIN_SUMMARY_CHARS) {
       slice = slice.slice(0, lastSpace);
     }
-    slice = slice.replace(/[.,;:\-\s]+$/, '');
-    if (slice.length < MIN_SUMMARY_CHARS) {
-      slice = combined.slice(0, MIN_SUMMARY_CHARS).trimEnd();
+    slice = slice.replace(/[,;:\-\s]+$/, '');
+    if (!/[.!?]$/.test(slice)) {
+      const lastPunct = Math.max(slice.lastIndexOf('.'), slice.lastIndexOf('!'), slice.lastIndexOf('?'));
+      if (lastPunct >= MIN_SUMMARY_CHARS - 25) {
+        slice = slice.slice(0, lastPunct + 1);
+      } else {
+        slice = `${slice}.`;
+      }
     }
-    combined = slice;
+    if (slice.length < MIN_SUMMARY_CHARS) {
+      slice = text.slice(0, MIN_SUMMARY_CHARS).trimEnd();
+    }
+    text = slice;
   }
 
-  return combined;
+  return text;
 }
 
 const articlesData: Record<string, ArticleRecord> = {
@@ -162,7 +175,7 @@ const articlesData: Record<string, ArticleRecord> = {
     title: "How the Rabbit Revolution Went Too Far",
     subtitle: "The golden age of vibrators is not what it seems.",
     summary:
-      "Rapid commercialization and viral marketing reshaped intimate wellness while raising fresh questions around product design, user privacy, and regulatory oversight as mainstream brands expanded aggressively into everyday retail.",
+      "Rapid commercialization and viral marketing reshaped intimate wellness while raising urgent questions around product design, data privacy, and regulatory oversight as mainstream brands expanded aggressively into everyday retail and digital advertising.",
     author: "SARAH NEPOLA",
     authorBio: "Sarah Nepola is a staff writer at The Vexia covering culture and modern society.",
     authorImg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
@@ -181,7 +194,7 @@ const articlesData: Record<string, ArticleRecord> = {
     title: "America Has a Police Shortage",
     subtitle: "Many Americans have decided that their country has too many police officers.",
     summary:
-      "Declining recruitment numbers and shifting public attitudes are forcing municipal leaders to re-examine patrol priorities, public safety budgets, and the everyday scope of policing across American cities.",
+      "Declining recruitment numbers and shifting public attitudes are forcing municipal leaders to re-examine patrol priorities, public safety budgets, and the everyday role of policing across major cities facing persistent staffing gaps.",
     author: "MALCOLM GLADWELL",
     authorBio: "Malcolm Gladwell is a contributing writer at The Vexia and author of several bestselling books.",
     authorImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
@@ -200,7 +213,7 @@ const articlesData: Record<string, ArticleRecord> = {
     title: "America Is Now an Ally of Russia",
     subtitle: "Donald Trump has abandoned the Western order.",
     summary:
-      "Shifting diplomatic tone and public exchanges with Moscow mark a sharp break from decades of transatlantic security alignment, raising urgent questions for European allies and intelligence officials alike.",
+      "Shifting diplomatic tone and sharp public exchanges over Ukraine mark a consequential break from decades of transatlantic security alignment, raising urgent questions for European allies and intelligence officials navigating mixed signals from Washington.",
     author: "Shane Harris",
     authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence.",
     authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
@@ -221,7 +234,7 @@ const fallbackArticle: ArticleRecord = {
   title: "The Man in the Middle of Trump’s Deeply Conflicted Ukraine Policy",
   subtitle: "CIA Director John Ratcliffe leads an agency that’s at war with Russia, even as Trump makes nice with Putin.",
   summary:
-    "Intelligence priorities and public diplomatic posture pull in opposite directions as negotiations over European security intensify, leaving senior officials to reconcile conflicting signals in Washington and abroad.",
+    "Intelligence priorities and public diplomatic posture pull in opposite directions as negotiations over European security intensify, leaving senior officials to reconcile conflicting signals between Washington, Kyiv, Moscow, and allied capitals.",
   author: "Shane Harris",
   authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence.",
   authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
@@ -891,6 +904,7 @@ export default function ArticleDetail() {
   const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
+  const [showReadingBar, setShowReadingBar] = useState(true);
 
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -901,6 +915,7 @@ export default function ArticleDetail() {
   const followRef = useRef<HTMLDivElement>(null);
 
   const articleSectionRef = useRef<HTMLDivElement>(null);
+  const articleEndRef = useRef<HTMLDivElement>(null);
   const summaryEndRef = useRef<HTMLDivElement>(null);
   const fullStoryRef = useRef<HTMLDivElement>(null);
   const videoScrollRef = useRef<HTMLDivElement>(null);
@@ -928,6 +943,7 @@ export default function ArticleDetail() {
   useEffect(() => {
     setIsExpanded(false);
     setReadingProgress(0);
+    setShowReadingBar(true);
   }, [id]);
 
   useEffect(() => {
@@ -948,19 +964,28 @@ export default function ArticleDetail() {
     router.push(`${siteLinks.search}?q=${encodeURIComponent(q)}`);
   };
 
-  // Kırmızı okuma çubuğu: her zaman TAM HABERİ baz alır.
-  // Özet bölümünün sonuna gelindiğinde, özet kısmı tam haberin %kaçına geliyorsa o yüzdede durur;
-  // kullanıcı devam edince tam haberin sonuna kadar %100'e tamamlanır.
+  // Kırmızı okuma çubuğu:
+  // - Her zaman haberin tamamı baz alınarak hesaplanır.
+  // - Özet sonuna gelindiğinde, özetin tam haber içindeki % payına denk gelen noktada durur.
+  // - Devam edilince haberin sonuna (articleEndRef) gelindiğinde %100 olur.
+  // - Haber alanı (articleSectionRef) ekrandan çıkıp alt bölümlere geçildiğinde çubuk gizlenir.
   useEffect(() => {
     const updateReadingBar = () => {
       const container = articleSectionRef.current;
-      if (!container) return;
+      const endEl = articleEndRef.current;
+      if (!container || !endEl) return;
 
       const rect = container.getBoundingClientRect();
+      const endRect = endEl.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
+      const headerClearance = 80;
       const anchorY = Math.min(viewportHeight * 0.25, 160);
 
-      // Tam haberin toplam uzunluğu (kapalıyken gizli tam metin yüksekliğini de hesaba katar)
+      // Kullanıcı haberin sonunu geçip alt bölümlere indiğinde çubuğu gösterme
+      const outOfArticleBelow = endRect.top < headerClearance;
+      const beforeArticleTop = rect.bottom < headerClearance;
+      setShowReadingBar(!outOfArticleBelow && !beforeArticleTop);
+
       const fullStoryHeight = fullStoryRef.current ? fullStoryRef.current.scrollHeight : 0;
       const renderedTotalHeight = rect.height;
       const totalFullArticleHeight = Math.max(
@@ -968,7 +993,12 @@ export default function ArticleDetail() {
         isExpanded ? renderedTotalHeight : renderedTotalHeight + fullStoryHeight
       );
 
-      // Başlıktan itibaren ne kadar ilerledik
+      // Haber sonu görünür alana girdiğinde çubuğu %100'e tamamla
+      if (endRect.top <= viewportHeight - 24) {
+        setReadingProgress(100);
+        return;
+      }
+
       const currentScrollThroughArticle = Math.max(0, anchorY - rect.top);
       const rawFullRatio = Math.min(1, currentScrollThroughArticle / totalFullArticleHeight);
 
@@ -977,19 +1007,16 @@ export default function ArticleDetail() {
         return;
       }
 
-      // Özet bloğunun başlangıç ve bitiş noktaları (haber başlığına göre)
       const summaryEndEl = summaryEndRef.current;
       const summaryEndOffsetInArticle = summaryEndEl
         ? summaryEndEl.getBoundingClientRect().bottom - rect.top
         : renderedTotalHeight * 0.35;
 
-      // Özet kısmının tam haber içindeki yüzdesel payı
       const summaryShareInFullArticle = Math.min(
         0.95,
         Math.max(0.05, summaryEndOffsetInArticle / totalFullArticleHeight)
       );
 
-      // Özetin sonuna gelindiğinde tam haberdeki %payına ulaştırır
       const progressUntilSummaryEnd =
         summaryEndOffsetInArticle > 0
           ? Math.min(1, currentScrollThroughArticle / summaryEndOffsetInArticle)
@@ -1284,10 +1311,12 @@ export default function ArticleDetail() {
 
         {/* HABER BAŞLIĞINDAN HABER SONUNA KADAR UZANAN ALAN (KIRMIZI ÇİZGİ SADECE BU ALANDA) */}
         <div ref={articleSectionRef} className="relative">
-          {/* SAĞ TARAFTAKİ DİKEY OKUMA İLERLEME ÇUBUĞU (SADECE HABER BAŞLIĞI - HABER SONU ARASINDA) */}
+          {/* SAĞ TARAFTAKİ DİKEY OKUMA İLERLEME ÇUBUĞU */}
           <div
             aria-hidden="true"
-            className="hidden xl:block pointer-events-none absolute right-64 top-10 bottom-10 w-[3px] z-20"
+            className={`hidden xl:block pointer-events-none absolute right-64 top-10 bottom-10 w-[3px] z-20 transition-opacity duration-200 ${
+              showReadingBar ? 'opacity-100' : 'opacity-0'
+            }`}
           >
             <div className={`w-full h-full rounded-full relative ${darkMode ? 'bg-neutral-800' : 'bg-gray-200'}`}>
               <div
@@ -1392,15 +1421,15 @@ export default function ArticleDetail() {
             </div>
           </section>
 
-          {/* ARTICLE BODY: 450-550 KARAKTER ÖZET + UFUKTAN SOLUK DETAY ÖNİZLEME + READ FULL STORY */}
+          {/* ARTICLE BODY: TIRNAKLI 450-550 KARAKTER ÖZET + UFUKTAN SOLUK DETAY ÖNİZLEME + READ FULL STORY */}
           <main className="max-w-3xl mx-auto px-4 pb-12">
-            <p
-              className={`text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif mb-6 ${
-                darkMode ? 'text-neutral-200' : 'text-gray-900'
+            <blockquote
+              className={`text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif italic mb-6 pl-4 border-l-2 ${
+                darkMode ? 'text-neutral-200 border-neutral-700' : 'text-gray-900 border-gray-300'
               }`}
             >
-              {article.summary}
-            </p>
+              &ldquo;{article.summary}&rdquo;
+            </blockquote>
 
             {!isExpanded && (
               <div className="space-y-4">
@@ -1441,7 +1470,7 @@ export default function ArticleDetail() {
               </div>
             )}
 
-            {/* TAM HABER GÖVDESİ (ÇUBUK HESAPLAMASI İÇİN DOM'DA ÖLÇÜLÜR) */}
+            {/* TAM HABER GÖVDESİ */}
             <div
               ref={fullStoryRef}
               className={
@@ -1478,8 +1507,8 @@ export default function ArticleDetail() {
               })}
             </div>
 
-            {/* VIEW DISCUSSION BUTTON AT END OF ARTICLE */}
-            <div className="my-12 text-center">
+            {/* HABER SONU REFERANSI (OKUNMA ÇUBUĞUNUN %100'E TAMAMLANDIĞI NOKTA) */}
+            <div ref={articleEndRef} className="my-12 text-center">
               <button
                 type="button"
                 onClick={() => setIsCommentsOpen(true)}
