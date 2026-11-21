@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { categories, categoryHrefForTag, siteLinks, socialLinks, type CategoryContent, type Story } from './categoryData';
+import { categories, categoryHrefForTag, personArticleId, siteLinks, socialLinks, type CategoryContent, type Story } from './categoryData';
 import ShortsModal from './ShortsModal';
 
 // Haber detay sayfası: app/article/[id]
@@ -520,32 +520,39 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
           </div>
 
           {/* CARD 3: Person of the week */}
-          <div className={`lg:col-span-3 relative rounded-2xl border ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}>
+          {/* Kartın tamamı tıklanabilir: kişinin biyografisi haber detay sayfasında açılır (/article/bio-...) */}
+          <Link
+            href={articleHref(personArticleId(person))}
+            aria-label={`${person.name} biography`}
+            className={`group block lg:col-span-3 relative rounded-2xl border cursor-pointer transition-shadow hover:shadow-md ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}
+          >
             <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
                   ★ {person.label}
                 </span>
-                <img
-                  src={person.img}
-                  alt={person.alt}
-                  className="w-full h-[190px] object-cover object-[center_35%]"
-                />
+                <div className="overflow-hidden">
+                  <img
+                    src={person.img}
+                    alt={person.alt}
+                    className="w-full h-[190px] object-cover object-[center_35%] group-hover:opacity-90 transition-opacity"
+                  />
+                </div>
               </div>
 
               <div className="text-center space-y-1.5">
-                <h3 className={`text-[24px] font-normal ${darkMode ? "text-white" : "text-gray-900"}`}>{person.name}</h3>
+                <h3 className={`text-[24px] font-normal group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{person.name}</h3>
                 <p className="text-xs font-mono text-[#a100ff] font-semibold">{person.role}</p>
                 <p className={`text-[13px] leading-snug line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
                   {person.bio}
                 </p>
               </div>
 
-              <button className="w-full py-2.5 rounded-lg bg-[#a100ff] hover:bg-[#8a00dd] text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer">
+              <span className="block w-full py-2.5 rounded-lg bg-[#a100ff] group-hover:bg-[#8a00dd] text-white text-center text-xs font-mono font-bold uppercase tracking-wider transition-colors">
                 Read Profile
-              </button>
+              </span>
             </div>
-          </div>
+          </Link>
 
         </div>
 
