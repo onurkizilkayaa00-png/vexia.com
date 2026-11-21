@@ -917,6 +917,7 @@ export default function ArticleDetail() {
   const articleEndRef = useRef<HTMLDivElement>(null);
   const summaryBlockRef = useRef<HTMLDivElement>(null);
   const fullStoryRef = useRef<HTMLDivElement>(null);
+  const previewBlockRef = useRef<HTMLDivElement>(null);
   const videoScrollRef = useRef<HTMLDivElement>(null);
 
   const baseArticle = articlesData[id] || {
@@ -964,10 +965,11 @@ export default function ArticleDetail() {
   };
 
   // Kırmızı okuma çubuğu:
-  // Tam haber başından sonuna kadar hesaplanır.
-  // Özet kısmı başından sonuna kadar tam haberin ne kadarına geliyorsa (%30, %50 vb.),
-  // özet bitişine gelindiğinde çubuk o yüzdeye ulaşır.
-  // Devam et denildiğinde aşağı scroll ettikçe artar; haber sonu gözüktüğünde %100 olur.
+  // İlerleme her zaman TAM haberin uzunluğuna göre hesaplanır (başlık + görsel + özet + haberin devamı).
+  // Haberin devamı henüz açılmamış olsa bile, açılmış olsaydı haber sonu nerede olacaksa o noktaya göre
+  // ölçülür; bu yüzden ilk açılışta çubuk %100'e değil, özetin haberin neresinde kaldığına denk gelen
+  // bir yüzdeye kadar gider. "Read full story" ile açılınca aynı ölçü devam eder ve haberin sonu
+  // ekranda göründüğü anda %100 olur.
   useEffect(() => {
     const updateReadingBar = () => {
       const container = articleSectionRef.current;
@@ -984,40 +986,22 @@ export default function ArticleDetail() {
       const beforeArticleStart = rect.bottom < headerClearance;
       setShowReadingBar(!pastArticleEnd && !beforeArticleStart);
 
-      // Haberin sonu ekranda gözükmeye başladığında %100
-      if (endRect.top <= viewportHeight) {
-        setReadingProgress(100);
-        return;
+      // Haber sonunun, haber alanının üstünden uzaklığı (açık haldeki yerleşime göre).
+      // Kapalıyken: devam metninin yüksekliği eklenir, yerini alacağı önizleme + buton yüksekliği çıkarılır.
+      let endOffset = endRect.top - rect.top;
+      if (!isExpanded) {
+        const fullStoryHeight = fullStoryRef.current ? fullStoryRef.current.scrollHeight : 0;
+        const previewHeight = previewBlockRef.current ? previewBlockRef.current.offsetHeight : 0;
+        endOffset += fullStoryHeight - previewHeight;
       }
+      endOffset = Math.max(1, endOffset);
 
-      // Tam haberin toplam uzunluğu (başlık + görsel + özet + devam metni)
-      const fullStoryHeight = fullStoryRef.current ? fullStoryRef.current.scrollHeight : 0;
-      const totalArticleSpan = Math.max(
-        1,
-        endRect.bottom - rect.top + (isExpanded ? 0 : fullStoryHeight)
-      );
+      // Ekranın alt kenarı haber alanının başından ne kadar aşağıda: "görülen" kısım
+      const seen = Math.max(0, viewportHeight - rect.top);
 
-      // Ekranın alt kenarının haber başlangıcından ne kadar aşağıda olduğu
-      const traveledFromStart = Math.max(0, viewportHeight - rect.top);
-      const rawRatio = Math.min(1, traveledFromStart / totalArticleSpan);
-
-      if (isExpanded) {
-        setReadingProgress(Math.min(100, Math.max(0, rawRatio * 100)));
-        return;
-      }
-
-      // Özet kısmının başından sonuna kadar olan bitiş noktası ve tam haber içindeki yüzdesi
-      const summaryEndBottom = summaryBlockRef.current
-        ? summaryBlockRef.current.getBoundingClientRect().bottom
-        : rect.top + totalArticleSpan * 0.35;
-
-      const summaryEndOffset = Math.max(1, summaryEndBottom - rect.top);
-      const summaryShareRatio = Math.min(0.95, Math.max(0.05, summaryEndOffset / totalArticleSpan));
-
-      const progressWithinSummaryStage = Math.min(1, traveledFromStart / summaryEndOffset);
-      const computedPercent = progressWithinSummaryStage * summaryShareRatio * 100;
-
-      setReadingProgress(Math.min(summaryShareRatio * 100, Math.max(0, computedPercent)));
+      // Haber sonu görünür olunca (seen >= endOffset) %100
+      const percent = Math.min(100, Math.max(0, (seen / endOffset) * 100));
+      setReadingProgress(percent);
     };
 
     updateReadingBar();
@@ -1420,7 +1404,7 @@ export default function ArticleDetail() {
             <div ref={summaryBlockRef} className="mb-6">
               <div className="mb-2">
                 <span className="text-[11px] font-sans font-bold tracking-widest text-red-600 uppercase">
-                  SUMMARY
+                  THE BRIEF
                 </span>
               </div>
               <blockquote
@@ -1433,7 +1417,7 @@ export default function ArticleDetail() {
             </div>
 
             {!isExpanded && (
-              <div className="space-y-4">
+              <div ref={previewBlockRef} className="space-y-4">
                 <div
                   onClick={() => setIsExpanded(true)}
                   role="button"
