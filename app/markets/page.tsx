@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import MarketsClient, { type LiveCoin } from './MarketsClient';
+import { breadcrumbLd, ldJson } from '../_components/seo';
 
 // app/markets/page.tsx  ->  /markets
 // 1) Ziyaretçinin ülkesini okur, ilgili yerel piyasaları öne çıkarır.
@@ -93,5 +94,13 @@ export default async function MarketsPage({ searchParams }: Props) {
   const h = await headers();
   const country = (region || h.get('x-vercel-ip-country') || '').toUpperCase();
   const crypto = await getTopCrypto();
-  return <MarketsClient country={country} crypto={crypto} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Economy', path: '/category/economy' }, { name: 'Markets', path: '/markets' }])) }}
+      />
+      <MarketsClient country={country} crypto={crypto} />
+    </>
+  );
 }
