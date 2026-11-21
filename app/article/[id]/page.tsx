@@ -2,16 +2,17 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
 
-// Video veritabanı (anasayfa.tsx ile uyumlu)
 const videoExplainers = [
   {
     id: 1,
     date: "2026-11-19T08:45",
     title: "EU and Canada 'stronger together' - Carney speaks to EU Parliament",
+    duration: "02:29",
     img: "https://i.ytimg.com/vi/WLdJh67rJIU/hqdefault.jpg",
+    badge: "EUXL",
     bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
     embedUrl: "https://www.youtube.com/shorts/WLdJh67rJIU"
   },
@@ -19,7 +20,9 @@ const videoExplainers = [
     id: 2,
     date: "2026-11-19T07:20",
     title: "'Send them back' chants in EU Parliament after anti-migrant bill passes",
+    duration: "02:42",
     img: "https://i.ytimg.com/vi/CP1SAz_OtpE/hqdefault.jpg",
+    badge: "EUXL",
     bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
     embedUrl: "https://www.youtube.com/shorts/CP1SAz_OtpE"
   },
@@ -27,7 +30,9 @@ const videoExplainers = [
     id: 3,
     date: "2026-11-18T19:10",
     title: "European Parliament's Rima Hassan: I'm a target of 'political harassment'",
+    duration: "02:36",
     img: "https://i.ytimg.com/vi/vFjWqlqLsiI/hqdefault.jpg",
+    badge: "EUXL",
     bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
     embedUrl: "https://www.youtube.com/shorts/vFjWqlqLsiI"
   },
@@ -35,7 +40,9 @@ const videoExplainers = [
     id: 4,
     date: "2026-11-18T15:35",
     title: "YouTuber Elected to EU Parliament: The Future of Politics?",
+    duration: "02:14",
     img: "https://i.ytimg.com/vi/YBN9CHrkkWE/hqdefault.jpg",
+    badge: "EUXL",
     bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
     embedUrl: "https://www.youtube.com/shorts/YBN9CHrkkWE"
   },
@@ -43,7 +50,9 @@ const videoExplainers = [
     id: 5,
     date: "2026-11-18T11:00",
     title: "Is it true? The European Parliament on disinformation",
+    duration: "02:43",
     img: "https://i.ytimg.com/vi/FhVvlVC6kjU/hqdefault.jpg",
+    badge: "EUXL",
     bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
     embedUrl: "https://www.youtube.com/shorts/FhVvlVC6kjU"
   },
@@ -51,7 +60,9 @@ const videoExplainers = [
     id: 6,
     date: "2026-11-17T22:15",
     title: "Euronews Albania: Lajmet kryesore",
+    duration: "03:10",
     img: "https://i.ytimg.com/vi/zlel6omRx5M/hqdefault.jpg",
+    badge: "TECH",
     bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
     embedUrl: "https://www.youtube.com/shorts/zlel6omRx5M"
   }
@@ -102,25 +113,27 @@ const socialLinks = [
   { label: "TikTok", href: "https://www.tiktok.com" }
 ];
 
-type ArticleRecord = {
+const articlesData: Record<string, {
   category: string;
   title: string;
   subtitle: string;
   summary: string;
   author: string;
+  authorBio: string;
+  authorImg: string;
   date: string;
   source: string;
   img: string;
   content: string[];
-};
-
-const articlesData: Record<string, ArticleRecord> = {
+}> = {
   "1": {
     category: "CULTURE",
     title: "How the Rabbit Revolution Went Too Far",
     subtitle: "The golden age of vibrators is not what it seems.",
-    summary: "A look at how rapid commercialization and viral marketing transformed intimate wellness while creating new design, trust, and regulatory questions.",
+    summary: "Rapid commercialization and viral marketing reshaped intimate wellness while raising fresh questions around product design, trust, and regulation.",
     author: "SARAH NEPOLA",
+    authorBio: "Sarah Nepola is a staff writer at The Vexia covering culture and modern society.",
+    authorImg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
     date: "OCTOBER 23, 2026, 7 AM ET",
     source: "Illustration by Adam Maida / The Vexia",
     img: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=1600&q=80",
@@ -135,8 +148,10 @@ const articlesData: Record<string, ArticleRecord> = {
     category: "POLITICS",
     title: "America Has a Police Shortage",
     subtitle: "Many Americans have decided that their country has too many police officers.",
-    summary: "Falling recruitment numbers are forcing cities to reconsider patrol priorities, public safety budgets, and what communities actually expect from policing.",
+    summary: "Declining recruitment numbers are forcing municipal leaders to re-examine patrol priorities, public safety spending, and the everyday role of policing.",
     author: "MALCOLM GLADWELL",
+    authorBio: "Malcolm Gladwell is a contributing writer at The Vexia and author of several bestselling books.",
+    authorImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
     date: "OCTOBER 22, 2026, 11 AM ET",
     source: "Bloomberg / Getty",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80",
@@ -151,8 +166,10 @@ const articlesData: Record<string, ArticleRecord> = {
     category: "WORLD AFFAIRS COVER STORY",
     title: "America Is Now an Ally of Russia",
     subtitle: "Donald Trump has abandoned the Western order.",
-    summary: "Shifting diplomatic rhetoric and public exchanges with Moscow signal a sharp break from decades of transatlantic security alignment.",
-    author: "SHANE HARRIS",
+    summary: "Shifting diplomatic tone and public exchanges with Moscow mark a sharp break from decades of transatlantic security alignment.",
+    author: "Shane Harris",
+    authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence.",
+    authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
     date: "NOVEMBER 19, 2026, 12:05 PM ET",
     source: "Mikhail Metzel / Sputnik / Kremlin via Reuters",
     img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -165,52 +182,26 @@ const articlesData: Record<string, ArticleRecord> = {
   }
 };
 
-const defaultArticle: ArticleRecord = {
+const fallbackArticle = {
   category: "NATIONAL SECURITY",
   title: "The Man in the Middle of Trump’s Deeply Conflicted Ukraine Policy",
   subtitle: "CIA Director John Ratcliffe leads an agency that’s at war with Russia, even as Trump makes nice with Putin.",
-  summary: "Intelligence priorities and public diplomatic posture increasingly pull in opposite directions as negotiations over European security intensify.",
-  author: "SHANE HARRIS",
+  summary: "Intelligence priorities and public diplomatic posture pull in opposite directions as negotiations over European security intensify.",
+  author: "Shane Harris",
+  authorBio: "Shane Harris is a staff writer at The Vexia covering national security and intelligence.",
+  authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
   date: "OCTOBER 23, 2026, 7 AM ET",
   source: "Illustration by The Vexia*",
   img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Donald_Trump_%2853951823882%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
   content: [
-    "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as “more difficult to deal with” than Vladimir Putin. He accused Zelensky of prolonging Ukraine’s war with Russia.",
-    "Finally, at a press conference this afternoon, he broke character. Asked directly about past controversies and current diplomacy, the remarks underscored how rapidly established talking points are giving way to improvised messaging.",
+    "DONALD TRUMP AND VOLODYMYR ZELENSKY have never enjoyed a warm relationship, or even a stable one. But last week, it hit a new low. Trump called on the Ukrainian people to elect a new president, describing Zelensky as “more difficult to deal with” than Vladimir Putin. He accused Zelensky of prolonging Ukraine’s war with Russia. “He says he wants to settle, but he doesn’t,” Trump told Newsmax, without mentioning that it was Putin who started the war nearly five years ago. “Zelensky is not a good guy for us to deal with.”",
+    "Finally, at a press conference this afternoon, he broke character. Asked directly about policy contradictions, officials faced sharp questions over how public diplomacy aligns with ongoing security commitments.",
     "Behind the scenes, intelligence officials and national security advisors are attempting to navigate an unprecedented policy divide. While official posture remains committed to NATO frameworks, executive directives frequently challenge established intelligence assessments.",
-    "As military analysts evaluate the winter readiness of frontline forces, political observers in Washington and European capitals remain glued to every shift in administration rhetoric."
+    "As military analysts evaluate the winter readiness of frontline forces, political observers in Washington and European capitals remain glued to every shift in administration rhetoric, wondering whether the foundation of post-WWII security can survive another season of turbulence."
   ]
 };
 
-function buildArticleFromId(id: string): ArticleRecord {
-  if (articlesData[id]) return articlesData[id];
-  const readableTitle = id
-    .split('-')
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-
-  const baseParagraphs = [
-    `${readableTitle.toUpperCase()} has become a central point of debate among analysts, policymakers, and readers following the latest developments across the sector.`,
-    `Finally, at a press conference this afternoon, key figures addressed lingering questions around timeline, accountability, and what comes next once initial reactions settle.`,
-    `Observers point out that short-term headlines often obscure structural shifts taking place beneath the surface, where institutions and everyday participants adjust to new realities.`,
-    `Further reporting continues as new details emerge, with full context and supporting analysis updated alongside ongoing coverage.`
-  ];
-
-  return {
-    category: "THE VEXIA REPORT",
-    title: readableTitle || defaultArticle.title,
-    subtitle: `Key context, background, and analysis behind "${readableTitle || defaultArticle.title}".`,
-    summary: `A concise briefing on ${readableTitle || 'this story'}, highlighting why it matters now and the main points shaping the conversation.`,
-    author: "THE VEXIA EDITORIAL",
-    date: "NOVEMBER 19, 2026, 12:00 PM ET",
-    source: "The Vexia Archive & Wire",
-    img: defaultArticle.img,
-    content: baseParagraphs
-  };
-}
-
-const popularFeaturedCards = [
+const popularLeftCards = [
   {
     id: "eco-central-banks-coordinate",
     tag: "ECONOMY",
@@ -231,7 +222,7 @@ const popularFeaturedCards = [
   }
 ];
 
-const popularCompactList = [
+const popularRightList = [
   {
     id: "human-ice-maga-supporter",
     title: "When ICE Comes for a MAGA Supporter",
@@ -270,7 +261,7 @@ const popularCompactList = [
   }
 ];
 
-const articleHref = (id: string | number) => `/article/${id}`;
+const articleHref = (slugOrId: string | number) => `/article/${slugOrId}`;
 
 const SHORTS_LOGO = '/kırmızı_beyaz_logo.png';
 const SHORTS_LOGO_FALLBACK = '/logo-v.png';
@@ -856,13 +847,16 @@ function ShortsModal({
   );
 }
 
-export default function ArticleDetail({ params }: { params: { id: string } }) {
-  const { id } = params;
+export default function ArticleDetail() {
+  const params = useParams<{ id: string }>();
+  const id = params?.id || 'america-is-now-an-ally-of-russia';
   const router = useRouter();
 
-  const article = buildArticleFromId(id);
+  const [isCommentsOpen, setIsCommentsOpen] = useState(false);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [readingProgress, setReadingProgress] = useState(0);
 
-  // Header & UI states (anasayfa.tsx ile birebir aynı mantık)
   const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
@@ -871,16 +865,21 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
   const [followOpen, setFollowOpen] = useState(false);
   const followRef = useRef<HTMLDivElement>(null);
 
-  // Haber detayı: önce özet + ufaktan soluklaşan detay önizlemesi, tıklayınca tam detay
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isCommentsOpen, setIsCommentsOpen] = useState(false);
-  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
-
-  // Kırmızı okuma çubuğu: sadece haber başlığından haber sonuna kadar hesaplanır
-  const articleTrackRef = useRef<HTMLDivElement>(null);
-  const [readingProgress, setReadingProgress] = useState(0);
-
+  const articleSectionRef = useRef<HTMLDivElement>(null);
   const videoScrollRef = useRef<HTMLDivElement>(null);
+
+  const article = articlesData[id] || {
+    ...fallbackArticle,
+    ...(id && id !== 'america-is-now-an-ally-of-russia'
+      ? {
+          title: id
+            .split('-')
+            .filter(Boolean)
+            .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+            .join(' ') || fallbackArticle.title,
+        }
+      : {}),
+  };
 
   useEffect(() => {
     setIsExpanded(false);
@@ -905,38 +904,35 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
     router.push(`${siteLinks.search}?q=${encodeURIComponent(q)}`);
   };
 
-  // Haber başlığından (articleTrackRef üstü) haber sonuna (articleTrackRef altı) kadar oranlama
+  // Kırmızı okuma çizgisi: yalnızca haber başlığından haber sonuna kadar hesaplanır
   useEffect(() => {
-    const updateProgress = () => {
-      const el = articleTrackRef.current;
-      if (!el) return;
+    const handleScroll = () => {
+      const container = articleSectionRef.current;
+      if (!container) return;
 
-      const rect = el.getBoundingClientRect();
+      const rect = container.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
-      // Okuma referans çizgisi (ekranın üstünden %25 veya 120px aşağısı)
-      const anchorY = Math.min(viewportHeight * 0.25, 180);
+      const anchorOffset = Math.min(viewportHeight * 0.25, 160);
 
-      const startY = rect.top - anchorY;
-      const totalArticleSpan = Math.max(1, rect.height - (viewportHeight - anchorY));
+      const startDistance = rect.top - anchorOffset;
+      const scrollableSpan = Math.max(1, rect.height - (viewportHeight - anchorOffset));
 
-      // Haber başlığı anchorY'ye ulaşmadan önce %0
-      if (startY >= 0) {
+      if (startDistance >= 0) {
         setReadingProgress(0);
         return;
       }
 
-      // 2000 karakterlik veya uzun metinlerde yüksekliğe göre orantılı ilerleme
-      const traveled = Math.abs(startY);
-      const pct = (traveled / totalArticleSpan) * 100;
-      setReadingProgress(Math.min(100, Math.max(0, pct)));
+      const scrolledInArticle = Math.abs(startDistance);
+      const progress = (scrolledInArticle / scrollableSpan) * 100;
+      setReadingProgress(Math.min(100, Math.max(0, progress)));
     };
 
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, [id, isExpanded, article.content.length]);
 
@@ -951,9 +947,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
     }
   };
 
-  // Ufaktan görünen soluk önizleme metni
-  const teaserText = article.content[1] || article.content[0] || '';
-  const visibleFullParagraphs = isExpanded ? article.content : [];
+  const previewText = article.content[1] || article.content[0] || '';
 
   return (
     <div
@@ -961,7 +955,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
         darkMode ? 'bg-[#0a0a0b] text-[#f3f1ee]' : 'bg-white text-gray-900'
       }`}
     >
-      {/* ÜST SİYAH ŞERİT */}
+      {/* 1. ÜST SİYAH ŞERİT */}
       <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
 
       {/* BLURRED BACKGROUND CONTAINER WHEN COMMENTS OPEN */}
@@ -1092,7 +1086,6 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                   </form>
                 )}
 
-                {/* Dark mode (mobil) */}
                 <button
                   type="button"
                   onClick={() => setDarkMode(!darkMode)}
@@ -1135,13 +1128,13 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                 )}
               </div>
 
-              {/* ORTA KISIM: LOGO-TEXT (ANASAYFAYA YÖNLENİR) */}
+              {/* ORTA KISIM: TEXT LOGO (ANASAYFAYA YÖNLENİR) */}
               <div
                 className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center px-4 pointer-events-auto h-6 opacity-100 z-10 ${
                   darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
                 }`}
               >
-                <Link href="/" aria-label="The Vexia Home" className="block h-full">
+                <Link href="/" className="block h-full">
                   <img
                     src="/logo-text.png"
                     alt="The Vexia Text"
@@ -1217,24 +1210,24 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
         </header>
 
-        {/* HABER BAŞLIĞINDAN HABER SONUNA UZANAN KISIM (KIRMIZI ÇİZGİ SADECE BU ALAN İÇİNDE) */}
-        <div ref={articleTrackRef} className="relative">
-          {/* SAĞ KIRMIZI OKUMA ÇİZGİSİ — SADECE HABER BAŞLIĞINDAN HABER SONUNA KADAR */}
+        {/* HABER BAŞLIĞINDAN HABER SONUNA KADAR UZANAN ALAN (KIRMIZI ÇİZGİ SADECE BU ALANDA) */}
+        <div ref={articleSectionRef} className="relative">
+          {/* SAĞ TARAFTAKİ DİKEY OKUMA İLERLEME ÇUBUĞU (SADECE HABER BAŞLIĞI - HABER SONU ARASINDA) */}
           <div
             aria-hidden="true"
-            className="hidden xl:block pointer-events-none absolute right-12 top-10 bottom-12 w-[3px] z-20"
+            className="hidden xl:block pointer-events-none absolute right-64 top-10 bottom-10 w-[3px] z-20"
           >
             <div className={`w-full h-full rounded-full relative ${darkMode ? 'bg-neutral-800' : 'bg-gray-200'}`}>
               <div
                 className="bg-red-600 w-full transition-all duration-150 ease-out relative rounded-full"
                 style={{ height: `${readingProgress}%` }}
               >
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2.5 h-2.5 bg-red-600 rounded-full shadow-sm" />
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 bg-red-600 rounded-full shadow-md"></div>
               </div>
             </div>
           </div>
 
-          {/* TOP SECTION: BAŞLIK & ALT BAŞLIK */}
+          {/* TOP SECTION: NARROW CONTAINER FOR TITLE */}
           <section className="max-w-3xl mx-auto px-4 pt-10 pb-6">
             <div className="mb-4">
               <span className="text-[11px] font-sans font-bold tracking-widest text-red-600 uppercase">
@@ -1267,8 +1260,8 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             </div>
           </section>
 
-          {/* GÖRSEL BÖLÜMÜ (993x442 BOYUTUNDA) */}
-          <section className="max-w-[993px] mx-auto px-4 mb-6">
+          {/* WIDE IMAGE SECTION (993x442) */}
+          <section className="max-w-[993px] mx-auto px-4 mb-8">
             <div
               className={`w-full max-w-[993px] h-[442px] mx-auto overflow-hidden shadow-sm ${
                 darkMode ? 'bg-neutral-900' : 'bg-gray-100'
@@ -1292,15 +1285,12 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                 darkMode ? 'border-neutral-800 text-neutral-300' : 'border-gray-200 text-gray-700'
               }`}
             >
-              <div className="uppercase">{article.date}</div>
+              <div className="uppercase">
+                {article.date}
+              </div>
 
               <div className="flex items-center space-x-6 uppercase">
-                <button
-                  type="button"
-                  className={`flex items-center space-x-1 cursor-pointer ${
-                    darkMode ? 'hover:text-white' : 'hover:text-black'
-                  }`}
-                >
+                <button type="button" className="hover:text-black flex items-center space-x-1 cursor-pointer">
                   <span>SHARE</span>
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
@@ -1320,12 +1310,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                   <span className="bg-black text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold">42</span>
                 </button>
 
-                <button
-                  type="button"
-                  className={`flex items-center space-x-1 cursor-pointer ${
-                    darkMode ? 'hover:text-white' : 'hover:text-black'
-                  }`}
-                >
+                <button type="button" className="hover:text-black flex items-center space-x-1 cursor-pointer">
                   <span>SAVE</span>
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
@@ -1335,9 +1320,8 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             </div>
           </section>
 
-          {/* ÖZET PARAGRAF + UFUKTAN SOLUK DETAY ÖNİZLEMESİ + DEVAM SEÇENEĞİ */}
+          {/* ARTICLE BODY: ÖZET + UFUKTAN SOLUK DETAY ÖNİZLEME + DEVAM SEÇENEĞİ */}
           <main className="max-w-3xl mx-auto px-4 pb-12">
-            {/* Kısa Özet Paragraf */}
             <p
               className={`text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif mb-6 ${
                 darkMode ? 'text-neutral-200' : 'text-gray-900'
@@ -1346,7 +1330,6 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               {article.summary}
             </p>
 
-            {/* Kapalıyken: Ufaktan soluklaşan detay bloğu ve Devam seçeneği */}
             {!isExpanded ? (
               <div className="space-y-4">
                 <div
@@ -1359,39 +1342,34 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                       setIsExpanded(true);
                     }
                   }}
-                  className="relative cursor-pointer select-none pt-1"
-                  aria-label="Read full article details"
+                  className="cursor-pointer select-none"
                 >
                   <p
                     className={`text-[18px] sm:text-[19px] leading-[30px] font-serif line-clamp-3 ${
-                      darkMode ? 'text-neutral-300/60' : 'text-gray-700/55'
+                      darkMode ? 'text-neutral-300/55' : 'text-gray-700/50'
                     }`}
                     style={{
-                      WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.08) 100%)',
-                      maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.08) 100%)'
+                      WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.9) 15%, rgba(0,0,0,0.08) 100%)',
+                      maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.9) 15%, rgba(0,0,0,0.08) 100%)'
                     }}
                   >
-                    {teaserText}
+                    {previewText}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-b py-3 border-gray-200 dark:border-neutral-800">
-                  <span className={`text-xs font-mono uppercase tracking-wider ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>
-                    Story Summary &amp; Preview
-                  </span>
+                <div className="flex items-center justify-between pt-2">
                   <button
                     type="button"
                     onClick={() => setIsExpanded(true)}
-                    className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-xs transition-colors cursor-pointer"
+                    className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest py-2.5 px-5 rounded-xs transition-colors cursor-pointer"
                   >
-                    Continue Reading &darr;
+                    Devam Et
                   </button>
                 </div>
               </div>
             ) : (
-              /* Açıldığında: Tüm haber detayları */
               <div className="space-y-6 text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif">
-                {visibleFullParagraphs.map((paragraph, index) => {
+                {article.content.map((paragraph, index) => {
                   if (index === 0) {
                     const firstLetter = paragraph.charAt(0);
                     const restOfParagraph = paragraph.slice(1);
@@ -1410,28 +1388,17 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                     );
                   }
 
-                  return <p key={index}>{paragraph}</p>;
+                  return (
+                    <p key={index}>
+                      {paragraph}
+                    </p>
+                  );
                 })}
-
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsExpanded(false);
-                      articleTrackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    className={`font-sans text-xs font-bold uppercase tracking-widest underline cursor-pointer ${
-                      darkMode ? 'text-neutral-400 hover:text-white' : 'text-gray-600 hover:text-black'
-                    }`}
-                  >
-                    Collapse to summary
-                  </button>
-                </div>
               </div>
             )}
 
-            {/* VIEW DISCUSSION BUTTON */}
-            <div className="my-10 text-center">
+            {/* VIEW DISCUSSION BUTTON AT END OF ARTICLE */}
+            <div className="my-12 text-center">
               <button
                 type="button"
                 onClick={() => setIsCommentsOpen(true)}
@@ -1444,7 +1411,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </main>
         </div>
 
-        {/* MOST POPULAR SECTION (/category/popular) */}
+        {/* MOST POPULAR SECTION */}
         <section
           className={`max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 border-t font-serif ${
             darkMode ? 'border-neutral-800' : 'border-gray-300'
@@ -1477,13 +1444,14 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* SOL BLOK: 3 DİKEY KART */}
+
+            {/* SOL BLOK: 3 DİKEY ÖNE ÇIKAN KART */}
             <div
               className={`hidden sm:grid lg:col-span-6 grid-cols-1 sm:grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r pb-8 lg:pb-0 lg:pr-6 ${
                 darkMode ? 'border-neutral-800' : 'border-gray-200'
               }`}
             >
-              {popularFeaturedCards.map((card) => (
+              {popularLeftCards.map((card) => (
                 <Link key={card.id} href={articleHref(card.id)} className="space-y-3 group cursor-pointer block">
                   <div
                     className={`overflow-hidden rounded-lg bg-gray-900 border h-[380px] shadow-xs ${
@@ -1512,9 +1480,9 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               ))}
             </div>
 
-            {/* SAĞ BLOK: 6'LI HABER LİSTESİ */}
+            {/* SAĞ BLOK: 6'LI IZGARA HABER LİSTESİ */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              {popularCompactList.map((item) => (
+              {popularRightList.map((item) => (
                 <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href={articleHref(item.id)}>
                   <div
                     className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${
@@ -1540,34 +1508,25 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                 </Link>
               ))}
             </div>
+
           </div>
         </section>
 
-        {/* SHORTS VIDEO BÖLÜMÜ (/category/videos) */}
+        {/* SHORTS VIDEO BÖLÜMÜ */}
         <section
           className={`max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-12 border-t space-y-6 ${
             darkMode ? 'border-neutral-800' : 'border-gray-300'
           }`}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <Link
-                href={siteLinks.shorts}
-                className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight hover:text-red-600 ${
-                  darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
-                }`}
-              >
-                Shorts Video
-              </Link>
-            </div>
+          <div className="flex items-center space-x-2">
+            <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
             <Link
               href={siteLinks.shorts}
-              className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${
-                darkMode ? 'text-neutral-400' : 'text-gray-800'
+              className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight hover:text-red-600 ${
+                darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
               }`}
             >
-              ALL SHORTS &rarr;
+              Shorts Video
             </Link>
           </div>
 
@@ -1575,7 +1534,6 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             <button
               type="button"
               onClick={() => scrollVideos('left')}
-              aria-label="Previous videos"
               className={`absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${
                 darkMode
                   ? 'bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700'
@@ -1626,7 +1584,6 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
             <button
               type="button"
               onClick={() => scrollVideos('right')}
-              aria-label="Next videos"
               className={`absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex items-center justify-center transition-all cursor-pointer ${
                 darkMode
                   ? 'bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700'
@@ -1678,32 +1635,16 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               <div className="space-y-4">
                 <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
                 <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
-                  <li>
-                    <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">
-                      Shorts Video
-                    </Link>
-                  </li>
+                  <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
                 </ul>
               </div>
 
               <div className="space-y-4">
                 <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
                 <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
-                  <li>
-                    <Link href={siteLinks.about} className="hover:text-red-600 transition-colors">
-                      About Us
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">
-                      Editorial Standards
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">
-                      Contact Us
-                    </Link>
-                  </li>
+                  <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">About Us</Link></li>
+                  <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">Editorial Standards</Link></li>
+                  <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">Contact Us</Link></li>
                 </ul>
               </div>
 
@@ -1712,9 +1653,7 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
                 <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
                   {socialLinks.map((s) => (
                     <li key={s.label}>
-                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">
-                        {s.label}
-                      </a>
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">{s.label}</a>
                     </li>
                   ))}
                 </ul>
@@ -1762,15 +1701,9 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
               </div>
 
               <div className="flex space-x-6 text-xs font-bold">
-                <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">
-                  Privacy Policy
-                </Link>
-                <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">
-                  Terms of Service
-                </Link>
-                <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">
-                  Cookie Preferences
-                </Link>
+                <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">Privacy Policy</Link>
+                <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">Terms of Service</Link>
+                <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">Cookie Preferences</Link>
               </div>
             </div>
 
@@ -1853,3 +1786,4 @@ export default function ArticleDetail({ params }: { params: { id: string } }) {
     </div>
   );
 }
+```[cite: 7, 8, 9]
