@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PoetProfile from '../../_components/PoetProfile';
-import { ALL_POETS, getPoet, poemsByPoet } from '../../_components/poetryData';
+import { ALL_POETS, POETS_HREF, getPoet, poemsByPoet } from '../../_components/poetryData';
+import { breadcrumbLd, ldJson } from '../../_components/seo';
 
 // app/poet/[slug]/page.tsx  ->  /poet/edgar-allan-poe
 // Tasarım: app/_components/PoetProfile.tsx · Veri: app/_components/poetryData.ts
@@ -60,7 +61,7 @@ export default async function PoetPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: ldJson([jsonLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Poets', path: POETS_HREF }, { name: poet.name, path: `/poet/${slug}` }])]) }}
       />
       <PoetProfile slug={slug} />
     </>
