@@ -1,3 +1,5 @@
+import { ALL_POEMS, ALL_POETS, poemHref, poetHref } from '../../_components/poetryData';
+
 // Kategori içerikleri + menü kategorileri.
 // Yeni bir ortak kategori eklemek için aşağıdaki "categoryContent" içine bir kayıt eklenir.
 
@@ -5102,9 +5104,9 @@ export type SearchItem = {
   tag: string;
   category: string;      // kategori adı (ör. "World")
   categorySlug: string;
-  img: string;
+  img?: string;          // şiir ve şairlerde görsel yok
   alt?: string;
-  date: string;          // "2026-11-19T14:30"
+  date?: string;         // "2026-11-19T14:30"
 };
 
 // Tüm kategorilerdeki haberler + biyografiler tek listede. Aynı başlık birden fazla kategoride varsa bir kez eklenir.
@@ -5152,6 +5154,28 @@ export function buildSearchIndex(): SearchItem[] {
       img: bio.person.img,
       alt: bio.person.alt,
       date: bio.date
+    });
+  }
+
+  // Şiirler ve şairler (app/_components/poetryData.ts)
+  for (const p of ALL_POEMS) {
+    add({
+      href: poemHref(p.slug),
+      title: p.title,
+      subtitle: `A poem by ${p.poet}. ${p.lines.split('\n')[0]}`,
+      tag: p.theme.toUpperCase(),
+      category: "Poetry",
+      categorySlug: "poetry"
+    });
+  }
+  for (const p of ALL_POETS) {
+    add({
+      href: poetHref(p.slug),
+      title: p.name,
+      subtitle: [p.role, p.country, p.born && `born ${p.born}`].filter(Boolean).join(' · '),
+      tag: "POET",
+      category: "Poets",
+      categorySlug: "poets"
     });
   }
   return items;
