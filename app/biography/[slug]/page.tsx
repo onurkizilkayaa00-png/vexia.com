@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import ArticleDetail from '../../_components/ArticleDetail';
 import { allBiographySlugs, getBiography } from '../../category/[slug]/categoryData';
+import { breadcrumbLd, ldJson } from '../../_components/seo';
 
 // app/biography/[slug]/page.tsx  ->  /biography/adam-driver
 // Biyografiler: kategori sayfalarındaki "ANALYST / VISIONARY OF THE WEEK" kişileri + Biographies sayfasındaki kartlar.
@@ -83,7 +84,7 @@ export default async function BiographyPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: ldJson([jsonLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Biographies', path: '/category/biographies' }, { name: bio.person.name, path: `/biography/${slug}` }])]) }}
       />
       <ArticleDetail bioSlug={slug} />
     </>
