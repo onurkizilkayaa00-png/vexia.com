@@ -5,9 +5,6 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { categories, siteLinks, socialLinks, type SearchItem } from '../category/[slug]/categoryData';
 
-// Haber / biyografi detay sayfası: app/article/[id]
-const articleHref = (id: string) => `/article/${id}`;
-
 const PAGE_SIZE = 10;
 const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -510,8 +507,8 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
           <>
             <ul className="mt-2">
               {shown.map((item) => (
-                <li key={item.articleId} className={`border-b ${divider} last:border-b-0`}>
-                  <Link href={articleHref(item.articleId)} className="group flex items-start justify-between gap-5 sm:gap-12 py-7">
+                <li key={item.href} className={`border-b ${divider} last:border-b-0`}>
+                  <Link href={item.href} className="group flex items-start justify-between gap-5 sm:gap-12 py-7">
                     <div className="min-w-0 flex-1">
                       <h2 className={`text-[21px] sm:text-[28px] font-normal leading-[1.15] group-hover:underline decoration-1 underline-offset-3 ${strong}`}>
                         {item.title}
