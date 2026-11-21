@@ -1433,7 +1433,7 @@ export default function ArticleDetail() {
                 </span>
               </div>
               <blockquote
-                className={`text-[19px] sm:text-[22px] leading-[30px] sm:leading-[35px] font-serif italic pl-5 border-l-[3px] ${
+                className={`text-[19px] sm:text-[24px] leading-[30px] sm:leading-[37px] font-serif italic pl-5 border-l-[3px] ${
                   darkMode ? 'text-neutral-200 border-neutral-700' : 'text-gray-900 border-gray-300'
                 }`}
               >
