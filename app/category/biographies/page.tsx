@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 // Ortak menü / footer linkleri ve arama adresi (diğer kategori sayfalarıyla aynı kaynak)
 // Bu dosya: app/category/biographies/page.tsx
-import { categories, siteLinks, socialLinks, biographyPeople, biographyArticleId } from '../[slug]/categoryData';
+import { categories, siteLinks, socialLinks, biographyPeople, biographyHref } from '../[slug]/categoryData';
 
 // Kişi listesi categoryData.ts içindeki biographyPeople'dan gelir (kartlar detay sayfasında biyografi açar)
 const biographiesData = biographyPeople;
@@ -373,7 +373,7 @@ export default function BiographyPage() {
             filteredBiographies.map((person) => (
               <Link
                 key={person.id}
-                href={`/article/${biographyArticleId(person)}`}
+                href={biographyHref(person)}
                 aria-label={`${person.name} biography`}
                 className={`group cursor-pointer rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between ${
                   darkMode ? "bg-neutral-900/70 border-neutral-800" : "bg-white border-gray-200 shadow-xs"
