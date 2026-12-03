@@ -1,0 +1,35 @@
+# The Vexia haber robotu
+# Saatte bir otomatik çalışır. Elle çalıştırmak için: GitHub > Actions > News robot > Run workflow
+name: News robot
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # her saatin 17. dakikası (UTC)
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Ne çalışsın? all | news | shorts'
+        required: false
+        default: 'all'
+
+concurrency:
+  group: news-robot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: robot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Robotu çalıştır
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node robot/run.mjs --only=${{ github.event.inputs.only || 'all' }} --minutes=6

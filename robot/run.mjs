@@ -1,0 +1,75 @@
+// The Vexia haber robotu. GitHub Actions saatte bir çalıştırır (.github/workflows/robot.yml).
+// Elle çalıştırmak için: GitHub > Actions > "News robot" > Run workflow
+//
+// Gerekli gizli anahtarlar (GitHub > Settings > Secrets and variables > Actions):
+//   SUPABASE_URL, SUPABASE_SECRET_KEY, GROQ_API_KEY
+//
+// Komut satırı seçenekleri:
+//   --only=news     sadece haberler
+//   --only=shorts   sadece YouTube Shorts
+//   --minutes=6     en fazla kaç dakika çalışsın (varsayılan 6)
+
+import { db, syncSources } from './lib/db.mjs';
+import { initModels, usage } from './lib/ai.mjs';
+import { collect, writeStories } from './lib/news.mjs';
+import { collectShorts } from './lib/shorts.mjs';
+import { SOURCES } from './sources.mjs';
+import { CHANNELS } from './channels.mjs';
+
+const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
+const minutes = Number(args.minutes || 6);
+const deadline = Date.now() + minutes * 60 * 1000;
+const only = args.only || 'all';
+
+const log = {
+  feeds: { ok: 0, failed: [] },
+  items: 0,
+  written: [],
+  merged: 0,
+  errors: [],
+  shorts: { channels: 0, videos: 0, failed: [] },
+};
+
+async function main() {
+  if (!db.configured()) throw new Error('SUPABASE_URL / SUPABASE_SECRET_KEY tanımlı değil');
+  const [run] = await db.insert('robot_runs', { started_at: new Date().toISOString() });
+
+  try {
+    if (only === 'all' || only === 'shorts') {
+      console.log('▶ YouTube Shorts toplanıyor...');
+      await collectShorts(CHANNELS, log);
+      console.log(`  ${log.shorts.channels} kanal, ${log.shorts.videos} video`);
+    }
+
+    if (only === 'all' || only === 'news') {
+      console.log('▶ Kaynaklar eşitleniyor...');
+      const ids = await syncSources(SOURCES);
+      console.log('▶ RSS akışları okunuyor...');
+      await collect(SOURCES, ids, log);
+      console.log(`  ${log.feeds.ok} akış okundu, ${log.feeds.failed.length} hata, ${log.items} haber`);
+      const models = await initModels();
+      console.log(`▶ Haberler yazılıyor (modeller: ${models.join(', ')})...`);
+      await writeStories(log, deadline);
+      for (const w of log.written) console.log(`  ✓ [${w.group}] ${w.title} (${w.langs.join(',')}, ${w.sources} kaynak)`);
+    }
+  } catch (e) {
+    log.errors.push(`genel: ${e.message}`);
+  }
+
+  const summary = { ...log, ai: usage };
+  await db.update(`robot_runs?id=eq.${run.id}`, {
+    finished_at: new Date().toISOString(),
+    ok: log.errors.length === 0,
+    summary,
+  });
+
+  if (log.feeds.failed.length) console.log('⚠ Okunamayan akışlar:\n  ' + log.feeds.failed.join('\n  '));
+  if (log.shorts.failed.length) console.log('⚠ Bulunamayan kanallar:\n  ' + log.shorts.failed.join('\n  '));
+  if (log.errors.length) console.log('⚠ Hatalar:\n  ' + log.errors.join('\n  '));
+  console.log(`Yapay zekâ: ${usage.calls} çağrı, ${usage.tokens} token`, usage.byModel);
+}
+
+main().catch((e) => {
+  console.error('Robot durdu:', e.message);
+  process.exit(1);
+});

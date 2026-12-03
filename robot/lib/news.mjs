@@ -1,0 +1,279 @@
+// Haber hattı: RSS topla -> ham haberleri kaydet -> aynı olayı anlatanları grupla
+// -> en önemli grupları seç -> kaynak sayfalarından ayrıntı ve görsel al -> yapay zekâyla yaz -> kaydet.
+import { db } from './db.mjs';
+import { parseFeed } from './rss.mjs';
+import { chatJSON } from './ai.mjs';
+import { extractArticle, fetchText, hoursAgo, similarity, slugify, tokens } from './util.mjs';
+import { ALL_LANGS, LOCAL_LANGS } from '../sources.mjs';
+
+const LANG_NAMES = { en: 'English', tr: 'Turkish', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese (Brazilian)', ar: 'Arabic' };
+
+const CATEGORIES = [
+  'world', 'politics', 'economy', 'business', 'tech', 'ai', 'science', 'health', 'environment',
+  'entertainment', 'movies', 'tv-series', 'music', 'celebrity', 'culture', 'lifestyle', 'travel', 'sports',
+];
+
+// Her çalıştırmada en fazla kaç yeni haber yazılacağı
+const QUOTA = { world: 2, entertainment: 2, local: 1 };
+
+// ---------------------------------------------------------------- 1) Toplama
+export async function collect(sources, sourceIds, log) {
+  const results = [];
+  const queue = [...sources];
+  async function worker() {
+    while (queue.length) {
+      const s = queue.shift();
+      try {
+        const xml = await fetchText(s.feed, { timeout: 12000 });
+        const items = parseFeed(xml)
+          .filter((it) => !it.published_at || hoursAgo(it.published_at) < 36)
+          .slice(0, 40);
+        results.push(...items.map((it) => ({ ...it, source_id: sourceIds[s.feed] })));
+        log.feeds.ok++;
+      } catch (e) {
+        log.feeds.failed.push(`${s.name}: ${e.message}`);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, worker));
+
+  // Ham haberleri kaydet (aynı adres ikinci kez eklenmez)
+  const rows = results
+    .filter((r) => r.source_id)
+    .map((r) => ({
+      source_id: r.source_id,
+      url: r.url,
+      title: r.title.slice(0, 400),
+      description: r.description || null,
+      image_url: r.image || null,
+      published_at: r.published_at,
+    }));
+  for (let i = 0; i < rows.length; i += 300) {
+    await db.insert('raw_items', rows.slice(i, i + 300), { upsertOn: 'url', ignoreDuplicates: true, returning: false });
+  }
+  log.items = rows.length;
+}
+
+// ---------------------------------------------------------------- 2) Gruplama
+function clusterItems(items) {
+  const clusters = [];
+  for (const it of items) {
+    it._tok = tokens(it.title);
+    let best = null;
+    let bestScore = 0;
+    for (const c of clusters) {
+      const sc = similarity(it._tok, c.tok);
+      if (sc > bestScore) {
+        bestScore = sc;
+        best = c;
+      }
+    }
+    if (best && bestScore >= 0.5) {
+      best.items.push(it);
+      for (const w of it._tok) best.tok.add(w);
+    } else {
+      clusters.push({ items: [it], tok: new Set(it._tok) });
+    }
+  }
+  for (const c of clusters) {
+    const sources = new Set(c.items.map((i) => i.source_id));
+    const newest = Math.max(...c.items.map((i) => new Date(i.published_at || i.fetched_at).getTime()));
+    const ageH = (Date.now() - newest) / 3600000;
+    c.sourceCount = sources.size;
+    // Puan: kaç farklı kaynak yazmış + ne kadar yeni
+    c.score = sources.size * 25 + Math.max(0, 24 - ageH) * 2;
+  }
+  return clusters.sort((a, b) => b.score - a.score);
+}
+
+// ---------------------------------------------------------------- 3) Yazma
+const SYSTEM = `You are the news desk of The Vexia, a fast, accurate news summary site with a young, global audience.
+Rules you must follow:
+- Use ONLY facts found in the sources provided. Never invent names, numbers, quotes, dates or events.
+- Write in your own words. Do not copy sentences from the sources.
+- Keep the certainty of claims: keep "alleged", "reportedly", "according to" when the source uses them.
+- Be clear, lively and engaging for young readers, but never clickbait, never misleading, never sensational.
+- Neutral, precise language. No opinions.
+- Respond with a single JSON object only, no extra text.`;
+
+function buildPrompt(cluster, langs) {
+  const src = cluster.picked
+    .map((it, i) => {
+      const body = it.page?.text ? `\nText: ${it.page.text.slice(0, 1400)}` : '';
+      return `SOURCE ${i + 1} (${it.sources.name}, ${it.published_at || 'recent'})\nHeadline: ${it.title}\nSummary: ${it.description || it.page?.description || ''}${body}`;
+    })
+    .join('\n\n');
+  const langList = langs.map((l) => `"${l}" (${LANG_NAMES[l]})`).join(', ');
+  return `${src}
+
+Write ONE news story about the event described by these sources.
+Return JSON in exactly this shape:
+{
+  "category": one of ${JSON.stringify(CATEGORIES)},
+  "importance": integer 0-100 (how big and urgent this story is for a general international audience; 90+ only for major breaking news),
+  "translations": {
+    "<lang>": { "title": "headline, max 90 characters", "summary": "3 or 4 sentences, 60-90 words, the key facts first", "tag": "1-3 word section label in that language, e.g. POLITICS, TECH, CINEMA" }
+  }
+}
+Provide "translations" for these languages: ${langList}. Each language must be written natively in that language, not word-for-word.`;
+}
+
+async function enrich(cluster) {
+  // En fazla 3 farklı kaynak seç, sayfalarından metin ve görsel al
+  const seen = new Set();
+  cluster.picked = [];
+  for (const it of cluster.items) {
+    if (seen.has(it.source_id)) continue;
+    seen.add(it.source_id);
+    cluster.picked.push(it);
+    if (cluster.picked.length === 3) break;
+  }
+  await Promise.all(
+    cluster.picked.map(async (it) => {
+      try {
+        it.page = extractArticle(await fetchText(it.url, { timeout: 9000 }));
+      } catch {
+        it.page = null;
+      }
+    })
+  );
+  const withImage = cluster.picked.find((it) => it.page?.image) || cluster.items.find((it) => it.image_url);
+  cluster.image = withImage ? withImage.page?.image || withImage.image_url : null;
+  cluster.imageCredit = withImage ? withImage.sources.name : null;
+}
+
+function clean(s, max) {
+  return String(s || '').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+
+async function saveStory(cluster, group, ai, langs) {
+  const sources = [];
+  const seenUrl = new Set();
+  for (const it of cluster.items) {
+    if (seenUrl.has(it.url)) continue;
+    seenUrl.add(it.url);
+    sources.push({ name: it.sources.name, url: it.url });
+  }
+  const llmImp = Math.max(0, Math.min(100, Number(ai.importance) || 50));
+  const importance = Math.round(llmImp * 0.6 + Math.min(100, cluster.sourceCount * 20) * 0.4);
+  const category = CATEGORIES.includes(ai.category) ? ai.category : group.defaultCategory;
+
+  const [story] = await db.insert('stories', {
+    scope: group.scope,
+    country: group.scope === 'local' ? group.lang : null,
+    category,
+    importance,
+    image_url: cluster.image,
+    image_credit: cluster.imageCredit,
+    sources: sources.slice(0, 8),
+    source_count: cluster.sourceCount,
+    indexable: cluster.sourceCount >= 2,
+    status: 'published',
+    published_at: new Date().toISOString(),
+  });
+
+  const rows = [];
+  for (const lang of langs) {
+    const t = ai.translations?.[lang];
+    if (!t?.title || !t?.summary) continue;
+    rows.push({
+      story_id: story.id,
+      lang,
+      slug: `${slugify(t.title)}-${story.id.slice(0, 6)}`,
+      title: clean(t.title, 160),
+      summary: clean(t.summary, 1200),
+      tag: clean(t.tag, 40).toUpperCase() || null,
+    });
+  }
+  if (!rows.length) {
+    await db.update(`stories?id=eq.${story.id}`, { status: 'hidden' });
+    throw new Error('çeviri boş geldi');
+  }
+  await db.insert('story_translations', rows, { returning: false });
+  const ids = cluster.items.map((i) => i.id).join(',');
+  await db.update(`raw_items?id=in.(${ids})`, { story_id: story.id });
+  return { id: story.id, title: rows[0].title, langs: rows.map((r) => r.lang), sources: cluster.sourceCount };
+}
+
+// Daha önce yazılmış bir haberle aynı olaysa yeni kaynakları o habere ekle
+async function attachToExisting(cluster, recent) {
+  for (const r of recent) {
+    if (similarity(cluster.tok, r.tok) < 0.6) continue;
+    const known = new Set((r.sources || []).map((s) => s.url));
+    const added = cluster.items.filter((i) => !known.has(i.url)).map((i) => ({ name: i.sources.name, url: i.url }));
+    const merged = [...(r.sources || []), ...added].slice(0, 8);
+    const count = new Set(merged.map((s) => s.name)).size;
+    await db.update(`stories?id=eq.${r.id}`, {
+      sources: merged,
+      source_count: count,
+      indexable: count >= 2,
+      updated_at: new Date().toISOString(),
+    });
+    const ids = cluster.items.map((i) => i.id).join(',');
+    await db.update(`raw_items?id=in.(${ids})`, { story_id: r.id });
+    return true;
+  }
+  return false;
+}
+
+// ---------------------------------------------------------------- Ana akış
+export async function writeStories(log, deadline) {
+  const since = new Date(Date.now() - 30 * 3600000).toISOString();
+  const pending = await db.select(
+    `raw_items?select=id,url,title,description,image_url,published_at,fetched_at,source_id,sources(name,lang,scope,category)&story_id=is.null&fetched_at=gte.${since}&order=fetched_at.desc&limit=2000`
+  );
+
+  // Son 36 saatte yazılan haberler (tekrar yazmamak için)
+  const recentRaw = await db.select(
+    `stories?select=id,scope,country,sources,story_translations(lang,title)&published_at=gte.${new Date(Date.now() - 36 * 3600000).toISOString()}&limit=500`
+  );
+
+  // Grupları sırala: dünya, magazin, sonra yerel diller (her saat farklı dil öne geçer)
+  const hour = new Date().getUTCHours();
+  const locals = LOCAL_LANGS.map((_, i) => LOCAL_LANGS[(i + hour) % LOCAL_LANGS.length]);
+  const groups = [
+    { key: 'world', scope: 'world', lang: 'en', langs: ALL_LANGS, quota: QUOTA.world, defaultCategory: 'world' },
+    { key: 'entertainment', scope: 'entertainment', lang: 'en', langs: ALL_LANGS, quota: QUOTA.entertainment, defaultCategory: 'entertainment' },
+    ...locals.map((l) => ({ key: `local:${l}`, scope: 'local', lang: l, langs: [l], quota: QUOTA.local, defaultCategory: 'world' })),
+  ];
+
+  for (const group of groups) {
+    const items = pending.filter((p) =>
+      group.scope === 'local' ? p.sources?.scope === 'local' && p.sources?.lang === group.lang : p.sources?.scope === group.scope
+    );
+    if (!items.length) continue;
+    const recent = recentRaw
+      .filter((r) => r.scope === group.scope && (group.scope !== 'local' || r.country === group.lang))
+      .map((r) => {
+        const t = (r.story_translations || []).find((x) => x.lang === group.lang) || r.story_translations?.[0];
+        return { ...r, tok: tokens(t?.title || '') };
+      });
+
+    const clusters = clusterItems(items);
+    let written = 0;
+    for (const c of clusters) {
+      if (written >= group.quota) break;
+      if (Date.now() > deadline) return;
+      try {
+        if (await attachToExisting(c, recent)) {
+          log.merged++;
+          continue;
+        }
+        await enrich(c);
+        const ai = await chatJSON({
+          system: SYSTEM,
+          user: buildPrompt(c, group.langs),
+          maxTokens: group.langs.length > 1 ? 3500 : 1200,
+          deadline,
+        });
+        const saved = await saveStory(c, group, ai, group.langs);
+        log.written.push({ group: group.key, ...saved });
+        recent.push({ id: saved.id, sources: [], tok: c.tok });
+        written++;
+      } catch (e) {
+        log.errors.push(`${group.key}: ${e.message}`);
+        if (/zaman doldu|tüm modeller sınırda/.test(e.message)) return;
+      }
+    }
+  }
+}
