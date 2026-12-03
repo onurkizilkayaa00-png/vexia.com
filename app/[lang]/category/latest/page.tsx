@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useRef, useState, useEffect } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useT } from '@/app/_components/useT';
@@ -595,14 +596,14 @@ function ShortsModal({
 
           {error && (
             <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white font-sans gap-3">
-              <p className="text-sm font-semibold">Bu video şu anda oynatılamıyor</p>
+              <p className="text-sm font-semibold"><T k={"Bu video şu anda oynatılamıyor"} /></p>
               <a
                 href={`https://www.youtube.com/shorts/${currentId}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
               >
-                YouTube'da aç
+                <T k={"YouTube'da aç"} />
               </a>
             </div>
           )}
@@ -679,7 +680,7 @@ function ShortsModal({
 
           {menuOpen && (
             <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
-              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide">Oynatma hızı</p>
+              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide"><T k={"Oynatma hızı"} /></p>
               {SPEEDS.map((r) => (
                 <button
                   key={r}
@@ -1067,7 +1068,7 @@ export default function LatestNewsPage() {
         {/* Sayfa Başlığı (Alt yazı tamamen kaldırıldı) */}
         <div className={`space-y-2 border-b pb-6 ${darkMode ? "border-neutral-700" : "border-black"}`}>
           <h1 className={`text-4xl sm:text-5xl font-normal font-serif tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-black"}`}>
-            Latest News
+            <T k={"Latest News"} />
           </h1>
         </div>
 
@@ -1158,7 +1159,7 @@ export default function LatestNewsPage() {
                 darkMode ? "border-neutral-700 bg-neutral-900 text-[#f3f1ee] hover:bg-neutral-800 hover:border-neutral-500" : "border-gray-400 bg-white text-gray-900 hover:border-black hover:bg-gray-50"
               }`}
             >
-              <span>Load More News</span>
+              <span><T k={"Load More News"} /></span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>

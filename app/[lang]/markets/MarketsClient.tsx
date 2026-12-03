@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import SiteShell from '@/app/_components/SiteShell';
@@ -307,7 +308,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
     <div className={`rounded-xl border p-4 ${card}`}>
       <div className="flex items-center justify-between mb-3">
         <h2 className={`font-sans text-[13px] font-semibold ${strong}`}>{title}</h2>
-        {href && <a href={href} className={`font-sans text-[11px] ${muted} hover:text-red-600`}>More ›</a>}
+        {href && <a href={href} className={`font-sans text-[11px] ${muted} hover:text-red-600`}><T k={"More"} /> ›</a>}
       </div>
       <ul className="space-y-3">
         {list.map((a) => (
@@ -341,11 +342,11 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
         <div className={`flex flex-wrap items-end justify-between gap-4 pb-5 border-b ${line}`}>
           <div>
             <nav aria-label="Breadcrumb" className="font-mono text-[11px] font-bold uppercase tracking-widest">
-              <Link href="/category/economy" className={`${muted} hover:text-red-600`}>Economy</Link>
+              <Link href="/category/economy" className={`${muted} hover:text-red-600`}><T k={"Economy"} /></Link>
               <span className={`mx-2 ${muted}`}>/</span>
-              <span className="text-red-600">Markets</span>
+              <span className="text-red-600"><T k={"Markets"} /></span>
             </nav>
-            <h1 className={`mt-3 font-serif text-[36px] sm:text-[44px] leading-none ${strong}`}>Markets</h1>
+            <h1 className={`mt-3 font-serif text-[36px] sm:text-[44px] leading-none ${strong}`}><T k={"Markets"} /></h1>
             <p className={`mt-2 font-sans text-sm ${muted}`}>
               Stocks, commodities, currencies, crypto and bonds{regionLabel ? `, with ${regionLabel} markets first` : ''}.
             </p>
@@ -416,10 +417,10 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                   <SortTh k="name" label="Name" className="text-left" />
                   <SortTh k="price" label="Price" className="text-right" />
                   <SortTh k="chg" label={`${PERIODS.find((p) => p.key === period)!.label} change`} className="text-right" />
-                  <th className={`hidden lg:table-cell font-sans text-[11px] font-medium ${muted} py-3 px-2 text-left`}>Day range</th>
+                  <th className={`hidden lg:table-cell font-sans text-[11px] font-medium ${muted} py-3 px-2 text-left`}><T k={"Day range"} /></th>
                   <SortTh k="vol" label="24h volume" className="text-right hidden md:table-cell" />
                   <SortTh k="cap" label="Market cap" className="text-right hidden md:table-cell" />
-                  <th className={`hidden sm:table-cell font-sans text-[11px] font-medium ${muted} py-3 px-2 text-right`}>Last 7 days</th>
+                  <th className={`hidden sm:table-cell font-sans text-[11px] font-medium ${muted} py-3 px-2 text-right`}><T k={"Last 7 days"} /></th>
                 </tr>
               </thead>
               <tbody>
@@ -448,7 +449,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                             <span className={`font-semibold text-[14px] ${strong}`}>{a.sym}</span>{' '}
                             <span className={`text-[12px] ${muted}`}>{a.name}</span>
                             {isLocal(a) && regionLabel && (
-                              <span className="ml-2 align-middle font-mono text-[9px] font-bold uppercase tracking-wider text-red-600 border border-red-600/40 rounded px-1 py-px">Local</span>
+                              <span className="ml-2 align-middle font-mono text-[9px] font-bold uppercase tracking-wider text-red-600 border border-red-600/40 rounded px-1 py-px"><T k={"Local"} /></span>
                             )}
                           </div>
                         </div>
@@ -493,7 +494,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
           <div className={`flex justify-between items-center pb-2 mb-5 border-b ${darkMode ? 'border-neutral-700' : 'border-black'}`}>
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12" />
-              <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${strong}`}>World indices</h2>
+              <h2 className={`text-xl font-bold font-sans tracking-tight uppercase ${strong}`}><T k={"World indices"} /></h2>
             </div>
             <span className={`font-mono text-[11px] ${muted}`}>{PERIODS.find((p) => p.key === period)!.label} change</span>
           </div>
@@ -515,11 +516,11 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
         {/* EKONOMİ HABERLERİNE DÖNÜŞ */}
         <div className={`mt-14 rounded-xl border p-6 flex flex-wrap items-center justify-between gap-4 ${card}`}>
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-red-600">Economy</p>
-            <p className={`mt-1 font-serif text-[22px] leading-snug ${strong}`}>The stories behind the numbers</p>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-red-600"><T k={"Economy"} /></p>
+            <p className={`mt-1 font-serif text-[22px] leading-snug ${strong}`}><T k={"The stories behind the numbers"} /></p>
           </div>
           <Link href="/category/economy" className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-xs">
-            Read Economy news →
+            <T k={"Read Economy news"} /> →
           </Link>
         </div>
 

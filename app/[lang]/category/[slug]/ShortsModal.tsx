@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -468,14 +469,14 @@ export default function ShortsModal({
 
           {error && (
             <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white font-sans gap-3">
-              <p className="text-sm font-semibold">Bu video şu anda oynatılamıyor</p>
+              <p className="text-sm font-semibold"><T k={"Bu video şu anda oynatılamıyor"} /></p>
               <a
                 href={`https://www.youtube.com/shorts/${currentId}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
               >
-                YouTube'da aç
+                <T k={"YouTube'da aç"} />
               </a>
             </div>
           )}
@@ -552,7 +553,7 @@ export default function ShortsModal({
 
           {menuOpen && (
             <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
-              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide">Oynatma hızı</p>
+              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide"><T k={"Oynatma hızı"} /></p>
               {SPEEDS.map((r) => (
                 <button
                   key={r}

@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useT } from '@/app/_components/useT';
@@ -425,7 +426,7 @@ export default function BiographyPage() {
                   {/* Detay Butonu */}
                   <div className="pt-2 border-t border-gray-100 dark:border-neutral-800 flex items-center justify-between">
                     <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider group-hover:underline">
-                      View Profile
+                      <T k={"View Profile"} />
                     </span>
                     <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-neutral-800 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
                       <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -438,12 +439,12 @@ export default function BiographyPage() {
             ))
           ) : (
             <div className="col-span-full py-20 text-center space-y-3">
-              <p className="text-lg font-mono text-gray-500 dark:text-neutral-400">No biographies found matching your filter.</p>
+              <p className="text-lg font-mono text-gray-500 dark:text-neutral-400"><T k={"No biographies found matching your filter."} /></p>
               <button 
                 onClick={() => { setSelectedCategory('All'); setSelectedLetter(null); }}
                 className="px-4 py-2 bg-red-600 text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-red-700 transition-colors"
               >
-                Reset Filters
+                <T k={"Reset Filters"} />
               </button>
             </div>
           )}

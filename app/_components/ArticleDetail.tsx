@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useT } from '@/app/_components/useT';
@@ -706,14 +707,14 @@ function ShortsModal({
 
           {error && (
             <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white font-sans gap-3">
-              <p className="text-sm font-semibold">Bu video şu anda oynatılamıyor</p>
+              <p className="text-sm font-semibold"><T k={"Bu video şu anda oynatılamıyor"} /></p>
               <a
                 href={`https://www.youtube.com/shorts/${currentId}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
               >
-                YouTube&apos;da aç
+                <T k={"YouTube'da aç"} />
               </a>
             </div>
           )}
@@ -790,7 +791,7 @@ function ShortsModal({
 
           {menuOpen && (
             <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
-              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide">Oynatma hızı</p>
+              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide"><T k={"Oynatma hızı"} /></p>
               {SPEEDS.map((r) => (
                 <button
                   key={r}
@@ -1284,7 +1285,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
             <nav aria-label="Breadcrumb" className="mb-4">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-sans font-bold tracking-widest uppercase">
                 <li>
-                  <Link href="/" className={`${darkMode ? 'text-neutral-400' : 'text-gray-500'} hover:text-red-600`}>Home</Link>
+                  <Link href="/" className={`${darkMode ? 'text-neutral-400' : 'text-gray-500'} hover:text-red-600`}><T k={"Home"} /></Link>
                 </li>
                 <li aria-hidden="true" className={darkMode ? 'text-neutral-600' : 'text-gray-300'}>/</li>
                 <li>
@@ -1355,7 +1356,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
 
               <div className="flex items-center space-x-6 uppercase">
                 <button type="button" className="hover:text-black flex items-center space-x-1 cursor-pointer">
-                  <span>SHARE</span>
+                  <span><T k={"SHARE"} /></span>
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
                   </svg>
@@ -1370,12 +1371,12 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                       : 'bg-gray-100 border-gray-300 hover:text-black'
                   }`}
                 >
-                  <span>DISCUSS</span>
+                  <span><T k={"DISCUSS"} /></span>
                   <span className="bg-black text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold">42</span>
                 </button>
 
                 <button type="button" className="hover:text-black flex items-center space-x-1 cursor-pointer">
-                  <span>SAVE</span>
+                  <span><T k={"SAVE"} /></span>
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                   </svg>
@@ -1389,7 +1390,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
             <div ref={summaryBlockRef} className="mb-8">
               <div className="mb-2">
                 <span className="text-[18px] sm:text-[20px] font-sans font-bold tracking-[0.25em] text-red-600 uppercase">
-                  THE BRIEF
+                  <T k={"THE BRIEF"} />
                 </span>
               </div>
               <blockquote
@@ -1434,7 +1435,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                     onClick={() => expandStory()}
                     className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest py-2.5 px-5 rounded-xs transition-colors cursor-pointer"
                   >
-                    Read full story
+                    <T k={"Read full story"} />
                   </button>
                 </div>
               </div>
@@ -1484,7 +1485,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                 onClick={() => setIsCommentsOpen(true)}
                 className="w-full bg-[#222] hover:bg-black text-white font-sans text-xs font-bold uppercase tracking-widest py-3 px-6 rounded transition-colors flex items-center justify-center space-x-3 cursor-pointer"
               >
-                <span>View Discussion</span>
+                <span><T k={"View Discussion"} /></span>
                 <span className="bg-white text-black px-2 py-0.5 rounded-full text-[11px] font-bold">42</span>
               </button>
             </div>
@@ -1510,7 +1511,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                   darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
                 }`}
               >
-                MOST POPULAR
+                <T k={"MOST POPULAR"} />
               </Link>
             </div>
             <Link
@@ -1519,7 +1520,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                 darkMode ? 'text-neutral-400' : 'text-gray-800'
               }`}
             >
-              VIEW ALL &rarr;
+              <T k={"VIEW ALL"} /> &rarr;
             </Link>
           </div>
 
@@ -1828,7 +1829,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
 
               <div className="space-y-3">
                 <div className="inline-block bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                  Introducing Discussions
+                  <T k={"Introducing Discussions"} />
                 </div>
                 <p className="text-sm text-gray-700 leading-relaxed font-serif max-w-xs mx-auto">
                   <span className="italic font-bold">The Vexia’s</span> home for conversation about our stories. See others’ perspectives, spark new ideas, and move the discussion forward.
@@ -1841,13 +1842,13 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                 type="button"
                 className="w-full bg-black hover:bg-gray-800 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xs transition-colors cursor-pointer"
               >
-                Get started
+                <T k={"Get started"} />
               </button>
               <button
                 type="button"
                 className="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xs transition-colors cursor-pointer"
               >
-                Subscribe to add your voice
+                <T k={"Subscribe to add your voice"} />
               </button>
             </div>
           </div>

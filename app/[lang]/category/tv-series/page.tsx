@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useRef, useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import SiteShell from '@/app/_components/SiteShell';
@@ -224,7 +225,7 @@ export default function TvSeriesPage() {
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
             <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-white" : "text-gray-900"}`}>
-              <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts Video</Link>
+              <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors"><T k={"Shorts Video"} /></Link>
             </h2>
           </div>
 
@@ -300,9 +301,9 @@ export default function TvSeriesPage() {
               <div className={`flex justify-between items-center border-b pb-3 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                 <Link href={IMDB_HREF} className="group/imdb flex items-center space-x-2">
                   <span className="bg-yellow-400 text-black text-xs font-black px-1.5 py-0.5 rounded">IMDb</span>
-                  <h3 className={`text-lg font-bold font-sans group-hover/imdb:underline ${darkMode ? "text-white" : "text-gray-900"}`}>Top TV Series</h3>
+                  <h3 className={`text-lg font-bold font-sans group-hover/imdb:underline ${darkMode ? "text-white" : "text-gray-900"}`}><T k={"Top TV Series"} /></h3>
                 </Link>
-                <Link href={IMDB_HREF} className="text-xs font-mono text-red-600 font-bold hover:underline whitespace-nowrap">View All &rarr;</Link>
+                <Link href={IMDB_HREF} className="text-xs font-mono text-red-600 font-bold hover:underline whitespace-nowrap"><T k={"View All"} /> &rarr;</Link>
               </div>
 
               <div className={`divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
@@ -348,7 +349,7 @@ export default function TvSeriesPage() {
             <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
-                  ★ TV STAR OF THE WEEK
+                  ★ <T k={"TV STAR OF THE WEEK"} />
                 </span>
                 <img 
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
@@ -366,7 +367,7 @@ export default function TvSeriesPage() {
               </div>
 
               <span className="block w-full py-2.5 rounded-lg bg-[#a100ff] group-hover:bg-[#8a00dd] text-white text-center text-xs font-mono font-bold uppercase tracking-wider transition-colors">
-                Read Biography
+                <T k={"Read Biography"} />
               </span>
             </div>
           </Link>

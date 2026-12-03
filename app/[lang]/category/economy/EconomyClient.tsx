@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element, @typescript-eslint/no-unused-vars */
 /* Economy kategori sayfası (özel tasarım). Header/footer ortak SiteShell bileşeninden gelir. */
+import T from '@/app/_components/T';
 import { useEffect, useRef, useState } from "react";
 import Link from "@/app/_components/LocaleLink";
 import SiteShell from "@/app/_components/SiteShell";
@@ -2531,10 +2532,10 @@ export default function EconomyClient({ country }: { country: string }) {
         {/* ---------- MARKETS STRIP ---------- */}
         <section className="vx-wrap vx-strip-wrap" id="vx-markets">
           <div className="vx-strip-head">
-            <span className="vx-eyebrow">Markets</span>
+            <span className="vx-eyebrow"><T k={"Markets"} /></span>
             <span className="vx-note">Illustrative data · 6 Nov 2026, 22:45 (UTC+3)</span>
             <Link className="vx-more" href="/markets">
-              View all markets →
+              <T k={"View all markets"} /> →
             </Link>
           </div>
           <div className="vx-strip">
@@ -2556,11 +2557,11 @@ export default function EconomyClient({ country }: { country: string }) {
         <section className="vx-wrap vx-sec" id="vx-latest">
           <div className="vx-sec-head">
             <div>
-              <p className="vx-eyebrow vx-red">Latest</p>
-              <h2 className="vx-sec-title">More from Economy</h2>
+              <p className="vx-eyebrow vx-red"><T k={"Latest"} /></p>
+              <h2 className="vx-sec-title"><T k={"More from Economy"} /></h2>
             </div>
             <Link className="vx-more" href={searchHref("economy")}>
-              All stories →
+              <T k={"All stories"} /> →
             </Link>
           </div>
           <div className="vx-stories">
@@ -2585,10 +2586,10 @@ export default function EconomyClient({ country }: { country: string }) {
         <section className="vx-wrap vx-sec" id="vx-glance">
           <div className="vx-sec-head">
             <div>
-              <p className="vx-eyebrow vx-red">Markets</p>
-              <h2 className="vx-sec-title">Markets at a glance</h2>
+              <p className="vx-eyebrow vx-red"><T k={"Markets"} /></p>
+              <h2 className="vx-sec-title"><T k={"Markets at a glance"} /></h2>
             </div>
-            <p className="vx-note">30-day charts · hover for values</p>
+            <p className="vx-note"><T k={"30-day charts · hover for values"} /></p>
           </div>
           <div className="vx-grid12">
             <div className="vx-c7 vx-panel">
@@ -2629,15 +2630,15 @@ export default function EconomyClient({ country }: { country: string }) {
               />
             </div>
             <div className="vx-c5 vx-panel vx-rates">
-              <h3 className="vx-panel-title">Rates &amp; inflation</h3>
+              <h3 className="vx-panel-title"><T k={"Rates & inflation"} /></h3>
               <div className="vx-tbl-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Economy</th>
-                      <th>Policy rate</th>
-                      <th>Inflation</th>
-                      <th>Next meeting</th>
+                      <th><T k={"Economy"} /></th>
+                      <th><T k={"Policy rate"} /></th>
+                      <th><T k={"Inflation"} /></th>
+                      <th><T k={"Next meeting"} /></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2655,7 +2656,7 @@ export default function EconomyClient({ country }: { country: string }) {
                   </tbody>
                 </table>
               </div>
-              <p className="vx-note vx-rates-note">Policy rate and consumer prices, % change on a year earlier</p>
+              <p className="vx-note vx-rates-note"><T k={"Policy rate and consumer prices, % change on a year earlier"} /></p>
             </div>
           </div>
         </section>
@@ -2668,7 +2669,7 @@ export default function EconomyClient({ country }: { country: string }) {
                 <div className="vx-theme-head">
                   <h3>{t.title}</h3>
                   <Link className="vx-more" href={searchHref(t.title)}>
-                    More →
+                    <T k={"More"} /> →
                   </Link>
                 </div>
                 <div className="vx-theme-body">
@@ -2706,22 +2707,22 @@ export default function EconomyClient({ country }: { country: string }) {
         <section className="vx-wrap vx-sec" id="vx-crypto">
           <div className="vx-sec-head">
             <div>
-              <p className="vx-eyebrow vx-red">Crypto &amp; performance</p>
-              <h2 className="vx-sec-title">Crypto and the year so far</h2>
+              <p className="vx-eyebrow vx-red"><T k={"Crypto & performance"} /></p>
+              <h2 className="vx-sec-title"><T k={"Crypto and the year so far"} /></h2>
             </div>
           </div>
           <div className="vx-grid12">
             <div className="vx-c7 vx-panel vx-crypto">
-              <h3 className="vx-panel-title">Top crypto assets by market value</h3>
+              <h3 className="vx-panel-title"><T k={"Top crypto assets by market value"} /></h3>
               <div className="vx-tbl-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Asset</th>
-                      <th>Price</th>
+                      <th><T k={"Asset"} /></th>
+                      <th><T k={"Price"} /></th>
                       <th>24h</th>
                       <th>7d</th>
-                      <th>Last 7 days</th>
+                      <th><T k={"Last 7 days"} /></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2750,7 +2751,7 @@ export default function EconomyClient({ country }: { country: string }) {
               </div>
             </div>
             <div className="vx-c5 vx-panel">
-              <h3 className="vx-panel-title">Year to date, by asset</h3>
+              <h3 className="vx-panel-title"><T k={"Year to date, by asset"} /></h3>
               <Mount
                 className="vx-chart"
                 draw={(host) =>
@@ -2769,13 +2770,13 @@ export default function EconomyClient({ country }: { country: string }) {
         <section className="vx-wrap vx-sec" id="vx-shorts">
           <div className="vx-sec-head">
             <div>
-              <p className="vx-eyebrow vx-red">Watch</p>
+              <p className="vx-eyebrow vx-red"><T k={"Watch"} /></p>
               <h2 className="vx-sec-title">
-                <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts Video</Link>
+                <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors"><T k={"Shorts Video"} /></Link>
               </h2>
             </div>
             <Link className="vx-more" href={siteLinks.shorts}>
-              All videos →
+              <T k={"All videos"} /> →
             </Link>
           </div>
           <div className="relative">

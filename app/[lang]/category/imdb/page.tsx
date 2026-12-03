@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React from 'react';
 import Link from '@/app/_components/LocaleLink';
 import SiteShell from '@/app/_components/SiteShell';
@@ -178,9 +179,9 @@ export default function ImdbFullListPage() {
               IMDb
             </span>
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight">IMDB Rankings</h1>
+          <h1 className="text-4xl font-extrabold tracking-tight"><T k={"IMDB Rankings"} /></h1>
           <p className={`mt-2 text-sm ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>
-            The most popular movies and TV series, ranked by IMDb.
+            <T k={"The most popular movies and TV series, ranked by IMDb."} />
           </p>
         </div>
 

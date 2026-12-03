@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useState } from 'react';
 import PoetryShell from '@/app/_components/PoetryShell';
 import { FeaturedPoemCard, StandardPoemCard } from '@/app/_components/PoemCards';
@@ -18,10 +19,10 @@ export default function PoetryPage() {
       <header className={`py-12 border-b ${darkMode ? "bg-[#0a0a0b] border-neutral-800" : "bg-white border-gray-200"}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-red-600 mb-2">
-            <span>Words That Stay</span>
+            <span><T k={"Words That Stay"} /></span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif font-light tracking-tight">
-            Poetry for a <span className="italic font-serif text-red-600">kinder world.</span>
+            <T k={"Poetry for a"} /> <span className="italic font-serif text-red-600"><T k={"kinder world."} /></span>
           </h1>
           <p className={`mt-2 text-sm sm:text-base font-light max-w-xl ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
             Read. Reflect. Feel. A purely text-first architectural layout for verses and immortal lines.

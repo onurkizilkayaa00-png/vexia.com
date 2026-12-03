@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import PoetryShell from './PoetryShell';
@@ -47,7 +48,7 @@ export default function PoetProfile({ slug }: { slug: string }) {
         {/* PROFİL BAŞLIĞI */}
         <section className="max-w-3xl mx-auto px-4 pt-8 pb-10">
           <nav aria-label="Breadcrumb" className="font-sans text-[11px] font-bold uppercase tracking-widest">
-            <Link href={POETS_HREF} className={`${muted} hover:text-red-600`}>Poets</Link>
+            <Link href={POETS_HREF} className={`${muted} hover:text-red-600`}><T k={"Poets"} /></Link>
             <span className={`mx-2 ${muted}`}>/</span>
             <span className="text-red-600">{poet.letter}</span>
           </nav>
@@ -57,7 +58,7 @@ export default function PoetProfile({ slug }: { slug: string }) {
               {poetInitials(poet.name)}
             </span>
             <div className="min-w-0">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-red-600">Poet profile</p>
+              <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-red-600"><T k={"Poet profile"} /></p>
               <h1 className={`mt-1 text-[36px] sm:text-[52px] font-normal leading-[1.05] tracking-tight ${strong}`}>{poet.name}</h1>
               <p className={`mt-2 text-[18px] sm:text-[21px] italic ${darkMode ? 'text-neutral-300' : 'text-gray-700'}`}>{poet.role}</p>
             </div>
@@ -79,7 +80,7 @@ export default function PoetProfile({ slug }: { slug: string }) {
 
           {/* Profil metni */}
           <div className="mt-10">
-            <p className="mb-2 text-[18px] sm:text-[20px] font-sans font-bold tracking-[0.25em] text-red-600 uppercase">The Profile</p>
+            <p className="mb-2 text-[18px] sm:text-[20px] font-sans font-bold tracking-[0.25em] text-red-600 uppercase"><T k={"The Profile"} /></p>
             <div className="pl-5 border-l-[3px] border-red-600 space-y-4">
               {profile.map((p, i) => (
                 <p key={i} className={`text-[18px] sm:text-[21px] leading-[1.6] ${i === 0 ? 'italic' : ''} ${darkMode ? 'text-neutral-200' : 'text-gray-900'}`}>

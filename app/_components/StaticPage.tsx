@@ -5,6 +5,7 @@
 // app/category/[slug]/categoryData.ts dosyasından gelir; orada değiştirince burası da güncellenir.
 // Renkler "currentColor" ile verildiği için içerik açık/koyu modda otomatik uyum sağlar.
 
+import T from '@/app/_components/T';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useT } from '@/app/_components/useT';
@@ -347,7 +348,7 @@ export default function StaticPage({ eyebrow, title, intro, updated, sections = 
           {sections.length > 0 && (
             <aside className="hidden lg:block">
               <nav aria-label="On this page" className="sticky top-24">
-                <p className="font-mono text-xs font-bold uppercase tracking-widest text-red-600 mb-4">On this page</p>
+                <p className="font-mono text-xs font-bold uppercase tracking-widest text-red-600 mb-4"><T k={"On this page"} /></p>
                 <ul className="space-y-2.5 text-sm border-l border-current/15">
                   {sections.map((s, i) => (
                     <li key={s.id}>

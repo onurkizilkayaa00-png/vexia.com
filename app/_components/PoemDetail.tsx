@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import PoetryShell from './PoetryShell';
@@ -79,7 +80,7 @@ export default function PoemDetail({ slug }: { slug: string }) {
         <article className="max-w-3xl mx-auto px-4 pt-8 pb-10">
           {/* Yol: Poetry / Tema */}
           <nav aria-label="Breadcrumb" className="font-sans text-[11px] font-bold uppercase tracking-widest">
-            <Link href={POETRY_HREF} className={`${muted} hover:text-red-600`}>Poetry</Link>
+            <Link href={POETRY_HREF} className={`${muted} hover:text-red-600`}><T k={"Poetry"} /></Link>
             <span className={`mx-2 ${muted}`}>/</span>
             <span className="text-red-600">{poem.theme}</span>
           </nav>
@@ -105,9 +106,9 @@ export default function PoemDetail({ slug }: { slug: string }) {
               <span className={isFull ? '' : 'text-red-600'}>{isFull ? 'Full text' : 'Excerpt'}</span>
             </div>
             <div className="flex items-center gap-5">
-              <button type="button" onClick={copyPoem} className="hover:text-red-600 cursor-pointer">COPY</button>
+              <button type="button" onClick={copyPoem} className="hover:text-red-600 cursor-pointer"><T k={"COPY"} /></button>
               <button type="button" onClick={share} className="hover:text-red-600 flex items-center gap-1 cursor-pointer">
-                <span>SHARE</span>
+                <span><T k={"SHARE"} /></span>
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
                 </svg>
@@ -135,7 +136,7 @@ export default function PoemDetail({ slug }: { slug: string }) {
             </p>
             {!isFull && (
               <p className={`mt-6 font-sans text-xs ${muted}`}>
-                This page features an excerpt from the poem.
+                <T k={"This page features an excerpt from the poem."} />
               </p>
             )}
           </div>
@@ -144,7 +145,7 @@ export default function PoemDetail({ slug }: { slug: string }) {
         {/* ŞİİR + ŞAİR BİLGİSİ */}
         <section className="max-w-3xl mx-auto px-4 pb-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className={`rounded-xl border p-6 ${card}`}>
-            <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-red-600 mb-4">About the poem</p>
+            <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-red-600 mb-4"><T k={"About the poem"} /></p>
             <dl className="font-sans text-sm space-y-2.5">
               {[
                 ['Title', poem.title],
@@ -161,10 +162,10 @@ export default function PoemDetail({ slug }: { slug: string }) {
           </div>
           {poet && (
             <div className="flex flex-col gap-3">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-red-600 sm:mt-0">About the poet</p>
+              <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-red-600 sm:mt-0"><T k={"About the poet"} /></p>
               <PoetMiniCard poet={poet} darkMode={darkMode} poemCount={poemsByPoet(poet.slug).length} />
               <Link href={poetHref(poet.slug)} className="font-sans text-xs font-bold uppercase tracking-widest text-red-600 hover:underline self-start">
-                View profile &rarr;
+                <T k={"View profile"} /> &rarr;
               </Link>
             </div>
           )}
@@ -174,12 +175,12 @@ export default function PoemDetail({ slug }: { slug: string }) {
         <nav aria-label="More poems" className={`max-w-3xl mx-auto px-4 mb-14`}>
           <div className={`grid grid-cols-2 border-y ${line}`}>
             <Link href={poemHref(prev.slug)} className={`group py-5 pr-4 border-r ${line}`}>
-              <span className={`block font-sans text-[10px] font-bold uppercase tracking-widest ${muted}`}>&larr; Previous poem</span>
+              <span className={`block font-sans text-[10px] font-bold uppercase tracking-widest ${muted}`}>&larr; <T k={"Previous poem"} /></span>
               <span className={`block mt-1.5 text-[17px] sm:text-[19px] italic leading-snug group-hover:text-red-600 ${strong}`}>“{prev.title}”</span>
               <span className={`block mt-1 font-sans text-[11px] ${muted}`}>{prev.poet}</span>
             </Link>
             <Link href={poemHref(next.slug)} className="group py-5 pl-4 text-right">
-              <span className={`block font-sans text-[10px] font-bold uppercase tracking-widest ${muted}`}>Next poem &rarr;</span>
+              <span className={`block font-sans text-[10px] font-bold uppercase tracking-widest ${muted}`}><T k={"Next poem"} /> &rarr;</span>
               <span className={`block mt-1.5 text-[17px] sm:text-[19px] italic leading-snug group-hover:text-red-600 ${strong}`}>“{next.title}”</span>
               <span className={`block mt-1 font-sans text-[11px] ${muted}`}>{next.poet}</span>
             </Link>

@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import SiteShell from '@/app/_components/SiteShell';
@@ -170,14 +171,14 @@ export default function EntertainmentPage() {
                   </h3>
                 </Link>
                 <Link href={IMDB_HREF} className="text-xs font-mono font-bold text-red-600 hover:underline whitespace-nowrap">
-                  View All &rarr;
+                  <T k={"View All"} /> &rarr;
                 </Link>
               </div>
 
               {/* Filmler / Diziler sekmesi */}
               <div className={`flex w-fit p-0.5 rounded-lg text-xs font-mono ${darkMode ? "bg-neutral-800" : "bg-gray-100"}`}>
-                <button type="button" onClick={() => setImdbTab('movies')} className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${imdbTab === 'movies' ? 'bg-red-600 text-white' : darkMode ? 'text-neutral-400' : 'text-gray-600'}`}>Movies</button>
-                <button type="button" onClick={() => setImdbTab('series')} className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${imdbTab === 'series' ? 'bg-red-600 text-white' : darkMode ? 'text-neutral-400' : 'text-gray-600'}`}>Series</button>
+                <button type="button" onClick={() => setImdbTab('movies')} className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${imdbTab === 'movies' ? 'bg-red-600 text-white' : darkMode ? 'text-neutral-400' : 'text-gray-600'}`}><T k={"Movies"} /></button>
+                <button type="button" onClick={() => setImdbTab('series')} className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${imdbTab === 'series' ? 'bg-red-600 text-white' : darkMode ? 'text-neutral-400' : 'text-gray-600'}`}><T k={"Series"} /></button>
               </div>
 
               {/* Movie/Series List */}
@@ -224,7 +225,7 @@ export default function EntertainmentPage() {
             <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
-                  ★ ACTOR OF THE WEEK
+                  ★ <T k={"ACTOR OF THE WEEK"} />
                 </span>
                 <img 
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
@@ -242,7 +243,7 @@ export default function EntertainmentPage() {
               </div>
 
               <span className="block w-full py-2.5 rounded-lg bg-[#a100ff] group-hover:bg-[#8a00dd] text-white text-center text-xs font-mono font-bold uppercase tracking-wider transition-colors">
-                Read Biography
+                <T k={"Read Biography"} />
               </span>
             </div>
           </Link>

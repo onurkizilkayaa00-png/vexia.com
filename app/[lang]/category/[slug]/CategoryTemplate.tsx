@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useRef, useState, useEffect } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useT } from '@/app/_components/useT';
@@ -556,7 +557,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
               </div>
 
               <span className="block w-full py-2.5 rounded-lg bg-[#a100ff] group-hover:bg-[#8a00dd] text-white text-center text-xs font-mono font-bold uppercase tracking-wider transition-colors">
-                Read Profile
+                <T k={"Read Profile"} />
               </span>
             </div>
           </Link>

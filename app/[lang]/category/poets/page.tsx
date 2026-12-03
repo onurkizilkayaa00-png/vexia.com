@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
@@ -30,7 +31,7 @@ export default function PoetsPage() {
         {/* Şair seçimi için İngilizce uyarı */}
         <div className="mb-4 text-center">
           <p className={`text-xs sm:text-sm font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-            Select a letter below to explore poets and their verses alphabetically.
+            <T k={"Select a letter below to explore poets and their verses alphabetically."} />
           </p>
         </div>
 
@@ -88,13 +89,13 @@ export default function PoetsPage() {
 
                   <div className={`pt-4 border-t space-y-3 font-sans text-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                     <div className={`flex justify-between ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
-                      <span>Role: <strong className={darkMode ? "text-white" : "text-gray-800"}>{poet.role}</strong></span>
-                      <span>Born: <strong className={darkMode ? "text-white" : "text-gray-800"}>{poet.born}</strong></span>
+                      <span><T k={"Role:"} /> <strong className={darkMode ? "text-white" : "text-gray-800"}>{poet.role}</strong></span>
+                      <span><T k={"Born:"} /> <strong className={darkMode ? "text-white" : "text-gray-800"}>{poet.born}</strong></span>
                     </div>
                     <div className="flex justify-between items-center pt-2">
                       <span className="text-red-600 font-mono font-semibold uppercase">{poet.country}</span>
                       <span className="inline-flex items-center gap-1 font-semibold text-red-600 group-hover:text-red-500 transition-colors">
-                        VIEW PROFILE &rarr;
+                        <T k={"VIEW PROFILE"} /> &rarr;
                       </span>
                     </div>
                   </div>

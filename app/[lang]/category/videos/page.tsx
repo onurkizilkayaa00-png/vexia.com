@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useT } from '@/app/_components/useT';
@@ -473,14 +474,14 @@ function VideoPlayer({
 
         {error && (
           <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white gap-3">
-            <p className="text-sm font-semibold">This video can&apos;t be played right now</p>
+            <p className="text-sm font-semibold"><T k={"This video can't be played right now"} /></p>
             <a
               href={`https://www.youtube.com/watch?v=${ytId}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
             >
-              Open on YouTube
+              <T k={"Open on YouTube"} />
             </a>
           </div>
         )}
@@ -542,7 +543,7 @@ function VideoPlayer({
 
         {menuOpen && (
           <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
-            <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide font-mono">Playback speed</p>
+            <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide font-mono"><T k={"Playback speed"} /></p>
             {SPEEDS.map((r) => (
               <button
                 key={r}
@@ -1217,7 +1218,7 @@ export default function VideoPage() {
 
                 <div className="flex items-center gap-4">
                   <label className="flex items-center gap-2 cursor-pointer select-none">
-                    <span className={`text-[11px] font-mono font-bold uppercase ${muted}`}>Autoplay</span>
+                    <span className={`text-[11px] font-mono font-bold uppercase ${muted}`}><T k={"Autoplay"} /></span>
                     <button
                       type="button"
                       role="switch"
@@ -1230,7 +1231,7 @@ export default function VideoPage() {
                   </label>
                   <button type="button" onClick={share} className={actionBtn}>
                     <SvgIcon size={16}>{ICONS.share}</SvgIcon>
-                    Share
+                    <T k={"Share"} />
                   </button>
                 </div>
               </div>
@@ -1298,7 +1299,7 @@ export default function VideoPage() {
           <SectionTitle title={activeCategory === 'All' ? 'Trending' : activeCategory} darkMode={darkMode} />
 
           {rowCount === 0 ? (
-            <p className={`text-sm font-sans py-10 text-center ${muted}`}>No more videos or shorts in this category yet.</p>
+            <p className={`text-sm font-sans py-10 text-center ${muted}`}><T k={"No more videos or shorts in this category yet."} /></p>
           ) : (
             <div className="space-y-4">
               {Array.from({ length: rowCount }).map((_, r) => {

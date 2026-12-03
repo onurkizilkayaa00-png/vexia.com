@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { poemHref, poetHref, poetInitials, type Poem, type Poet } from './poetryData';
@@ -36,7 +37,7 @@ export function FeaturedPoemCard({ poem, darkMode, label = '✦ POEM OF THE MONT
       </blockquote>
 
       <div className={`flex items-center justify-between font-sans text-xs pt-4 border-t mt-6 ${darkMode ? "border-neutral-800/80" : "border-gray-200"}`}>
-        <span>By <strong className={darkMode ? "text-white" : "text-gray-900"}>{poem.poet}</strong></span>
+        <span><T k={"By"} /> <strong className={darkMode ? "text-white" : "text-gray-900"}>{poem.poet}</strong></span>
         <span className={darkMode ? "text-neutral-400" : "text-gray-500"}>{poem.readTime}</span>
       </div>
     </Link>
@@ -99,7 +100,7 @@ export function StandardPoemCard({ poem, index, darkMode }: { poem: CardPoem; in
           </p>
         </div>
         <div className={`font-sans text-xs pt-4 mt-6 border-t text-gray-400 ${footBorder}`}>
-          BY <strong className={darkMode ? "text-neutral-200" : "text-gray-800"}>{poem.poet}</strong>
+          <T k={"BY"} /> <strong className={darkMode ? "text-neutral-200" : "text-gray-800"}>{poem.poet}</strong>
         </div>
       </Link>
     );
@@ -154,8 +155,8 @@ export function GridPoemCard({ poem, darkMode }: { poem: CardPoem; darkMode: boo
         </p>
       </div>
       <div className={`pt-4 border-t flex justify-between items-center font-sans text-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-        <span>By <strong className={darkMode ? "text-white" : "text-gray-800"}>{poem.poet}</strong></span>
-        <span className="font-semibold text-red-600 group-hover:text-red-500 transition-colors">READ &rarr;</span>
+        <span><T k={"By"} /> <strong className={darkMode ? "text-white" : "text-gray-800"}>{poem.poet}</strong></span>
+        <span className="font-semibold text-red-600 group-hover:text-red-500 transition-colors"><T k={"READ"} /> &rarr;</span>
       </div>
     </Link>
   );
@@ -197,7 +198,7 @@ export function SectionHeading({ title, href, darkMode }: { title: string; href?
           href={href}
           className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? 'text-neutral-400' : 'text-gray-800'}`}
         >
-          VIEW ALL &rarr;
+          <T k={"VIEW ALL"} /> &rarr;
         </Link>
       )}
     </div>

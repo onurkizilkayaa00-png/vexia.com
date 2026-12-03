@@ -1,5 +1,6 @@
 'use client';
 
+import T from '@/app/_components/T';
 import React, { useRef, useState, useEffect } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useT } from '@/app/_components/useT';
@@ -743,14 +744,14 @@ function ShortsModal({
 
           {error && (
             <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white font-sans gap-3">
-              <p className="text-sm font-semibold">Bu video şu anda oynatılamıyor</p>
+              <p className="text-sm font-semibold"><T k={"Bu video şu anda oynatılamıyor"} /></p>
               <a
                 href={`https://www.youtube.com/shorts/${currentId}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
               >
-                YouTube'da aç
+                <T k={"YouTube'da aç"} />
               </a>
             </div>
           )}
@@ -827,7 +828,7 @@ function ShortsModal({
 
           {menuOpen && (
             <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
-              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide">Oynatma hızı</p>
+              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide"><T k={"Oynatma hızı"} /></p>
               {SPEEDS.map((r) => (
                 <button
                   key={r}
@@ -1354,11 +1355,11 @@ export default function Home() {
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
               <Link href="/category/entertainment" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                ENTERTAINMENT
+                <T k={"ENTERTAINMENT"} />
               </Link>
             </div>
             <Link href="/category/entertainment" className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
-              VIEW ALL &rarr;
+              <T k={"VIEW ALL"} /> &rarr;
             </Link>
           </div>
 
@@ -1406,7 +1407,7 @@ export default function Home() {
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
               <Link href="/category/the-feed" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                THE FEED
+                <T k={"THE FEED"} />
               </Link>
             </div>
           </div>
@@ -1608,11 +1609,11 @@ export default function Home() {
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
               <Link href="/category/lifestyle" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                LIFESTYLE
+                <T k={"LIFESTYLE"} />
               </Link>
             </div>
             <Link href="/category/lifestyle" className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
-              EXPLORE LIFESTYLE &rarr;
+              <T k={"EXPLORE LIFESTYLE"} /> &rarr;
             </Link>
           </div>
 
@@ -1697,11 +1698,11 @@ export default function Home() {
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
               <Link href="/category/economy" className={`text-xl font-bold font-sans tracking-tight uppercase hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                ECONOMY & MARKETS
+                <T k={"ECONOMY & MARKETS"} />
               </Link>
             </div>
             <Link href="/category/economy" className={`text-xs font-mono font-bold tracking-widest uppercase hover:text-red-600 ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
-              All Markets &rarr;
+              <T k={"All Markets"} /> &rarr;
             </Link>
           </div>
 
@@ -1713,13 +1714,13 @@ export default function Home() {
                   <svg className="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                   </svg>
-                  <span>Markets</span>
+                  <span><T k={"Markets"} /></span>
                 </div>
                 <div className={`flex space-x-3 font-mono text-[11px] font-semibold ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>
-                  <span className={`border-b-2 border-red-600 pb-0.5 cursor-pointer ${darkMode ? "text-white" : "text-black"}`}>Currencies</span>
-                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Crypto</span>
-                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Forex</span>
-                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}>Commodities</span>
+                  <span className={`border-b-2 border-red-600 pb-0.5 cursor-pointer ${darkMode ? "text-white" : "text-black"}`}><T k={"Currencies"} /></span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}><T k={"Crypto"} /></span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}><T k={"Forex"} /></span>
+                  <span className={`hover:opacity-100 cursor-pointer ${darkMode ? "hover:text-white" : "hover:text-black"}`}><T k={"Commodities"} /></span>
                 </div>
               </div>
 
@@ -1829,11 +1830,11 @@ export default function Home() {
                 <div className="flex items-center space-x-2">
                   <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
                   <Link href={POETRY_HREF} className={`text-2xl font-bold font-serif uppercase tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    POETRY
+                    <T k={"POETRY"} />
                   </Link>
                 </div>
                 <Link href={POEMS_HREF} className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
-                  ALL POEMS
+                  <T k={"ALL POEMS"} />
                 </Link>
               </div>
 
@@ -1866,11 +1867,11 @@ export default function Home() {
                 <div className="flex items-center space-x-2">
                   <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
                   <Link href="/category/human-stories" className={`text-2xl font-bold font-serif uppercase tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                    HUMAN STORIES
+                    <T k={"HUMAN STORIES"} />
                   </Link>
                 </div>
                 <Link href="/category/human-stories" className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
-                  See All
+                  <T k={"See All"} />
                 </Link>
               </div>
 
@@ -1913,7 +1914,7 @@ export default function Home() {
                     </h2>
                   </div>
                   <Link href={siteLinks.latest} className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
-                    Rankings
+                    <T k={"Rankings"} />
                   </Link>
                 </div>
 

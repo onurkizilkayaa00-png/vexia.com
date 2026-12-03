@@ -1,5 +1,7 @@
 'use client';
 
+import T, { translatePhrase } from '@/app/_components/T';
+import { useLocale } from '@/app/_components/LocaleLink';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import { useT } from '@/app/_components/useT';
@@ -57,6 +59,7 @@ function scoreItem(item: Indexed, tokens: string[], phrase: string): number {
 export default function SearchClient({ items }: { items: SearchItem[] }) {
   const router = useRouter();
   const ui = useT();
+  const pageLang = useLocale();
   const searchParams = useSearchParams();
   const urlQuery = searchParams.get('q') || '';
 
@@ -481,10 +484,10 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
         {/* Bilgi satırı + sıralama */}
         <div className="mt-7 flex items-center justify-between gap-4 font-mono text-[11px]">
           <p className={strong}>
-            Showing <i>The Vexia</i> articles
+            <T k={"Showing"} /> <i>The Vexia</i> <T k={"articles"} />
           </p>
           <label className={`relative flex items-center gap-1 ${strong}`}>
-            <span className="font-bold uppercase">Sort:</span>
+            <span className="font-bold uppercase"><T k={"Sort:"} /></span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
@@ -492,9 +495,9 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
                 darkMode ? 'text-[#f3f1ee] [&>option]:bg-neutral-900' : 'text-gray-900'
               }`}
             >
-              <option value="relevance">Relevance</option>
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
+              <option value="relevance">{translatePhrase("Relevance", pageLang)}</option>
+              <option value="newest">{translatePhrase("Newest", pageLang)}</option>
+              <option value="oldest">{translatePhrase("Oldest", pageLang)}</option>
             </select>
             <svg className="w-3.5 h-3.5 absolute right-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M6 9l6 6 6-6" />
@@ -505,12 +508,12 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
         {/* Sonuçlar */}
         {!hasQuery ? (
           <p className={`mt-14 text-center text-[18px] ${muted}`}>
-            Search The Vexia for news, analysis and biographies.
+            <T k={"Search The Vexia for news, analysis and biographies."} />
           </p>
         ) : results.length === 0 ? (
           <div className="mt-14 text-center space-y-2">
             <p className={`text-[22px] ${strong}`}>No results for &ldquo;{input.trim()}&rdquo;</p>
-            <p className={`text-[16px] ${muted}`}>Check the spelling or try a broader term.</p>
+            <p className={`text-[16px] ${muted}`}><T k={"Check the spelling or try a broader term."} /></p>
           </div>
         ) : (
           <>
@@ -560,7 +563,7 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
                     darkMode ? 'border-neutral-600 hover:bg-neutral-900' : 'border-black hover:bg-black hover:text-white'
                   }`}
                 >
-                  Load more
+                  <T k={"Load more"} />
                 </button>
               </div>
             )}
