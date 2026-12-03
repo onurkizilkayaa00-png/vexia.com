@@ -1,15 +1,16 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
+import Link from '@/app/_components/LocaleLink';
+import LanguageSwitcher from '@/app/_components/LanguageSwitcher';
 import { useDarkMode } from './useDarkMode';
-import { useRouter } from 'next/navigation';
+import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
 import { createPortal } from 'react-dom';
 // Ortak haber / biyografi detay tasarımı.
 // Bu dosya: app/_components/ArticleDetail.tsx
 //  - app/article/[id]/page.tsx    -> <ArticleDetail articleId={id} />
 //  - app/biography/[slug]/page.tsx -> <ArticleDetail bioSlug={slug} />
-import { getBiography } from '../category/[slug]/categoryData';
+import { getBiography } from '@/app/[lang]/category/[slug]/categoryData';
 // Haber verileri ayrı dosyada (sunucu da Google başlıkları için kullanıyor)
 import { resolveArticle, sectionFor, type ArticleRecord } from './articleData';
 
@@ -1206,6 +1207,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                   )}
                 </button>
 
+                <LanguageSwitcher darkMode={darkMode} />
                 <Link
                   href={siteLinks.signIn}
                   className={`text-xs font-normal tracking-wide hidden sm:inline ${

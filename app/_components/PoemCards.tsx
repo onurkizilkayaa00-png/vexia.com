@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/app/_components/LocaleLink';
 import { poemHref, poetHref, poetInitials, type Poem, type Poet } from './poetryData';
 
 // Şiir bölümünün ortak kartları. Kartların tamamı tıklanabilir ve şiir detay sayfasını açar (/poem/[slug]).

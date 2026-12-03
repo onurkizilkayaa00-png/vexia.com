@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import Link from '@/app/_components/LocaleLink';
+import LanguageSwitcher from '@/app/_components/LanguageSwitcher';
+import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
 import { readDarkPref, saveDarkPref } from './useDarkMode';
-import { categories, siteLinks, socialLinks } from '../category/[slug]/categoryData';
+import { categories, siteLinks, socialLinks } from '@/app/[lang]/category/[slug]/categoryData';
 import { POETRY_HREF, POETS_HREF } from './poetryData';
 
 // Şiir bölümünün ortak header + footer'ı (Poetry, Poems, Poets, şiir detay, şair profili).
@@ -297,6 +298,7 @@ export default function PoetryShell({
                 )}
               </button>
 
+              <LanguageSwitcher darkMode={darkMode} />
               <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</Link>
               <div ref={followRef} className="relative">
                 <button

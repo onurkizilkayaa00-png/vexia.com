@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/app/_components/LocaleLink';
 import PoetryShell from './PoetryShell';
 import { PoetMiniCard, SectionHeading, StandardPoemCard, FeaturedPoemCard } from './PoemCards';
 import { ALL_POETS, POETS_HREF, getPoet, poemsByPoet, poetInitials } from './poetryData';

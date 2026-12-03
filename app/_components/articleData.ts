@@ -3,7 +3,7 @@
 // Bu dosya: app/_components/articleData.ts
 // Yeni haber eklemek için articlesData'ya kayıt, yayın tarihi ve bölümü için ARTICLE_META'ya satır ekle.
 
-import { categories } from '../category/[slug]/categoryData';
+import { categories } from '@/app/[lang]/category/[slug]/categoryData';
 
 export type ArticleRecord = {
   category: string;

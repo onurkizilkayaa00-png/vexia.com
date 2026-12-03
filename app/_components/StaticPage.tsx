@@ -6,9 +6,10 @@
 // Renkler "currentColor" ile verildiği için içerik açık/koyu modda otomatik uyum sağlar.
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { categories, siteLinks, socialLinks } from '../category/[slug]/categoryData';
+import Link from '@/app/_components/LocaleLink';
+import LanguageSwitcher from '@/app/_components/LanguageSwitcher';
+import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
+import { categories, siteLinks, socialLinks } from '@/app/[lang]/category/[slug]/categoryData';
 import { useDarkMode } from './useDarkMode';
 
 // ---------- İçerik yardımcıları (sayfa dosyalarında kullanılır) ----------
@@ -298,6 +299,7 @@ export default function StaticPage({ eyebrow, title, intro, updated, sections = 
                 )}
               </button>
 
+              <LanguageSwitcher darkMode={darkMode} />
               <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</Link>
               <div ref={followRef} className="relative">
                 <button

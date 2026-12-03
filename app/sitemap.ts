@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from './_components/seo';
-import { categoryContent, allBiographySlugs } from './category/[slug]/categoryData';
+import { categoryContent, allBiographySlugs } from '@/app/[lang]/category/[slug]/categoryData';
 import { ALL_POEMS, ALL_POETS } from './_components/poetryData';
 import { articlesData, ARTICLE_META } from './_components/articleData';
 
