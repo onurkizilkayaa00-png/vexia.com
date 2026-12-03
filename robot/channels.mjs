@@ -46,7 +46,7 @@ export const CHANNELS = [
 
   // Makyaj ve güzellik
   { handle: 'NikkieTutorials', category: 'beauty' },
-  { handle: 'mikaylanogueira', category: 'beauty' },
+  { handle: 'sephora', category: 'beauty' },
 ];
 
 // Ana sayfadaki 50 kutunun kategorilere dağılımı (toplam 50)

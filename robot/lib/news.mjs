@@ -209,7 +209,7 @@ async function saveStory(cluster, group, ai, langs) {
 // Daha önce yazılmış bir haberle aynı olaysa yeni kaynakları o habere ekle
 async function attachToExisting(cluster, recent) {
   for (const r of recent) {
-    if (similarity(cluster.tok, r.tok) < 0.6) continue;
+    if (similarity(cluster.tok, r.tok) < 0.35) continue;
     const known = new Set((r.sources || []).map((s) => s.url));
     const added = cluster.items.filter((i) => !known.has(i.url)).map((i) => ({ name: i.sources.name, url: i.url }));
     const merged = [...(r.sources || []), ...added].slice(0, 8);
