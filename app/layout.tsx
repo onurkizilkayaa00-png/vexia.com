@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import GoogleAnalytics from "./_components/GoogleAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,6 +40,11 @@ export const metadata: Metadata = {
     title: "The Vexia",
     description: SITE_DESCRIPTION,
   },
+  // Google Search Console doğrulama kodu: Vercel > Settings > Environment Variables
+  // bölümüne GOOGLE_SITE_VERIFICATION adıyla eklenir (kod dosyaya yazılmaz).
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 // Google'ın siteyi bir haber kuruluşu olarak tanıması için (tüm sayfalarda)
@@ -66,6 +72,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, "\\u003c") }}
         />
         {children}
+        {/* Google Analytics (Cookie Preferences sayfasından kapatılabilir) */}
+        <GoogleAnalytics />
       </body>
     </html>
   );
