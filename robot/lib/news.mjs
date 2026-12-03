@@ -4,7 +4,16 @@ import { db } from './db.mjs';
 import { parseFeed } from './rss.mjs';
 import { chatJSON } from './ai.mjs';
 import { extractArticle, fetchText, hoursAgo, similarity, slugify, tokens } from './util.mjs';
-import { ALL_LANGS, LOCAL_LANGS } from '../sources.mjs';
+import { ALL_LANGS, BLOCKED_DOMAINS, LOCAL_LANGS } from '../sources.mjs';
+
+function isBlocked(url = '') {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return BLOCKED_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
+  } catch {
+    return true;
+  }
+}
 
 const LANG_NAMES = { en: 'English', tr: 'Turkish', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese (Brazilian)', ar: 'Arabic' };
 
@@ -19,13 +28,14 @@ const QUOTA = { world: 2, entertainment: 2, local: 1 };
 // ---------------------------------------------------------------- 1) Toplama
 export async function collect(sources, sourceIds, log) {
   const results = [];
-  const queue = [...sources];
+  const queue = sources.filter((s) => !isBlocked(s.feed) && !isBlocked(s.site));
   async function worker() {
     while (queue.length) {
       const s = queue.shift();
       try {
         const xml = await fetchText(s.feed, { timeout: 12000 });
         const items = parseFeed(xml)
+          .filter((it) => !isBlocked(it.url) && !(it.image && isBlocked(it.image)))
           .filter((it) => !it.published_at || hoursAgo(it.published_at) < 36)
           .slice(0, 40);
         results.push(...items.map((it) => ({ ...it, source_id: sourceIds[s.feed] })));
@@ -137,7 +147,8 @@ async function enrich(cluster) {
       }
     })
   );
-  const withImage = cluster.picked.find((it) => it.page?.image) || cluster.items.find((it) => it.image_url);
+  const okImage = (u) => u && !isBlocked(u);
+  const withImage = cluster.picked.find((it) => okImage(it.page?.image)) || cluster.items.find((it) => okImage(it.image_url));
   cluster.image = withImage ? withImage.page?.image || withImage.image_url : null;
   cluster.imageCredit = withImage ? withImage.sources.name : null;
 }

@@ -9,6 +9,10 @@
 // Kaynak eklemek / çıkarmak için bu listeyi düzenlemen yeterli.
 // Bir akış çalışmazsa robot onu atlar ve çalışma kaydına (robot_runs) yazar.
 
+// Robotun ASLA kullanmayacağı siteler (kaynak, görsel ya da link olarak).
+// Bu alan adlarından ve alt alan adlarından gelen hiçbir haber alınmaz.
+export const BLOCKED_DOMAINS = ['haberler.com', 'sondakika.com'];
+
 export const SOURCES = [
   // ---------------- Dünya (İngilizce) ----------------
   { name: 'BBC News', site: 'https://www.bbc.com/news', feed: 'https://feeds.bbci.co.uk/news/world/rss.xml', lang: 'en', scope: 'world', category: 'world' },
