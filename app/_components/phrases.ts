@@ -30,6 +30,7 @@ export const PHRASES: Record<string, Tr> = {
   'Home': { tr: 'Ana Sayfa', de: 'Startseite', fr: 'Accueil', es: 'Inicio', pt: 'Início', ar: 'الرئيسية' },
   'By': { tr: 'Yazan', de: 'Von', fr: 'Par', es: 'Por', pt: 'Por', ar: 'بقلم' },
   'BY': { tr: 'YAZAN', de: 'VON', fr: 'PAR', es: 'POR', pt: 'POR', ar: 'بقلم' },
+  'Last updated:': { tr: 'Son güncelleme:', de: 'Zuletzt aktualisiert:', fr: 'Dernière mise à jour :', es: 'Última actualización:', pt: 'Última atualização:', ar: 'آخر تحديث:' },
   'On this page': { tr: 'Bu sayfada', de: 'Auf dieser Seite', fr: 'Sur cette page', es: 'En esta página', pt: 'Nesta página', ar: 'في هذه الصفحة' },
   'Last 7 days': { tr: 'Son 7 gün', de: 'Letzte 7 Tage', fr: '7 derniers jours', es: 'Últimos 7 días', pt: 'Últimos 7 dias', ar: 'آخر 7 أيام' },
 

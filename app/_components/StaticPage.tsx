@@ -369,7 +369,7 @@ export default function StaticPage({ eyebrow, title, intro, updated, sections = 
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-red-600 mb-3">{eyebrow}</p>
               <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">{title}</h1>
               {intro && <p className="mt-5 text-lg sm:text-xl leading-8 opacity-80 font-serif">{intro}</p>}
-              {updated && <p className="mt-5 font-mono text-xs uppercase tracking-wider opacity-60">Last updated: {updated}</p>}
+              {updated && <p className="mt-5 font-mono text-xs uppercase tracking-wider opacity-60"><T k={"Last updated:"} /> {updated}</p>}
             </header>
 
             {children}
