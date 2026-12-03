@@ -23,7 +23,9 @@ const CATEGORIES = [
 ];
 
 // Her çalıştırmada en fazla kaç yeni haber yazılacağı
-const QUOTA = { world: 2, entertainment: 2, local: 1 };
+// Saatlik yazım kotası. Ücretsiz yapay zekâ sınırı içinde kalmak için yerel diller her saat 3'er 3'er döner.
+const QUOTA = { world: 2, entertainment: 2, economy: 1, tech: 1, local: 1 };
+const LOCALS_PER_RUN = 3;
 
 // ---------------------------------------------------------------- 1) Toplama
 export async function collect(sources, sourceIds, log) {
@@ -241,16 +243,20 @@ export async function writeStories(log, deadline) {
 
   // Grupları sırala: dünya, magazin, sonra yerel diller (her saat farklı dil öne geçer)
   const hour = new Date().getUTCHours();
-  const locals = LOCAL_LANGS.map((_, i) => LOCAL_LANGS[(i + hour) % LOCAL_LANGS.length]);
+  const locals = LOCAL_LANGS.map((_, i) => LOCAL_LANGS[(i + hour * LOCALS_PER_RUN) % LOCAL_LANGS.length]).slice(0, LOCALS_PER_RUN);
   const groups = [
     { key: 'world', scope: 'world', lang: 'en', langs: ALL_LANGS, quota: QUOTA.world, defaultCategory: 'world' },
     { key: 'entertainment', scope: 'entertainment', lang: 'en', langs: ALL_LANGS, quota: QUOTA.entertainment, defaultCategory: 'entertainment' },
+    { key: 'economy', scope: 'world', category: 'economy', lang: 'en', langs: ALL_LANGS, quota: QUOTA.economy, defaultCategory: 'economy' },
+    { key: 'tech', scope: 'world', category: 'tech', lang: 'en', langs: ALL_LANGS, quota: QUOTA.tech, defaultCategory: 'tech' },
     ...locals.map((l) => ({ key: `local:${l}`, scope: 'local', lang: l, langs: [l], quota: QUOTA.local, defaultCategory: 'world' })),
   ];
 
   for (const group of groups) {
     const items = pending.filter((p) =>
-      group.scope === 'local' ? p.sources?.scope === 'local' && p.sources?.lang === group.lang : p.sources?.scope === group.scope
+      group.scope === 'local'
+        ? p.sources?.scope === 'local' && p.sources?.lang === group.lang
+        : p.sources?.scope === group.scope && (!group.category || p.sources?.category === group.category)
     );
     if (!items.length) continue;
     const recent = recentRaw

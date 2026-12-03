@@ -17,7 +17,7 @@ import { getBiography } from '@/app/[lang]/category/[slug]/categoryData';
 // Haber verileri ayrı dosyada (sunucu da Google başlıkları için kullanıyor)
 import { resolveArticle, sectionFor, type ArticleRecord } from './articleData';
 // Robotun yazdığı haberler (veritabanından gelir)
-import type { LiveStory } from '@/app/_lib/live';
+import type { LiveStory, ArticleExtras } from '@/app/_lib/live';
 import { categoryHref } from '@/app/_lib/categoryHref';
 import { useLocale } from './LocaleLink';
 
@@ -856,7 +856,7 @@ function ShortsModal({
   );
 }
 
-export default function ArticleDetail({ articleId, bioSlug, live }: { articleId?: string; bioSlug?: string; live?: LiveStory }) {
+export default function ArticleDetail({ articleId, bioSlug, live, extras }: { articleId?: string; bioSlug?: string; live?: LiveStory; extras?: ArticleExtras }) {
   const id = bioSlug ? `biography-${bioSlug}` : articleId || 'america-is-now-an-ally-of-russia';
   const router = useRouter();
   const ui = useT();
@@ -903,6 +903,29 @@ export default function ArticleDetail({ articleId, bioSlug, live }: { articleId?
     : null;
 
   const lang = useLocale();
+  // Alt bölümler: robotun haberleri ve Shorts videoları (yetmezse örnekler kalır)
+  const liveCard = (st: LiveStory) => ({
+    id: st.slug,
+    tag: st.tag || st.category.toUpperCase(),
+    author: st.tag || st.category.toUpperCase(),
+    title: st.title,
+    img: st.image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80',
+  });
+  const pop = extras?.popular || [];
+  const popLeft = popularLeftCards.map((c, i) => (pop[i] ? { ...c, ...liveCard(pop[i]) } : c));
+  const popRight = popularRightList.map((c, i) => (pop[i + 3] ? { ...c, ...liveCard(pop[i + 3]) } : c));
+  const videoList = extras?.shorts.length
+    ? extras.shorts.map((v, i) => ({
+        id: i + 1,
+        date: v.date,
+        title: v.title,
+        duration: '',
+        img: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+        badge: v.channel,
+        bg: videoExplainers[i % videoExplainers.length].bg,
+        embedUrl: `https://www.youtube.com/shorts/${v.id}`,
+      }))
+    : videoExplainers;
   // Canlı haberde "Read full story" metni ilk okunduğunda yazılır ve burada tutulur
   const [liveBody, setLiveBody] = useState<string[] | null>(null);
   const [bodyState, setBodyState] = useState<'idle' | 'loading' | 'error'>('idle');
@@ -1618,7 +1641,7 @@ export default function ArticleDetail({ articleId, bioSlug, live }: { articleId?
                 darkMode ? 'border-neutral-800' : 'border-gray-200'
               }`}
             >
-              {popularLeftCards.map((card) => (
+              {popLeft.map((card) => (
                 <Link key={card.id} href={articleHref(card.id)} className="space-y-3 group cursor-pointer block">
                   <div
                     className={`overflow-hidden rounded-lg bg-gray-900 border h-[380px] shadow-xs ${
@@ -1649,7 +1672,7 @@ export default function ArticleDetail({ articleId, bioSlug, live }: { articleId?
 
             {/* SAĞ BLOK: 6'LI IZGARA HABER LİSTESİ */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              {popularRightList.map((item) => (
+              {popRight.map((item) => (
                 <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href={articleHref(item.id)}>
                   <div
                     className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${
@@ -1717,7 +1740,7 @@ export default function ArticleDetail({ articleId, bioSlug, live }: { articleId?
               className="flex space-x-3 sm:space-x-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              {videoExplainers.map((video, vIdx) => (
+              {videoList.map((video, vIdx) => (
                 <div
                   key={video.id}
                   onClick={() => setActiveVideoIndex(vIdx)}
@@ -1944,7 +1967,7 @@ export default function ArticleDetail({ articleId, bioSlug, live }: { articleId?
       {/* YOUTUBE SHORTS MODAL PLAYER */}
       {activeVideoIndex !== null && (
         <ShortsModal
-          videos={videoExplainers}
+          videos={videoList}
           startIndex={activeVideoIndex}
           onClose={() => setActiveVideoIndex(null)}
         />

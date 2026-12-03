@@ -954,6 +954,22 @@ function LiveTopGrid({ live, darkMode }: { live: HomeLive; darkMode: boolean }) 
   );
 }
 
+// Robotun haberi bir kutuya yerleşir; yeterli haber yoksa kalan kutularda örnek içerik kalır
+const liveItem = (s: LiveStory) => ({
+  id: s.id,
+  articleId: s.slug,
+  date: s.publishedAt,
+  title: s.title,
+  tag: s.tag || s.category.toUpperCase(),
+  badge: s.tag || s.category.toUpperCase(),
+  alt: s.title,
+  img: s.image || FALLBACK_IMG,
+});
+function fill<T extends object>(live: LiveStory[] | undefined, samples: T[]): T[] {
+  const l = (live || []).slice(0, samples.length);
+  return samples.map((sample, i) => (l[i] ? ({ ...sample, ...liveItem(l[i]) } as T) : sample));
+}
+
 export default function Home({ live }: { live?: HomeLive }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
@@ -977,9 +993,17 @@ export default function Home({ live }: { live?: HomeLive }) {
         bg: SHORTS_BG[i % SHORTS_BG.length],
       }))
     : videoExplainers;
-  const latestList = live && live.latest.length >= 5
-    ? live.latest.map((s, i) => ({ id: i + 1, articleId: s.slug, date: s.publishedAt, title: s.title, tag: s.tag || s.category }))
-    : latestMostRead;
+  const latestList = fill(live?.latest, latestMostRead).map((n, i) => ({ ...n, id: i + 1 }));
+  // Alt bölümler: büyük kartlar önce dolar
+  const sec = live?.sections;
+  const entVerticals = fill(sec?.entertainment.slice(0, 3), entertainmentVerticals);
+  const entList = fill(sec?.entertainment.slice(3), entertainmentList);
+  const feedPosterList = fill(sec?.feed.slice(0, 3), feedPosters);
+  const feedList = fill(sec?.feed.slice(3), feedItems);
+  const lifeA = fill(sec?.lifestyle.slice(0, 4), lifestyleColA);
+  const lifeB = fill(sec?.lifestyle.slice(4), lifestyleColB);
+  const ecoList = fill(sec?.economy, economyList);
+  const humanList = fill(sec?.human, humanStories);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [followOpen, setFollowOpen] = useState(false);
@@ -1476,7 +1500,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                 className="flex lg:grid lg:grid-cols-3 space-x-3 lg:space-x-0 lg:gap-4 overflow-x-auto lg:overflow-visible scrollbar-none scroll-smooth pb-2 lg:pb-0"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
-                {entertainmentVerticals.map((item) => (
+                {entVerticals.map((item) => (
                   <Link key={item.id} href={articleHref(item.articleId)} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img 
@@ -1498,7 +1522,7 @@ export default function Home({ live }: { live?: HomeLive }) {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              {entertainmentList.map((item) => (
+              {entList.map((item) => (
                 <CompactCard key={item.articleId} item={item} darkMode={darkMode} />
               ))}
             </div>
@@ -1520,7 +1544,7 @@ export default function Home({ live }: { live?: HomeLive }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              {feedItems.map((item) => (
+              {feedList.map((item) => (
                 <CompactCard key={item.id} item={item} darkMode={darkMode} />
               ))}
             </div>
@@ -1531,7 +1555,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                 className="flex lg:grid lg:grid-cols-3 space-x-3 lg:space-x-0 lg:gap-4 overflow-x-auto lg:overflow-visible scrollbar-none scroll-smooth pb-2 lg:pb-0"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
-                {feedPosters.map((item) => (
+                {feedPosterList.map((item) => (
                   <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href={articleHref(item.articleId)}>
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <img
@@ -1761,7 +1785,7 @@ export default function Home({ live }: { live?: HomeLive }) {
             </div>
 
             <div className={`lg:col-span-3 lg:border-l lg:border-r px-0 lg:px-4 flex flex-col justify-between divide-y ${darkMode ? "border-neutral-800 divide-neutral-800" : "border-gray-200 divide-gray-200"}`}>
-              {lifestyleColA.map((item) => (
+              {lifeA.map((item) => (
                 <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.articleId)}>
                   <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -1778,7 +1802,7 @@ export default function Home({ live }: { live?: HomeLive }) {
             </div>
 
             <div className={`lg:col-span-3 flex flex-col justify-between divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
-              {lifestyleColB.map((item) => (
+              {lifeB.map((item) => (
                 <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.articleId)}>
                   <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -1918,7 +1942,7 @@ export default function Home({ live }: { live?: HomeLive }) {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
-              {economyList.map((item) => (
+              {ecoList.map((item) => (
                 <CompactCard key={item.articleId} item={item} darkMode={darkMode} />
               ))}
             </div>
@@ -1981,7 +2005,7 @@ export default function Home({ live }: { live?: HomeLive }) {
               </div>
 
               <div className={`space-y-5 divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
-                {humanStories.map((story, idx) => (
+                {humanList.map((story, idx) => (
                   <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href={articleHref(story.articleId)}>
                     <div className="grid grid-cols-12 gap-4 items-center">
                       <div className={`col-span-5 overflow-hidden rounded-lg aspect-[16/10] relative shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${story.bg}`}>

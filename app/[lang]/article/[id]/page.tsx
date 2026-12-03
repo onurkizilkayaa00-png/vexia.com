@@ -1,6 +1,6 @@
 import { permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
-import { getStoryBySlug, getStorySlugs, type LiveStory } from '@/app/_lib/live';
+import { getArticleExtras, getStoryBySlug, getStorySlugs, type ArticleExtras, type LiveStory } from '@/app/_lib/live';
 import { categoryHref } from '@/app/_lib/categoryHref';
 import type { Metadata } from 'next';
 import { localizeHref, INDEXED_LOCALES, LOCALES } from '@/app/_components/i18n';
@@ -101,8 +101,9 @@ export default async function ArticlePage({ params }: Props) {
   if (story) {
     // Başka dildeki adresle gelindiyse bu dildeki adrese geç
     if (story.slug !== safeDecode(id)) redirect(localizeHref(`/article/${encodeURIComponent(story.slug)}`, lang));
-    return <LiveArticlePage lang={lang} story={story} />;
+    return <LiveArticlePage lang={lang} story={story} extras={await getArticleExtras(lang, story.id)} />;
   }
+  const extras = await getArticleExtras(lang);
 
   const { article } = resolveArticle(id);
   const section = sectionFor(id);
@@ -132,12 +133,12 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
-      <ArticleDetail articleId={id} />
+      <ArticleDetail articleId={id} extras={extras} />
     </>
   );
 }
 
-function LiveArticlePage({ lang, story }: { lang: string; story: LiveStory }) {
+function LiveArticlePage({ lang, story, extras }: { lang: string; story: LiveStory; extras: ArticleExtras }) {
   const path = `/article/${story.slug}`;
   const url = SITE_URL + localizeHref(path, lang);
   const section = categoryHref(story.category);
@@ -165,7 +166,7 @@ function LiveArticlePage({ lang, story }: { lang: string; story: LiveStory }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
-      <ArticleDetail articleId={story.slug} live={story} />
+      <ArticleDetail articleId={story.slug} live={story} extras={extras} />
     </>
   );
 }

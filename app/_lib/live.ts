@@ -114,7 +114,8 @@ function flashScore(s: LiveStory) {
 }
 
 async function storiesFor(lang: string, filter: string, hours: number, limit = 30): Promise<LiveStory[]> {
-  const since = new Date(Date.now() - hours * 3600000).toISOString();
+  const step = 10 * 60000;
+  const since = new Date(Math.floor((Date.now() - hours * 3600000) / step) * step).toISOString();
   const rows = await rest<Row[]>(
     `stories?select=${STORY_COLS},story_translations!inner(${TR_COLS})` +
       `&story_translations.lang=eq.${lang}&status=eq.published&${filter}` +
@@ -132,21 +133,60 @@ async function recent(lang: string, filter: string, need: number) {
   return [];
 }
 
+export type HomeSections = {
+  entertainment: LiveStory[];
+  feed: LiveStory[];
+  lifestyle: LiveStory[];
+  economy: LiveStory[];
+  human: LiveStory[];
+};
+
 export type HomeLive = {
   hero: LiveStory | null;
   left: LiveStory[];
   right: LiveStory[];
   latest: LiveStory[];
   shorts: LiveShort[];
+  sections: HomeSections;
 };
+
+// Son 3 gündeki tüm haberler (bu dilde yazılmış olanlar; yerel haberler yalnızca kendi dilinde vardır)
+export async function getPool(lang: string): Promise<LiveStory[]> {
+  const list = await storiesFor(lang, 'scope=in.(world,entertainment,local)', 72, 150);
+  return list.sort((a, b) => flashScore(b) - flashScore(a));
+}
+
+const SECTION_RULES: [keyof HomeSections, number, (s: LiveStory) => boolean][] = [
+  ['entertainment', 9, (s) => s.scope === 'entertainment' || ['entertainment', 'movies', 'tv-series', 'music', 'celebrity'].includes(s.category)],
+  ['economy', 6, (s) => ['economy', 'business'].includes(s.category)],
+  ['feed', 9, (s) => ['tech', 'ai', 'science', 'culture', 'music', 'celebrity'].includes(s.category)],
+  ['lifestyle', 8, (s) => ['lifestyle', 'travel', 'health', 'culture', 'environment', 'science', 'tech'].includes(s.category)],
+  ['human', 5, () => true],
+];
+
+// Bölümlere dağıt: her haber tek bir bölümde, görselli olanlar önce
+function splitSections(pool: LiveStory[], used: Set<string>): HomeSections {
+  const out = { entertainment: [], feed: [], lifestyle: [], economy: [], human: [] } as HomeSections;
+  const ordered = [...pool.filter((s) => s.image), ...pool.filter((s) => !s.image)];
+  for (const [key, max, rule] of SECTION_RULES) {
+    for (const s of ordered) {
+      if (out[key].length >= max) break;
+      if (used.has(s.id) || !rule(s)) continue;
+      out[key].push(s);
+      used.add(s.id);
+    }
+  }
+  return out;
+}
 
 // Ana sayfa: manşet (ziyaretçinin dilindeki ülkenin flaş haberi), solda 2 dünya, sağda 2 magazin
 export async function getHomeLive(lang: string): Promise<HomeLive> {
-  const [world, ent, local, shorts] = await Promise.all([
+  const [world, ent, local, shorts, pool] = await Promise.all([
     recent(lang, 'scope=eq.world', 3),
     recent(lang, 'scope=eq.entertainment', 2),
     lang === 'en' ? Promise.resolve([] as LiveStory[]) : recent(lang, `scope=eq.local&country=eq.${lang}`, 1),
     getShorts(),
+    getPool(lang),
   ]);
 
   const withImage = (l: LiveStory[]) => l.filter((s) => s.image);
@@ -159,11 +199,23 @@ export async function getHomeLive(lang: string): Promise<HomeLive> {
   };
   const left = pick(world, 2);
   const right = pick(ent, 2);
-  const latest = [...local, ...world, ...ent]
+  // Latest: en yeni 10 haber (manşettekiler hariç)
+  const latest = [...pool]
     .filter((s) => !used.has(s.id))
     .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
     .slice(0, 10);
-  return { hero, left, right, latest, shorts };
+  const sections = splitSections(pool, new Set(used));
+  return { hero, left, right, latest, shorts, sections };
+}
+
+// Haber sayfasının altı: en çok öne çıkan diğer haberler ve Shorts
+export type ArticleExtras = { popular: LiveStory[]; shorts: LiveShort[] };
+
+export async function getArticleExtras(lang: string, excludeId?: string): Promise<ArticleExtras> {
+  const [pool, shorts] = await Promise.all([getPool(lang), getShorts()]);
+  const others = pool.filter((s) => s.id !== excludeId);
+  const popular = [...others.filter((s) => s.image), ...others.filter((s) => !s.image)].slice(0, 9);
+  return { popular, shorts };
 }
 
 // Haber sayfası: adres (slug) hangi dilde olursa olsun haberi bulur, istenen dildeki çeviriyi döner.
