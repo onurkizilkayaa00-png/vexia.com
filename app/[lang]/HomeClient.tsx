@@ -10,7 +10,7 @@ import { useDarkMode } from '@/app/_components/useDarkMode';
 import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
 import { createPortal } from 'react-dom';
 import type { HomeLive, LiveStory } from '@/app/_lib/live';
-import { categoryHref } from '@/app/_lib/categoryHref';
+import { categoryHref, storyTag } from '@/app/_lib/categoryHref';
 // Menü, footer, arama ve sosyal medya linkleri tüm sitede tek yerden gelir.
 // Bu dosya: app/[lang]/HomeClient.tsx (veriyi app/[lang]/page.tsx sunucuda hazırlar)
 import { categories, siteLinks, socialLinks } from './category/[slug]/categoryData';
@@ -892,7 +892,7 @@ function LiveSideCard({ story, darkMode, last }: { story: LiveStory; darkMode: b
       </h2>
       <div className="pt-2 space-y-2">
         <Link href={categoryHref(story.category)} className={`relative z-10 inline-block font-mono text-[13px] font-bold uppercase tracking-wider hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
-          {story.tag || story.category}
+          {storyTag(story)}
         </Link>
         <NewsDate iso={story.publishedAt} darkMode={darkMode} />
       </div>
@@ -937,7 +937,7 @@ function LiveTopGrid({ live, darkMode }: { live: HomeLive; darkMode: boolean }) 
             </p>
             <div className="space-y-2">
               <Link href={categoryHref(hero.category)} className={`relative z-10 inline-block font-mono text-[13px] font-bold uppercase tracking-widest hover:text-red-600 ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>
-                {hero.tag || hero.category}
+                {storyTag(hero)}
               </Link>
               <NewsDate iso={hero.publishedAt} darkMode={darkMode} className="text-center" />
             </div>
@@ -960,8 +960,8 @@ const liveItem = (s: LiveStory) => ({
   articleId: s.slug,
   date: s.publishedAt,
   title: s.title,
-  tag: s.tag || s.category.toUpperCase(),
-  badge: s.tag || s.category.toUpperCase(),
+  tag: storyTag(s),
+  badge: storyTag(s),
   alt: s.title,
   img: s.image || FALLBACK_IMG,
 });

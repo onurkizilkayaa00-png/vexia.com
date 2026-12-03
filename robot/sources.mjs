@@ -28,6 +28,12 @@ export const SOURCES = [
   { name: 'BBC Technology', site: 'https://www.bbc.com/news/technology', feed: 'https://feeds.bbci.co.uk/news/technology/rss.xml', lang: 'en', scope: 'world', category: 'tech' },
   { name: 'The Verge', site: 'https://www.theverge.com', feed: 'https://www.theverge.com/rss/index.xml', lang: 'en', scope: 'world', category: 'tech' },
   { name: 'TechCrunch', site: 'https://techcrunch.com', feed: 'https://techcrunch.com/feed/', lang: 'en', scope: 'world', category: 'tech' },
+  { name: 'Wired', site: 'https://www.wired.com', feed: 'https://www.wired.com/feed/rss', lang: 'en', scope: 'world', category: 'tech' },
+  { name: 'CoinDesk', site: 'https://www.coindesk.com', feed: 'https://www.coindesk.com/arc/outboundfeeds/rss/', lang: 'en', scope: 'world', category: 'economy' },
+  { name: 'BBC Science', site: 'https://www.bbc.com/news/science_and_environment', feed: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', lang: 'en', scope: 'world', category: 'science' },
+  { name: 'BBC Health', site: 'https://www.bbc.com/news/health', feed: 'https://feeds.bbci.co.uk/news/health/rss.xml', lang: 'en', scope: 'world', category: 'health' },
+  { name: 'The Guardian Travel', site: 'https://www.theguardian.com/travel', feed: 'https://www.theguardian.com/travel/rss', lang: 'en', scope: 'world', category: 'travel' },
+  { name: 'The Guardian Life & Style', site: 'https://www.theguardian.com/lifeandstyle', feed: 'https://www.theguardian.com/lifeandstyle/rss', lang: 'en', scope: 'world', category: 'lifestyle' },
 
   // ---------------- Magazin / Eğlence (İngilizce) ----------------
   { name: 'BBC Entertainment', site: 'https://www.bbc.com/news/entertainment_and_arts', feed: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml', lang: 'en', scope: 'entertainment', category: 'entertainment' },

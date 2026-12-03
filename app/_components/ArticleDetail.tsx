@@ -18,7 +18,7 @@ import { getBiography } from '@/app/[lang]/category/[slug]/categoryData';
 import { resolveArticle, sectionFor, type ArticleRecord } from './articleData';
 // Robotun yazdığı haberler (veritabanından gelir)
 import type { LiveStory, ArticleExtras } from '@/app/_lib/live';
-import { categoryHref } from '@/app/_lib/categoryHref';
+import { categoryHref, storyTag } from '@/app/_lib/categoryHref';
 import { useLocale } from './LocaleLink';
 
 // Canlı haberin tarihi: "DECEMBER 4, 2026, 01:17 UTC"
@@ -31,7 +31,7 @@ function formatLiveDate(iso: string): string {
 
 function liveToRecord(s: LiveStory): ArticleRecord {
   return {
-    category: s.tag || s.category.toUpperCase(),
+    category: storyTag(s),
     title: s.title,
     subtitle: '',
     summary: s.summary,
@@ -906,8 +906,8 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
   // Alt bölümler: robotun haberleri ve Shorts videoları (yetmezse örnekler kalır)
   const liveCard = (st: LiveStory) => ({
     id: st.slug,
-    tag: st.tag || st.category.toUpperCase(),
-    author: st.tag || st.category.toUpperCase(),
+    tag: storyTag(st),
+    author: storyTag(st),
     title: st.title,
     img: st.image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80',
   });

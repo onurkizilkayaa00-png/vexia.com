@@ -8,6 +8,7 @@
 //   --only=news     sadece haberler
 //   --only=shorts   sadece YouTube Shorts
 //   --minutes=6     en fazla kaç dakika çalışsın (varsayılan 6)
+//   --boost=5       ilk doldurma: her gruptan 5 kat haber yazar
 
 import { db, syncSources } from './lib/db.mjs';
 import { initModels, usage } from './lib/ai.mjs';
@@ -20,6 +21,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/
 const minutes = Number(args.minutes || 6);
 const deadline = Date.now() + minutes * 60 * 1000;
 const only = args.only || 'all';
+const boost = Math.max(1, Math.min(10, Number(args.boost || 1)));
 
 const log = {
   feeds: { ok: 0, failed: [] },
@@ -49,7 +51,7 @@ async function main() {
       console.log(`  ${log.feeds.ok} akış okundu, ${log.feeds.failed.length} hata, ${log.items} haber`);
       const models = await initModels();
       console.log(`▶ Haberler yazılıyor (modeller: ${models.join(', ')})...`);
-      await writeStories(log, deadline);
+      await writeStories(log, deadline, boost);
       for (const w of log.written) console.log(`  ✓ [${w.group}] ${w.title} (${w.langs.join(',')}, ${w.sources} kaynak)`);
     }
   } catch (e) {

@@ -24,7 +24,7 @@ const CATEGORIES = [
 
 // Her çalıştırmada en fazla kaç yeni haber yazılacağı
 // Saatlik yazım kotası. Ücretsiz yapay zekâ sınırı içinde kalmak için yerel diller her saat 3'er 3'er döner.
-const QUOTA = { world: 2, entertainment: 2, economy: 1, tech: 1, local: 1 };
+const QUOTA = { world: 2, entertainment: 2, economy: 1, tech: 1, lifestyle: 1, science: 1, local: 1 };
 const LOCALS_PER_RUN = 3;
 
 // ---------------------------------------------------------------- 1) Toplama
@@ -124,7 +124,7 @@ Return JSON in exactly this shape:
   "category": one of ${JSON.stringify(CATEGORIES)},
   "importance": integer 0-100 (how big and urgent this story is for a general international audience; 90+ only for major breaking news),
   "translations": {
-    "<lang>": { "title": "headline, max 90 characters", "summary": "3 or 4 sentences, 60-90 words, the key facts first", "tag": "1-3 word section label in that language, e.g. POLITICS, TECH, CINEMA" }
+    "<lang>": { "title": "headline, max 90 characters", "summary": "3 or 4 sentences, 60-90 words, the key facts first", "tag": "1-3 word section label written in THAT language, uppercase (e.g. en: TECH, tr: TEKNOLOJİ, de: TECHNIK); never leave it in English for other languages" }
   }
 }
 Provide "translations" for these languages: ${langList}. Each language must be written natively in that language, not word-for-word.`;
@@ -230,7 +230,7 @@ async function attachToExisting(cluster, recent) {
 }
 
 // ---------------------------------------------------------------- Ana akış
-export async function writeStories(log, deadline) {
+export async function writeStories(log, deadline, boost = 1) {
   const since = new Date(Date.now() - 30 * 3600000).toISOString();
   const pending = await db.select(
     `raw_items?select=id,url,title,description,image_url,published_at,fetched_at,source_id,sources(name,lang,scope,category)&story_id=is.null&fetched_at=gte.${since}&order=fetched_at.desc&limit=2000`
@@ -243,12 +243,15 @@ export async function writeStories(log, deadline) {
 
   // Grupları sırala: dünya, magazin, sonra yerel diller (her saat farklı dil öne geçer)
   const hour = new Date().getUTCHours();
-  const locals = LOCAL_LANGS.map((_, i) => LOCAL_LANGS[(i + hour * LOCALS_PER_RUN) % LOCAL_LANGS.length]).slice(0, LOCALS_PER_RUN);
+  const localsPerRun = boost > 1 ? LOCAL_LANGS.length : LOCALS_PER_RUN;
+  const locals = LOCAL_LANGS.map((_, i) => LOCAL_LANGS[(i + hour * LOCALS_PER_RUN) % LOCAL_LANGS.length]).slice(0, localsPerRun);
   const groups = [
     { key: 'world', scope: 'world', lang: 'en', langs: ALL_LANGS, quota: QUOTA.world, defaultCategory: 'world' },
     { key: 'entertainment', scope: 'entertainment', lang: 'en', langs: ALL_LANGS, quota: QUOTA.entertainment, defaultCategory: 'entertainment' },
-    { key: 'economy', scope: 'world', category: 'economy', lang: 'en', langs: ALL_LANGS, quota: QUOTA.economy, defaultCategory: 'economy' },
-    { key: 'tech', scope: 'world', category: 'tech', lang: 'en', langs: ALL_LANGS, quota: QUOTA.tech, defaultCategory: 'tech' },
+    { key: 'economy', scope: 'world', categories: ['economy'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.economy, defaultCategory: 'economy' },
+    { key: 'tech', scope: 'world', categories: ['tech'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.tech, defaultCategory: 'tech' },
+    { key: 'lifestyle', scope: 'world', categories: ['lifestyle', 'travel', 'health'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.lifestyle, defaultCategory: 'lifestyle' },
+    { key: 'science', scope: 'world', categories: ['science'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.science, defaultCategory: 'science' },
     ...locals.map((l) => ({ key: `local:${l}`, scope: 'local', lang: l, langs: [l], quota: QUOTA.local, defaultCategory: 'world' })),
   ];
 
@@ -256,7 +259,7 @@ export async function writeStories(log, deadline) {
     const items = pending.filter((p) =>
       group.scope === 'local'
         ? p.sources?.scope === 'local' && p.sources?.lang === group.lang
-        : p.sources?.scope === group.scope && (!group.category || p.sources?.category === group.category)
+        : p.sources?.scope === group.scope && (!group.categories || group.categories.includes(p.sources?.category))
     );
     if (!items.length) continue;
     const recent = recentRaw
@@ -269,7 +272,7 @@ export async function writeStories(log, deadline) {
     const clusters = clusterItems(items);
     let written = 0;
     for (const c of clusters) {
-      if (written >= group.quota) break;
+      if (written >= group.quota * boost) break;
       if (Date.now() > deadline) return;
       try {
         if (await attachToExisting(c, recent)) {
