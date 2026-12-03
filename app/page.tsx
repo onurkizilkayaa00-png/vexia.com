@@ -12,13 +12,23 @@ import { categories, siteLinks, socialLinks } from './category/[slug]/categoryDa
 import { getPoem, poemHref, POETRY_HREF, POEMS_HREF, type Poem } from './_components/poetryData';
 
 // Video veritabanı (hepsi YouTube Shorts / dikey videolar)
-const videoExplainers = [
+// Shorts kartlarının renkleri. Sırayla kullanılır, 6. renkten sonra başa döner.
+const SHORTS_BG = [
+  "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
+  "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
+  "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
+  "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
+  "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
+  "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
+];
+
+// Şimdilik örnek 6 video. YouTube robotu bağlanınca bu liste otomatik dolacak.
+const shortsSeed = [
   {
     id: 1,
     date: "2026-11-19T08:45",
     title: "EU and Canada 'stronger together' - Carney speaks to EU Parliament",
     img: "https://i.ytimg.com/vi/WLdJh67rJIU/hqdefault.jpg",
-    bg: "bg-gradient-to-b from-purple-800/80 via-purple-900/70 to-slate-900/85 hover:from-purple-900/90 hover:to-slate-950/90",
     embedUrl: "https://www.youtube.com/shorts/WLdJh67rJIU"
   },
   {
@@ -26,7 +36,6 @@ const videoExplainers = [
     date: "2026-11-19T07:20",
     title: "'Send them back' chants in EU Parliament after anti-migrant bill passes",
     img: "https://i.ytimg.com/vi/CP1SAz_OtpE/hqdefault.jpg",
-    bg: "bg-gradient-to-b from-red-700/60 via-rose-800/60 to-red-950/65 hover:from-red-800/60 hover:to-rose-850/60",
     embedUrl: "https://www.youtube.com/shorts/CP1SAz_OtpE"
   },
   {
@@ -34,7 +43,6 @@ const videoExplainers = [
     date: "2026-11-18T19:10",
     title: "European Parliament's Rima Hassan: I'm a target of 'political harassment'",
     img: "https://i.ytimg.com/vi/vFjWqlqLsiI/hqdefault.jpg",
-    bg: "bg-gradient-to-b from-amber-400/60 via-yellow-500/60 to-amber-600/60 hover:from-amber-500/60 hover:to-yellow-600/60",
     embedUrl: "https://www.youtube.com/shorts/vFjWqlqLsiI"
   },
   {
@@ -42,7 +50,6 @@ const videoExplainers = [
     date: "2026-11-18T15:35",
     title: "YouTuber Elected to EU Parliament: The Future of Politics?",
     img: "https://i.ytimg.com/vi/YBN9CHrkkWE/hqdefault.jpg",
-    bg: "bg-gradient-to-b from-orange-400/60 via-orange-500/60 to-red-500/60 hover:from-orange-500/60 hover:to-red-600/60",
     embedUrl: "https://www.youtube.com/shorts/YBN9CHrkkWE"
   },
   {
@@ -50,7 +57,6 @@ const videoExplainers = [
     date: "2026-11-18T11:00",
     title: "Is it true? The European Parliament on disinformation",
     img: "https://i.ytimg.com/vi/FhVvlVC6kjU/hqdefault.jpg",
-    bg: "bg-gradient-to-b from-emerald-600/60 via-teal-600/60 to-green-700/60 hover:from-emerald-700/60 hover:to-green-800/60",
     embedUrl: "https://www.youtube.com/shorts/FhVvlVC6kjU"
   },
   {
@@ -58,10 +64,18 @@ const videoExplainers = [
     date: "2026-11-17T22:15",
     title: "Euronews Albania: Lajmet kryesore",
     img: "https://i.ytimg.com/vi/zlel6omRx5M/hqdefault.jpg",
-    bg: "bg-gradient-to-b from-blue-600/60 via-indigo-700/60 to-slate-800/60 hover:from-blue-700/60 hover:to-indigo-900/60",
     embedUrl: "https://www.youtube.com/shorts/zlel6omRx5M"
   }
 ];
+
+// Ana sayfada gösterilecek Shorts sayısı
+const SHORTS_COUNT = 50;
+
+// 50 kart: örnek videolar sırayla tekrar eder, renkler 6'lık döngüyle gelir.
+const videoExplainers = Array.from({ length: SHORTS_COUNT }, (_, i) => {
+  const v = shortsSeed[i % shortsSeed.length];
+  return { ...v, id: i + 1, bg: SHORTS_BG[i % SHORTS_BG.length] };
+});
 
 // Premier League puan durumu
 const standings = [
