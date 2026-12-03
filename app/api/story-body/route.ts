@@ -1,0 +1,154 @@
+// "Read full story": haberin tam metni ilk okunduğunda yazılır ve veritabanına kaydedilir.
+// Sonraki okuyucular kayıtlı metni görür (yapay zekâ yalnızca bir kez çalışır).
+// Vercel ortam değişkenleri: SUPABASE_URL, SUPABASE_SECRET_KEY, GROQ_API_KEY
+
+import { LOCALES } from '@/app/_components/i18n';
+
+export const maxDuration = 60;
+
+const DB = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+const DB_KEY = process.env.SUPABASE_SECRET_KEY || '';
+const GROQ_KEY = process.env.GROQ_API_KEY || '';
+const MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
+const BLOCKED = ['haberler.com', 'sondakika.com'];
+
+const LANG_NAMES: Record<string, string> = {
+  en: 'English', tr: 'Turkish', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese (Brazilian)', ar: 'Arabic',
+};
+
+// Aynı haber için aynı anda gelen istekler tek yazıma bağlansın
+const pending = new Map<string, Promise<string>>();
+
+function db(path: string, init: RequestInit = {}) {
+  return fetch(`${DB}/rest/v1/${path}`, {
+    ...init,
+    cache: 'no-store',
+    headers: { apikey: DB_KEY, 'content-type': 'application/json', ...(init.headers || {}) },
+  });
+}
+
+function stripTags(html: string) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function pageText(url: string): Promise<string> {
+  try {
+    const host = new URL(url).hostname;
+    if (BLOCKED.some((d) => host === d || host.endsWith(`.${d}`))) return '';
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 8000);
+    const res = await fetch(url, { signal: ctrl.signal, headers: { 'user-agent': 'Mozilla/5.0 (compatible; TheVexiaBot/1.0)' } });
+    clearTimeout(t);
+    if (!res.ok) return '';
+    const html = await res.text();
+    return [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map((m) => stripTags(m[1]))
+      .filter((p) => p.length > 60 && !/cookie|subscribe|newsletter|sign up|abonne|çerez|abone/i.test(p))
+      .join('\n')
+      .slice(0, 3000);
+  } catch {
+    return '';
+  }
+}
+
+async function groq(system: string, user: string): Promise<string> {
+  for (const model of MODELS) {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${GROQ_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        max_tokens: 2200,
+        ...(model.includes('gpt-oss') ? { reasoning_effort: 'low' } : {}),
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: user },
+        ],
+      }),
+    });
+    if (!res.ok) continue; // sınıra takıldıysa sıradaki model
+    const data = await res.json().catch(() => null);
+    const content: string = data?.choices?.[0]?.message?.content || '';
+    try {
+      const body = String(JSON.parse(content.match(/\{[\s\S]*\}/)?.[0] || content).body || '').trim();
+      if (body.length > 300) return body;
+    } catch {
+      /* sıradaki model */
+    }
+  }
+  throw new Error('ai');
+}
+
+async function writeBody(id: string, lang: string): Promise<string> {
+  const res = await db(
+    `stories?select=id,sources,story_translations(lang,title,summary,body)&id=eq.${id}&status=eq.published&limit=1`
+  );
+  const story = (await res.json().catch(() => []))?.[0];
+  if (!story) throw new Error('not found');
+  const tr = story.story_translations.find((t: { lang: string }) => t.lang === lang);
+  if (!tr) throw new Error('not found');
+  if (tr.body) return tr.body;
+
+  const raws = await db(`raw_items?select=title,description,url&story_id=eq.${id}&limit=6`).then((r) => r.json()).catch(() => []);
+  const urls: string[] = [...new Set<string>([...(story.sources || []).map((s: { url: string }) => s.url), ...raws.map((r: { url: string }) => r.url)])].slice(0, 3);
+  const texts = await Promise.all(urls.map(pageText));
+
+  const material = [
+    ...raws.map((r: { title: string; description?: string }, i: number) => `REPORT ${i + 1}: ${r.title}\n${r.description || ''}`),
+    ...texts.filter(Boolean).map((t, i) => `SOURCE TEXT ${i + 1}:\n${t}`),
+  ].join('\n\n');
+
+  const system = `You are a reporter at The Vexia, a news site for a young, global audience.
+Rules: use ONLY facts found in the material. Never invent names, numbers, quotes, dates or events.
+Write entirely in your own words; never copy sentences. Keep "reportedly", "according to", "alleged" where the material uses them.
+Clear, lively, neutral; no opinions, no clickbait. Respond with one JSON object only.`;
+  const user = `Headline: ${tr.title}
+Brief: ${tr.summary}
+
+MATERIAL:
+${material.slice(0, 9000)}
+
+Write the full story in ${LANG_NAMES[lang]} (native, natural ${LANG_NAMES[lang]}), 5 to 7 short paragraphs, 280-450 words.
+Start with what happened, then context and background, reactions, and what happens next — only as far as the material supports. Do not repeat the brief word for word. No headline, no list, no markdown.
+Return: {"body": "paragraph 1\\n\\nparagraph 2\\n\\n..."}`;
+
+  const body = await groq(system, user);
+  await db(`story_translations?story_id=eq.${id}&lang=eq.${lang}&body=is.null`, {
+    method: 'PATCH',
+    headers: { prefer: 'return=minimal' },
+    body: JSON.stringify({ body, updated_at: new Date().toISOString() }),
+  });
+  return body;
+}
+
+export async function POST(req: Request) {
+  if (!DB || !DB_KEY || !GROQ_KEY) return Response.json({ error: 'not configured' }, { status: 503 });
+  const { id, lang } = await req.json().catch(() => ({}));
+  if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id) || !(LOCALES as readonly string[]).includes(lang)) {
+    return Response.json({ error: 'bad request' }, { status: 400 });
+  }
+  const key = `${id}:${lang}`;
+  let job = pending.get(key);
+  if (!job) {
+    job = writeBody(id, lang).finally(() => pending.delete(key));
+    pending.set(key, job);
+  }
+  try {
+    return Response.json({ body: await job });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : 'error';
+    return Response.json({ error: msg }, { status: msg === 'not found' ? 404 : 502 });
+  }
+}

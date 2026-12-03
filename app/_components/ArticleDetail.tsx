@@ -16,6 +16,34 @@ import { createPortal } from 'react-dom';
 import { getBiography } from '@/app/[lang]/category/[slug]/categoryData';
 // Haber verileri ayrı dosyada (sunucu da Google başlıkları için kullanıyor)
 import { resolveArticle, sectionFor, type ArticleRecord } from './articleData';
+// Robotun yazdığı haberler (veritabanından gelir)
+import type { LiveStory } from '@/app/_lib/live';
+import { categoryHref } from '@/app/_lib/categoryHref';
+import { useLocale } from './LocaleLink';
+
+// Canlı haberin tarihi: "DECEMBER 4, 2026, 01:17 UTC"
+function formatLiveDate(iso: string): string {
+  const [d, t = ''] = iso.split('T');
+  const [y, m, day] = d.split('-').map(Number);
+  if (!y || !m || !day) return '';
+  return `${FULL_MONTHS[m - 1]} ${day}, ${y}${t ? `, ${t.slice(0, 5)} UTC` : ''}`;
+}
+
+function liveToRecord(s: LiveStory): ArticleRecord {
+  return {
+    category: s.tag || s.category.toUpperCase(),
+    title: s.title,
+    subtitle: '',
+    summary: s.summary,
+    author: 'The Vexia',
+    authorBio: '',
+    authorImg: '',
+    date: formatLiveDate(s.publishedAt),
+    source: s.imageCredit || (s.sources[0] ? `Photo: ${s.sources[0].name}` : ''),
+    img: s.image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80',
+    content: s.body ? s.body.split(/\n+/).map((p) => p.trim()).filter(Boolean) : [],
+  };
+}
 
 const videoExplainers = [
   {
@@ -828,7 +856,7 @@ function ShortsModal({
   );
 }
 
-export default function ArticleDetail({ articleId, bioSlug }: { articleId?: string; bioSlug?: string }) {
+export default function ArticleDetail({ articleId, bioSlug, live }: { articleId?: string; bioSlug?: string; live?: LiveStory }) {
   const id = bioSlug ? `biography-${bioSlug}` : articleId || 'america-is-now-an-ally-of-russia';
   const router = useRouter();
   const ui = useT();
@@ -874,12 +902,22 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
       }
     : null;
 
-  const baseArticle = bioArticle || resolveArticle(id).article;
+  const lang = useLocale();
+  // Canlı haberde "Read full story" metni ilk okunduğunda yazılır ve burada tutulur
+  const [liveBody, setLiveBody] = useState<string[] | null>(null);
+  const [bodyState, setBodyState] = useState<'idle' | 'loading' | 'error'>('idle');
+  const liveArticle = live ? liveToRecord(live) : null;
+  if (liveArticle && liveBody) liveArticle.content = liveBody;
+
+  const baseArticle = liveArticle || bioArticle || resolveArticle(id).article;
   // Breadcrumb: Home / Bölüm / Haber türü
-  const section = bio ? { label: 'Biographies', href: '/category/biographies' } : sectionFor(id);
+  const livePage = live ? categoryHref(live.category) : '';
+  const section = live
+    ? { label: categoryLabel(ui, livePage.split('/').pop()!.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())), href: livePage }
+    : bio ? { label: 'Biographies', href: '/category/biographies' } : sectionFor(id);
 
   // Biyografilerde özet, diplomasi metniyle değil biyografinin kendi paragraflarıyla tamamlanır
-  const summaryText = buildSummaryText(
+  const summaryText = live ? baseArticle.summary : buildSummaryText(
     baseArticle.summary,
     baseArticle.content,
     bio ? baseArticle.content.slice(1).join(' ') : undefined
@@ -915,8 +953,28 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
 
   // Haberin devamını aç. Sayfa olduğu yerde (özette) kalsın, devam alttan açılsın.
   const scrollYBeforeExpandRef = useRef(0);
-  const expandStory = () => {
+  const expandStory = async () => {
     scrollYBeforeExpandRef.current = window.scrollY;
+    // Canlı haberin tam metni henüz yoksa şimdi yazdırılır (birkaç saniye sürer)
+    if (live && article.content.length === 0) {
+      if (bodyState === 'loading') return;
+      setBodyState('loading');
+      try {
+        const res = await fetch('/api/story-body', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id: live.id, lang: live.lang }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.body) throw new Error('no body');
+        setLiveBody(String(data.body).split(/\n+/).map((p: string) => p.trim()).filter(Boolean));
+        setBodyState('idle');
+      } catch {
+        setBodyState('error');
+        return;
+      }
+      scrollYBeforeExpandRef.current = window.scrollY;
+    }
     setIsExpanded(true);
   };
   useEffect(() => {
@@ -1309,6 +1367,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                 {article.title}
               </h1>
 
+              {article.subtitle && (
               <p
                 className={`text-[20px] sm:text-[23px] leading-[28px] sm:leading-[32px] font-normal ${
                   darkMode ? 'text-neutral-300' : 'text-gray-800'
@@ -1316,6 +1375,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
               >
                 {article.subtitle}
               </p>
+              )}
 
               <div className="pt-2">
                 <p className={`font-sans text-[14px] font-semibold ${darkMode ? 'text-neutral-200' : 'text-gray-900'}`}>
@@ -1435,8 +1495,13 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                     onClick={() => expandStory()}
                     className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest py-2.5 px-5 rounded-xs transition-colors cursor-pointer"
                   >
-                    <T k={"Read full story"} />
+                    {bodyState === 'loading' ? <span className="inline-flex items-center gap-2"><span className="w-3 h-3 border-2 border-white/40 border-t-white rounded-full animate-spin" /><T k={"Read full story"} /></span> : <T k={"Read full story"} />}
                   </button>
+                  {bodyState === 'error' && live?.sources[0] && (
+                    <a href={live.sources[0].url} target="_blank" rel="noopener nofollow" className={`font-sans text-xs font-semibold underline ${darkMode ? 'text-neutral-300' : 'text-gray-700'}`}>
+                      {live.sources[0].name} ↗
+                    </a>
+                  )}
                 </div>
               </div>
             )}
@@ -1477,6 +1542,27 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                 );
               })}
             </div>
+
+            {/* KAYNAKLAR (canlı haberler) */}
+            {live && live.sources.length > 0 && (
+              <div className={`mt-10 pt-5 border-t font-sans ${darkMode ? 'border-neutral-800' : 'border-gray-200'}`}>
+                <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-red-600 mb-3"><T k={"Sources"} /></p>
+                <ul className="flex flex-wrap gap-2">
+                  {live.sources.map((src) => (
+                    <li key={src.url}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener nofollow"
+                        className={`inline-block text-[13px] font-semibold px-3 py-1.5 rounded-full border transition-colors ${darkMode ? 'border-neutral-700 text-neutral-200 hover:border-red-600 hover:text-white' : 'border-gray-300 text-gray-800 hover:border-red-600 hover:text-red-600'}`}
+                      >
+                        {src.name} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* HABER SONU REFERANSI */}
             <div ref={articleEndRef} className="my-12 text-center">

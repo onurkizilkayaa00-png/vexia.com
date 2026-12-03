@@ -1,0 +1,228 @@
+// Robotun yazdığı haberleri ve Shorts videolarını Supabase'den okur (yalnızca sunucuda çalışır).
+// Vercel ortam değişkenleri: SUPABASE_URL ve SUPABASE_PUBLISHABLE_KEY.
+// Değişkenler yoksa ya da veritabanına ulaşılamazsa boş döner; sayfa eski örnek içerikle açılır.
+
+const URL_BASE = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+const KEY = process.env.SUPABASE_PUBLISHABLE_KEY || '';
+
+export const LIVE_REVALIDATE = 300; // saniye: sayfalar en geç 5 dakikada bir tazelenir
+
+export type LiveSource = { name: string; url: string };
+
+export type LiveStory = {
+  id: string;
+  scope: 'world' | 'local' | 'entertainment';
+  country: string | null;
+  category: string;
+  importance: number;
+  image: string | null;
+  focusX: number;
+  focusY: number;
+  imageCredit: string | null;
+  sources: LiveSource[];
+  sourceCount: number;
+  indexable: boolean;
+  publishedAt: string;
+  updatedAt: string;
+  lang: string;
+  slug: string;
+  title: string;
+  summary: string;
+  tag: string | null;
+  body: string | null;
+};
+
+export type LiveShort = {
+  id: string;
+  title: string;
+  channel: string;
+  category: string;
+  date: string;
+};
+
+export function liveEnabled() {
+  return Boolean(URL_BASE && KEY);
+}
+
+async function rest<T>(path: string, revalidate = LIVE_REVALIDATE): Promise<T | null> {
+  if (!liveEnabled()) return null;
+  try {
+    const res = await fetch(`${URL_BASE}/rest/v1/${path}`, {
+      headers: { apikey: KEY, accept: 'application/json' },
+      next: { revalidate },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+const STORY_COLS =
+  'id,scope,country,category,importance,image_url,image_focus_x,image_focus_y,image_credit,sources,source_count,indexable,published_at,updated_at';
+const TR_COLS = 'lang,slug,title,summary,tag,body';
+
+type Row = {
+  id: string;
+  scope: LiveStory['scope'];
+  country: string | null;
+  category: string;
+  importance: number;
+  image_url: string | null;
+  image_focus_x: number | null;
+  image_focus_y: number | null;
+  image_credit: string | null;
+  sources: LiveSource[] | null;
+  source_count: number;
+  indexable: boolean;
+  published_at: string;
+  updated_at: string;
+  story_translations: { lang: string; slug: string; title: string; summary: string; tag: string | null; body: string | null }[];
+};
+
+function toStory(r: Row, lang?: string): LiveStory | null {
+  const t = r.story_translations.find((x) => x.lang === lang) || r.story_translations[0];
+  if (!t) return null;
+  return {
+    id: r.id,
+    scope: r.scope,
+    country: r.country,
+    category: r.category,
+    importance: r.importance,
+    image: r.image_url,
+    focusX: r.image_focus_x ?? 0.5,
+    focusY: r.image_focus_y ?? 0.4,
+    imageCredit: r.image_credit,
+    sources: Array.isArray(r.sources) ? r.sources : [],
+    sourceCount: r.source_count,
+    indexable: r.indexable,
+    publishedAt: r.published_at,
+    updatedAt: r.updated_at,
+    lang: t.lang,
+    slug: t.slug,
+    title: t.title,
+    summary: t.summary,
+    tag: t.tag,
+    body: t.body,
+  };
+}
+
+// Flaş haber puanı: önem + kaynak sayısı, saat geçtikçe düşer
+function flashScore(s: LiveStory) {
+  const hours = Math.max(0, (Date.now() - new Date(s.publishedAt).getTime()) / 3600000);
+  return s.importance + Math.min(s.sourceCount, 5) * 4 + (s.image ? 10 : 0) - hours * 2.5;
+}
+
+async function storiesFor(lang: string, filter: string, hours: number, limit = 30): Promise<LiveStory[]> {
+  const since = new Date(Date.now() - hours * 3600000).toISOString();
+  const rows = await rest<Row[]>(
+    `stories?select=${STORY_COLS},story_translations!inner(${TR_COLS})` +
+      `&story_translations.lang=eq.${lang}&status=eq.published&${filter}` +
+      `&published_at=gte.${since}&order=published_at.desc&limit=${limit}`
+  );
+  return (rows || []).map((r) => toStory(r, lang)).filter((s): s is LiveStory => !!s);
+}
+
+// Yeterli haber yoksa zaman aralığını genişlet
+async function recent(lang: string, filter: string, need: number) {
+  for (const hours of [24, 72, 24 * 14]) {
+    const list = await storiesFor(lang, filter, hours);
+    if (list.length >= need || hours === 24 * 14) return list.sort((a, b) => flashScore(b) - flashScore(a));
+  }
+  return [];
+}
+
+export type HomeLive = {
+  hero: LiveStory | null;
+  left: LiveStory[];
+  right: LiveStory[];
+  latest: LiveStory[];
+  shorts: LiveShort[];
+};
+
+// Ana sayfa: manşet (ziyaretçinin dilindeki ülkenin flaş haberi), solda 2 dünya, sağda 2 magazin
+export async function getHomeLive(lang: string): Promise<HomeLive> {
+  const [world, ent, local, shorts] = await Promise.all([
+    recent(lang, 'scope=eq.world', 3),
+    recent(lang, 'scope=eq.entertainment', 2),
+    lang === 'en' ? Promise.resolve([] as LiveStory[]) : recent(lang, `scope=eq.local&country=eq.${lang}`, 1),
+    getShorts(),
+  ]);
+
+  const withImage = (l: LiveStory[]) => l.filter((s) => s.image);
+  const hero = withImage(local)[0] || local[0] || withImage(world)[0] || world[0] || null;
+  const used = new Set(hero ? [hero.id] : []);
+  const pick = (l: LiveStory[], n: number) => {
+    const out = [...withImage(l), ...l].filter((s, i, a) => !used.has(s.id) && a.findIndex((x) => x.id === s.id) === i).slice(0, n);
+    out.forEach((s) => used.add(s.id));
+    return out;
+  };
+  const left = pick(world, 2);
+  const right = pick(ent, 2);
+  const latest = [...local, ...world, ...ent]
+    .filter((s) => !used.has(s.id))
+    .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
+    .slice(0, 10);
+  return { hero, left, right, latest, shorts };
+}
+
+// Haber sayfası: adres (slug) hangi dilde olursa olsun haberi bulur, istenen dildeki çeviriyi döner.
+export async function getStoryBySlug(lang: string, slug: string): Promise<LiveStory | null> {
+  const safe = encodeURIComponent(slug);
+  const hit = await rest<{ story_id: string }[]>(`story_translations?select=story_id&slug=eq.${safe}&limit=1`);
+  const id = hit?.[0]?.story_id;
+  if (!id) return null;
+  return getStoryById(id, lang);
+}
+
+export async function getStoryById(id: string, lang: string, revalidate = LIVE_REVALIDATE): Promise<LiveStory | null> {
+  const rows = await rest<Row[]>(
+    `stories?select=${STORY_COLS},story_translations(${TR_COLS})&id=eq.${encodeURIComponent(id)}&status=eq.published&limit=1`,
+    revalidate
+  );
+  return rows?.[0] ? toStory(rows[0], lang) : null;
+}
+
+// Haberin diğer dillerdeki adresleri (dil değiştirici ve hreflang için)
+export async function getStorySlugs(id: string): Promise<Record<string, string>> {
+  const rows = await rest<{ lang: string; slug: string }[]>(`story_translations?select=lang,slug&story_id=eq.${encodeURIComponent(id)}`);
+  return Object.fromEntries((rows || []).map((r) => [r.lang, r.slug]));
+}
+
+// ---------------------------------------------------------------- Shorts
+// Ana sayfadaki 50 kutu: kategori başına kota, kategoriler sırayla serpiştirilir.
+export const SHORTS_MIX: Record<string, number> = {
+  fishing: 6, news: 4, sports: 5, finance: 4, crypto: 4, tech: 5, science: 4, nature: 5, food: 4, cars: 4, beauty: 5,
+};
+
+export async function getShorts(): Promise<LiveShort[]> {
+  const rows = await rest<{ video_id: string; title: string; channel_name: string; category: string; published_at: string | null; fetched_at: string }[]>(
+    `shorts?select=video_id,title,channel_name,category,published_at,fetched_at&order=published_at.desc.nullslast&limit=400`
+  );
+  if (!rows?.length) return [];
+
+  const byCat = new Map<string, LiveShort[]>();
+  const perChannel = new Map<string, number>();
+  for (const r of rows) {
+    // Aynı kanaldan en fazla 3 video: kategori içinde de çeşitlilik olsun
+    const n = perChannel.get(r.channel_name) || 0;
+    if (n >= 3) continue;
+    perChannel.set(r.channel_name, n + 1);
+    const list = byCat.get(r.category) || [];
+    list.push({ id: r.video_id, title: r.title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at });
+    byCat.set(r.category, list);
+  }
+
+  const queues = Object.entries(SHORTS_MIX).map(([cat, quota]) => (byCat.get(cat) || []).slice(0, quota));
+  const out: LiveShort[] = [];
+  for (let round = 0; out.length < 50 && queues.some((q) => q.length); round++) {
+    for (const q of queues) {
+      const v = q.shift();
+      if (v) out.push(v);
+      if (out.length >= 50) break;
+    }
+  }
+  return out;
+}
+
+export { categoryHref } from './categoryHref';

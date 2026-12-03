@@ -1,6 +1,9 @@
-import { permanentRedirect } from 'next/navigation';
+import { permanentRedirect, redirect } from 'next/navigation';
+import { cache } from 'react';
+import { getStoryBySlug, getStorySlugs, type LiveStory } from '@/app/_lib/live';
+import { categoryHref } from '@/app/_lib/categoryHref';
 import type { Metadata } from 'next';
-import { localizeHref } from '@/app/_components/i18n';
+import { localizeHref, INDEXED_LOCALES, LOCALES } from '@/app/_components/i18n';
 import ArticleDetail from '@/app/_components/ArticleDetail';
 import { ARTICLE_META, resolveArticle, sectionFor } from '@/app/_components/articleData';
 import { SITE_NAME, SITE_URL, breadcrumbLd, ldJson, shorten } from '@/app/_components/seo';
@@ -10,9 +13,57 @@ import { SITE_NAME, SITE_URL, breadcrumbLd, ldJson, shorten } from '@/app/_compo
 
 type Props = { params: Promise<{ lang: string; id: string }> };
 
+// Robotun yazdığı haberler 5 dakikada bir tazelenir
+export const revalidate = 300;
+
+const safeDecode = (v: string) => {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+};
+
+// Adres örnek haberlerden biri değilse veritabanında aranır (aynı istek içinde bir kez)
+const findLive = cache(async (lang: string, id: string): Promise<LiveStory | null> => {
+  if (resolveArticle(id).known || id.startsWith('bio-')) return null;
+  return getStoryBySlug(lang, safeDecode(id));
+});
+
+async function liveMetadata(lang: string, story: LiveStory): Promise<Metadata> {
+  const title = `${story.title} | ${SITE_NAME}`;
+  const description = shorten(story.summary);
+  const url = localizeHref(`/article/${story.slug}`, lang);
+  const slugs = await getStorySlugs(story.id);
+  const languages = Object.fromEntries(
+    LOCALES.filter((l) => slugs[l] && (INDEXED_LOCALES as readonly string[]).includes(l)).map((l) => [l, localizeHref(`/article/${slugs[l]}`, l)])
+  );
+  // Tek kaynaklı haberler ve henüz açılmamış diller Google'a eklenmez
+  const index = story.indexable && (INDEXED_LOCALES as readonly string[]).includes(lang);
+  return {
+    title,
+    description,
+    alternates: { canonical: url, ...(Object.keys(languages).length > 1 ? { languages } : {}) },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: 'article',
+      siteName: SITE_NAME,
+      ...(story.image ? { images: [{ url: story.image, alt: story.title }] } : {}),
+      publishedTime: story.publishedAt,
+      modifiedTime: story.updatedAt,
+    },
+    twitter: { card: 'summary_large_image', title, description, ...(story.image ? { images: [story.image] } : {}) },
+    robots: index ? { index: true, follow: true } : { index: false, follow: true },
+  };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
+  const { lang, id } = await params;
   if (id.startsWith('bio-')) return {};
+  const story = await findLive(lang, id);
+  if (story) return liveMetadata(lang, story);
   const { article, known } = resolveArticle(id);
   const section = sectionFor(id);
   const title = `${article.title} | ${SITE_NAME}`;
@@ -46,6 +97,13 @@ export default async function ArticlePage({ params }: Props) {
   // Eski biyografi adresleri (/article/bio-adam-driver) yeni adrese kalıcı yönlenir (/biography/adam-driver)
   if (id.startsWith('bio-')) permanentRedirect(localizeHref(`/biography/${id.slice(4)}`, lang));
 
+  const story = await findLive(lang, id);
+  if (story) {
+    // Başka dildeki adresle gelindiyse bu dildeki adrese geç
+    if (story.slug !== safeDecode(id)) redirect(localizeHref(`/article/${encodeURIComponent(story.slug)}`, lang));
+    return <LiveArticlePage lang={lang} story={story} />;
+  }
+
   const { article } = resolveArticle(id);
   const section = sectionFor(id);
   const published = ARTICLE_META[id]?.published;
@@ -75,6 +133,39 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
       <ArticleDetail articleId={id} />
+    </>
+  );
+}
+
+function LiveArticlePage({ lang, story }: { lang: string; story: LiveStory }) {
+  const path = `/article/${story.slug}`;
+  const url = SITE_URL + localizeHref(path, lang);
+  const section = categoryHref(story.category);
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: story.title,
+      description: shorten(story.summary),
+      inLanguage: story.lang,
+      ...(story.image ? { image: [story.image] } : {}),
+      datePublished: story.publishedAt,
+      dateModified: story.updatedAt,
+      mainEntityOfPage: url,
+      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-v.png` } },
+      isBasedOn: story.sources.map((s) => s.url),
+    },
+    breadcrumbLd([
+      { name: 'Home', path: localizeHref('/', lang) },
+      { name: section.split('/').pop() || 'world', path: localizeHref(section, lang) },
+      { name: story.title, path: localizeHref(path, lang) },
+    ]),
+  ];
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
+      <ArticleDetail articleId={story.slug} live={story} />
     </>
   );
 }

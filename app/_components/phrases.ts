@@ -67,6 +67,7 @@ export const PHRASES: Record<string, Tr> = {
   'Latest': { tr: 'Son Haberler', de: 'Neueste', fr: 'Dernières infos', es: 'Lo último', pt: 'Últimas', ar: 'الأحدث' },
 
   // ---------- Haber detay ----------
+  'Sources': { tr: 'Kaynaklar', de: 'Quellen', fr: 'Sources', es: 'Fuentes', pt: 'Fontes', ar: 'المصادر' },
   'THE BRIEF': { tr: 'ÖZET', de: 'KURZ GEFASST', fr: "L'ESSENTIEL", es: 'EN BREVE', pt: 'EM RESUMO', ar: 'باختصار' },
   'MOST POPULAR': { tr: 'EN ÇOK OKUNANLAR', de: 'MEISTGELESEN', fr: 'LES PLUS LUS', es: 'LO MÁS LEÍDO', pt: 'MAIS LIDAS', ar: 'الأكثر قراءة' },
   'View Discussion': { tr: 'Tartışmayı Gör', de: 'Diskussion ansehen', fr: 'Voir la discussion', es: 'Ver el debate', pt: 'Ver discussão', ar: 'عرض النقاش' },
