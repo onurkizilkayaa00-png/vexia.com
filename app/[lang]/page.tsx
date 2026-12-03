@@ -2,6 +2,8 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from '@/app/_components/LocaleLink';
+import { useT } from '@/app/_components/useT';
+import { categoryLabel } from '@/app/_components/dictionary';
 import LanguageSwitcher from '@/app/_components/LanguageSwitcher';
 import { useDarkMode } from '@/app/_components/useDarkMode';
 import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
@@ -873,6 +875,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimerRef = useRef<any>(null);
   const router = useRouter();
+  const ui = useT();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [followOpen, setFollowOpen] = useState(false);
@@ -1010,7 +1013,7 @@ export default function Home() {
                         className="hover:text-red-600 transition-colors py-1.5 px-1.5 block font-serif text-sm"
                         {...(c.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       >
-                        {c.label}
+                        {categoryLabel(ui, c.label)}
                       </Link>
                     ))}
                   </div>
@@ -1031,8 +1034,8 @@ export default function Home() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Escape') { setSearchOpen(false); setQuery(''); } }}
-                    placeholder="Search..."
-                    aria-label="Search The Vexia"
+                    placeholder={ui.searchPlaceholder}
+                    aria-label={ui.searchLabel}
                     className={`w-28 sm:w-36 md:w-44 text-[13px] bg-transparent border-b outline-none py-0.5 ${darkMode ? "border-neutral-600 text-gray-200 placeholder-neutral-500" : "border-gray-400 text-gray-900 placeholder-gray-400"}`}
                   />
                 </form>
@@ -1060,8 +1063,8 @@ export default function Home() {
                 )}
               </button>
 
-              {!searchOpen && <Link href={siteLinks.popular} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Popular</Link>}
-              {!searchOpen && <Link href={siteLinks.latest} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>Latest</Link>}
+              {!searchOpen && <Link href={siteLinks.popular} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>{ui.popular}</Link>}
+              {!searchOpen && <Link href={siteLinks.latest} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>{ui.latest}</Link>}
             </div>
 
             {/* ORTA KISIM: LOGO */}
@@ -1122,7 +1125,7 @@ export default function Home() {
               </button>
 
               <LanguageSwitcher darkMode={darkMode} />
-              <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>Sign In</Link>
+              <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>{ui.signIn}</Link>
               <div ref={followRef} className="relative">
                 <button
                   type="button"
@@ -1131,7 +1134,7 @@ export default function Home() {
                   onClick={() => setFollowOpen((v) => !v)}
                   className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs cursor-pointer"
                 >
-                  Follow us
+                  {ui.followUs}
                 </button>
                 {followOpen && (
                   <div className={`absolute right-0 top-full mt-2 z-50 w-44 border shadow-2xl rounded-md py-2 font-sans text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}>
@@ -1283,7 +1286,7 @@ export default function Home() {
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
             <Link href={siteLinks.shorts} className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-              Shorts Video
+              {ui.shortsVideo}
             </Link>
           </div>
 
@@ -1906,7 +1909,7 @@ export default function Home() {
                   <div className="flex items-center space-x-2">
                     <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
                     <h2 className={`text-2xl font-bold font-serif uppercase tracking-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                      <Link href={siteLinks.latest} className="hover:text-red-600 transition-colors">Latest</Link>
+                      <Link href={siteLinks.latest} className="hover:text-red-600 transition-colors">{ui.latest}</Link>
                     </h2>
                   </div>
                   <Link href={siteLinks.latest} className={`text-[11px] font-mono font-bold uppercase tracking-wider hover:underline ${darkMode ? "text-neutral-400" : "text-gray-800"}`}>
@@ -1945,7 +1948,7 @@ export default function Home() {
           <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${darkMode ? "border-neutral-800" : "border-neutral-300"}`}>
             
             <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">{ui.explore}</h4>
               <ul className={`grid grid-flow-col grid-rows-10 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 {categories.map((link) => (
                   <li key={link.label}>
@@ -1954,7 +1957,7 @@ export default function Home() {
                       className="hover:text-red-600 transition-colors"
                       {...(link.href.startsWith('http') ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
-                      {link.label}
+                      {categoryLabel(ui, link.label)}
                     </Link>
                   </li>
                 ))}
@@ -1962,23 +1965,23 @@ export default function Home() {
             </div>
 
             <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.watchListen}</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
+                <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">{ui.shortsVideo}</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.aboutHeading}</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
-                <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">About Us</Link></li>
-                <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">Editorial Standards</Link></li>
-                <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">Contact Us</Link></li>
+                <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">{ui.aboutUs}</Link></li>
+                <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">{ui.editorialStandards}</Link></li>
+                <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">{ui.contactUs}</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.follow}</h4>
               <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? "text-neutral-300" : "text-neutral-800"}`}>
                 {socialLinks.map((s) => (
                   <li key={s.label}>
@@ -1995,12 +1998,12 @@ export default function Home() {
                   <img src="/logo-text.png" alt="The VEXIA Text" className={`h-3 w-auto object-contain ${darkMode ? "brightness-200 invert" : "brightness-0"}`} />
                 </div>
                 <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
-                  &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
+                  &ldquo;{ui.tagline}&rdquo;
                 </p>
               </div>
               <div className={`pt-3 border-t ${darkMode ? "border-neutral-800" : "border-neutral-200"}`}>
                 <span className={`text-xs font-mono font-bold uppercase tracking-widest ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
-                  ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
+                  {ui.established}
                 </span>
               </div>
             </div>
@@ -2010,13 +2013,13 @@ export default function Home() {
           <div className={`flex flex-col md:flex-row items-center justify-between text-xs font-mono space-y-4 md:space-y-0 ${darkMode ? "text-neutral-400" : "text-neutral-700"}`}>
             <div className="flex items-center space-x-3">
               <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
-              <span>&copy; {new Date().getFullYear()} The VEXIA World News Group. All Rights Reserved.</span>
+              <span>&copy; {new Date().getFullYear()} The VEXIA World News Group. {ui.rightsReserved}</span>
             </div>
 
             <div className="flex space-x-6 text-xs font-bold">
-              <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">Privacy Policy</Link>
-              <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">Terms of Service</Link>
-              <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">Cookie Preferences</Link>
+              <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">{ui.privacyPolicy}</Link>
+              <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">{ui.termsOfService}</Link>
+              <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">{ui.cookiePreferences}</Link>
             </div>
           </div>
 

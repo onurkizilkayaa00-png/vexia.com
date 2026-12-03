@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from '@/app/_components/LocaleLink';
+import { useT } from '@/app/_components/useT';
+import { categoryLabel } from '@/app/_components/dictionary';
 import LanguageSwitcher from '@/app/_components/LanguageSwitcher';
 import { useDarkMode } from './useDarkMode';
 import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
@@ -828,6 +830,7 @@ function ShortsModal({
 export default function ArticleDetail({ articleId, bioSlug }: { articleId?: string; bioSlug?: string }) {
   const id = bioSlug ? `biography-${bioSlug}` : articleId || 'america-is-now-an-ally-of-russia';
   const router = useRouter();
+  const ui = useT();
 
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
   const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
@@ -1083,7 +1086,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                           className="hover:text-red-600 transition-colors py-1.5 px-1.5 block font-serif text-sm"
                           {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                         >
-                          {c.label}
+                          {categoryLabel(ui, c.label)}
                         </Link>
                       ))}
                     </div>
@@ -1117,8 +1120,8 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                           setQuery('');
                         }
                       }}
-                      placeholder="Search..."
-                      aria-label="Search The Vexia"
+                      placeholder={ui.searchPlaceholder}
+                      aria-label={ui.searchLabel}
                       className={`w-28 sm:w-36 md:w-44 text-[13px] bg-transparent border-b outline-none py-0.5 ${
                         darkMode
                           ? 'border-neutral-600 text-gray-200 placeholder-neutral-500'
@@ -1155,7 +1158,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                       darkMode ? 'text-gray-300' : 'text-gray-900'
                     }`}
                   >
-                    Popular
+                    {ui.popular}
                   </Link>
                 )}
                 {!searchOpen && (
@@ -1165,7 +1168,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                       darkMode ? 'text-gray-300' : 'text-gray-900'
                     }`}
                   >
-                    Latest
+                    {ui.latest}
                   </Link>
                 )}
               </div>
@@ -1214,7 +1217,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                     darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'
                   }`}
                 >
-                  Sign In
+                  {ui.signIn}
                 </Link>
                 <div ref={followRef} className="relative">
                   <button
@@ -1224,7 +1227,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                     onClick={() => setFollowOpen((v) => !v)}
                     className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs cursor-pointer"
                   >
-                    Follow us
+                    {ui.followUs}
                   </button>
                   {followOpen && (
                     <div
@@ -1603,7 +1606,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                 darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
               }`}
             >
-              Shorts Video
+              {ui.shortsVideo}
             </Link>
           </div>
 
@@ -1689,7 +1692,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
             >
 
               <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
-                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">Explore</h4>
+                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center">{ui.explore}</h4>
                 <ul
                   className={`grid grid-flow-col grid-rows-10 grid-cols-2 gap-x-10 gap-y-2.5 w-fit mx-auto text-sm font-serif ${
                     darkMode ? 'text-neutral-300' : 'text-neutral-800'
@@ -1702,7 +1705,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                         className="hover:text-red-600 transition-colors"
                         {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       >
-                        {link.label}
+                        {categoryLabel(ui, link.label)}
                       </Link>
                     </li>
                   ))}
@@ -1710,23 +1713,23 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Watch &amp; Listen</h4>
+                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.watchListen}</h4>
                 <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
-                  <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts Video</Link></li>
+                  <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">{ui.shortsVideo}</Link></li>
                 </ul>
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">About</h4>
+                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.aboutHeading}</h4>
                 <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
-                  <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">About Us</Link></li>
-                  <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">Editorial Standards</Link></li>
-                  <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">Contact Us</Link></li>
+                  <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">{ui.aboutUs}</Link></li>
+                  <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">{ui.editorialStandards}</Link></li>
+                  <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">{ui.contactUs}</Link></li>
                 </ul>
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">Follow</h4>
+                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.follow}</h4>
                 <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
                   {socialLinks.map((s) => (
                     <li key={s.label}>
@@ -1751,7 +1754,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                     />
                   </div>
                   <p className={`text-sm font-serif leading-relaxed italic ${darkMode ? 'text-neutral-400' : 'text-neutral-700'}`}>
-                    &ldquo;Thoughtful analysis, rigorous journalism, and independent perspective on world affairs, culture, and innovation.&rdquo;
+                    &ldquo;{ui.tagline}&rdquo;
                   </p>
                 </div>
                 <div className={`pt-3 border-t ${darkMode ? 'border-neutral-800' : 'border-neutral-200'}`}>
@@ -1760,7 +1763,7 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
                       darkMode ? 'text-neutral-400' : 'text-gray-900'
                     }`}
                   >
-                    ESTABLISHED 2026 &bull; GLOBAL EDITORIAL
+                    {ui.established}
                   </span>
                 </div>
               </div>
@@ -1774,13 +1777,13 @@ export default function ArticleDetail({ articleId, bioSlug }: { articleId?: stri
             >
               <div className="flex items-center space-x-3">
                 <img src="/logo-v.png" alt="VEXIA" className="h-5 w-auto opacity-90" />
-                <span>&copy; {new Date().getFullYear()} The VEXIA World News Group. All Rights Reserved.</span>
+                <span>&copy; {new Date().getFullYear()} The VEXIA World News Group. {ui.rightsReserved}</span>
               </div>
 
               <div className="flex space-x-6 text-xs font-bold">
-                <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">Privacy Policy</Link>
-                <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">Terms of Service</Link>
-                <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">Cookie Preferences</Link>
+                <Link href={siteLinks.privacy} className="hover:text-red-600 transition-colors">{ui.privacyPolicy}</Link>
+                <Link href={siteLinks.terms} className="hover:text-red-600 transition-colors">{ui.termsOfService}</Link>
+                <Link href={siteLinks.cookies} className="hover:text-red-600 transition-colors">{ui.cookiePreferences}</Link>
               </div>
             </div>
 
