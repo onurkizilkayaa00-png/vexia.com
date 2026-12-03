@@ -197,8 +197,11 @@ export async function getHomeLive(lang: string): Promise<HomeLive> {
     out.forEach((s) => used.add(s.id));
     return out;
   };
+  // Dünya haberi yetmezse sol sütun diğer güncel haberlerle (ekonomi, teknoloji...) tamamlanır
   const left = pick(world, 2);
+  if (left.length < 2) left.push(...pick(pool.filter((s) => s.scope !== 'entertainment'), 2 - left.length));
   const right = pick(ent, 2);
+  if (right.length < 2) right.push(...pick(pool, 2 - right.length));
   // Latest: en yeni 10 haber (manşettekiler hariç)
   const latest = [...pool]
     .filter((s) => !used.has(s.id))
