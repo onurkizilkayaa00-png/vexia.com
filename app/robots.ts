@@ -1,9 +1,15 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from './_components/seo';
 
-// GELİŞTİRME MODU: Site yayına açılana kadar arama motorları siteyi dizine eklemez.
-// Yayına açarken bu dosyayı sil ya da "disallow: '/'" satırını "allow: '/'" yap.
+// Arama motorlarının siteyi taramasına izin verir ve site haritasının yerini söyler.
+// Siteyi tekrar Google'a kapatmak istersen OPEN değerini false yap.
+const OPEN = true;
+
 export default function robots(): MetadataRoute.Robots {
+  if (!OPEN) return { rules: { userAgent: '*', disallow: '/' } };
   return {
-    rules: { userAgent: '*', disallow: '/' },
+    rules: { userAgent: '*', allow: '/', disallow: ['/search'] },
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
