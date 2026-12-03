@@ -133,6 +133,9 @@ const lifestyleColB = [
   { id: "high-4", articleId: "electric-luxury-vehicles-redefining-roads", date: "2026-11-16T19:20", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
 ];
 
+// Ana sayfadaki SPORTS bölümü geçici olarak kapalı. Geri açmak için true yap.
+const SHOW_SPORTS = false;
+
 // Sports haberleri
 const sportsNews = [
   { id: "sports-haaland", date: "2026-11-19T07:55", tag: "MANCHESTER CITY", title: "Haaland Continues Historical Goal-Scoring Run in Premier League", img: "/haaland.png", alt: "Erling Haaland" },
@@ -1427,7 +1430,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SPORTS SECTION */}
+        {/* SPORTS SECTION (geçici olarak kapalı: geri açmak için dosyanın başındaki SHOW_SPORTS değerini true yap) */}
+        {SHOW_SPORTS && (
         <section className={`pt-10 pb-8 border-t-2 font-serif ${darkMode ? "border-neutral-700" : "border-black"}`}>
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
@@ -1577,6 +1581,7 @@ export default function Home() {
 
           </div>
         </section>
+        )}
 
         {/* LIFESTYLE SECTION */}
         <section className={`pt-8 pb-8 border-t ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
