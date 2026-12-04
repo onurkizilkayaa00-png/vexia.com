@@ -5,6 +5,10 @@ import { parseFeed } from './rss.mjs';
 import { chatJSON } from './ai.mjs';
 import { extractArticle, fetchText, hoursAgo, similarity, slugify, tokens } from './util.mjs';
 import { ALL_LANGS, BLOCKED_DOMAINS, LOCAL_EDITIONS } from '../sources.mjs';
+import { imageWidth } from './imagesize.mjs';
+
+// Manşete konabilecek en küçük görsel genişliği (piksel)
+const MIN_HERO_WIDTH = 900;
 
 function isBlocked(url = '') {
   try {
@@ -325,10 +329,13 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
           continue;
         }
         await enrich(c);
-        // Ülke manşetleri görselli olmalı: görseli olmayan haberi yazmadan geç (token harcamaz)
-        if (group.scope === 'local' && !c.image && skippedNoImage < 6) {
-          skippedNoImage++;
-          continue;
+        // Ülke manşetleri net ve büyük görselli olmalı (en az 900 px genişlik); değilse yazmadan geç (token harcamaz)
+        if (group.scope === 'local' && skippedNoImage < 8) {
+          const w = c.image ? await imageWidth(c.image) : 0;
+          if (w < MIN_HERO_WIDTH) {
+            skippedNoImage++;
+            continue;
+          }
         }
         const ai = await chatJSON({
           system: SYSTEM,
