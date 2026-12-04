@@ -314,6 +314,7 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
     const clusters = clusterItems(items);
     stat.clusters = clusters.length;
     let written = 0;
+    let skippedNoImage = 0;
     for (const c of clusters) {
       if (written >= (group.limit ?? group.quota * boost)) break;
       if (Date.now() > deadline) return;
@@ -324,6 +325,11 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
           continue;
         }
         await enrich(c);
+        // Ülke manşetleri görselli olmalı: görseli olmayan haberi yazmadan geç (token harcamaz)
+        if (group.scope === 'local' && !c.image && skippedNoImage < 6) {
+          skippedNoImage++;
+          continue;
+        }
         const ai = await chatJSON({
           system: SYSTEM,
           user: buildPrompt(c, group.langs, group),
