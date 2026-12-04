@@ -1116,7 +1116,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
 
         {/* HEADER (ANASAYFA İLE BİREBİR AYNI YAPI, DESKTOP & MOBILE AYNI) */}
         <header
-          className={`w-full transition-all duration-300 z-40 border-b sticky top-[3px] shadow-xs py-2 ${
+          className={`w-full transition-all duration-300 z-40 border-b sticky top-[3px] sm:shadow-xs pt-4 pb-4 sm:py-2 ${
             darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'
           }`}
         >
@@ -1282,6 +1282,15 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                 )}
               </div>
 
+              {/* MOBİL: ana sayfanın ilk açılışındaki büyük logo, kaydırınca da yerinde kalır */}
+              <div className="sm:hidden absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-10 mt-16">
+                <div className={`h-20 flex items-center justify-center px-6 py-1 pointer-events-auto ${darkMode ? 'bg-[#0a0a0b]' : 'bg-white'}`}>
+                  <Link href="/" className="block h-full">
+                    <img src={darkMode ? '/kırmızı_beyaz_logo.png' : '/logo.png'} alt="The Vexia Logo" className="h-full w-auto object-contain" />
+                  </Link>
+                </div>
+              </div>
+
               {/* ORTA KISIM: TEXT LOGO (ANASAYFAYA YÖNLENİR) */}
               <div
                 className={`absolute left-1/2 -translate-x-1/2 hidden sm:flex items-center justify-center px-4 pointer-events-auto h-6 opacity-100 z-10 ${
@@ -1364,6 +1373,8 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
             </div>
           </div>
         </header>
+        {/* Mobilde büyük logonun taştığı alan */}
+        <div className="h-[50px] sm:hidden" />
 
         {/* HABER BAŞLIĞINDAN HABER SONUNA KADAR UZANAN ALAN */}
         <div ref={articleSectionRef} className="relative" style={{ overflowAnchor: 'none' }}>

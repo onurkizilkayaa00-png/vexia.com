@@ -765,7 +765,7 @@ export default function LatestNewsPage({ live = [], shorts = [] }: { live?: Live
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      if (y < 30) setScrollStage(0);
+      if (window.innerWidth < 640 || y < 30) setScrollStage(0);
       else if (y >= 30 && y < 100) setScrollStage(1);
       else setScrollStage(2);
     };
@@ -810,7 +810,7 @@ export default function LatestNewsPage({ live = [], shorts = [] }: { live?: Live
         } ${
           scrollStage === 2
             ? 'fixed top-[3px] left-0 shadow-sm py-2'
-            : 'relative pt-4 pb-4 mt-[3px]'
+            : 'relative max-sm:sticky max-sm:top-[3px] pt-4 pb-4 mt-[3px]'
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
