@@ -39,7 +39,8 @@ async function main() {
   const [run] = await db.insert('robot_runs', { started_at: new Date().toISOString() });
 
   try {
-    if (only === 'all' || only === 'shorts') {
+    // Shorts yalnızca :17 turunda toplanır (:47 flaş turu sadece manşet)
+    if ((only === 'all' && mode === 'full') || only === 'shorts') {
       console.log('▶ YouTube Shorts toplanıyor...');
       await collectShorts(CHANNELS, log);
       console.log(`  ${log.shorts.channels} kanal, ${log.shorts.videos} video`);

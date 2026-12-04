@@ -1481,20 +1481,16 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                 <div 
                   key={video.id} 
                   onClick={() => setActiveIndex(vIdx)}
-                  className={`flex-none w-[150px] h-[240px] sm:w-[240px] sm:h-[380px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${video.bg}`}
+                  className="flex-none w-[150px] sm:w-[240px] cursor-pointer group/card"
                 >
+                  <div className={`h-[240px] sm:h-[380px] relative rounded-lg overflow-hidden shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${video.bg}`}>
                   <img 
                     src={video.img} 
                     alt={video.title} 
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-90 mix-blend-overlay" 
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" 
                   />
-                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3 h-[4.125em]">
-                      {video.title}
-                    </p>
-                    <NewsDate iso={video.date} onDark />
                     <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
                       <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white/30 backdrop-blur-xs rounded-full flex items-center justify-center">
                         <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
@@ -1503,6 +1499,11 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                       </div>
                     </div>
                   </div>
+                  </div>
+                  <p className={`mt-2 text-xs sm:text-sm font-semibold leading-snug line-clamp-2 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                    {video.title}
+                  </p>
+                  <div className="mt-1"><NewsDate iso={video.date} darkMode={darkMode} /></div>
                 </div>
               ))}
             </div>
@@ -1548,7 +1549,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.badge}</span>
-                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                      <h3 className={`text-xs lg:text-[16px] font-normal font-serif group-hover:underline leading-snug line-clamp-5 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
                       <NewsDate iso={item.date} darkMode={darkMode} />
@@ -1599,7 +1600,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                      <h3 className={`text-xs lg:text-[16px] font-normal font-serif group-hover:underline leading-snug line-clamp-5 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
                       <NewsDate iso={item.date} darkMode={darkMode} />
@@ -2031,9 +2032,9 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                         <img
                           src={story.img}
                           alt={story.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 mix-blend-overlay"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
                         <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
                           {story.badge}
                         </span>

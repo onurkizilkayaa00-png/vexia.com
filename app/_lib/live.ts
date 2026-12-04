@@ -311,7 +311,7 @@ export const SHORTS_MIX: Record<string, number> = {
   fishing: 6, news: 4, sports: 5, finance: 4, crypto: 4, tech: 5, science: 4, nature: 5, food: 4, cars: 4, beauty: 5,
 };
 
-type ShortRow = { video_id: string; title: string; titles?: Record<string, string> | null; channel_name: string; category: string; published_at: string | null; fetched_at: string };
+type ShortRow = { video_id: string; title: string; titles?: Record<string, string> | null; lang?: string | null; channel_name: string; category: string; published_at: string | null; fetched_at: string };
 
 // Saate bağlı karıştırma (aynı saat içinde herkes aynı sırayı görür)
 function shuffle<T>(list: T[], seed: number): T[] {
@@ -326,12 +326,32 @@ function shuffle<T>(list: T[], seed: number): T[] {
 }
 
 export async function getShorts(lang = 'en'): Promise<LiveShort[]> {
-  const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&order=published_at.desc.nullslast&limit=400`);
-  // Çeviri sütunu henüz eklenmediyse eski haliyle oku
-  const rows =
+  const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&order=published_at.desc.nullslast&limit=800`);
+  // Dil / çeviri sütunları henüz eklenmediyse eski haliyle oku
+  const all =
+    (await q('video_id,title,titles,lang,channel_name,category,published_at,fetched_at')) ||
     (await q('video_id,title,titles,channel_name,category,published_at,fetched_at')) ||
     (await q('video_id,title,channel_name,category,published_at,fetched_at'));
-  if (!rows?.length) return [];
+  if (!all?.length) return [];
+  const hourSeed = Math.floor(Date.now() / 3600000);
+
+  // Sayfanın dilindeki kanalların videoları önce (kanal başına en yeni 4, kanallar karışık)
+  const localRows = lang === 'en' ? [] : all.filter((r) => r.lang === lang);
+  const local: LiveShort[] = [];
+  {
+    const byChannel = new Map<string, LiveShort[]>();
+    for (const r of localRows) {
+      const l = byChannel.get(r.channel_name) || [];
+      if (l.length >= 4) continue;
+      l.push({ id: r.video_id, title: r.title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at });
+      byChannel.set(r.channel_name, l);
+    }
+    const qs = shuffle([...byChannel.values()], hourSeed);
+    while (local.length < 25 && qs.some((x) => x.length)) for (const x of qs) { const v = x.shift(); if (v) local.push(v); }
+  }
+
+  // Geri kalanı: dünya kanallarının kategori karışımı (başlıklar sayfanın diline çevrilmiş)
+  const rows = all.filter((r) => !r.lang || r.lang === 'en');
 
   const byCat = new Map<string, LiveShort[]>();
   const perChannel = new Map<string, number>();
@@ -346,14 +366,13 @@ export async function getShorts(lang = 'en'): Promise<LiveShort[]> {
   }
 
   // Her saat havuzdan farklı videolar ve farklı sıra (en yeni 2 video her zaman listede)
-  const hourSeed = Math.floor(Date.now() / 3600000);
   const queues = Object.entries(SHORTS_MIX).map(([cat, quota], ci) => {
     const pool = byCat.get(cat) || [];
     const head = pool.slice(0, 2);
     const rest = shuffle(pool.slice(2), hourSeed * 31 + ci);
     return shuffle([...head, ...rest.slice(0, Math.max(0, quota - head.length))], hourSeed + ci * 7);
   });
-  const out: LiveShort[] = [];
+  const out: LiveShort[] = [...local.slice(0, 25)];
   for (let round = 0; out.length < 50 && queues.some((q) => q.length); round++) {
     for (const q of queues) {
       const v = q.shift();

@@ -47,6 +47,47 @@ export const CHANNELS = [
   // Makyaj ve güzellik
   { handle: 'NikkieTutorials', category: 'beauty' },
   { handle: 'sephora', category: 'beauty' },
+
+  // ---------------- Dile özel kanallar (o dildeki sayfada önce bunlar gösterilir) ----------------
+  // Türkçe
+  { handle: 'cnnturk', category: 'news', lang: 'tr' },
+  { handle: 'trthaber', category: 'news', lang: 'tr' },
+  { handle: 'ntv', category: 'news', lang: 'tr' },
+  { handle: 'beINSPORTSTurkiye', category: 'sports', lang: 'tr' },
+  { handle: 'refikaninmutfagi', category: 'food', lang: 'tr' },
+  { handle: 'ShiftDeleteNet', category: 'tech', lang: 'tr' },
+  { handle: 'EvrimAgaci', category: 'science', lang: 'tr' },
+  // Deutsch
+  { handle: 'tagesschau', category: 'news', lang: 'de' },
+  { handle: 'ZDFheute', category: 'news', lang: 'de' },
+  { handle: 'sportschau', category: 'sports', lang: 'de' },
+  { handle: 'galileo', category: 'science', lang: 'de' },
+  { handle: 'MrWissen2go', category: 'news', lang: 'de' },
+  { handle: 'chefkoch', category: 'food', lang: 'de' },
+  // Français
+  { handle: 'franceinfo', category: 'news', lang: 'fr' },
+  { handle: 'HugoDecrypte', category: 'news', lang: 'fr' },
+  { handle: 'lemondefr', category: 'news', lang: 'fr' },
+  { handle: 'lequipe', category: 'sports', lang: 'fr' },
+  { handle: 'Micode', category: 'tech', lang: 'fr' },
+  // Español
+  { handle: 'elpais', category: 'news', lang: 'es' },
+  { handle: 'rtvenoticias', category: 'news', lang: 'es' },
+  { handle: 'marca', category: 'sports', lang: 'es' },
+  { handle: 'CuriosaMente', category: 'science', lang: 'es' },
+  { handle: 'DotCSV', category: 'tech', lang: 'es' },
+  // Português
+  { handle: 'g1', category: 'news', lang: 'pt' },
+  { handle: 'CNNBrasil', category: 'news', lang: 'pt' },
+  { handle: 'ge', category: 'sports', lang: 'pt' },
+  { handle: 'ManualdoMundo', category: 'science', lang: 'pt' },
+  { handle: 'canaltech', category: 'tech', lang: 'pt' },
+  // العربية
+  { handle: 'AljazeeraChannel', category: 'news', lang: 'ar' },
+  { handle: 'AlArabiya', category: 'news', lang: 'ar' },
+  { handle: 'skynewsarabia', category: 'news', lang: 'ar' },
+  { handle: 'ajplusarabi', category: 'news', lang: 'ar' },
+  { handle: 'Daheeh', category: 'science', lang: 'ar' },
 ];
 
 // Ana sayfadaki 50 kutunun kategorilere dağılımı (toplam 50)

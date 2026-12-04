@@ -67,6 +67,7 @@ export async function collectShorts(channels, log) {
           channel_id: id,
           channel_name: name,
           category: ch.category,
+          lang: ch.lang || 'en',
           title: v.title.slice(0, 300),
           published_at: v.published_at,
           fetched_at: new Date().toISOString(),
@@ -77,7 +78,16 @@ export async function collectShorts(channels, log) {
       log.shorts.failed.push(`${ch.handle}: ${e.message}`);
     }
   }
-  if (rows.length) await db.insert('shorts', rows, { upsertOn: 'video_id', returning: false });
+  if (rows.length) {
+    try {
+      await db.insert('shorts', rows, { upsertOn: 'video_id', returning: false });
+    } catch (e) {
+      // "lang" sütunu henüz eklenmediyse onsuz kaydet
+      if (!/lang/.test(e.message)) throw e;
+      await db.insert('shorts', rows.map(({ lang, ...r }) => r), { upsertOn: 'video_id', returning: false });
+      log.errors.push('shorts: "lang" sütunu yok (Supabase SQL: alter table public.shorts add column if not exists lang text;)');
+    }
+  }
   log.shorts.videos = rows.length;
 }
 
@@ -85,7 +95,12 @@ export async function collectShorts(channels, log) {
 const TARGETS = { tr: 'Turkish', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese (Brazilian)', ar: 'Arabic' };
 
 export async function translateShorts(log, deadline, chatJSON, limit = 100) {
-  const rows = await db.select(`shorts?select=video_id,title&titles=is.null&order=published_at.desc.nullslast&limit=${limit}`);
+  let rows;
+  try {
+    rows = await db.select(`shorts?select=video_id,title&titles=is.null&or=(lang.is.null,lang.eq.en)&order=published_at.desc.nullslast&limit=${limit}`);
+  } catch {
+    rows = await db.select(`shorts?select=video_id,title&titles=is.null&order=published_at.desc.nullslast&limit=${limit}`);
+  }
   log.shorts.translated = 0;
   for (let i = 0; i < rows.length; i += 12) {
     if (Date.now() > deadline) break;
