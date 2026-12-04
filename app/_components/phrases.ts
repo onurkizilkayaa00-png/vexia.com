@@ -71,6 +71,8 @@ export const PHRASES: Record<string, Tr> = {
   'POEM OF THE MONTH': { tr: 'AYIN ŞİİRİ', de: 'GEDICHT DES MONATS', fr: 'POÈME DU MOIS', es: 'POEMA DEL MES', pt: 'POEMA DO MÊS', ar: 'قصيدة الشهر' },
   'FEATURED SELECTION': { tr: 'ÖNE ÇIKAN', de: 'AUSGEWÄHLT', fr: 'SÉLECTION', es: 'SELECCIÓN', pt: 'SELEÇÃO', ar: 'مختارات' },
   'CLASSIC VERSE': { tr: 'KLASİK DİZELER', de: 'KLASSIKER', fr: 'CLASSIQUE', es: 'CLÁSICO', pt: 'CLÁSSICO', ar: 'من الكلاسيكيات' },
+  'Breaking': { tr: 'Son Dakika', de: 'Eilmeldung', fr: 'En direct', es: 'Última hora', pt: 'Última hora', ar: 'عاجل' },
+  'All latest news': { tr: 'Tüm son haberler', de: 'Alle neuesten Nachrichten', fr: 'Toutes les dernières actualités', es: 'Todas las últimas noticias', pt: 'Todas as últimas notícias', ar: 'كل آخر الأخبار' },
   'THE BRIEF': { tr: 'ÖZET', de: 'KURZ GEFASST', fr: "L'ESSENTIEL", es: 'EN BREVE', pt: 'EM RESUMO', ar: 'باختصار' },
   'MOST POPULAR': { tr: 'EN ÇOK OKUNANLAR', de: 'MEISTGELESEN', fr: 'LES PLUS LUS', es: 'LO MÁS LEÍDO', pt: 'MAIS LIDAS', ar: 'الأكثر قراءة' },
   'View Discussion': { tr: 'Tartışmayı Gör', de: 'Diskussion ansehen', fr: 'Voir la discussion', es: 'Ver el debate', pt: 'Ver discussão', ar: 'عرض النقاش' },
