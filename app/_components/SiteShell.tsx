@@ -105,7 +105,7 @@ export default function SiteShell({
         } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
-            : "relative max-sm:sticky max-sm:top-[3px] pt-4 pb-4 max-sm:pb-[94px] mt-[3px]"
+            : "relative max-sm:sticky max-sm:top-[3px] pt-4 pb-4 max-sm:pb-[79px] max-sm:border-b-transparent mt-[3px]"
         }`}
       >
         {/* Mobil: logonun iki yanındaki çizgi (altındaki beyaz alan header ile birleşik) */}
