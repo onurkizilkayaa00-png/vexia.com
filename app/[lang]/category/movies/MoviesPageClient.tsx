@@ -253,7 +253,7 @@ export default function MoviesPage({ live = [], shorts = [] }: { live?: LiveStor
                   <img 
                     src={video.img} 
                     alt={video.title} 
-                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
+                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-90 mix-blend-overlay" 
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
@@ -264,7 +264,7 @@ export default function MoviesPage({ live = [], shorts = [] }: { live?: LiveStor
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3 h-[4.125em]">
                       {video.title}
                     </p>
                     <div className="flex items-center space-x-2 text-xs font-medium text-white/90">

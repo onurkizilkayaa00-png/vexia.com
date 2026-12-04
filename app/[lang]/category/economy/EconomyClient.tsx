@@ -2827,10 +2827,10 @@ export default function EconomyClient({ country, live = [] }: { country: string;
                   onKeyDown={(e) => { if (e.key === "Enter") setActiveShort(i); }}
                   className={`flex-none w-[150px] h-[240px] sm:w-[220px] sm:h-[350px] relative rounded-lg overflow-hidden group/card cursor-pointer shadow-sm ${v.bg}`}
                 >
-                  <img src={v.img} alt={v.title} className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" />
+                  <img src={v.img} alt={v.title} className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-90 mix-blend-overlay" />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none" />
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-2 text-white">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">{v.title}</p>
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3 h-[4.125em]">{v.title}</p>
                     <div className="w-6 h-6 bg-white/30 rounded-full flex items-center justify-center">
                       <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />

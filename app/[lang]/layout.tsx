@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import { notFound } from "next/navigation";
 import GoogleAnalytics from "@/app/_components/GoogleAnalytics";
-import { INDEXED_LOCALES, LOCALES, isLocale } from "@/app/_components/i18n";
+import { INDEXED_LOCALES, LOCALES, isLocale, langAlternates, localizeHref } from "@/app/_components/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,7 +58,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const indexed = (INDEXED_LOCALES as string[]).includes(lang);
-  return indexed ? baseMetadata : { ...baseMetadata, robots: { index: false, follow: true } };
+  // Ana sayfanın dile göre canonical adresi ve diğer dillerdeki karşılıkları (hreflang)
+  const meta: Metadata = { ...baseMetadata, alternates: langAlternates('/', lang), openGraph: { ...baseMetadata.openGraph, url: localizeHref('/', lang) } };
+  return indexed ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 // Google'ın siteyi bir haber kuruluşu olarak tanıması için (tüm sayfalarda)

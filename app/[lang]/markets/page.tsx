@@ -1,4 +1,5 @@
 import { headers } from 'next/headers';
+import { langAlternates, localizeHref } from '@/app/_components/i18n';
 import type { Metadata } from 'next';
 import MarketsClient, { type LiveCoin } from './MarketsClient';
 import { breadcrumbLd, ldJson } from '@/app/_components/seo';
@@ -13,11 +14,20 @@ import { breadcrumbLd, ldJson } from '@/app/_components/seo';
 // Vercel > Project > Settings > Environment Variables bölümüne  COINGECKO_API_KEY  adıyla ekle.
 // Anahtar yoksa da çalışır, ancak anahtarsız erişimin istek sınırı daha düşüktür.
 
-export const metadata: Metadata = {
+const baseMeta: Metadata = {
   title: 'Markets: Stocks, Commodities, Currencies, Crypto & Bonds | The Vexia',
   description: 'Prices, daily moves and trends for global stock indices, commodities, currencies, the top 200 cryptocurrencies and government bonds.',
-  alternates: { canonical: '/markets' },
 };
+
+// Dile göre canonical adres ve hreflang
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return {
+    ...baseMeta,
+    alternates: langAlternates('/markets', lang),
+    ...(baseMeta.openGraph ? { openGraph: { ...baseMeta.openGraph, url: localizeHref('/markets', lang) } } : {}),
+  };
+}
 
 // Kripto verisi 5 dakikada bir yenilenir (aylık istek sınırının altında kalmak için)
 const CRYPTO_REVALIDATE_SECONDS = 300;

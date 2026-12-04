@@ -23,9 +23,8 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 // Sağdan sola yazılan diller
 export const RTL_LOCALES: Locale[] = ['ar'];
 
-// Henüz içeriği çevrilmemiş diller Google'a kapalı tutulur (noindex).
-// Bir dilin içeriği hazır olunca buraya ekle; o dil Google'a açılır.
-export const INDEXED_LOCALES: Locale[] = ['en'];
+// Google'a açık diller. Bir dili kapatmak gerekirse buradan çıkar (o dil noindex olur).
+export const INDEXED_LOCALES: Locale[] = ['en', 'tr', 'de', 'fr', 'es', 'pt', 'ar'];
 
 // Kullanıcının seçtiği dilin saklandığı çerez
 export const LOCALE_COOKIE = 'vx-lang';
@@ -76,4 +75,13 @@ export function localizeHref(href: string, locale: string | undefined): string {
   const { path } = splitLocale(pathPart || '/');
   if (lang === DEFAULT_LOCALE) return path + suffix;
   return (path === '/' ? `/${lang}` : `/${lang}${path}`) + suffix;
+}
+
+// Bir sayfanın canonical adresi ve diğer dillerdeki karşılıkları (hreflang).
+// path: dilsiz adres, örn. '/category/economy'
+export function langAlternates(path: string, lang: string) {
+  const languages: Record<string, string> = {};
+  for (const l of INDEXED_LOCALES) languages[l] = localizeHref(path, l);
+  languages['x-default'] = localizeHref(path, DEFAULT_LOCALE);
+  return { canonical: localizeHref(path, lang), languages };
 }

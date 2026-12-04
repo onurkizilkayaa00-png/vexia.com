@@ -35,6 +35,28 @@ export const SOURCES = [
   { name: 'The Guardian Travel', site: 'https://www.theguardian.com/travel', feed: 'https://www.theguardian.com/travel/rss', lang: 'en', scope: 'world', category: 'travel' },
   { name: 'The Guardian Life & Style', site: 'https://www.theguardian.com/lifeandstyle', feed: 'https://www.theguardian.com/lifeandstyle/rss', lang: 'en', scope: 'world', category: 'lifestyle' },
 
+  // ---------------- İngiltere gündemi (İngiltere'den girenlerin manşeti) ----------------
+  { name: 'BBC News UK', site: 'https://www.bbc.co.uk/news/uk', feed: 'https://feeds.bbci.co.uk/news/uk/rss.xml', lang: 'en', country: 'gb', scope: 'local', category: 'world' },
+  { name: 'The Guardian UK', site: 'https://www.theguardian.com/uk-news', feed: 'https://www.theguardian.com/uk-news/rss', lang: 'en', country: 'gb', scope: 'local', category: 'world' },
+  { name: 'Sky News UK', site: 'https://news.sky.com/uk', feed: 'https://feeds.skynews.com/feeds/rss/uk.xml', lang: 'en', country: 'gb', scope: 'local', category: 'world' },
+  { name: 'The Independent UK', site: 'https://www.independent.co.uk/news/uk', feed: 'https://www.independent.co.uk/news/uk/rss', lang: 'en', country: 'gb', scope: 'local', category: 'world' },
+
+  // ---------------- ABD gündemi (ABD'den girenlerin manşeti) ----------------
+  { name: 'NPR National', site: 'https://www.npr.org/sections/national', feed: 'https://feeds.npr.org/1003/rss.xml', lang: 'en', country: 'us', scope: 'local', category: 'world' },
+  { name: 'CBS News US', site: 'https://www.cbsnews.com/us', feed: 'https://www.cbsnews.com/latest/rss/us', lang: 'en', country: 'us', scope: 'local', category: 'world' },
+  { name: 'ABC News US', site: 'https://abcnews.go.com/US', feed: 'https://abcnews.go.com/abcnews/usheadlines', lang: 'en', country: 'us', scope: 'local', category: 'world' },
+  { name: 'The New York Times US', site: 'https://www.nytimes.com/section/us', feed: 'https://rss.nytimes.com/services/xml/rss/nyt/US.xml', lang: 'en', country: 'us', scope: 'local', category: 'world' },
+
+  // ---------------- Moda (Yaşam bölümündeki kadın / erkek kutuları) ----------------
+  { name: 'Vogue', site: 'https://www.vogue.com', feed: 'https://www.vogue.com/feed/rss', lang: 'en', scope: 'world', category: 'fashion-women' },
+  { name: "Harper's Bazaar", site: 'https://www.harpersbazaar.com', feed: 'https://www.harpersbazaar.com/rss/all.xml/', lang: 'en', scope: 'world', category: 'fashion-women' },
+  { name: 'ELLE', site: 'https://www.elle.com', feed: 'https://www.elle.com/rss/all.xml/', lang: 'en', scope: 'world', category: 'fashion-women' },
+  { name: 'The Guardian Fashion', site: 'https://www.theguardian.com/fashion', feed: 'https://www.theguardian.com/fashion/rss', lang: 'en', scope: 'world', category: 'fashion-women' },
+  { name: 'GQ', site: 'https://www.gq.com', feed: 'https://www.gq.com/feed/rss', lang: 'en', scope: 'world', category: 'fashion-men' },
+  { name: 'Esquire', site: 'https://www.esquire.com', feed: 'https://www.esquire.com/rss/all.xml/', lang: 'en', scope: 'world', category: 'fashion-men' },
+  { name: 'Highsnobiety', site: 'https://www.highsnobiety.com', feed: 'https://www.highsnobiety.com/feed/', lang: 'en', scope: 'world', category: 'fashion-men' },
+  { name: 'The Guardian Menswear', site: 'https://www.theguardian.com/fashion/mens-fashion', feed: 'https://www.theguardian.com/fashion/mens-fashion/rss', lang: 'en', scope: 'world', category: 'fashion-men' },
+
   // ---------------- İnsan hikâyeleri (günde toplam 5 tane yazılır) ----------------
   { name: 'The Guardian Experience', site: 'https://www.theguardian.com/lifeandstyle/series/experience', feed: 'https://www.theguardian.com/lifeandstyle/series/experience/rss', lang: 'en', scope: 'human', category: 'lifestyle' },
   { name: 'Good News Network', site: 'https://www.goodnewsnetwork.org', feed: 'https://www.goodnewsnetwork.org/feed/', lang: 'en', scope: 'human', category: 'lifestyle' },
@@ -95,6 +117,13 @@ export const SOURCES = [
 // Yerel haberlerin hangi dilde yazılacağı = kaynağın dili.
 // Ana sayfadaki büyük manşet için ülke -> dil eşleşmesi sitede (app/_components/i18n.ts) yapılır.
 export const LOCAL_LANGS = ['tr', 'de', 'fr', 'es', 'pt', 'ar'];
+
+// Yerel manşet sürümleri: ülke + yazıldığı dil. İngiltere ve ABD İngilizce yazılır.
+export const LOCAL_EDITIONS = [
+  ...LOCAL_LANGS.map((l) => ({ country: l, lang: l })),
+  { country: 'gb', lang: 'en' },
+  { country: 'us', lang: 'en' },
+];
 
 // Dünya ve magazin haberleri bu dillerin hepsinde yazılır
 export const ALL_LANGS = ['en', 'tr', 'de', 'fr', 'es', 'pt', 'ar'];

@@ -336,7 +336,6 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
               </button>
 
               <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
-              <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>{ui.signIn}</Link>
               <div ref={followRef} className="relative">
                 <button
                   type="button"
@@ -458,7 +457,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                   <img
                     src={video.img}
                     alt={video.title}
-                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 opacity-90 mix-blend-overlay"
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
@@ -469,7 +468,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3 h-[4.125em]">
                       {video.title}
                     </p>
                     <NewsDate iso={video.date} onDark />

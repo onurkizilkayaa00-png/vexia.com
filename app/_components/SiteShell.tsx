@@ -302,7 +302,6 @@ export default function SiteShell({
               </button>
 
               <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
-              <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>{ui.signIn}</Link>
               <div ref={followRef} className="relative">
                 <button
                   type="button"

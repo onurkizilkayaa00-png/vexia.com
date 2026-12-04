@@ -110,7 +110,8 @@ function toStory(r: Row, lang?: string): LiveStory | null {
 // Flaş haber puanı: önem + kaynak sayısı, saat geçtikçe düşer
 function flashScore(s: LiveStory) {
   const hours = Math.max(0, (Date.now() - new Date(s.publishedAt).getTime()) / 3600000);
-  return s.importance + Math.min(s.sourceCount, 5) * 4 + (s.image ? 10 : 0) - hours * 2.5;
+  // Saat başına 5 puan düşer: büyük ama eski haber yeni gelişmelerin önünü uzun süre kesmesin
+  return s.importance + Math.min(s.sourceCount, 5) * 4 + (s.image ? 10 : 0) - hours * 5;
 }
 
 async function storiesFor(lang: string, filter: string, hours: number, limit = 30): Promise<LiveStory[]> {
@@ -139,6 +140,8 @@ async function recent(lang: string, filter: string, need: number) {
 }
 
 export type HomeSections = {
+  fashionWomen: LiveStory[];
+  fashionMen: LiveStory[];
   entertainment: LiveStory[];
   feed: LiveStory[];
   lifestyle: LiveStory[];
@@ -164,16 +167,18 @@ export async function getPool(lang: string): Promise<LiveStory[]> {
 // İnsan hikâyeleri yalnızca kendi bölümünde görünür
 const SECTION_RULES: [keyof HomeSections, number, (s: LiveStory) => boolean][] = [
   ['human', 5, (s) => s.scope === 'human'],
+  ['fashionWomen', 1, (s) => s.category === 'fashion-women'],
+  ['fashionMen', 1, (s) => s.category === 'fashion-men'],
   ['entertainment', 9, (s) => s.scope === 'entertainment' || ['entertainment', 'movies', 'tv-series', 'music', 'celebrity'].includes(s.category)],
   ['economy', 6, (s) => ['economy', 'business'].includes(s.category)],
   ['feed', 9, (s) => ['tech', 'ai', 'science', 'culture', 'music', 'celebrity'].includes(s.category)],
   ['lifestyle', 8, (s) => ['lifestyle', 'travel', 'health', 'culture', 'environment', 'science', 'tech'].includes(s.category)],
-  ['human', 5, (s) => s.scope !== 'human'],
+  ['human', 5, (s) => s.scope !== 'human' && !s.category.startsWith('fashion')],
 ];
 
 // Bölümlere dağıt: her haber tek bir bölümde, görselli olanlar önce
 function splitSections(pool: LiveStory[], used: Set<string>, usedImages = new Set<string>()): HomeSections {
-  const out = { entertainment: [], feed: [], lifestyle: [], economy: [], human: [] } as HomeSections;
+  const out = { fashionWomen: [], fashionMen: [], entertainment: [], feed: [], lifestyle: [], economy: [], human: [] } as HomeSections;
   const ordered = [...pool.filter((s) => s.image), ...pool.filter((s) => !s.image)];
   for (const [key, max, rule] of SECTION_RULES) {
     for (const s of ordered) {
@@ -189,17 +194,26 @@ function splitSections(pool: LiveStory[], used: Set<string>, usedImages = new Se
 }
 
 // Ana sayfa: manşet (ziyaretçinin dilindeki ülkenin flaş haberi), solda 2 dünya, sağda 2 magazin
-export async function getHomeLive(lang: string): Promise<HomeLive> {
-  const [world, ent, local, shorts, pool] = await Promise.all([
+// country: ziyaretçinin ülke sürümü (tr, de... ya da İngilizcede gb / us). Yoksa dünya sürümü.
+export async function getHomeLive(lang: string, country?: string): Promise<HomeLive> {
+  const edition = country || (lang === 'en' ? '' : lang);
+  let [world, ent, local, shorts, pool] = await Promise.all([
     recent(lang, 'scope=eq.world', 3),
     recent(lang, 'scope=eq.entertainment', 2),
-    lang === 'en' ? Promise.resolve([] as LiveStory[]) : recent(lang, `scope=eq.local&country=eq.${lang}`, 1),
+    edition ? recent(lang, `scope=eq.local&country=eq.${edition}`, 1) : Promise.resolve([] as LiveStory[]),
     getShorts(lang),
     getPool(lang),
   ]);
+  // Başka ülkenin yerel haberleri bu sürümde görünmez (ör. ABD sayfasında İngiltere gündemi)
+  pool = pool.filter((s) => s.scope !== 'local' || s.country === edition);
 
   const withImage = (l: LiveStory[]) => l.filter((s) => s.image);
-  const hero = withImage(local)[0] || local[0] || withImage(world)[0] || world[0] || null;
+  // Moda haberleri yalnızca Yaşam bölümündeki kutularında görünür
+  world = world.filter((s) => !s.category.startsWith('fashion'));
+  // Manşet: son 6 saatteki en güçlü haber; yoksa eldeki en iyisi
+  const fresh = (l: LiveStory[]) => l.filter((s) => Date.now() - new Date(s.publishedAt).getTime() < 6 * 3600000);
+  const hero =
+    withImage(fresh(local))[0] || withImage(fresh(world))[0] || withImage(local)[0] || local[0] || withImage(world)[0] || world[0] || null;
   const used = new Set(hero ? [hero.id] : []);
   const usedImages = new Set(hero?.image ? [hero.image] : []);
   // Aynı haber ya da aynı görsel iki kez çıkmasın
@@ -264,6 +278,24 @@ export async function getStorySlugs(id: string): Promise<Record<string, string>>
   return Object.fromEntries((rows || []).map((r) => [r.lang, r.slug]));
 }
 
+// Site haritası: son 7 günün Google'a açık (2+ kaynaklı) haberleri, tüm dillerdeki adresleriyle
+export async function getSitemapStories(): Promise<{ id: string; updatedAt: string; slugs: Record<string, string> }[]> {
+  const step = 60 * 60000;
+  const since = new Date(Math.floor((Date.now() - 7 * 24 * 3600000) / step) * step).toISOString();
+  const rows = await rest<{ story_id: string; lang: string; slug: string; stories: { updated_at: string } }[]>(
+    `story_translations?select=story_id,lang,slug,stories!inner(updated_at,published_at,indexable,status)` +
+      `&stories.indexable=eq.true&stories.status=eq.published&stories.published_at=gte.${since}&limit=5000`,
+    3600
+  );
+  const byId = new Map<string, { id: string; updatedAt: string; slugs: Record<string, string> }>();
+  for (const r of rows || []) {
+    const e = byId.get(r.story_id) || { id: r.story_id, updatedAt: r.stories.updated_at, slugs: {} };
+    e.slugs[r.lang] = r.slug;
+    byId.set(r.story_id, e);
+  }
+  return [...byId.values()];
+}
+
 // ---------------------------------------------------------------- Shorts
 // Ana sayfadaki 50 kutu: kategori başına kota, kategoriler sırayla serpiştirilir.
 export const SHORTS_MIX: Record<string, number> = {
@@ -271,6 +303,18 @@ export const SHORTS_MIX: Record<string, number> = {
 };
 
 type ShortRow = { video_id: string; title: string; titles?: Record<string, string> | null; channel_name: string; category: string; published_at: string | null; fetched_at: string };
+
+// Saate bağlı karıştırma (aynı saat içinde herkes aynı sırayı görür)
+function shuffle<T>(list: T[], seed: number): T[] {
+  const a = [...list];
+  let x = seed % 2147483647 || 1;
+  for (let i = a.length - 1; i > 0; i--) {
+    x = (x * 48271) % 2147483647;
+    const j = x % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 export async function getShorts(lang = 'en'): Promise<LiveShort[]> {
   const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&order=published_at.desc.nullslast&limit=400`);
@@ -283,16 +327,23 @@ export async function getShorts(lang = 'en'): Promise<LiveShort[]> {
   const byCat = new Map<string, LiveShort[]>();
   const perChannel = new Map<string, number>();
   for (const r of rows) {
-    // Aynı kanaldan en fazla 3 video: kategori içinde de çeşitlilik olsun
+    // Her kanalın en yeni 6 videosu havuza girer
     const n = perChannel.get(r.channel_name) || 0;
-    if (n >= 3) continue;
+    if (n >= 6) continue;
     perChannel.set(r.channel_name, n + 1);
     const list = byCat.get(r.category) || [];
     list.push({ id: r.video_id, title: (lang !== 'en' && r.titles?.[lang]) || r.title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at });
     byCat.set(r.category, list);
   }
 
-  const queues = Object.entries(SHORTS_MIX).map(([cat, quota]) => (byCat.get(cat) || []).slice(0, quota));
+  // Her saat havuzdan farklı videolar ve farklı sıra (en yeni 2 video her zaman listede)
+  const hourSeed = Math.floor(Date.now() / 3600000);
+  const queues = Object.entries(SHORTS_MIX).map(([cat, quota], ci) => {
+    const pool = byCat.get(cat) || [];
+    const head = pool.slice(0, 2);
+    const rest = shuffle(pool.slice(2), hourSeed * 31 + ci);
+    return shuffle([...head, ...rest.slice(0, Math.max(0, quota - head.length))], hourSeed + ci * 7);
+  });
   const out: LiveShort[] = [];
   for (let round = 0; out.length < 50 && queues.some((q) => q.length); round++) {
     for (const q of queues) {
@@ -305,3 +356,15 @@ export async function getShorts(lang = 'en'): Promise<LiveShort[]> {
 }
 
 export { categoryHref } from './categoryHref';
+
+// Tek bir Shorts videosu (kendi sayfası /shorts/[id] için)
+export async function getShortById(id: string, lang: string): Promise<LiveShort | null> {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+  const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&video_id=eq.${id}&limit=1`);
+  const rows =
+    (await q('video_id,title,titles,channel_name,category,published_at,fetched_at')) ||
+    (await q('video_id,title,channel_name,category,published_at,fetched_at'));
+  const r = rows?.[0];
+  if (!r) return null;
+  return { id: r.video_id, title: (lang !== 'en' && r.titles?.[lang]) || r.title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at };
+}

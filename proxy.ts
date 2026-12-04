@@ -43,6 +43,18 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  // İngilizce ana sayfa: İngiltere ve ABD'den gelenler kendi ülke manşetini görür (adres yine "/")
+  if (pathname === '/') {
+    const country = (request.headers.get('x-vercel-ip-country') || '').toUpperCase();
+    const edition = country === 'GB' ? 'gb' : country === 'US' ? 'us' : '';
+    if (edition) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${DEFAULT_LOCALE}/edition/${edition}`;
+      url.search = search;
+      return NextResponse.rewrite(url);
+    }
+  }
+
   // Ön eksiz adres = İngilizce
   const url = request.nextUrl.clone();
   url.pathname = `/${DEFAULT_LOCALE}${pathname === '/' ? '' : pathname}`;

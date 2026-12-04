@@ -1,4 +1,5 @@
 import { headers } from 'next/headers';
+import { langAlternates, localizeHref } from '@/app/_components/i18n';
 import type { Metadata } from 'next';
 import EconomyClient from './EconomyClient';
 import { getCategoryLive } from '@/app/_lib/categoryLive';
@@ -8,11 +9,20 @@ import { breadcrumbLd, ldJson } from '@/app/_components/seo';
 // Ziyaretçinin ülkesini okur ve sayfaya iletir. Tasarım: ./EconomyClient.tsx
 // Test: /category/economy?region=TR  ·  ?region=US  ·  ?region=GB  ·  ?region=DE  ·  ?region=JP  ·  ?region=XX (global)
 
-export const metadata: Metadata = {
+const baseMeta: Metadata = {
   title: 'Economy | The Vexia',
   description: 'Markets, central banks, trade and the global economy, with the figures that matter where you are.',
-  alternates: { canonical: '/category/economy' },
 };
+
+// Dile göre canonical adres ve hreflang
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return {
+    ...baseMeta,
+    alternates: langAlternates('/category/economy', lang),
+    ...(baseMeta.openGraph ? { openGraph: { ...baseMeta.openGraph, url: localizeHref('/category/economy', lang) } } : {}),
+  };
+}
 
 type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ region?: string }> };
 

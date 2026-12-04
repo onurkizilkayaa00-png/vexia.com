@@ -8,11 +8,11 @@ type Rule = { match: (s: LiveStory) => boolean; related?: (s: LiveStory) => bool
 const cat = (...c: string[]) => (s: LiveStory) => s.scope !== 'human' && c.includes(s.category);
 
 export const CATEGORY_RULES: Record<string, Rule> = {
-  world: { match: (s) => s.scope === 'world' || s.scope === 'local', related: cat('politics', 'environment'), shorts: ['news'] },
+  world: { match: (s) => (s.scope === 'world' || s.scope === 'local') && !s.category.startsWith('fashion'), related: cat('politics', 'environment'), shorts: ['news'] },
   politics: { match: cat('politics'), related: (s) => s.scope === 'world' || s.scope === 'local', shorts: ['news'] },
   tech: { match: cat('tech', 'ai'), related: cat('science'), shorts: ['tech', 'science'] },
   ai: { match: cat('ai'), related: cat('tech', 'science'), shorts: ['tech'] },
-  lifestyle: { match: cat('lifestyle', 'health', 'travel'), related: cat('culture'), shorts: ['food', 'beauty', 'nature'] },
+  lifestyle: { match: cat('lifestyle', 'health', 'travel', 'fashion-women', 'fashion-men'), related: cat('culture'), shorts: ['food', 'beauty', 'nature'] },
   'art-culture': { match: cat('culture', 'music'), related: cat('movies', 'tv-series', 'celebrity', 'entertainment'), shorts: ['beauty', 'food'] },
   'tv-series': { match: cat('tv-series'), related: (s) => s.scope === 'entertainment', shorts: ['sports', 'tech'] },
   'tv-shows': { match: cat('tv-series'), related: (s) => s.scope === 'entertainment', shorts: ['sports', 'food'] },

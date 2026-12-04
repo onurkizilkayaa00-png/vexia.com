@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import StaticPage, { A, P } from '@/app/_components/StaticPage';
-import { localizeHref } from '@/app/_components/i18n';
+import { localizeHref, langAlternates } from '@/app/_components/i18n';
 import { pickLocale, rich } from '@/app/_components/legal/render';
 import { CONTACT } from '@/app/_components/legal/contact';
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: doc.metaTitle,
     description: doc.metaDescription,
-    alternates: { canonical: localizeHref('/contact', lang) },
+    alternates: langAlternates('/contact', lang),
   };
 }
 

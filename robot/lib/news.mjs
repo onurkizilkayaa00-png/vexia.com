@@ -4,7 +4,7 @@ import { db } from './db.mjs';
 import { parseFeed } from './rss.mjs';
 import { chatJSON } from './ai.mjs';
 import { extractArticle, fetchText, hoursAgo, similarity, slugify, tokens } from './util.mjs';
-import { ALL_LANGS, BLOCKED_DOMAINS, LOCAL_LANGS } from '../sources.mjs';
+import { ALL_LANGS, BLOCKED_DOMAINS, LOCAL_EDITIONS } from '../sources.mjs';
 
 function isBlocked(url = '') {
   try {
@@ -39,7 +39,7 @@ export async function collect(sources, sourceIds, log) {
         const xml = await fetchText(s.feed, { timeout: 12000 });
         const items = parseFeed(xml)
           .filter((it) => !isBlocked(it.url) && !(it.image && isBlocked(it.image)))
-          .filter((it) => !it.published_at || hoursAgo(it.published_at) < 36)
+          .filter((it) => !it.published_at || hoursAgo(it.published_at) < (s.scope === 'human' ? 24 * 7 : 36)) // insan hikâyeleri seyrek: 7 gün
           .slice(0, 40);
         results.push(...items.map((it) => ({ ...it, source_id: sourceIds[s.feed] })));
         log.feeds.ok++;
@@ -172,11 +172,12 @@ async function saveStory(cluster, group, ai, langs) {
   }
   const llmImp = Math.max(0, Math.min(100, Number(ai.importance) || 50));
   const importance = Math.round(llmImp * 0.6 + Math.min(100, cluster.sourceCount * 20) * 0.4);
-  const category = CATEGORIES.includes(ai.category) ? ai.category : group.defaultCategory;
+  // Moda gruplarında kategori sabittir (sitede kadın / erkek kutusuna gider)
+  const category = group.forceCategory || (CATEGORIES.includes(ai.category) ? ai.category : group.defaultCategory);
 
   const [story] = await db.insert('stories', {
     scope: group.scope,
-    country: group.scope === 'local' ? group.lang : null,
+    country: group.scope === 'local' ? group.country : null,
     category,
     importance,
     image_url: cluster.image,
@@ -236,11 +237,18 @@ async function attachToExisting(cluster, recent) {
 }
 
 // ---------------------------------------------------------------- Ana akış
-export async function writeStories(log, deadline, boost = 1) {
+export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   const since = new Date(Date.now() - 30 * 3600000).toISOString();
   const pending = await db.select(
-    `raw_items?select=id,url,title,description,image_url,published_at,fetched_at,source_id,sources(name,lang,scope,category)&story_id=is.null&fetched_at=gte.${since}&order=fetched_at.desc&limit=2000`
+    `raw_items?select=id,url,title,description,image_url,published_at,fetched_at,source_id,sources(name,lang,country,scope,category)&story_id=is.null&fetched_at=gte.${since}&order=fetched_at.desc&limit=1000`
   );
+  // İnsan hikâyeleri seyrek gelir; genel listenin (en fazla 1000) dışında kalmasınlar diye ayrıca okunur
+  const humanSince = new Date(Date.now() - 8 * 24 * 3600000).toISOString();
+  const humanPending = await db.select(
+    `raw_items?select=id,url,title,description,image_url,published_at,fetched_at,source_id,sources!inner(name,lang,country,scope,category)&sources.scope=eq.human&story_id=is.null&fetched_at=gte.${humanSince}&order=fetched_at.desc&limit=200`
+  );
+  for (const h of humanPending) if (!pending.some((p) => p.id === h.id)) pending.push(h);
+  log.pending = { all: pending.length, human: humanPending.length };
 
   // Son 36 saatte yazılan haberler (tekrar yazmamak için)
   const recentRaw = await db.select(
@@ -249,32 +257,49 @@ export async function writeStories(log, deadline, boost = 1) {
 
   // Grupları sırala: dünya, magazin, sonra yerel diller (her saat farklı dil öne geçer)
   const hour = new Date().getUTCHours();
-  const localsPerRun = boost > 1 ? LOCAL_LANGS.length : LOCALS_PER_RUN;
-  const locals = LOCAL_LANGS.map((_, i) => LOCAL_LANGS[(i + hour * LOCALS_PER_RUN) % LOCAL_LANGS.length]).slice(0, localsPerRun);
-  const groups = [
+  const flash = mode === 'flash';
+  // Yerel sürümler (8 ülke) her turda sırayla 3'er 3'er (flaş turda 2'şer) döner
+  const half = mode === 'flash' ? 1 : 0;
+  const localsPerRun = boost > 1 ? LOCAL_EDITIONS.length : flash ? 2 : LOCALS_PER_RUN;
+  const turn = (hour * 2 + half) * localsPerRun;
+  const locals = LOCAL_EDITIONS.map((_, i) => LOCAL_EDITIONS[(i + turn) % LOCAL_EDITIONS.length]).slice(0, localsPerRun);
+  // Yarım saatlik "flaş" tur: yalnızca manşet bölgesi (2 dünya, 1 magazin, 2 yerel)
+  const flashGroups = [
+    { key: 'world', scope: 'world', lang: 'en', langs: ALL_LANGS, quota: 2, defaultCategory: 'world' },
+    { key: 'entertainment', scope: 'entertainment', lang: 'en', langs: ALL_LANGS, quota: 1, defaultCategory: 'entertainment' },
+    ...locals.map((e) => ({ key: `local:${e.country}`, scope: 'local', lang: e.lang, country: e.country, langs: [e.lang], quota: QUOTA.local, defaultCategory: 'world' })),
+  ];
+  // Yaşam ve bilim saat başı dönüşümlü (kota tasarrufu)
+  const odd = hour % 2 === 1;
+  const fullGroups = [
     { key: 'world', scope: 'world', lang: 'en', langs: ALL_LANGS, quota: QUOTA.world, defaultCategory: 'world' },
     { key: 'entertainment', scope: 'entertainment', lang: 'en', langs: ALL_LANGS, quota: QUOTA.entertainment, defaultCategory: 'entertainment' },
     { key: 'economy', scope: 'world', categories: ['economy'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.economy, defaultCategory: 'economy' },
     { key: 'tech', scope: 'world', categories: ['tech'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.tech, defaultCategory: 'tech' },
-    { key: 'lifestyle', scope: 'world', categories: ['lifestyle', 'travel', 'health'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.lifestyle, defaultCategory: 'lifestyle' },
-    { key: 'science', scope: 'world', categories: ['science'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.science, defaultCategory: 'science' },
+    { key: 'lifestyle', scope: 'world', categories: ['lifestyle', 'travel', 'health'], lang: 'en', langs: ALL_LANGS, quota: boost > 1 || !odd ? QUOTA.lifestyle : 0, defaultCategory: 'lifestyle' },
+    { key: 'science', scope: 'world', categories: ['science'], lang: 'en', langs: ALL_LANGS, quota: boost > 1 || odd ? QUOTA.science : 0, defaultCategory: 'science' },
+    // Moda: her saat biri (kadın / erkek dönüşümlü)
+    { key: 'fashion-women', scope: 'world', categories: ['fashion-women'], lang: 'en', langs: ALL_LANGS, quota: boost > 1 || odd ? 1 : 0, forceCategory: 'fashion-women', defaultCategory: 'lifestyle' },
+    { key: 'fashion-men', scope: 'world', categories: ['fashion-men'], lang: 'en', langs: ALL_LANGS, quota: boost > 1 || !odd ? 1 : 0, forceCategory: 'fashion-men', defaultCategory: 'lifestyle' },
     {
       key: 'human', scope: 'human', lang: 'en', langs: ALL_LANGS, defaultCategory: 'lifestyle',
       // Son 24 saatte yazılanlar sayılır; saatte en fazla 1 (ilk doldurmada 5)
       limit: Math.max(0, Math.min(boost > 1 ? HUMAN_PER_DAY : 1, HUMAN_PER_DAY - recentRaw.filter((r) => r.scope === 'human' && Date.now() - new Date(r.published_at).getTime() < 24 * 3600000).length)),
     },
-    ...locals.map((l) => ({ key: `local:${l}`, scope: 'local', lang: l, langs: [l], quota: QUOTA.local, defaultCategory: 'world' })),
+    ...locals.map((e) => ({ key: `local:${e.country}`, scope: 'local', lang: e.lang, country: e.country, langs: [e.lang], quota: QUOTA.local, defaultCategory: 'world' })),
   ];
+  const groups = flash ? flashGroups : fullGroups;
 
   for (const group of groups) {
     const items = pending.filter((p) =>
       group.scope === 'local'
-        ? p.sources?.scope === 'local' && p.sources?.lang === group.lang
-        : p.sources?.scope === group.scope && (!group.categories || group.categories.includes(p.sources?.category))
+        ? p.sources?.scope === 'local' && (p.sources?.country || p.sources?.lang) === group.country
+        : p.sources?.scope === group.scope &&
+          (group.categories ? group.categories.includes(p.sources?.category) : !String(p.sources?.category || '').startsWith('fashion'))
     );
     if (!items.length) continue;
     const recent = recentRaw
-      .filter((r) => r.scope === group.scope && (group.scope !== 'local' || r.country === group.lang))
+      .filter((r) => r.scope === group.scope && (group.scope !== 'local' || r.country === group.country))
       .map((r) => {
         const t = (r.story_translations || []).find((x) => x.lang === group.lang) || r.story_translations?.[0];
         return { ...r, tok: tokens(t?.title || '') };

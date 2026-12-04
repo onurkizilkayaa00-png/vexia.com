@@ -1,6 +1,7 @@
 import { permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
-import { getArticleExtras, getStoryBySlug, getStorySlugs, type ArticleExtras, type LiveStory } from '@/app/_lib/live';
+import { getArticleExtras, getStoryById, getStoryBySlug, getStorySlugs, type ArticleExtras, type LiveStory } from '@/app/_lib/live';
+import { ensureTranslation } from '@/app/_lib/translateStory';
 import { categoryHref } from '@/app/_lib/categoryHref';
 import type { Metadata } from 'next';
 import { localizeHref, INDEXED_LOCALES, LOCALES } from '@/app/_components/i18n';
@@ -27,7 +28,12 @@ const safeDecode = (v: string) => {
 // Adres örnek haberlerden biri değilse veritabanında aranır (aynı istek içinde bir kez)
 const findLive = cache(async (lang: string, id: string): Promise<LiveStory | null> => {
   if (resolveArticle(id).known || id.startsWith('bio-')) return null;
-  return getStoryBySlug(lang, safeDecode(id));
+  const story = await getStoryBySlug(lang, safeDecode(id));
+  // Haber bu dilde yoksa (ör. yalnızca Türkçe yazılmış yerel haber) çevirisi şimdi yazılır
+  if (story && story.lang !== lang && (await ensureTranslation(story.id, lang))) {
+    return (await getStoryById(story.id, lang, 0)) || story;
+  }
+  return story;
 });
 
 async function liveMetadata(lang: string, story: LiveStory): Promise<Metadata> {

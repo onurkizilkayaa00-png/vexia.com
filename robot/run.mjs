@@ -21,6 +21,8 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/
 const minutes = Number(args.minutes || 6);
 const deadline = Date.now() + minutes * 60 * 1000;
 const only = args.only || 'all';
+// Saatin ikinci yarısındaki tetikleme (:47) yalnızca manşet haberlerini yeniler
+const mode = only === 'all' && Number(args.boost || 1) <= 1 && new Date().getUTCMinutes() >= 30 ? 'flash' : 'full';
 const boost = Math.max(1, Math.min(10, Number(args.boost || 1)));
 
 const log = {
@@ -51,12 +53,14 @@ async function main() {
       console.log(`  ${log.feeds.ok} akış okundu, ${log.feeds.failed.length} hata, ${log.items} haber`);
       const models = await initModels();
       console.log(`▶ Haberler yazılıyor (modeller: ${models.join(', ')})...`);
-      await writeStories(log, deadline, boost);
+      console.log(`  mod: ${mode === 'flash' ? 'flaş (manşet)' : 'tam'}`);
+      await writeStories(log, deadline, boost, mode);
+      if (log.pending) console.log(`  bekleyen: ${log.pending.all} haber, ${log.pending.human} insan hikâyesi`);
       for (const w of log.written) console.log(`  ✓ [${w.group}] ${w.title} (${w.langs.join(',')}, ${w.sources} kaynak)`);
     }
 
     // Kalan sürede Shorts başlıklarını çevir
-    if (only === 'all' || only === 'shorts') {
+    if ((only === 'all' && mode === 'full') || only === 'shorts') {
       if (only === 'shorts') await initModels();
       console.log('▶ Shorts başlıkları çevriliyor...');
       await translateShorts(log, deadline, chatJSON, boost > 1 ? 300 : 60);

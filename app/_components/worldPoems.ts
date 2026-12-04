@@ -99,14 +99,105 @@ export const WORLD_POEMS: WorldPoem[] = [
     id: 'w-ar-3', title: 'قفا نبك', poet: 'امرؤ القيس', slug: 'qifa-nabki', theme: 'المعلقات', readTime: '٣ د',
     lines: 'قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ\nبِسِقطِ اللِوى بَينَ الدَخولِ فَحَومَلِ',
   },
+  // ---------------- 2. set (12 saatte bir dönüşümlü) ----------------
+  {
+    id: 'w-tr-4', title: 'Aşk Neyledi', poet: 'Yunus Emre', slug: 'ask-neyledi', theme: 'Aşk', readTime: '1 dk',
+    lines: 'Ben yürürüm yane yane\nAşk boyadı beni kane\nNe âkilem ne divane\nGel gör beni aşk neyledi',
+  },
+  {
+    id: 'w-tr-5', title: 'Çanakkale Şehitlerine', poet: 'Mehmet Âkif Ersoy', slug: 'canakkale-sehitlerine', theme: 'Vatan', readTime: '4 dk',
+    lines: 'Şu Boğaz Harbi nedir? Var mı ki dünyada eşi?\nEn kesif orduların yükleniyor dördü beşi,\nTepeden yol bularak geçmek için Marmara’ya\nKaç donanmayla sarılmış ufacık bir karaya.',
+  },
+  {
+    id: 'w-tr-6', title: 'Sordum Sarı Çiçeğe', poet: 'Yunus Emre', slug: 'sordum-sari-cicege', theme: 'Ölüm', readTime: '1 dk',
+    lines: 'Sordum sarı çiçeğe\nAnnen baban var mıdır\nÇiçek eydür derviş baba\nAnnem babam topraktır',
+  },
+  {
+    id: 'w-de-4', title: 'Erlkönig', poet: 'Johann Wolfgang von Goethe', slug: 'erlkoenig', theme: 'Ballade', readTime: '2 Min.',
+    lines: 'Wer reitet so spät durch Nacht und Wind?\nEs ist der Vater mit seinem Kind;\nEr hat den Knaben wohl in dem Arm,\nEr faßt ihn sicher, er hält ihn warm.',
+  },
+  {
+    id: 'w-de-5', title: 'Mondnacht', poet: 'Joseph von Eichendorff', slug: 'mondnacht', theme: 'Natur', readTime: '1 Min.',
+    lines: 'Es war, als hätt’ der Himmel\nDie Erde still geküßt,\nDaß sie im Blütenschimmer\nVon ihm nun träumen müßt’.',
+  },
+  {
+    id: 'w-de-6', title: 'An die Freude', poet: 'Friedrich Schiller', slug: 'an-die-freude', theme: 'Freude', readTime: '3 Min.',
+    lines: 'Freude, schöner Götterfunken,\nTochter aus Elysium,\nWir betreten feuertrunken,\nHimmlische, dein Heiligtum!',
+  },
+  {
+    id: 'w-fr-4', title: 'Demain, dès l’aube', poet: 'Victor Hugo', slug: 'demain-des-l-aube', theme: 'Deuil', readTime: '1 min',
+    lines: 'Demain, dès l’aube, à l’heure où blanchit la campagne,\nJe partirai. Vois-tu, je sais que tu m’attends.\nJ’irai par la forêt, j’irai par la montagne.\nJe ne puis demeurer loin de toi plus longtemps.',
+  },
+  {
+    id: 'w-fr-5', title: 'Le Pont Mirabeau', poet: 'Guillaume Apollinaire', slug: 'le-pont-mirabeau', theme: 'Amour', readTime: '1 min',
+    lines: 'Sous le pont Mirabeau coule la Seine\nEt nos amours\nFaut-il qu’il m’en souvienne\nLa joie venait toujours après la peine',
+  },
+  {
+    id: 'w-fr-6', title: 'Mignonne, allons voir si la rose', poet: 'Pierre de Ronsard', slug: 'mignonne-allons-voir-si-la-rose', theme: 'Jeunesse', readTime: '1 min',
+    lines: 'Mignonne, allons voir si la rose\nQui ce matin avait déclose\nSa robe de pourpre au soleil,\nA point perdu cette vesprée',
+  },
+  {
+    id: 'w-es-4', title: 'Romance sonámbulo', poet: 'Federico García Lorca', slug: 'romance-sonambulo', theme: 'Sueño', readTime: '3 min',
+    lines: 'Verde que te quiero verde.\nVerde viento. Verdes ramas.\nEl barco sobre la mar\ny el caballo en la montaña.',
+  },
+  {
+    id: 'w-es-5', title: 'Rima XXI', poet: 'Gustavo Adolfo Bécquer', slug: 'rima-xxi', theme: 'Amor', readTime: '1 min',
+    lines: '¿Qué es poesía?, dices mientras clavas\nen mi pupila tu pupila azul.\n¿Qué es poesía? ¿Y tú me lo preguntas?\nPoesía... eres tú.',
+  },
+  {
+    id: 'w-es-6', title: 'Canción de otoño en primavera', poet: 'Rubén Darío', slug: 'cancion-de-otono-en-primavera', theme: 'Juventud', readTime: '2 min',
+    lines: 'Juventud, divino tesoro,\n¡ya te vas para no volver!\nCuando quiero llorar, no lloro...\ny a veces lloro sin querer...',
+  },
+  {
+    id: 'w-pt-4', title: 'Os Lusíadas', poet: 'Luís de Camões', slug: 'os-lusiadas', theme: 'Epopeia', readTime: '2 min',
+    lines: 'As armas e os barões assinalados,\nQue da ocidental praia Lusitana,\nPor mares nunca de antes navegados,\nPassaram ainda além da Taprobana,',
+  },
+  {
+    id: 'w-pt-5', title: 'Meus Oito Anos', poet: 'Casimiro de Abreu', slug: 'meus-oito-anos', theme: 'Saudade', readTime: '2 min',
+    lines: 'Oh! que saudades que tenho\nDa aurora da minha vida,\nDa minha infância querida\nQue os anos não trazem mais!',
+  },
+  {
+    id: 'w-pt-6', title: 'O Navio Negreiro', poet: 'Castro Alves', slug: 'o-navio-negreiro', theme: 'Liberdade', readTime: '4 min',
+    lines: '’Stamos em pleno mar... Doudo no espaço\nBrinca o luar — dourada borboleta;\nE as vagas após ele correm... cansam\nComo turba de infantes inquieta.',
+  },
+  {
+    id: 'w-ar-4', title: 'على قدر أهل العزم', poet: 'المتنبي', slug: 'ala-qadr-ahl-al-azm', theme: 'الحكمة', readTime: '١ د',
+    lines: 'عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ\nوَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ\nوَتَعظُمُ في عَينِ الصَغيرِ صِغارُها\nوَتَصغُرُ في عَينِ العَظيمِ العَظائِمُ',
+  },
+  {
+    id: 'w-ar-5', title: 'قم للمعلم', poet: 'أحمد شوقي', slug: 'qum-lil-muallim', theme: 'العلم', readTime: '١ د',
+    lines: 'قُم لِلمُعَلِّمِ وَفِّهِ التَبجيلا\nكادَ المُعَلِّمُ أَن يَكونَ رَسولا',
+  },
+  {
+    id: 'w-ar-6', title: 'اللغة العربية تنعى حظها', poet: 'حافظ إبراهيم', slug: 'al-lugha-al-arabiya', theme: 'اللغة', readTime: '٢ د',
+    lines: 'أَنا البَحرُ في أَحشائِهِ الدُرُّ كامِنٌ\nفَهَل سَأَلوا الغَوّاصَ عَن صَدَفاتي',
+  },
 ];
 
 // Her dilde ana sayfada gösterilecek 3 şiir (İngilizce mevcut seçki HomeClient.tsx içinde)
+// 3'erli setler halinde; ana sayfa 12 saatte bir sonraki sete geçer
 export const HOME_POEMS_BY_LANG: Record<string, string[]> = {
-  tr: ['bana-seni-gerek-seni', 'istiklal-marsi', 'dertli-dolap'],
-  de: ['wandrers-nachtlied', 'der-panther', 'die-lorelei'],
-  fr: ['chanson-d-automne', 'l-albatros', 'le-dormeur-du-val'],
-  es: ['caminante-no-hay-camino', 'rima-liii', 'lo-fatal'],
-  pt: ['cancao-do-exilio', 'amor-e-fogo-que-arde-sem-se-ver', 'ouvir-estrelas'],
-  ar: ['aatini-al-nay', 'al-khayl-wal-layl', 'qifa-nabki'],
+  tr: ['bana-seni-gerek-seni', 'istiklal-marsi', 'dertli-dolap', 'ask-neyledi', 'canakkale-sehitlerine', 'sordum-sari-cicege'],
+  de: ['wandrers-nachtlied', 'der-panther', 'die-lorelei', 'erlkoenig', 'mondnacht', 'an-die-freude'],
+  fr: ['chanson-d-automne', 'l-albatros', 'le-dormeur-du-val', 'demain-des-l-aube', 'le-pont-mirabeau', 'mignonne-allons-voir-si-la-rose'],
+  es: ['caminante-no-hay-camino', 'rima-liii', 'lo-fatal', 'romance-sonambulo', 'rima-xxi', 'cancion-de-otono-en-primavera'],
+  pt: ['cancao-do-exilio', 'amor-e-fogo-que-arde-sem-se-ver', 'ouvir-estrelas', 'os-lusiadas', 'meus-oito-anos', 'o-navio-negreiro'],
+  ar: ['aatini-al-nay', 'al-khayl-wal-layl', 'qifa-nabki', 'ala-qadr-ahl-al-azm', 'qum-lil-muallim', 'al-lugha-al-arabiya'],
 };
+
+// 12 saatlik dönem numarası (sunucuda hesaplanır, sayfaya verilir)
+export function poemPeriod(now = Date.now()) {
+  return Math.floor(now / (12 * 3600000));
+}
+
+// Ana sayfadaki 3 şiir: diğer dillerde setler sırayla, İngilizcede koleksiyondan sırayla
+export function homePoemSlugs(lang: string, period: number, englishSlugs: string[]): string[] {
+  const list = HOME_POEMS_BY_LANG[lang];
+  if (list && list.length >= 3) {
+    const sets = Math.floor(list.length / 3);
+    const k = period % sets;
+    return list.slice(k * 3, k * 3 + 3);
+  }
+  if (!englishSlugs.length) return [];
+  return [0, 1, 2].map((i) => englishSlugs[(period * 3 + i) % englishSlugs.length]);
+}

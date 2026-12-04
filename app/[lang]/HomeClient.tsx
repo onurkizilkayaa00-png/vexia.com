@@ -1,4 +1,5 @@
 'use client';
+import { useShortsUrl } from '@/app/_components/useShortsUrl';
 
 import T from '@/app/_components/T';
 import React, { useRef, useState, useEffect } from 'react';
@@ -409,6 +410,8 @@ function ShortsModal({
   const [toast, setToast] = useState<string | null>(null);
 
   const current = videos[index];
+  // Her video kendi adresinde: /shorts/<id> (Analytics sayfa görüntülemesi)
+  useShortsUrl(current?.embedUrl, current?.title, onClose);
   const currentId = getYouTubeId(current.embedUrl);
 
   const showToast = (msg: string) => {
@@ -987,7 +990,7 @@ function mkt(row: MarketRow | null | undefined, price: string, change: string, p
   return { price: row.price, up, change: `${up ? '+' : ''}${row.change.toFixed(2)}%`, path: row.path || path };
 }
 
-export default function Home({ live, markets }: { live?: HomeLive; markets?: (MarketRow | null)[] }) {
+export default function Home({ live, markets, poems }: { live?: HomeLive; markets?: (MarketRow | null)[]; poems?: string[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
   const feedScrollRef = useRef<HTMLDivElement>(null);
@@ -1019,9 +1022,10 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
   ];
   // Poetry: her dilde o dilin klasik şiirleri
   const pageLang = useLocale();
-  const poemSlugs = HOME_POEMS_BY_LANG[pageLang];
-  const poemsForLang = poemSlugs
-    ? homePoems.map((h, i) => ({ label: h.label, poem: (getPoem(poemSlugs[i]) as Poem) || h.poem }))
+  // 12 saatte bir değişen 3 şiir (sunucu seçer); yoksa sabit seçki
+  const chosen = poems?.length ? poems : HOME_POEMS_BY_LANG[pageLang];
+  const poemsForLang = chosen
+    ? homePoems.map((h, i) => ({ label: h.label, poem: (getPoem(chosen[i]) as Poem) || h.poem }))
     : homePoems;
   const latestList = fill(live?.latest, latestMostRead).map((n, i) => ({ ...n, id: i + 1 }));
   // Alt bölümler: büyük kartlar önce dolar
@@ -1034,6 +1038,11 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
   const lifeB = fill(sec?.lifestyle.slice(4), lifestyleColB);
   const ecoList = fill(sec?.economy, economyList);
   const humanList = fill(sec?.human, humanStories);
+  // Yaşam: kadın / erkek moda kutuları
+  const fashionCards = [
+    fill(sec?.fashionWomen, [{ label: 'women', articleId: 'womens-outfit-autumn-tailoring', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80', alt: 'Autumn tailoring', tag: "WOMEN'S FASHION", title: 'Autumn Tailoring and Oversized Outerwear Combinations', date: '2026-11-19T08:10' }])[0],
+    fill(sec?.fashionMen, [{ label: 'men', articleId: 'mens-outfit-modern-streetwear', img: 'https://images.splitshire.com/full/image_966ef3.jpg', alt: 'Modern streetwear', tag: "MEN'S FASHION", title: 'The Rise of Modern Streetwear Silhouettes in Urban Culture', date: '2026-11-18T09:40' }])[0],
+  ];
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [followOpen, setFollowOpen] = useState(false);
@@ -1286,7 +1295,6 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
               </button>
 
               <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
-              <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>{ui.signIn}</Link>
               <div ref={followRef} className="relative">
                 <button
                   type="button"
@@ -1478,12 +1486,12 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
                   <img 
                     src={video.img} 
                     alt={video.title} 
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-90 mix-blend-overlay" 
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3 h-[4.125em]">
                       {video.title}
                     </p>
                     <NewsDate iso={video.date} onDark />
@@ -1774,39 +1782,25 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6">
-              <Link href={articleHref("womens-outfit-autumn-tailoring")} className="space-y-2 sm:space-y-3 group cursor-pointer block">
-                <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                  <img 
-                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" 
-                    alt="Kadın Model Kombini" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
-                  WOMEN&apos;S OUTFIT
-                </span>
-                <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                  Autumn Tailoring and Oversized Outerwear Combinations
-                </h3>
-                <NewsDate iso="2026-11-19T08:10" darkMode={darkMode} />
-              </Link>
-
-              <Link href={articleHref("mens-outfit-modern-streetwear")} className="space-y-2 sm:space-y-3 group cursor-pointer block">
-                <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
-                  <img 
-                    src="https://images.splitshire.com/full/image_966ef3.jpg" 
-                    alt="Siyahi Renkli Streetwear Kombin" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
-                  MEN&apos;S OUTFIT
-                </span>
-                <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                  The Rise of Modern Streetwear Silhouettes in Urban Culture
-                </h3>
-                <NewsDate iso="2026-11-18T09:40" darkMode={darkMode} />
-              </Link>
+              {fashionCards.map((card) => (
+                <Link key={card.label} href={articleHref(card.articleId)} className="space-y-2 sm:space-y-3 group cursor-pointer block">
+                  <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
+                    <img
+                      src={card.img}
+                      alt={card.alt}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-[center_25%] group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <span className="text-[10px] sm:text-xs font-mono font-bold text-red-600 uppercase tracking-widest block">
+                    {card.tag}
+                  </span>
+                  <h3 className={`text-xs sm:text-2xl font-normal font-serif group-hover:underline leading-snug line-clamp-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                    {card.title}
+                  </h3>
+                  <NewsDate iso={card.date} darkMode={darkMode} />
+                </Link>
+              ))}
             </div>
 
             <div className={`lg:col-span-3 lg:border-l lg:border-r px-0 lg:px-4 flex flex-col justify-between divide-y ${darkMode ? "border-neutral-800 divide-neutral-800" : "border-gray-200 divide-gray-200"}`}>
@@ -2037,7 +2031,7 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
                         <img
                           src={story.img}
                           alt={story.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 mix-blend-overlay"
                         />
                         <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
                         <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">

@@ -1,3 +1,4 @@
+import { langAlternates, localizeHref } from '@/app/_components/i18n';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import CategoryTemplate from './CategoryTemplate';
@@ -19,17 +20,17 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, lang } = await params;
   const content = categoryContent[slug];
   if (!content) return {};
   return {
     title: `${content.title} | The Vexia`,
     description: content.description,
-    alternates: { canonical: `/category/${slug}` },
+    alternates: langAlternates(`/category/${slug}`, lang),
     openGraph: {
       title: `${content.title} | The Vexia`,
       description: content.description,
-      url: `/category/${slug}`,
+      url: localizeHref(`/category/${slug}`, lang),
       type: 'website',
     },
   };

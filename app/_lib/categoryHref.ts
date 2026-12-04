@@ -3,7 +3,7 @@ const CATEGORY_PAGE: Record<string, string> = {
   world: 'world', politics: 'politics', economy: 'economy', business: 'economy', tech: 'tech', ai: 'ai',
   science: 'tech', health: 'lifestyle', environment: 'world', entertainment: 'entertainment', movies: 'movies',
   'tv-series': 'tv-series', music: 'entertainment', celebrity: 'entertainment', culture: 'art-culture',
-  lifestyle: 'lifestyle', travel: 'travel', sports: 'world',
+  lifestyle: 'lifestyle', travel: 'travel', sports: 'world', 'fashion-women': 'lifestyle', 'fashion-men': 'lifestyle',
 };
 
 export function categoryHref(category: string) {
@@ -29,6 +29,8 @@ const NAMES: Record<string, Record<string, string>> = {
   culture: { en: 'CULTURE', tr: 'KÜLTÜR', de: 'KULTUR', fr: 'CULTURE', es: 'CULTURA', pt: 'CULTURA', ar: 'ثقافة' },
   lifestyle: { en: 'LIFESTYLE', tr: 'YAŞAM', de: 'LIFESTYLE', fr: 'STYLE DE VIE', es: 'ESTILO DE VIDA', pt: 'ESTILO DE VIDA', ar: 'أسلوب حياة' },
   travel: { en: 'TRAVEL', tr: 'SEYAHAT', de: 'REISEN', fr: 'VOYAGE', es: 'VIAJES', pt: 'VIAGEM', ar: 'سفر' },
+  'fashion-women': { en: "WOMEN'S FASHION", tr: 'KADIN MODASI', de: 'DAMENMODE', fr: 'MODE FEMME', es: 'MODA MUJER', pt: 'MODA FEMININA', ar: 'أزياء نسائية' },
+  'fashion-men': { en: "MEN'S FASHION", tr: 'ERKEK MODASI', de: 'HERRENMODE', fr: 'MODE HOMME', es: 'MODA HOMBRE', pt: 'MODA MASCULINA', ar: 'أزياء رجالية' },
   sports: { en: 'SPORTS', tr: 'SPOR', de: 'SPORT', fr: 'SPORT', es: 'DEPORTES', pt: 'ESPORTES', ar: 'رياضة' },
 };
 const EN_TAGS = new Set(Object.values(NAMES).map((n) => n.en));

@@ -1,4 +1,5 @@
 'use client';
+import { useShortsUrl } from '@/app/_components/useShortsUrl';
 
 import T from '@/app/_components/T';
 import React, { useState, useEffect, useRef } from 'react';
@@ -395,6 +396,8 @@ function ShortsModal({
   const [toast, setToast] = useState<string | null>(null);
 
   const current = videos[index];
+  // Her video kendi adresinde: /shorts/<id> (Analytics sayfa görüntülemesi)
+  useShortsUrl(current?.embedUrl, current?.title, onClose);
   const currentId = getYouTubeId(current.embedUrl);
 
   const showToast = (msg: string) => {
@@ -1331,14 +1334,6 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                 </button>
 
                 <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
-                <Link
-                  href={siteLinks.signIn}
-                  className={`text-xs font-normal tracking-wide hidden sm:inline ${
-                    darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'
-                  }`}
-                >
-                  {ui.signIn}
-                </Link>
                 <div ref={followRef} className="relative">
                   <button
                     type="button"
@@ -1761,12 +1756,12 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                   <img
                     src={video.img}
                     alt={video.title}
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-90 mix-blend-overlay"
                   />
                   <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
-                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3">
+                    <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-3 h-[4.125em]">
                       {video.title}
                     </p>
                     <div className="flex items-center space-x-2 text-xs font-medium text-white/90">

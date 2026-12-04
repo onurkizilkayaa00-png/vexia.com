@@ -1,4 +1,5 @@
 'use client';
+import { useShortsUrl } from '@/app/_components/useShortsUrl';
 
 import T from '@/app/_components/T';
 import React, { useRef, useState, useEffect } from 'react';
@@ -129,6 +130,8 @@ export default function ShortsModal({
   const [toast, setToast] = useState<string | null>(null);
 
   const current = videos[index];
+  // Her video kendi adresinde: /shorts/<id> (Analytics sayfa görüntülemesi)
+  useShortsUrl(current?.embedUrl, current?.title, onClose);
   const currentId = getYouTubeId(current.embedUrl);
 
   const showToast = (msg: string) => {

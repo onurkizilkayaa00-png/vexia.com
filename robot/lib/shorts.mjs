@@ -87,20 +87,22 @@ const TARGETS = { tr: 'Turkish', de: 'German', fr: 'French', es: 'Spanish', pt: 
 export async function translateShorts(log, deadline, chatJSON, limit = 100) {
   const rows = await db.select(`shorts?select=video_id,title&titles=is.null&order=published_at.desc.nullslast&limit=${limit}`);
   log.shorts.translated = 0;
-  for (let i = 0; i < rows.length; i += 20) {
+  for (let i = 0; i < rows.length; i += 12) {
     if (Date.now() > deadline) break;
-    const batch = rows.slice(i, i + 20);
-    const list = batch.map((r) => `${r.video_id}: ${r.title}`).join('\n');
+    const batch = rows.slice(i, i + 12);
+    // Numaralı liste: yapay zekâ aynı sırayla döndürür (kimlik eşleştirme hatası olmasın)
+    const list = batch.map((r, n) => `${n + 1}. ${r.title}`).join('\n');
     try {
       const ai = await chatJSON({
         system:
           'You translate short YouTube video titles for a news site. Natural, catchy, short; keep names, brands, numbers and emojis; drop hashtags. Respond with one JSON object only.',
-        user: `Titles (id: title):\n${list}\n\nTranslate every title into: ${Object.entries(TARGETS).map(([k, v]) => `"${k}" (${v})`).join(', ')}.\nReturn: {"items": {"<id>": {"tr": "...", "de": "...", "fr": "...", "es": "...", "pt": "...", "ar": "..."}}}`,
-        maxTokens: 4000,
+        user: `Titles:\n${list}\n\nTranslate every title into: ${Object.entries(TARGETS).map(([k, v]) => `"${k}" (${v})`).join(', ')}.\nReturn exactly ${batch.length} items in the same order: {"items": [{"tr": "...", "de": "...", "fr": "...", "es": "...", "pt": "...", "ar": "..."}, ...]}`,
+        maxTokens: 3500,
         deadline,
       });
-      for (const r of batch) {
-        const t = ai?.items?.[r.video_id];
+      const items = Array.isArray(ai?.items) ? ai.items : Object.values(ai?.items || {});
+      for (const [n, r] of batch.entries()) {
+        const t = items[n];
         if (!t || typeof t !== 'object') continue;
         const titles = Object.fromEntries(Object.keys(TARGETS).filter((k) => typeof t[k] === 'string' && t[k].trim()).map((k) => [k, t[k].trim().slice(0, 300)]));
         if (Object.keys(titles).length < 4) continue;

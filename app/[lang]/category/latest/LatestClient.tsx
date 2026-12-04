@@ -1,4 +1,5 @@
 'use client';
+import { useShortsUrl } from '@/app/_components/useShortsUrl';
 import { fillVideos, firstSentence, LIVE_FALLBACK_IMG } from '@/app/_lib/liveFill';
 import { storyTag } from '@/app/_lib/categoryHref';
 import type { LiveShort, LiveStory } from '@/app/_lib/live';
@@ -259,6 +260,8 @@ function ShortsModal({
   const [toast, setToast] = useState<string | null>(null);
 
   const current = videos[index];
+  // Her video kendi adresinde: /shorts/<id> (Analytics sayfa görüntülemesi)
+  useShortsUrl(current?.embedUrl, current?.title, onClose);
   const currentId = getYouTubeId(current.embedUrl);
 
   const showToast = (msg: string) => {
@@ -1043,14 +1046,6 @@ export default function LatestNewsPage({ live = [], shorts = [] }: { live?: Live
               </button>
 
               <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
-              <Link
-                href={siteLinks.signIn}
-                className={`text-xs font-normal tracking-wide hidden sm:inline ${
-                  darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'
-                }`}
-              >
-                {ui.signIn}
-              </Link>
               <div ref={followRef} className="relative">
                 <button
                   type="button"

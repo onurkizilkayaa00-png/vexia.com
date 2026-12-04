@@ -42,7 +42,7 @@ export async function syncSources(sources) {
     site_url: s.site,
     feed_url: s.feed,
     lang: s.lang,
-    country: s.scope === 'local' ? s.lang : null,
+    country: s.scope === 'local' ? s.country || s.lang : null,
     scope: s.scope,
     category: s.category,
     active: true,
