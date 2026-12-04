@@ -1,4 +1,4 @@
-import { WORLD_POEMS } from './worldPoems';
+import { WORLD_POEMS, HOME_POEMS_BY_LANG } from './worldPoems';
 // Şiir bölümünün ortak verisi: Poetry, Poems, Poets sayfaları + şiir detay (/poem/[slug]) + şair profili (/poet/[slug])
 // Bu dosya: app/_components/poetryData.ts
 // Yeni şiir eklemek için POETRY_COLLECTION'a, yeni şair eklemek için POETS_DIRECTORY'ye kayıt ekle.
@@ -311,4 +311,55 @@ export function poetInitials(name: string) {
   const first = parts[0]?.charAt(0) || '';
   const last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
   return (first + last).toLocaleUpperCase('tr');
+}
+
+// ---------------------------------------------------------------- Dile göre şiir ve şair listeleri
+// Türkçe, Almanca... sayfalarda önce o dilin şiirleri ve şairleri, ardından genel seçki gelir.
+const POET_INFO: Record<string, [string, string]> = {
+  'Yunus Emre': ['1238', 'Turkey'], 'Mehmet Âkif Ersoy': ['1873', 'Turkey'],
+  'Johann Wolfgang von Goethe': ['1749', 'Germany'], 'Rainer Maria Rilke': ['1875', 'Austria'], 'Heinrich Heine': ['1797', 'Germany'],
+  'Joseph von Eichendorff': ['1788', 'Germany'], 'Friedrich Schiller': ['1759', 'Germany'],
+  'Paul Verlaine': ['1844', 'France'], 'Charles Baudelaire': ['1821', 'France'], 'Arthur Rimbaud': ['1854', 'France'],
+  'Victor Hugo': ['1802', 'France'], 'Guillaume Apollinaire': ['1880', 'France'], 'Pierre de Ronsard': ['1524', 'France'],
+  'Antonio Machado': ['1875', 'Spain'], 'Gustavo Adolfo Bécquer': ['1836', 'Spain'], 'Rubén Darío': ['1867', 'Nicaragua'],
+  'Federico García Lorca': ['1898', 'Spain'], 'Gonçalves Dias': ['1823', 'Brazil'], 'Luís de Camões': ['1524', 'Portugal'],
+  'Olavo Bilac': ['1865', 'Brazil'], 'Casimiro de Abreu': ['1839', 'Brazil'], 'Castro Alves': ['1847', 'Brazil'],
+  'جبران خليل جبران': ['1883', 'Lebanon'], 'المتنبي': ['915', 'Iraq'], 'امرؤ القيس': ['500', 'Arabia'],
+  'أحمد شوقي': ['1868', 'Egypt'], 'حافظ إبراهيم': ['1872', 'Egypt'],
+};
+
+function ownPoems(lang: string): CollectionPoem[] {
+  const slugs = HOME_POEMS_BY_LANG[lang];
+  if (!slugs) return [];
+  return slugs.map((s) => WORLD_POEMS.find((p) => p.slug === s)).filter(Boolean) as unknown as CollectionPoem[];
+}
+
+export function collectionFor(lang: string): CollectionPoem[] {
+  const own = ownPoems(lang);
+  return own.length ? [...own, ...POETRY_COLLECTION] : POETRY_COLLECTION;
+}
+
+export function poetsFor(lang: string): PoetEntry[] {
+  const own = ownPoems(lang);
+  if (!own.length) return POETS_DIRECTORY;
+  const seen = new Set<string>();
+  const entries: PoetEntry[] = [];
+  for (const p of own) {
+    if (seen.has(p.poet)) continue;
+    seen.add(p.poet);
+    const [born, country] = POET_INFO[p.poet] || ['', ''];
+    entries.push({
+      id: `w-${p.slug}`,
+      poetName: p.poet,
+      letter: p.poet.charAt(0).toLocaleUpperCase(lang),
+      born,
+      country,
+      role: 'Poet',
+      poemTitle: p.title,
+      poemLines: p.lines.split('\n').slice(0, 2).join(' '),
+      readTime: p.readTime,
+      slug: p.slug,
+    });
+  }
+  return [...entries, ...POETS_DIRECTORY.filter((d) => !seen.has(d.poetName))];
 }

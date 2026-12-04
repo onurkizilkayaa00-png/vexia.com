@@ -3,12 +3,15 @@
 import React, { useState } from 'react';
 import PoetryShell from '@/app/_components/PoetryShell';
 import { GridPoemCard } from '@/app/_components/PoemCards';
-import { POETRY_COLLECTION } from '@/app/_components/poetryData';
+import { POETRY_COLLECTION, collectionFor } from '@/app/_components/poetryData';
+import { useLocale } from '@/app/_components/LocaleLink';
 
 // app/category/poems/page.tsx
 // Şiir verisi: app/_components/poetryData.ts · Kartlar tıklanınca /poem/[slug] açılır.
 
 export default function PoemsPage() {
+  // Sayfanın dilindeki şiirler/şairler önce
+  const COLLECTION = collectionFor(useLocale());
   const [darkMode, setDarkMode] = useState(false);
 
   return (
@@ -18,7 +21,7 @@ export default function PoemsPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-serif">
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {POETRY_COLLECTION.map((poem) => (
+          {COLLECTION.map((poem) => (
             <GridPoemCard key={poem.id} poem={poem} darkMode={darkMode} />
           ))}
         </div>

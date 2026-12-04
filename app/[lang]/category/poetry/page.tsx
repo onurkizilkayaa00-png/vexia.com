@@ -4,12 +4,15 @@ import T from '@/app/_components/T';
 import React, { useState } from 'react';
 import PoetryShell from '@/app/_components/PoetryShell';
 import { FeaturedPoemCard, StandardPoemCard } from '@/app/_components/PoemCards';
-import { POETRY_COLLECTION } from '@/app/_components/poetryData';
+import { POETRY_COLLECTION, collectionFor } from '@/app/_components/poetryData';
+import { useLocale } from '@/app/_components/LocaleLink';
 
 // app/category/poetry/page.tsx
 // Şiir verisi: app/_components/poetryData.ts · Kartlar tıklanınca /poem/[slug] açılır.
 
 export default function PoetryPage() {
+  // Sayfanın dilindeki şiirler/şairler önce
+  const COLLECTION = collectionFor(useLocale());
   const [darkMode, setDarkMode] = useState(false);
 
   return (
@@ -35,39 +38,39 @@ export default function PoetryPage() {
 
         {/* --- HALKA 1 --- */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {[POETRY_COLLECTION[0], POETRY_COLLECTION[1]].map((poem) => (
+          {[COLLECTION[0], COLLECTION[1]].map((poem) => (
             <FeaturedPoemCard key={poem.id} poem={poem} darkMode={darkMode} />
           ))}
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {POETRY_COLLECTION.slice(2, 8).map((poem, idx) => (
+          {COLLECTION.slice(2, 8).map((poem, idx) => (
             <StandardPoemCard key={poem.id} poem={poem} index={idx} darkMode={darkMode} />
           ))}
         </section>
 
         {/* --- HALKA 2 --- */}
         <section className={`grid grid-cols-1 lg:grid-cols-2 gap-6 pt-6 border-t border-dashed ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
-          {[POETRY_COLLECTION[8], POETRY_COLLECTION[9]].map((poem) => (
+          {[COLLECTION[8], COLLECTION[9]].map((poem) => (
             <FeaturedPoemCard key={poem.id} poem={poem} darkMode={darkMode} />
           ))}
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {POETRY_COLLECTION.slice(10, 16).map((poem, idx) => (
+          {COLLECTION.slice(10, 16).map((poem, idx) => (
             <StandardPoemCard key={poem.id} poem={poem} index={idx} darkMode={darkMode} />
           ))}
         </section>
 
         {/* --- HALKA 3 --- */}
         <section className={`grid grid-cols-1 lg:grid-cols-2 gap-6 pt-6 border-t border-dashed ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
-          {[POETRY_COLLECTION[16], POETRY_COLLECTION[17]].map((poem) => (
+          {[COLLECTION[16], COLLECTION[17]].map((poem) => (
             <FeaturedPoemCard key={poem.id} poem={poem} darkMode={darkMode} />
           ))}
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {POETRY_COLLECTION.slice(18, 24).map((poem, idx) => (
+          {COLLECTION.slice(18, 24).map((poem, idx) => (
             <StandardPoemCard key={poem.id} poem={poem} index={idx} darkMode={darkMode} />
           ))}
         </section>

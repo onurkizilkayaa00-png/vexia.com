@@ -3,9 +3,9 @@
 import T from '@/app/_components/T';
 import React, { useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
-import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
+import { useLocaleRouter as useRouter, useLocale } from '@/app/_components/LocaleLink';
 import PoetryShell from '@/app/_components/PoetryShell';
-import { POETS_DIRECTORY, poemHref, poetHref, poetSlugFor } from '@/app/_components/poetryData';
+import { POETS_DIRECTORY, poetsFor, poemHref, poetHref, poetSlugFor } from '@/app/_components/poetryData';
 
 // app/category/poets/page.tsx
 // Şair verisi: app/_components/poetryData.ts
@@ -14,13 +14,15 @@ import { POETS_DIRECTORY, poemHref, poetHref, poetSlugFor } from '@/app/_compone
 const ALPHABET = ["All", "A", "B", "C", "Ç", "D", "E", "F", "G", "H", "I", "İ", "J", "K", "L", "M", "N", "O", "Ö", "P", "R", "S", "Ş", "T", "U", "Ü", "V", "Y", "Z"];
 
 export default function PoetsPage() {
+  // Sayfanın dilindeki şiirler/şairler önce
+  const DIRECTORY = poetsFor(useLocale());
   const router = useRouter();
   const [darkMode, setDarkMode] = useState(false);
   const [selectedLetter, setSelectedLetter] = useState("All");
 
   const filteredPoets = selectedLetter === "All"
-    ? POETS_DIRECTORY
-    : POETS_DIRECTORY.filter(p => p.letter === selectedLetter);
+    ? DIRECTORY
+    : DIRECTORY.filter(p => p.letter === selectedLetter);
 
   return (
     <PoetryShell active="poets" darkMode={darkMode} setDarkMode={setDarkMode} spacer={{ fixed: 'h-[75px]', normal: 'h-[50px] sm:h-28' }}>
