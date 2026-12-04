@@ -75,7 +75,7 @@ async function main() {
     if ((only === 'all' && mode === 'full' && new Date().getUTCHours() % 2 === 0) || only === 'people') {
       if (only === 'people') await initModels();
       console.log('▶ Biyografiler yazılıyor...');
-      await writePeople(log, deadline, chatJSON, Number(args.people || 1));
+      await writePeople(log, deadline, chatJSON, Number(args.people || (only === 'people' ? args.boost || 1 : 1)));
       console.log(`  ${log.people?.written.length || 0} biyografi: ${(log.people?.written || []).join(', ')}`);
     }
   } catch (e) {
