@@ -976,26 +976,51 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
 
   // Haberin devamını aç. Sayfa olduğu yerde (özette) kalsın, devam alttan açılsın.
   const scrollYBeforeExpandRef = useRef(0);
+  // Canlı haberin tam metni yoksa sayfa açılır açılmaz arka planda yazdırılır;
+  // okuyucu "Read full story"ye bastığında çoğu zaman hazır olur.
+  const bodyJobRef = useRef<Promise<string[] | null> | null>(null);
+  const needsBody = !!live && !live.body;
+  const loadBody = () => {
+    if (!live) return Promise.resolve(null);
+    if (!bodyJobRef.current) {
+      bodyJobRef.current = fetch('/api/story-body', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ id: live.id, lang: live.lang }),
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data?.body) throw new Error('no body');
+          const paras = String(data.body).split(/\n+/).map((p: string) => p.trim()).filter(Boolean);
+          setLiveBody(paras);
+          return paras;
+        })
+        .catch(() => {
+          bodyJobRef.current = null; // tıklanınca yeniden denensin
+          return null;
+        });
+    }
+    return bodyJobRef.current;
+  };
+  useEffect(() => {
+    if (!needsBody) return;
+    if (typeof navigator !== 'undefined' && (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))) return;
+    const t = setTimeout(() => void loadBody(), 300);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [needsBody, live?.id]);
+
   const expandStory = async () => {
     scrollYBeforeExpandRef.current = window.scrollY;
-    // Canlı haberin tam metni henüz yoksa şimdi yazdırılır (birkaç saniye sürer)
-    if (live && article.content.length === 0) {
+    if (needsBody && !liveBody) {
       if (bodyState === 'loading') return;
       setBodyState('loading');
-      try {
-        const res = await fetch('/api/story-body', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ id: live.id, lang: live.lang }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.body) throw new Error('no body');
-        setLiveBody(String(data.body).split(/\n+/).map((p: string) => p.trim()).filter(Boolean));
-        setBodyState('idle');
-      } catch {
+      const paras = await loadBody();
+      if (!paras) {
         setBodyState('error');
         return;
       }
+      setBodyState('idle');
       scrollYBeforeExpandRef.current = window.scrollY;
     }
     setIsExpanded(true);
@@ -1445,26 +1470,6 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
                   </svg>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => setIsCommentsOpen(true)}
-                  className={`flex items-center space-x-1 cursor-pointer px-2 py-1 rounded border ${
-                    darkMode
-                      ? 'bg-neutral-900 border-neutral-700 hover:text-white'
-                      : 'bg-gray-100 border-gray-300 hover:text-black'
-                  }`}
-                >
-                  <span><T k={"DISCUSS"} /></span>
-                  <span className="bg-black text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold">42</span>
-                </button>
-
-                <button type="button" className="hover:text-black flex items-center space-x-1 cursor-pointer">
-                  <span><T k={"SAVE"} /></span>
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-                  </svg>
-                </button>
               </div>
             </div>
           </section>
@@ -1589,16 +1594,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
             )}
 
             {/* HABER SONU REFERANSI */}
-            <div ref={articleEndRef} className="my-12 text-center">
-              <button
-                type="button"
-                onClick={() => setIsCommentsOpen(true)}
-                className="w-full bg-[#222] hover:bg-black text-white font-sans text-xs font-bold uppercase tracking-widest py-3 px-6 rounded transition-colors flex items-center justify-center space-x-3 cursor-pointer"
-              >
-                <span><T k={"View Discussion"} /></span>
-                <span className="bg-white text-black px-2 py-0.5 rounded-full text-[11px] font-bold">42</span>
-              </button>
-            </div>
+            <div ref={articleEndRef} className="my-12" />
           </main>
         </div>
 

@@ -46,7 +46,7 @@ async function pageText(url: string): Promise<string> {
     const host = new URL(url).hostname;
     if (BLOCKED.some((d) => host === d || host.endsWith(`.${d}`))) return '';
     const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 8000);
+    const t = setTimeout(() => ctrl.abort(), 5000);
     const res = await fetch(url, { signal: ctrl.signal, headers: { 'user-agent': 'Mozilla/5.0 (compatible; TheVexiaBot/1.0)' } });
     clearTimeout(t);
     if (!res.ok) return '';
