@@ -187,7 +187,7 @@ async function saveStory(cluster, group, ai, langs) {
     image_credit: cluster.imageCredit,
     sources: sources.filter((s, i, a) => a.findIndex((x) => x.name === s.name) === i).slice(0, 8),
     source_count: cluster.sourceCount,
-    indexable: cluster.sourceCount >= 2,
+    indexable: true,
     status: 'published',
     published_at: new Date().toISOString(),
   });
@@ -229,7 +229,7 @@ async function attachToExisting(cluster, recent) {
     await db.update(`stories?id=eq.${r.id}`, {
       sources: merged,
       source_count: count,
-      indexable: count >= 2,
+      indexable: true,
       updated_at: new Date().toISOString(),
     });
     const ids = cluster.items.map((i) => i.id).join(',');

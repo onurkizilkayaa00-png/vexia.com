@@ -2,6 +2,7 @@ import { permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { getArticleExtras, getStoryById, getStoryBySlug, getStorySlugs, type ArticleExtras, type LiveStory } from '@/app/_lib/live';
 import { ensureTranslation } from '@/app/_lib/translateStory';
+import { storyBodyWithin } from '@/app/_lib/storyBody';
 import { categoryHref } from '@/app/_lib/categoryHref';
 import type { Metadata } from 'next';
 import { localizeHref, INDEXED_LOCALES, LOCALES } from '@/app/_components/i18n';
@@ -16,6 +17,8 @@ type Props = { params: Promise<{ lang: string; id: string }> };
 
 // Robotun yazdığı haberler 5 dakikada bir tazelenir
 export const revalidate = 300;
+// Tam metin sayfa açılırken yazılabilsin
+export const maxDuration = 60;
 
 const safeDecode = (v: string) => {
   try {
@@ -30,10 +33,16 @@ const findLive = cache(async (lang: string, id: string): Promise<LiveStory | nul
   if (resolveArticle(id).known || id.startsWith('bio-')) return null;
   const story = await getStoryBySlug(lang, safeDecode(id));
   // Haber bu dilde yoksa (ör. yalnızca Türkçe yazılmış yerel haber) çevirisi şimdi yazılır
-  if (story && story.lang !== lang && (await ensureTranslation(story.id, lang))) {
-    return (await getStoryById(story.id, lang, 0)) || story;
+  let s = story;
+  if (s && s.lang !== lang && (await ensureTranslation(s.id, lang))) {
+    s = (await getStoryById(s.id, lang, 0)) || s;
   }
-  return story;
+  // Tam metin sayfanın içinde olsun (Google bütün haberi görsün; "Read full story" anında açılsın)
+  if (s && !s.body) {
+    const body = await storyBodyWithin(s.id, s.lang, 25000);
+    if (body) s = { ...s, body };
+  }
+  return s;
 });
 
 async function liveMetadata(lang: string, story: LiveStory): Promise<Metadata> {
@@ -44,8 +53,8 @@ async function liveMetadata(lang: string, story: LiveStory): Promise<Metadata> {
   const languages = Object.fromEntries(
     LOCALES.filter((l) => slugs[l] && (INDEXED_LOCALES as readonly string[]).includes(l)).map((l) => [l, localizeHref(`/article/${slugs[l]}`, l)])
   );
-  // Tek kaynaklı haberler ve henüz açılmamış diller Google'a eklenmez
-  const index = story.indexable && (INDEXED_LOCALES as readonly string[]).includes(lang);
+  // Tüm haberler Google'a açık (kapatılan bir dil olursa yalnızca o dil noindex olur)
+  const index = (INDEXED_LOCALES as readonly string[]).includes(lang);
   return {
     title,
     description,

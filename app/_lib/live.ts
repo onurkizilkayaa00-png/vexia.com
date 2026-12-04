@@ -307,8 +307,8 @@ export async function getSitemapStories(): Promise<{ id: string; updatedAt: stri
   const step = 60 * 60000;
   const since = new Date(Math.floor((Date.now() - 7 * 24 * 3600000) / step) * step).toISOString();
   const rows = await rest<{ story_id: string; lang: string; slug: string; stories: { updated_at: string } }[]>(
-    `story_translations?select=story_id,lang,slug,stories!inner(updated_at,published_at,indexable,status)` +
-      `&stories.indexable=eq.true&stories.status=eq.published&stories.published_at=gte.${since}&limit=5000`,
+    `story_translations?select=story_id,lang,slug,stories!inner(updated_at,published_at,status)` +
+      `&stories.status=eq.published&stories.published_at=gte.${since}&limit=5000`,
     3600
   );
   const byId = new Map<string, { id: string; updatedAt: string; slugs: Record<string, string> }>();
