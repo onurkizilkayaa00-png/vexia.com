@@ -1321,9 +1321,9 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
       </header>
 
       {/* Header sabitleme boşluğu */}
-      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-6" />}
+      {scrollStage === 2 ? <div className="h-[60px]" /> : <div className="h-px sm:h-6" />}
 
-      <main className="max-w-7xl mx-auto px-4 pt-[50px] sm:pt-20 pb-16 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 pt-0 sm:pt-20 pb-16 space-y-12">
 
         {/* TOP NEWS GRID (robotun haberleri varsa onlar, yoksa örnek içerik) */}
         {live?.hero ? <LiveTopGrid live={live} darkMode={darkMode} /> : (

@@ -1131,7 +1131,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                   darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
                 }`}
               >
-                <div className="transition-all duration-300 flex items-center overflow-hidden w-6 opacity-100 mr-2">
+                <div className="transition-all duration-300 hidden sm:flex items-center overflow-hidden w-6 opacity-100 mr-2">
                   <Link href="/" className="block">
                     <img src="/logo-v.png" alt="V Logo" className="w-6 h-auto object-contain cursor-pointer" />
                   </Link>
@@ -1399,7 +1399,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
           </div>
 
           {/* TOP SECTION: NARROW CONTAINER FOR TITLE */}
-          <section className="max-w-3xl mx-auto px-4 pt-10 pb-6">
+          <section className="max-w-3xl mx-auto px-4 pt-px sm:pt-10 pb-6">
             {/* BREADCRUMB: Home / Bölüm / Haber türü */}
             <nav aria-label="Breadcrumb" className="mb-4">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-sans font-bold tracking-widest uppercase">
