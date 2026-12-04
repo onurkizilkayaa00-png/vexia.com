@@ -10,12 +10,15 @@ import { useDarkMode } from '@/app/_components/useDarkMode';
 import { useLocaleRouter as useRouter } from '@/app/_components/LocaleLink';
 import { createPortal } from 'react-dom';
 import type { HomeLive, LiveStory } from '@/app/_lib/live';
+import type { MarketRow } from '@/app/_lib/markets';
 import { categoryHref, storyTag } from '@/app/_lib/categoryHref';
 // Menü, footer, arama ve sosyal medya linkleri tüm sitede tek yerden gelir.
 // Bu dosya: app/[lang]/HomeClient.tsx (veriyi app/[lang]/page.tsx sunucuda hazırlar)
 import { categories, siteLinks, socialLinks } from './category/[slug]/categoryData';
 // Poetry bölümündeki şiirler ve şiir detay adresleri (/poem/[slug])
 import { getPoem, poemHref, POETRY_HREF, POEMS_HREF, type Poem } from '@/app/_components/poetryData';
+import { HOME_POEMS_BY_LANG } from '@/app/_components/worldPoems';
+import { useLocale } from '@/app/_components/LocaleLink';
 
 // Video veritabanı (hepsi YouTube Shorts / dikey videolar)
 // Shorts kartlarının renkleri. Sırayla kullanılır, 6. renkten sonra başa döner.
@@ -970,7 +973,14 @@ function fill<T extends object>(live: LiveStory[] | undefined, samples: T[]): T[
   return samples.map((sample, i) => (l[i] ? ({ ...sample, ...liveItem(l[i]) } as T) : sample));
 }
 
-export default function Home({ live }: { live?: HomeLive }) {
+// Piyasa satırı: canlı veri varsa onu, yoksa eski değeri gösterir
+function mkt(row: MarketRow | null | undefined, price: string, change: string, path: string) {
+  if (!row) return { price, up: !change.startsWith('-'), change, path };
+  const up = row.change >= 0;
+  return { price: row.price, up, change: `${up ? '+' : ''}${row.change.toFixed(2)}%`, path: row.path || path };
+}
+
+export default function Home({ live, markets }: { live?: HomeLive; markets?: (MarketRow | null)[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
   const feedScrollRef = useRef<HTMLDivElement>(null);
@@ -993,6 +1003,19 @@ export default function Home({ live }: { live?: HomeLive }) {
         bg: SHORTS_BG[i % SHORTS_BG.length],
       }))
     : videoExplainers;
+  const mk = [
+    mkt(markets?.[0], '$67,432.12', '+2.36%', 'M0 25 L15 18 L30 22 L45 10 L60 15 L75 8 L90 12 L100 5'),
+    mkt(markets?.[1], '$3,245.18', '+1.82%', 'M0 20 L15 22 L30 15 L45 18 L60 10 L75 14 L90 7 L100 9'),
+    mkt(markets?.[2], '1.0824', '+0.21%', 'M0 22 L15 20 L30 25 L45 15 L60 19 L75 12 L90 16 L100 10'),
+    mkt(markets?.[3], '2,345.60', '-0.48%', 'M0 10 L15 15 L30 12 L45 20 L60 16 L75 22 L90 18 L100 25'),
+    mkt(markets?.[4], '82.31', '+0.73%', 'M0 24 L15 19 L30 21 L45 13 L60 17 L75 10 L90 14 L100 8'),
+  ];
+  // Poetry: her dilde o dilin klasik şiirleri
+  const pageLang = useLocale();
+  const poemSlugs = HOME_POEMS_BY_LANG[pageLang];
+  const poemsForLang = poemSlugs
+    ? homePoems.map((h, i) => ({ label: h.label, poem: (getPoem(poemSlugs[i]) as Poem) || h.poem }))
+    : homePoems;
   const latestList = fill(live?.latest, latestMostRead).map((n, i) => ({ ...n, id: i + 1 }));
   // Alt bölümler: büyük kartlar önce dolar
   const sec = live?.sections;
@@ -1863,11 +1886,11 @@ export default function Home({ live }: { live?: HomeLive }) {
                       <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Bitcoin</p>
                     </div>
                   </div>
-                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>$67,432.12</div>
-                  <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+2.36%</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>{mk[0].price}</div>
+                  <div className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${mk[0].up ? "text-emerald-600 bg-emerald-50" : "text-red-600 bg-red-50"}`}>{mk[0].change}</div>
                   <div className="w-20 text-right">
-                    <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M0 25 L15 18 L30 22 L45 10 L60 15 L75 8 L90 12 L100 5" />
+                    <svg className={`w-20 h-6 inline-block ${mk[0].up ? "text-emerald-500" : "text-red-500"}`} fill="none" stroke="currentColor" viewBox="0 0 100 30">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mk[0].path} />
                     </svg>
                   </div>
                 </div>
@@ -1880,11 +1903,11 @@ export default function Home({ live }: { live?: HomeLive }) {
                       <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Ethereum</p>
                     </div>
                   </div>
-                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>$3,245.18</div>
-                  <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+1.82%</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>{mk[1].price}</div>
+                  <div className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${mk[1].up ? "text-emerald-600 bg-emerald-50" : "text-red-600 bg-red-50"}`}>{mk[1].change}</div>
                   <div className="w-20 text-right">
-                    <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M0 20 L15 22 L30 15 L45 18 L60 10 L75 14 L90 7 L100 9" />
+                    <svg className={`w-20 h-6 inline-block ${mk[1].up ? "text-emerald-500" : "text-red-500"}`} fill="none" stroke="currentColor" viewBox="0 0 100 30">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mk[1].path} />
                     </svg>
                   </div>
                 </div>
@@ -1897,11 +1920,11 @@ export default function Home({ live }: { live?: HomeLive }) {
                       <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Euro / Dolar</p>
                     </div>
                   </div>
-                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>1.0824</div>
-                  <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+0.21%</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>{mk[2].price}</div>
+                  <div className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${mk[2].up ? "text-emerald-600 bg-emerald-50" : "text-red-600 bg-red-50"}`}>{mk[2].change}</div>
                   <div className="w-20 text-right">
-                    <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M0 22 L15 20 L30 25 L45 15 L60 19 L75 12 L90 16 L100 10" />
+                    <svg className={`w-20 h-6 inline-block ${mk[2].up ? "text-emerald-500" : "text-red-500"}`} fill="none" stroke="currentColor" viewBox="0 0 100 30">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mk[2].path} />
                     </svg>
                   </div>
                 </div>
@@ -1914,11 +1937,11 @@ export default function Home({ live }: { live?: HomeLive }) {
                       <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>GOLD / Dolar</p>
                     </div>
                   </div>
-                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>2,345.60</div>
-                  <div className="font-mono text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">-0.48%</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>{mk[3].price}</div>
+                  <div className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${mk[3].up ? "text-emerald-600 bg-emerald-50" : "text-red-600 bg-red-50"}`}>{mk[3].change}</div>
                   <div className="w-20 text-right">
-                    <svg className="w-20 h-6 text-red-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M0 10 L15 15 L30 12 L45 20 L60 16 L75 22 L90 18 L100 25" />
+                    <svg className={`w-20 h-6 inline-block ${mk[3].up ? "text-emerald-500" : "text-red-500"}`} fill="none" stroke="currentColor" viewBox="0 0 100 30">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mk[3].path} />
                     </svg>
                   </div>
                 </div>
@@ -1931,11 +1954,11 @@ export default function Home({ live }: { live?: HomeLive }) {
                       <p className={`text-[11px] ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Brent Oil</p>
                     </div>
                   </div>
-                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>82.31</div>
-                  <div className="font-mono text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+0.73%</div>
+                  <div className={`text-right font-mono text-sm font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>{mk[4].price}</div>
+                  <div className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${mk[4].up ? "text-emerald-600 bg-emerald-50" : "text-red-600 bg-red-50"}`}>{mk[4].change}</div>
                   <div className="w-20 text-right">
-                    <svg className="w-20 h-6 text-emerald-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 100 30">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M0 24 L15 19 L30 21 L45 13 L60 17 L75 10 L90 14 L100 8" />
+                    <svg className={`w-20 h-6 inline-block ${mk[4].up ? "text-emerald-500" : "text-red-500"}`} fill="none" stroke="currentColor" viewBox="0 0 100 30">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mk[4].path} />
                     </svg>
                   </div>
                 </div>
@@ -1969,14 +1992,14 @@ export default function Home({ live }: { live?: HomeLive }) {
               </div>
 
               <div className="space-y-4">
-                {homePoems.map(({ label, poem }) => (
+                {poemsForLang.map(({ label, poem }) => (
                   <Link
                     key={poem.slug}
                     href={poemHref(poem.slug)}
                     className={`group block p-5 border rounded-none space-y-3 transition-colors ${darkMode ? "bg-neutral-900 border-neutral-800 text-[#f3f1ee] hover:border-neutral-600" : "bg-[#f7f7f7] border-gray-200 text-gray-900 hover:border-gray-400"}`}
                   >
                     <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">
-                      {label}
+                      <T k={label} />
                     </span>
                     <h3 className={`text-xl font-serif italic font-normal leading-snug group-hover:text-red-600 transition-colors ${darkMode ? "text-white" : "text-gray-900"}`}>
                       &ldquo;{poem.title}&rdquo;
@@ -1985,7 +2008,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                       {poem.lines}
                     </p>
                     <p className={`font-mono text-[10px] font-bold uppercase pt-1 ${darkMode ? "text-neutral-400" : "text-gray-900"}`}>
-                      BY {poem.poet}
+                      <T k={"BY"} /> {poem.poet}
                     </p>
                   </Link>
                 ))}

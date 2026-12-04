@@ -1,3 +1,4 @@
+import { WORLD_POEMS } from './worldPoems';
 // Şiir bölümünün ortak verisi: Poetry, Poems, Poets sayfaları + şiir detay (/poem/[slug]) + şair profili (/poet/[slug])
 // Bu dosya: app/_components/poetryData.ts
 // Yeni şiir eklemek için POETRY_COLLECTION'a, yeni şair eklemek için POETS_DIRECTORY'ye kayıt ekle.
@@ -256,7 +257,7 @@ export type Poet = {
 export const ALL_POEMS: Poem[] = (() => {
   const list: Poem[] = [];
   const seen = new Set<string>();
-  for (const p of POETRY_COLLECTION) {
+  for (const p of [...POETRY_COLLECTION, ...WORLD_POEMS]) {
     if (seen.has(p.slug)) continue;
     seen.add(p.slug);
     list.push({
