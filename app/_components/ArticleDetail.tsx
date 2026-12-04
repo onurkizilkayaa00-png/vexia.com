@@ -14,7 +14,7 @@ import { createPortal } from 'react-dom';
 // Bu dosya: app/_components/ArticleDetail.tsx
 //  - app/article/[id]/page.tsx    -> <ArticleDetail articleId={id} />
 //  - app/biography/[slug]/page.tsx -> <ArticleDetail bioSlug={slug} />
-import { getBiography } from '@/app/[lang]/category/[slug]/categoryData';
+import { getBiography, type PersonBiography } from '@/app/[lang]/category/[slug]/categoryData';
 // Haber verileri ayrı dosyada (sunucu da Google başlıkları için kullanıyor)
 import { resolveArticle, sectionFor, type ArticleRecord } from './articleData';
 // Robotun yazdığı haberler (veritabanından gelir)
@@ -859,7 +859,7 @@ function ShortsModal({
   );
 }
 
-export default function ArticleDetail({ articleId, bioSlug, live, extras }: { articleId?: string; bioSlug?: string; live?: LiveStory; extras?: ArticleExtras }) {
+export default function ArticleDetail({ articleId, bioSlug, bioData, live, extras }: { articleId?: string; bioSlug?: string; bioData?: PersonBiography; live?: LiveStory; extras?: ArticleExtras }) {
   const id = bioSlug ? `biography-${bioSlug}` : articleId || 'america-is-now-an-ally-of-russia';
   const router = useRouter();
   const ui = useT();
@@ -888,7 +888,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
   const videoScrollRef = useRef<HTMLDivElement>(null);
 
   // Biyografi sayfası mı? (/biography/[slug])
-  const bio = bioSlug ? getBiography(bioSlug) : null;
+  const bio = bioData || (bioSlug ? getBiography(bioSlug) : null);
   const bioArticle: ArticleRecord | null = bio
     ? {
         category: `BIOGRAPHY · ${bio.person.label}`,

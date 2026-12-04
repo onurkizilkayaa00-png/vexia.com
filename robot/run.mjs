@@ -7,6 +7,7 @@
 // Komut satırı seçenekleri:
 //   --only=news     sadece haberler
 //   --only=shorts   sadece YouTube Shorts
+//   --only=people   sadece biyografiler (--people=3 ile kaç kişi)
 //   --minutes=6     en fazla kaç dakika çalışsın (varsayılan 6)
 //   --boost=5       ilk doldurma: her gruptan 5 kat haber yazar
 
@@ -14,6 +15,7 @@ import { db, syncSources } from './lib/db.mjs';
 import { initModels, usage, chatJSON } from './lib/ai.mjs';
 import { collect, writeStories } from './lib/news.mjs';
 import { collectShorts, translateShorts } from './lib/shorts.mjs';
+import { writePeople } from './lib/people.mjs';
 import { SOURCES } from './sources.mjs';
 import { CHANNELS } from './channels.mjs';
 
@@ -67,6 +69,14 @@ async function main() {
       console.log('▶ Shorts başlıkları çevriliyor...');
       await translateShorts(log, deadline, chatJSON, boost > 1 ? 300 : 60);
       console.log(`  ${log.shorts.translated || 0} başlık çevrildi`);
+    }
+
+    // Gündemdeki isimlerin biyografileri: iki saatte bir 1 kişi (kalan kotayı kullanır)
+    if ((only === 'all' && mode === 'full' && new Date().getUTCHours() % 2 === 0) || only === 'people') {
+      if (only === 'people') await initModels();
+      console.log('▶ Biyografiler yazılıyor...');
+      await writePeople(log, deadline, chatJSON, Number(args.people || 1));
+      console.log(`  ${log.people?.written.length || 0} biyografi: ${(log.people?.written || []).join(', ')}`);
     }
   } catch (e) {
     log.errors.push(`genel: ${e.message}`);

@@ -5,6 +5,7 @@ import CategoryTemplate from './CategoryTemplate';
 import { categoryContent, type CategoryContent } from './categoryData';
 import { getCategoryLive } from '@/app/_lib/categoryLive';
 import { fillVideos, makeTaker } from '@/app/_lib/liveFill';
+import { getPagePerson } from '@/app/_lib/people';
 import { breadcrumbLd, ldJson } from '@/app/_components/seo';
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -38,7 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // Örnek kutuları sırayla robotun haberleriyle doldur: manşet, yanlar, öne çıkan, trend, bloklar
 async function withLive(content: CategoryContent, slug: string, lang: string): Promise<CategoryContent> {
-  const live = await getCategoryLive(slug, lang);
+  const [live, person] = await Promise.all([getCategoryLive(slug, lang), getPagePerson(slug, lang)]);
+  // Kişi kutusu: gündemdeki gerçek isim (robotun yazdığı biyografi)
+  if (person) content = { ...content, person };
   if (!live.stories.length && !live.shorts.length) return content;
   const t = makeTaker(live.stories);
   const hero = t.one(content.top.hero);

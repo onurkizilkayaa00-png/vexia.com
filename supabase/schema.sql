@@ -118,3 +118,24 @@ create policy "public read translations" on public.story_translations
 drop policy if exists "public read shorts" on public.shorts;
 create policy "public read shorts" on public.shorts
   for select to anon, authenticated using (true);
+
+-- Gündemdeki isimlerin biyografileri (robot yazar, site okur)
+create table if not exists public.people (
+  slug        text primary key,
+  name        text not null,
+  wiki_title  text unique,
+  wiki_url    text,
+  image_url   text,
+  born        text,
+  country     text,
+  category    text not null default 'world',
+  bios        jsonb not null,             -- { "en": {name, role, summary, body}, "tr": {...}, ... }
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+create index if not exists people_recent_idx on public.people (category, created_at desc);
+alter table public.people enable row level security;
+drop policy if exists "people are public" on public.people;
+create policy "people are public" on public.people for select using (true);
+grant select on public.people to anon, authenticated;
+grant all on public.people to service_role;

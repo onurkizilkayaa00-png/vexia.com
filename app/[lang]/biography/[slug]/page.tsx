@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import ArticleDetail from '@/app/_components/ArticleDetail';
+import { getPersonBiography } from '@/app/_lib/people';
 import { allBiographySlugs, getBiography } from '../../category/[slug]/categoryData';
 import { breadcrumbLd, ldJson } from '@/app/_components/seo';
 
@@ -12,8 +13,9 @@ type Props = { params: Promise<{ lang: string; slug: string }> };
 
 const SITE_URL = 'https://www.thevexia.com';
 
-// Sadece categoryData.ts içinde tanımlı kişilerin sayfaları oluşturulur; diğer adresler 404 verir.
-export const dynamicParams = false;
+// categoryData.ts'deki kişiler önceden oluşturulur; robotun yazdığı biyografiler (people tablosu) ilk istekte açılır.
+export const dynamicParams = true;
+export const revalidate = 600;
 
 export function generateStaticParams() {
   return allBiographySlugs().map((slug) => ({ slug }));
@@ -28,8 +30,8 @@ function shorten(text: string, max = 155) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const bio = getBiography(slug);
+  const { slug, lang } = await params;
+  const bio = getBiography(slug) || (await getPersonBiography(slug, lang));
   if (!bio) return {};
 
   const name = bio.person.name;
@@ -58,8 +60,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BiographyPage({ params }: Props) {
-  const { slug } = await params;
-  const bio = getBiography(slug);
+  const { slug, lang } = await params;
+  const fromDb = getBiography(slug) ? null : await getPersonBiography(slug, lang);
+  const bio = getBiography(slug) || fromDb;
   if (!bio) notFound();
 
   // Google'ın kişiyi tanıması için yapılandırılmış veri (Person şeması)
@@ -86,7 +89,7 @@ export default async function BiographyPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: ldJson([jsonLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Biographies', path: '/category/biographies' }, { name: bio.person.name, path: `/biography/${slug}` }])]) }}
       />
-      <ArticleDetail bioSlug={slug} />
+      <ArticleDetail bioSlug={slug} bioData={fromDb || undefined} />
     </>
   );
 }

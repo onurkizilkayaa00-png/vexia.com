@@ -1,4 +1,5 @@
 'use client';
+import type { Person } from '../[slug]/categoryData';
 
 import T from '@/app/_components/T';
 import React, { useRef, useState } from 'react';
@@ -110,7 +111,7 @@ const trendingSeries = [
   { id: "ts-3", title: "House of the Dragon Season 3 Casting Announcements", tag: "WARNER BROS", img: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=800&q=80" }
 ];
 
-export default function TvSeriesPage({ live = [], shorts = [] }: { live?: LiveStory[]; shorts?: LiveShort[] }) {
+export default function TvSeriesPage({ live = [], shorts = [], person }: { live?: LiveStory[]; shorts?: LiveShort[]; person?: Person | null }) {
   // Sırayla: manşet, sol 2, sağ 2, trendler, bloklar; videolar robotun Shorts listesinden
   const t = makeTaker(live);
   const top = {
@@ -343,27 +344,27 @@ export default function TvSeriesPage({ live = [], shorts = [] }: { live?: LiveSt
 
           {/* CARD 3: Haftanın ismi (satır yüksekliğini etkilemez, diğer kartların yüksekliğine uyar) */}
           <Link
-            href={starOfWeek.href}
-            aria-label={`${starOfWeek.name} biography`}
+            href={person ? `/biography/${person.slug}` : starOfWeek.href}
+            aria-label={`${(person?.name || starOfWeek.name)} biography`}
             className={`group block lg:col-span-3 relative rounded-2xl border transition-shadow hover:shadow-md ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}
           >
             <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
-                  ★ <T k={"TV STAR OF THE WEEK"} />
+                  ★ {person ? person.label : <T k={"TV STAR OF THE WEEK"} />}
                 </span>
                 <img 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
-                  alt="Pedro Pascal" 
+                  src={person?.img || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"} 
+                  alt={person?.alt || "Pedro Pascal"} 
                   className="w-full h-[190px] object-cover object-[center_35%] group-hover:opacity-90 transition-opacity" 
                 />
               </div>
 
               <div className="text-center space-y-1.5">
-                <h3 className={`text-[24px] font-normal group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{starOfWeek.name}</h3>
-                <p className="text-xs font-mono text-[#a100ff] font-semibold">Lead Actor</p>
+                <h3 className={`text-[24px] font-normal group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{(person?.name || starOfWeek.name)}</h3>
+                <p className="text-xs font-mono text-[#a100ff] font-semibold">{person ? person.role : <>Lead Actor</>}</p>
                 <p className={`text-[13px] leading-snug line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-                  Captivating audiences worldwide across major television hits like The Last of Us and The Mandalorian...
+                  {person ? person.bio : <>Captivating audiences worldwide across major television hits like The Last of Us and The Mandalorian...</>}
                 </p>
               </div>
 

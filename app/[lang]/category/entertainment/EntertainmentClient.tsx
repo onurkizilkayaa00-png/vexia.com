@@ -1,4 +1,5 @@
 'use client';
+import type { Person } from '../[slug]/categoryData';
 
 import T from '@/app/_components/T';
 import React, { useState } from 'react';
@@ -59,7 +60,7 @@ const trendsFeatured = [
   { id: "tr-3", title: "Inside the Making of Dune: Part Two FX Secrets", tag: "BEHIND THE SCENES", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" }
 ];
 
-export default function EntertainmentPage({ live = [] }: { live?: LiveStory[] }) {
+export default function EntertainmentPage({ live = [], person }: { live?: LiveStory[]; person?: Person | null }) {
   // Sırayla: manşet, sol 2, sağ 2, trendler, bloklar
   const t = makeTaker(live);
   const top = {
@@ -216,27 +217,27 @@ export default function EntertainmentPage({ live = [] }: { live?: LiveStory[] })
 
           {/* CARD 3: Haftanın ismi (satır yüksekliğini etkilemez, diğer kartların yüksekliğine uyar) */}
           <Link
-            href={actorOfWeek.href}
-            aria-label={`${actorOfWeek.name} biography`}
+            href={person ? `/biography/${person.slug}` : actorOfWeek.href}
+            aria-label={`${(person?.name || actorOfWeek.name)} biography`}
             className={`group block lg:col-span-3 relative rounded-2xl border transition-shadow hover:shadow-md ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-[#fbf8ff] border-[#efe6fb]"}`}
           >
             <div className="lg:absolute lg:inset-0 p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest block text-[#a100ff]">
-                  ★ <T k={"ACTOR OF THE WEEK"} />
+                  ★ {person ? person.label : <T k={"ACTOR OF THE WEEK"} />}
                 </span>
                 <img 
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
-                  alt="Timothée Chalamet" 
+                  src={person?.img || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"} 
+                  alt={person?.alt || "Timothée Chalamet"} 
                   className="w-full h-[190px] object-cover object-[center_35%] group-hover:opacity-90 transition-opacity" 
                 />
               </div>
 
               <div className="text-center space-y-1.5">
-                <h3 className={`text-[24px] font-normal group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{actorOfWeek.name}</h3>
-                <p className="text-xs font-mono text-[#a100ff] font-semibold">Actor &amp; Producer</p>
+                <h3 className={`text-[24px] font-normal group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>{(person?.name || actorOfWeek.name)}</h3>
+                <p className="text-xs font-mono text-[#a100ff] font-semibold">{person ? person.role : <>Actor &amp; Producer</>}</p>
                 <p className={`text-[13px] leading-snug line-clamp-3 pt-1 ${darkMode ? "text-neutral-400" : "text-gray-600"}`}>
-                  Rising to fame with Call Me by Your Name, the star has solidified his lead status in Hollywood with Wonka and Dune: Part Two...
+                  {person ? person.bio : <>Rising to fame with Call Me by Your Name, the star has solidified his lead status in Hollywood with Wonka and Dune: Part Two...</>}
                 </p>
               </div>
 
