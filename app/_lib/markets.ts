@@ -1,10 +1,10 @@
-// Ana sayfadaki piyasa kutusu için güncel fiyatlar (yalnızca sunucuda, 5 dakikada bir yenilenir).
+// Ana sayfadaki piyasa kutusu için güncel fiyatlar (yalnızca sunucuda, 10 dakikada bir yenilenir).
 // Kripto: CoinGecko · Döviz, altın, petrol: Yahoo Finance (anahtar gerekmez).
 // Bir kaynak yanıt vermezse o satır boş döner ve sayfa eski değeri gösterir.
 
 export type MarketRow = { price: string; change: number; path: string };
 
-const REVALIDATE = 300;
+const REVALIDATE = 600; // 10 dakika
 
 // Son fiyatlardan 100x30'luk küçük grafik çizgisi
 function sparkPath(values: number[]): string {

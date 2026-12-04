@@ -99,7 +99,7 @@ export const WORLD_POEMS: WorldPoem[] = [
     id: 'w-ar-3', title: 'قفا نبك', poet: 'امرؤ القيس', slug: 'qifa-nabki', theme: 'المعلقات', readTime: '٣ د',
     lines: 'قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ\nبِسِقطِ اللِوى بَينَ الدَخولِ فَحَومَلِ',
   },
-  // ---------------- 2. set (12 saatte bir dönüşümlü) ----------------
+  // ---------------- 2. set (günlük dönüşümlü) ----------------
   {
     id: 'w-tr-4', title: 'Aşk Neyledi', poet: 'Yunus Emre', slug: 'ask-neyledi', theme: 'Aşk', readTime: '1 dk',
     lines: 'Ben yürürüm yane yane\nAşk boyadı beni kane\nNe âkilem ne divane\nGel gör beni aşk neyledi',
@@ -175,7 +175,7 @@ export const WORLD_POEMS: WorldPoem[] = [
 ];
 
 // Her dilde ana sayfada gösterilecek 3 şiir (İngilizce mevcut seçki HomeClient.tsx içinde)
-// 3'erli setler halinde; ana sayfa 12 saatte bir sonraki sete geçer
+// 3'erli setler halinde; ana sayfa her gün sonraki sete geçer
 export const HOME_POEMS_BY_LANG: Record<string, string[]> = {
   tr: ['bana-seni-gerek-seni', 'istiklal-marsi', 'dertli-dolap', 'ask-neyledi', 'canakkale-sehitlerine', 'sordum-sari-cicege'],
   de: ['wandrers-nachtlied', 'der-panther', 'die-lorelei', 'erlkoenig', 'mondnacht', 'an-die-freude'],
@@ -185,9 +185,9 @@ export const HOME_POEMS_BY_LANG: Record<string, string[]> = {
   ar: ['aatini-al-nay', 'al-khayl-wal-layl', 'qifa-nabki', 'ala-qadr-ahl-al-azm', 'qum-lil-muallim', 'al-lugha-al-arabiya'],
 };
 
-// 12 saatlik dönem numarası (sunucuda hesaplanır, sayfaya verilir)
+// Günlük dönem numarası: şiirler 24 saatte bir değişir (sunucuda hesaplanır, sayfaya verilir)
 export function poemPeriod(now = Date.now()) {
-  return Math.floor(now / (12 * 3600000));
+  return Math.floor(now / (24 * 3600000));
 }
 
 // Ana sayfadaki 3 şiir: diğer dillerde setler sırayla, İngilizcede koleksiyondan sırayla

@@ -76,8 +76,6 @@ export const SOURCES = [
   // ---------------- Türkiye (Türkçe) ----------------
   { name: 'NTV', site: 'https://www.ntv.com.tr', feed: 'https://www.ntv.com.tr/gundem.rss', lang: 'tr', scope: 'local', category: 'world' },
   { name: 'Hürriyet', site: 'https://www.hurriyet.com.tr', feed: 'https://www.hurriyet.com.tr/rss/gundem', lang: 'tr', scope: 'local', category: 'world' },
-  { name: 'BBC Türkçe', site: 'https://www.bbc.com/turkce', feed: 'https://feeds.bbci.co.uk/turkce/rss.xml', lang: 'tr', scope: 'local', category: 'world' },
-  { name: 'DW Türkçe', site: 'https://www.dw.com/tr', feed: 'https://rss.dw.com/rdf/rss-tur-all', lang: 'tr', scope: 'local', category: 'world' },
   { name: 'CNN Türk', site: 'https://www.cnnturk.com', feed: 'https://www.cnnturk.com/feed/rss/all/news', lang: 'tr', scope: 'local', category: 'world' },
   { name: 'TRT Haber', site: 'https://www.trthaber.com', feed: 'https://www.trthaber.com/sondakika.rss', lang: 'tr', scope: 'local', category: 'world' },
   { name: 'Anadolu Ajansı', site: 'https://www.aa.com.tr/tr', feed: 'https://www.aa.com.tr/tr/rss/default?cat=guncel', lang: 'tr', scope: 'local', category: 'world' },

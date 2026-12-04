@@ -180,6 +180,15 @@ const SECTION_RULES: [keyof HomeSections, number, (s: LiveStory) => boolean][] =
 function splitSections(pool: LiveStory[], used: Set<string>, usedImages = new Set<string>()): HomeSections {
   const out = { fashionWomen: [], fashionMen: [], entertainment: [], feed: [], lifestyle: [], economy: [], human: [] } as HomeSections;
   const ordered = [...pool.filter((s) => s.image), ...pool.filter((s) => !s.image)];
+  // İnsan hikâyeleri: günün 5 hikâyesi (en son yazılan 5), gün boyu aynı kalır
+  const humanBatch = pool
+    .filter((s) => s.scope === 'human')
+    .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
+    .slice(0, 5);
+  for (const s of humanBatch) {
+    out.human.push(s);
+    used.add(s.id);
+  }
   for (const [key, max, rule] of SECTION_RULES) {
     for (const s of ordered) {
       if (s.scope === 'human' && key !== 'human') continue;

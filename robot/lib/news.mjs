@@ -24,9 +24,10 @@ const CATEGORIES = [
 
 // Her çalıştırmada en fazla kaç yeni haber yazılacağı
 // Saatlik yazım kotası. Ücretsiz yapay zekâ sınırı içinde kalmak için yerel diller her saat 3'er 3'er döner.
-const QUOTA = { world: 2, entertainment: 2, economy: 1, tech: 1, lifestyle: 1, science: 1, local: 1 };
-const LOCALS_PER_RUN = 3;
-const HUMAN_PER_DAY = 5; // insan hikâyeleri: günde toplam 5
+// Tur başına kota (turlar yarım saatte bir: :17 ve :47)
+const QUOTA = { world: 1, entertainment: 1, economy: 1, tech: 1, local: 1 };
+const LOCALS_PER_RUN = 2;
+const HUMAN_PER_DAY = 5; // insan hikâyeleri: günde bir kez 5 tane
 
 // ---------------------------------------------------------------- 1) Toplama
 export async function collect(sources, sourceIds, log) {
@@ -258,35 +259,33 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   // Grupları sırala: dünya, magazin, sonra yerel diller (her saat farklı dil öne geçer)
   const hour = new Date().getUTCHours();
   const flash = mode === 'flash';
-  // Yerel sürümler (8 ülke) her turda sırayla 3'er 3'er (flaş turda 2'şer) döner
-  const half = mode === 'flash' ? 1 : 0;
-  const localsPerRun = boost > 1 ? LOCAL_EDITIONS.length : flash ? 2 : LOCALS_PER_RUN;
+  // Her yarım saatte bir tur: :17 tam tur, :47 flaş tur. İkisi de manşet bölgesini yeniler.
+  // Yerel sürümler (8 ülke) her turda sırayla 2'şer döner -> her ülke ~2 saatte bir yeni manşet
+  const half = flash ? 1 : 0;
+  const localsPerRun = boost > 1 ? LOCAL_EDITIONS.length : LOCALS_PER_RUN;
   const turn = (hour * 2 + half) * localsPerRun;
   const locals = LOCAL_EDITIONS.map((_, i) => LOCAL_EDITIONS[(i + turn) % LOCAL_EDITIONS.length]).slice(0, localsPerRun);
-  // Yarım saatlik "flaş" tur: yalnızca manşet bölgesi (2 dünya, 1 magazin, 2 yerel)
-  const flashGroups = [
-    { key: 'world', scope: 'world', lang: 'en', langs: ALL_LANGS, quota: 2, defaultCategory: 'world' },
-    { key: 'entertainment', scope: 'entertainment', lang: 'en', langs: ALL_LANGS, quota: 1, defaultCategory: 'entertainment' },
-    ...locals.map((e) => ({ key: `local:${e.country}`, scope: 'local', lang: e.lang, country: e.country, langs: [e.lang], quota: QUOTA.local, defaultCategory: 'world' })),
-  ];
-  // Yaşam ve bilim saat başı dönüşümlü (kota tasarrufu)
-  const odd = hour % 2 === 1;
-  const fullGroups = [
+  const localGroups = locals.map((e) => ({ key: `local:${e.country}`, scope: 'local', lang: e.lang, country: e.country, langs: [e.lang], quota: QUOTA.local, defaultCategory: 'world' }));
+  // Manşet bölgesi (her iki turda): 1 dünya, 1 magazin, 2 yerel
+  const headGroups = [
     { key: 'world', scope: 'world', lang: 'en', langs: ALL_LANGS, quota: QUOTA.world, defaultCategory: 'world' },
     { key: 'entertainment', scope: 'entertainment', lang: 'en', langs: ALL_LANGS, quota: QUOTA.entertainment, defaultCategory: 'entertainment' },
+  ];
+  // 6 saatte bir: yaşam, bilim, kadın modası, erkek modası (her biri farklı saatte)
+  const every6 = (slot) => boost > 1 || hour % 6 === slot ? 1 : 0;
+  // İnsan hikâyeleri: günde bir kez 5 tane birden (son 22 saatte hiç yazılmadıysa)
+  const humanToday = recentRaw.filter((r) => r.scope === 'human' && Date.now() - new Date(r.published_at).getTime() < 22 * 3600000).length;
+  const flashGroups = [...headGroups, ...localGroups];
+  const fullGroups = [
+    ...headGroups,
     { key: 'economy', scope: 'world', categories: ['economy'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.economy, defaultCategory: 'economy' },
     { key: 'tech', scope: 'world', categories: ['tech'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.tech, defaultCategory: 'tech' },
-    { key: 'lifestyle', scope: 'world', categories: ['lifestyle', 'travel', 'health'], lang: 'en', langs: ALL_LANGS, quota: boost > 1 || !odd ? QUOTA.lifestyle : 0, defaultCategory: 'lifestyle' },
-    { key: 'science', scope: 'world', categories: ['science'], lang: 'en', langs: ALL_LANGS, quota: boost > 1 || odd ? QUOTA.science : 0, defaultCategory: 'science' },
-    // Moda: her saat biri (kadın / erkek dönüşümlü)
-    { key: 'fashion-women', scope: 'world', categories: ['fashion-women'], lang: 'en', langs: ALL_LANGS, quota: boost > 1 || odd ? 1 : 0, forceCategory: 'fashion-women', defaultCategory: 'lifestyle' },
-    { key: 'fashion-men', scope: 'world', categories: ['fashion-men'], lang: 'en', langs: ALL_LANGS, quota: boost > 1 || !odd ? 1 : 0, forceCategory: 'fashion-men', defaultCategory: 'lifestyle' },
-    {
-      key: 'human', scope: 'human', lang: 'en', langs: ALL_LANGS, defaultCategory: 'lifestyle',
-      // Son 24 saatte yazılanlar sayılır; saatte en fazla 1 (ilk doldurmada 5)
-      limit: Math.max(0, Math.min(boost > 1 ? HUMAN_PER_DAY : 1, HUMAN_PER_DAY - recentRaw.filter((r) => r.scope === 'human' && Date.now() - new Date(r.published_at).getTime() < 24 * 3600000).length)),
-    },
-    ...locals.map((e) => ({ key: `local:${e.country}`, scope: 'local', lang: e.lang, country: e.country, langs: [e.lang], quota: QUOTA.local, defaultCategory: 'world' })),
+    { key: 'lifestyle', scope: 'world', categories: ['lifestyle', 'travel', 'health'], lang: 'en', langs: ALL_LANGS, quota: every6(0), defaultCategory: 'lifestyle' },
+    { key: 'science', scope: 'world', categories: ['science'], lang: 'en', langs: ALL_LANGS, quota: every6(1), defaultCategory: 'science' },
+    { key: 'fashion-women', scope: 'world', categories: ['fashion-women'], lang: 'en', langs: ALL_LANGS, quota: every6(2), forceCategory: 'fashion-women', defaultCategory: 'lifestyle' },
+    { key: 'fashion-men', scope: 'world', categories: ['fashion-men'], lang: 'en', langs: ALL_LANGS, quota: every6(3), forceCategory: 'fashion-men', defaultCategory: 'lifestyle' },
+    { key: 'human', scope: 'human', lang: 'en', langs: ALL_LANGS, defaultCategory: 'lifestyle', limit: humanToday === 0 ? HUMAN_PER_DAY : 0 },
+    ...localGroups,
   ];
   const groups = flash ? flashGroups : fullGroups;
 

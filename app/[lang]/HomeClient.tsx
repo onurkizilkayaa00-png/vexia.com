@@ -1022,7 +1022,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
   ];
   // Poetry: her dilde o dilin klasik şiirleri
   const pageLang = useLocale();
-  // 12 saatte bir değişen 3 şiir (sunucu seçer); yoksa sabit seçki
+  // Her gün değişen 3 şiir (sunucu seçer); yoksa sabit seçki
   const chosen = poems?.length ? poems : HOME_POEMS_BY_LANG[pageLang];
   const poemsForLang = chosen
     ? homePoems.map((h, i) => ({ label: h.label, poem: (getPoem(chosen[i]) as Poem) || h.poem }))
