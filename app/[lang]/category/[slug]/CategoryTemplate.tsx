@@ -458,7 +458,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                   <img
                     src={video.img}
                     alt={video.title}
-                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 mix-blend-overlay contrast-125"
                   />
 
                   <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center space-x-2">

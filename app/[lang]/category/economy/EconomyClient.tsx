@@ -2828,7 +2828,7 @@ export default function EconomyClient({ country, live = [] }: { country: string;
                   className="flex-none w-[150px] sm:w-[220px] cursor-pointer group/card"
                 >
                   <div className={`h-[240px] sm:h-[350px] relative rounded-lg overflow-hidden shadow-sm ${v.bg}`}>
-                  <img src={v.img} alt={v.title} className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" />
+                  <img src={v.img} alt={v.title} className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 mix-blend-overlay contrast-125" />
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-2 text-white">
                     <div className="w-6 h-6 bg-white/30 rounded-full flex items-center justify-center">
                       <svg className="w-3.5 h-3.5 fill-current text-white ml-0.5" viewBox="0 0 24 24">

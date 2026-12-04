@@ -1755,7 +1755,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                   <img
                     src={video.img}
                     alt={video.title}
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 mix-blend-overlay contrast-125"
                   />
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
