@@ -64,3 +64,23 @@ export async function imageWidth(url, timeout = 8000) {
     clearTimeout(t);
   }
 }
+
+// Genişlik + dosya boyutu; manşete uygun mu (en az 900 px ve bulanık değil)
+export async function isSharpImage(url, timeout = 8000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const res = await fetch(url, { headers: { range: 'bytes=0-131071' }, signal: ctrl.signal });
+    if (!res.ok || !res.body) return false;
+    const total = Number((res.headers.get('content-range') || '').split('/')[1]) || Number(res.headers.get('content-length')) || 0;
+    const buf = Buffer.from(await res.arrayBuffer());
+    const width = parseWidth(buf);
+    const bytes = total || buf.length;
+    if (width < 900) return false;
+    return bytes >= Math.round(70000 * (width / 1200) ** 2);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(t);
+  }
+}

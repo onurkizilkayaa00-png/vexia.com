@@ -36,13 +36,23 @@ export function parseWidth(b: Uint8Array): number {
   return 0;
 }
 
-export async function imageWidth(url: string): Promise<number> {
+// Genişlik ve dosya boyutu (bayt). Bulanık / büyütülmüş görseller çok küçük dosyalardır.
+export async function imageInfo(url: string): Promise<{ width: number; bytes: number }> {
   try {
     const res = await fetch(url, { headers: { range: 'bytes=0-131071' }, next: { revalidate: 86400 }, signal: AbortSignal.timeout(6000) });
-    if (!res.ok) return 0;
+    if (!res.ok) return { width: 0, bytes: 0 };
+    const total = Number((res.headers.get('content-range') || '').split('/')[1]) || Number(res.headers.get('content-length')) || 0;
     const buf = new Uint8Array(await res.arrayBuffer());
-    return parseWidth(buf);
+    return { width: parseWidth(buf), bytes: total || buf.length };
   } catch {
-    return 0;
+    return { width: 0, bytes: 0 };
   }
+}
+
+// Manşete uygun mu: en az 900 px genişlik ve genişliğe göre yeterli dosya boyutu (1200 px için ~70 KB)
+export async function isSharpImage(url: string): Promise<boolean> {
+  const { width, bytes } = await imageInfo(url);
+  if (width < 900) return false;
+  const minBytes = Math.round(70000 * (width / 1200) ** 2);
+  return bytes >= minBytes;
 }

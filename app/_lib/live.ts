@@ -1,4 +1,4 @@
-import { imageWidth } from './imageSize';
+import { isSharpImage } from './imageSize';
 
 // Robotun yazdığı haberleri ve Shorts videolarını Supabase'den okur (yalnızca sunucuda çalışır).
 // Vercel ortam değişkenleri: SUPABASE_URL ve SUPABASE_PUBLISHABLE_KEY.
@@ -225,14 +225,14 @@ export async function getHomeLive(lang: string, country?: string): Promise<HomeL
   const fresh = (l: LiveStory[]) => l.filter((s) => Date.now() - new Date(s.publishedAt).getTime() < 6 * 3600000);
   // Yerel manşet: son 6 saatin en yeni yerel haberi (yeni haber gelince manşet hemen değişir)
   const newest = (l: LiveStory[]) => [...l].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
-  // Manşet görseli net olmalı: en az 900 px genişliğinde ilk aday seçilir (yoksa eski kurala döner)
+  // Manşet görseli net olmalı: en az 900 px genişlikte ve bulanık olmayan (dosyası yeterince büyük) ilk aday
   // Sıra: ülkenin son 6 saatteki haberleri, sonra ülkenin son 24 saati (anlık olmasa da net görselli ülke haberi), sonra dünya
   const candidates = [...withImage(newest(fresh(local))), ...withImage(newest(local)), ...withImage(fresh(world)), ...withImage(world)]
     .filter((s, i, a) => a.findIndex((x) => x.id === s.id) === i)
     .slice(0, 10);
   let hero: LiveStory | null = null;
   for (const c of candidates) {
-    if ((await imageWidth(c.image as string)) >= 900) {
+    if (await isSharpImage(c.image as string)) {
       hero = c;
       break;
     }
