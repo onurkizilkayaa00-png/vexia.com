@@ -91,7 +91,7 @@ export default function PoetryShell({
     <div className={`min-h-screen font-sans selection:bg-red-600 selection:text-white transition-colors duration-300 ${darkMode ? "bg-[#0a0a0b] text-[#f3f1ee]" : "bg-white text-gray-900"}`}>
 
       {/* 1. ÜST SİYAH ŞERİT */}
-      <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
+      <div className={`w-full h-[3px] fixed top-0 left-0 z-50 ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}></div>
 
       {/* 2. HEADER */}
       <header
@@ -109,7 +109,7 @@ export default function PoetryShell({
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
 
             {/* SOL KISIM */}
-            <div className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 ${menuOpen ? "z-30" : "z-10"} font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
+            <div className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 ${menuOpen ? "z-30" : "z-10"} has-[[aria-expanded=true]]:z-40 font-sans ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}>
               <div
                 className={`transition-all duration-300 flex items-center overflow-hidden ${
                   scrollStage === 2 ? "w-6 opacity-100 mr-2" : "w-0 opacity-0 pointer-events-none"

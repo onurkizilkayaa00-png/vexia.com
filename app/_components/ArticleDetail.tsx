@@ -1109,7 +1109,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
       }`}
     >
       {/* 1. ÜST SİYAH ŞERİT */}
-      <div className="w-full bg-black text-white h-[3px] fixed top-0 left-0 z-50"></div>
+      <div className={`w-full h-[3px] fixed top-0 left-0 z-50 ${darkMode ? "bg-[#0a0a0b]" : "bg-white"}`}></div>
 
       {/* BLURRED BACKGROUND CONTAINER WHEN COMMENTS OPEN */}
       <div className={`transition-all duration-300 ${isCommentsOpen ? 'filter blur-md pointer-events-none select-none' : ''}`}>
@@ -1127,7 +1127,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
 
               {/* SOL KISIM */}
               <div
-                className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 ${menuOpen ? 'z-30' : 'z-10'} font-sans ${
+                className={`flex items-center pl-0.5 md:pl-0 md:space-x-5 pr-4 py-1 ${menuOpen ? 'z-30' : 'z-10'} has-[[aria-expanded=true]]:z-40 font-sans ${
                   darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
                 }`}
               >
