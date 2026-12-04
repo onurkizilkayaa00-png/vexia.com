@@ -1,10 +1,10 @@
 # The Vexia haber robotu
-# Saatte bir otomatik çalışır. Elle çalıştırmak için: GitHub > Actions > News robot > Run workflow
+# Saatte bir otomatik çalışır (cron-job.org tetikler). Elle: GitHub > Actions > News robot > Run workflow
 name: News robot
 
+# Saatlik tetikleme dışarıdan yapılır: cron-job.org her saatin 17. dakikasında
+# GitHub API ile "workflow_dispatch" gönderir (GitHub'ın kendi zamanlayıcısı güvenilir değil).
 on:
-  schedule:
-    - cron: '17 * * * *'   # her saatin 17. dakikası (UTC)
   workflow_dispatch:
     inputs:
       only:
