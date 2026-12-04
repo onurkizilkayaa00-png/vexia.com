@@ -1232,6 +1232,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                     </svg>
                   )}
                 </button>
+                <LanguageSwitcher darkMode={darkMode} className="md:hidden ml-2" align="left" />
 
                 {!searchOpen && (
                   <Link
@@ -1292,7 +1293,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                   )}
                 </button>
 
-                <LanguageSwitcher darkMode={darkMode} />
+                <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
                 <Link
                   href={siteLinks.signIn}
                   className={`text-xs font-normal tracking-wide hidden sm:inline ${

@@ -1190,6 +1190,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                   </svg>
                 )}
               </button>
+              <LanguageSwitcher darkMode={darkMode} className="md:hidden ml-2" align="left" />
 
               {!searchOpen && <Link href={siteLinks.popular} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>{ui.popular}</Link>}
               {!searchOpen && <Link href={siteLinks.latest} className={`text-[13px] font-normal tracking-wide cursor-pointer hover:opacity-75 hidden md:inline ${darkMode ? "text-gray-300" : "text-gray-900"}`}>{ui.latest}</Link>}
@@ -1252,7 +1253,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                 )}
               </button>
 
-              <LanguageSwitcher darkMode={darkMode} />
+              <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
               <Link href={siteLinks.signIn} className={`text-xs font-normal tracking-wide hidden sm:inline ${darkMode ? "text-gray-300 hover:text-white" : "text-gray-900 hover:opacity-75"}`}>{ui.signIn}</Link>
               <div ref={followRef} className="relative">
                 <button

@@ -7,7 +7,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocale } from './LocaleLink';
 import { LOCALES, LOCALE_COOKIE, LOCALE_NAMES, localizeHref, type Locale } from './i18n';
 
-export default function LanguageSwitcher({ darkMode }: { darkMode: boolean }) {
+export default function LanguageSwitcher({ darkMode, className = '', align = 'right' }: { darkMode: boolean; className?: string; align?: 'left' | 'right' }) {
   const current = useLocale();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -42,7 +42,7 @@ export default function LanguageSwitcher({ darkMode }: { darkMode: boolean }) {
   };
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className={`relative ${className}`}>
       <button
         type="button"
         aria-haspopup="listbox"
@@ -67,7 +67,7 @@ export default function LanguageSwitcher({ darkMode }: { darkMode: boolean }) {
         <ul
           role="listbox"
           aria-label="Choose language"
-          className={`absolute right-0 top-full mt-2 z-50 w-40 border shadow-2xl rounded-md py-1.5 font-sans text-sm ${
+          className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} top-full mt-2 z-50 w-40 border shadow-2xl rounded-md py-1.5 font-sans text-sm ${
             darkMode ? 'bg-[#0a0a0b] border-neutral-800 text-white' : 'bg-white border-gray-200 text-gray-900'
           }`}
         >
