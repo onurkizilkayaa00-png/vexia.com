@@ -7,6 +7,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocale } from './LocaleLink';
 import { LOCALES, LOCALE_COOKIE, LOCALE_NAMES, localizeHref, type Locale } from './i18n';
 
+// Her dilin bayrağı (flagcdn.com'un resmi bayrak görselleri). Portekizce Brezilya, Arapça Suudi Arabistan bayrağıyla.
+const FLAG: Record<string, string> = { en: 'gb', tr: 'tr', de: 'de', fr: 'fr', es: 'es', pt: 'br', ar: 'sa' };
+
+function Flag({ lang, className = '' }: { lang: string; className?: string }) {
+  return (
+    <img
+      src={`https://flagcdn.com/${FLAG[lang] || 'un'}.svg`}
+      alt=""
+      aria-hidden="true"
+      width={20}
+      height={14}
+      className={`inline-block w-5 h-[14px] object-cover rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,0.08)] ${className}`}
+    />
+  );
+}
+
 export default function LanguageSwitcher({ darkMode, className = '', align = 'right' }: { darkMode: boolean; className?: string; align?: 'left' | 'right' }) {
   const current = useLocale();
   const [open, setOpen] = useState(false);
@@ -49,15 +65,12 @@ export default function LanguageSwitcher({ darkMode, className = '', align = 'ri
         aria-expanded={open}
         aria-label={`Language: ${LOCALE_NAMES[current]}`}
         onClick={() => setOpen((v) => !v)}
-        className={`flex items-center gap-1 text-xs font-medium uppercase tracking-wide cursor-pointer focus:outline-none ${
+        className={`flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide cursor-pointer focus:outline-none ${
           darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-900 hover:opacity-75'
         }`}
       >
-        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
-        </svg>
-        <span>{current}</span>
+        <Flag lang={current} />
+        <span className="ml-0.5">{current}</span>
         <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 9l6 6 6-6" />
         </svg>
@@ -67,7 +80,7 @@ export default function LanguageSwitcher({ darkMode, className = '', align = 'ri
         <ul
           role="listbox"
           aria-label="Choose language"
-          className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} top-full mt-2 z-50 w-40 border shadow-2xl rounded-md py-1.5 font-sans text-sm ${
+          className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} top-full mt-2 z-50 w-48 border shadow-2xl rounded-md py-1.5 font-sans text-sm ${
             darkMode ? 'bg-[#0a0a0b] border-neutral-800 text-white' : 'bg-white border-gray-200 text-gray-900'
           }`}
         >
@@ -81,7 +94,10 @@ export default function LanguageSwitcher({ darkMode, className = '', align = 'ri
                   lang === current ? 'font-bold text-red-600' : ''
                 }`}
               >
-                <span>{LOCALE_NAMES[lang]}</span>
+                <span className="flex items-center gap-2.5">
+                  <Flag lang={lang} />
+                  <span>{LOCALE_NAMES[lang]}</span>
+                </span>
                 <span className="font-mono text-[10px] uppercase opacity-60">{lang}</span>
               </button>
             </li>

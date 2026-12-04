@@ -307,33 +307,6 @@ export default function StaticPage({ eyebrow, title, intro, updated, sections = 
               </button>
 
               <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
-              <div ref={followRef} className="relative">
-                <button
-                  type="button"
-                  aria-haspopup="true"
-                  aria-expanded={followOpen}
-                  onClick={() => setFollowOpen((v) => !v)}
-                  className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3.5 sm:px-4 py-2 rounded-xs cursor-pointer"
-                >
-                  {ui.followUs}
-                </button>
-                {followOpen && (
-                  <div className={`absolute right-0 top-full mt-2 z-50 w-44 border shadow-2xl rounded-md py-2 font-sans text-sm ${darkMode ? "bg-[#0a0a0b] border-neutral-800 text-white" : "bg-white border-gray-200 text-gray-900"}`}>
-                    {socialLinks.map((s) => (
-                      <a
-                        key={s.label}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setFollowOpen(false)}
-                        className="block px-4 py-2 hover:text-red-600 transition-colors"
-                      >
-                        {s.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
             </div>
 
           </div>
