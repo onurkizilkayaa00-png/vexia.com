@@ -178,7 +178,7 @@ async function saveStory(cluster, group, ai, langs) {
     importance,
     image_url: cluster.image,
     image_credit: cluster.imageCredit,
-    sources: sources.slice(0, 8),
+    sources: sources.filter((s, i, a) => a.findIndex((x) => x.name === s.name) === i).slice(0, 8),
     source_count: cluster.sourceCount,
     indexable: cluster.sourceCount >= 2,
     status: 'published',
@@ -212,9 +212,12 @@ async function saveStory(cluster, group, ai, langs) {
 async function attachToExisting(cluster, recent) {
   for (const r of recent) {
     if (similarity(cluster.tok, r.tok) < 0.35) continue;
-    const known = new Set((r.sources || []).map((s) => s.url));
-    const added = cluster.items.filter((i) => !known.has(i.url)).map((i) => ({ name: i.sources.name, url: i.url }));
-    const merged = [...(r.sources || []), ...added].slice(0, 8);
+    // Her kaynaktan yalnızca bir link
+    const merged = [];
+    for (const src of [...(r.sources || []), ...cluster.items.map((i) => ({ name: i.sources.name, url: i.url }))]) {
+      if (!merged.some((m) => m.name === src.name || m.url === src.url)) merged.push(src);
+    }
+    merged.splice(8);
     const count = new Set(merged.map((s) => s.name)).size;
     await db.update(`stories?id=eq.${r.id}`, {
       sources: merged,

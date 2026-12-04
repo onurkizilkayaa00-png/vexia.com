@@ -93,7 +93,7 @@ function toStory(r: Row, lang?: string): LiveStory | null {
     focusX: r.image_focus_x ?? 0.5,
     focusY: r.image_focus_y ?? 0.4,
     imageCredit: r.image_credit,
-    sources: Array.isArray(r.sources) ? r.sources : [],
+    sources: (Array.isArray(r.sources) ? r.sources : []).filter((x, i, a) => x?.url && a.findIndex((y) => y.name === x.name) === i),
     sourceCount: r.source_count,
     indexable: r.indexable,
     publishedAt: r.published_at,
@@ -165,15 +165,16 @@ const SECTION_RULES: [keyof HomeSections, number, (s: LiveStory) => boolean][] =
 ];
 
 // Bölümlere dağıt: her haber tek bir bölümde, görselli olanlar önce
-function splitSections(pool: LiveStory[], used: Set<string>): HomeSections {
+function splitSections(pool: LiveStory[], used: Set<string>, usedImages = new Set<string>()): HomeSections {
   const out = { entertainment: [], feed: [], lifestyle: [], economy: [], human: [] } as HomeSections;
   const ordered = [...pool.filter((s) => s.image), ...pool.filter((s) => !s.image)];
   for (const [key, max, rule] of SECTION_RULES) {
     for (const s of ordered) {
       if (out[key].length >= max) break;
-      if (used.has(s.id) || !rule(s)) continue;
+      if (used.has(s.id) || !rule(s) || (s.image && usedImages.has(s.image))) continue;
       out[key].push(s);
       used.add(s.id);
+      if (s.image) usedImages.add(s.image);
     }
   }
   return out;
@@ -192,9 +193,17 @@ export async function getHomeLive(lang: string): Promise<HomeLive> {
   const withImage = (l: LiveStory[]) => l.filter((s) => s.image);
   const hero = withImage(local)[0] || local[0] || withImage(world)[0] || world[0] || null;
   const used = new Set(hero ? [hero.id] : []);
+  const usedImages = new Set(hero?.image ? [hero.image] : []);
+  // Aynı haber ya da aynı görsel iki kez çıkmasın
   const pick = (l: LiveStory[], n: number) => {
-    const out = [...withImage(l), ...l].filter((s, i, a) => !used.has(s.id) && a.findIndex((x) => x.id === s.id) === i).slice(0, n);
-    out.forEach((s) => used.add(s.id));
+    const out: LiveStory[] = [];
+    for (const s of [...withImage(l), ...l]) {
+      if (out.length >= n) break;
+      if (used.has(s.id) || (s.image && usedImages.has(s.image))) continue;
+      out.push(s);
+      used.add(s.id);
+      if (s.image) usedImages.add(s.image);
+    }
     return out;
   };
   // Dünya haberi yetmezse sol sütun diğer güncel haberlerle (ekonomi, teknoloji...) tamamlanır
@@ -207,7 +216,7 @@ export async function getHomeLive(lang: string): Promise<HomeLive> {
     .filter((s) => !used.has(s.id))
     .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
     .slice(0, 10);
-  const sections = splitSections(pool, new Set(used));
+  const sections = splitSections(pool, new Set(used), usedImages);
   return { hero, left, right, latest, shorts, sections };
 }
 
@@ -217,7 +226,10 @@ export type ArticleExtras = { popular: LiveStory[]; shorts: LiveShort[] };
 export async function getArticleExtras(lang: string, excludeId?: string): Promise<ArticleExtras> {
   const [pool, shorts] = await Promise.all([getPool(lang), getShorts(lang)]);
   const others = pool.filter((s) => s.id !== excludeId);
-  const popular = [...others.filter((s) => s.image), ...others.filter((s) => !s.image)].slice(0, 9);
+  const seen = new Set<string>();
+  const popular = [...others.filter((s) => s.image), ...others.filter((s) => !s.image)]
+    .filter((s) => !s.image || (!seen.has(s.image) && !!seen.add(s.image)))
+    .slice(0, 9);
   return { popular, shorts };
 }
 
