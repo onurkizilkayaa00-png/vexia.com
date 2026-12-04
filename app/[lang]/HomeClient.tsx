@@ -1101,6 +1101,8 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
             : "relative max-sm:sticky max-sm:top-[3px] pt-4 pb-4 max-sm:pb-[94px] mt-[3px]"
         }`}
       >
+        {/* Mobil: logonun iki yanındaki çizgi (altındaki beyaz alan header ile birleşik) */}
+        <div className={`sm:hidden absolute left-0 right-0 top-[82px] h-px pointer-events-none ${darkMode ? "bg-neutral-800" : "bg-gray-200"}`} />
         <div className="w-full px-4 sm:px-8 relative">
           <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-between min-h-[50px]">
 
