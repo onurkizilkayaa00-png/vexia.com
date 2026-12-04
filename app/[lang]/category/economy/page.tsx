@@ -3,6 +3,7 @@ import { langAlternates, localizeHref } from '@/app/_components/i18n';
 import type { Metadata } from 'next';
 import EconomyClient from './EconomyClient';
 import { getCategoryLive } from '@/app/_lib/categoryLive';
+import { getEconomyLive } from '@/app/_lib/markets';
 import { breadcrumbLd, ldJson } from '@/app/_components/seo';
 
 // app/category/economy/page.tsx
@@ -30,13 +31,13 @@ export default async function EconomyPage({ params, searchParams }: Props) {
   const { region } = await searchParams;
   const { lang } = await params;
   // Robotun ekonomi haberleri (sayfanın dilinde)
-  const { stories } = await getCategoryLive('economy', lang);
+  const [{ stories }, eco] = await Promise.all([getCategoryLive('economy', lang), getEconomyLive()]);
   const h = await headers();
   const country = (region || h.get('x-vercel-ip-country') || '').toUpperCase();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Economy', path: '/category/economy' }])) }} />
-      <EconomyClient country={country} live={stories} />
+      <EconomyClient country={country} live={stories} eco={eco} />
     </>
   );
 }

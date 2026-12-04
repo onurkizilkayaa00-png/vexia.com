@@ -1,4 +1,5 @@
 "use client";
+import type { EcoLive } from '@/app/_lib/markets';
 import { firstSentence, LIVE_FALLBACK_IMG } from '@/app/_lib/liveFill';
 import { storyTag } from '@/app/_lib/categoryHref';
 import type { LiveStory } from '@/app/_lib/live';
@@ -1985,7 +1986,7 @@ function PlayIcon() {
 /* ------------------------------------------------------------------ */
 /* veri                                                                 */
 /* ------------------------------------------------------------------ */
-const NOW = Date.UTC(2026, 10, 6, 19, 45);
+let NOW = Date.UTC(2026, 10, 6, 19, 45); // canlı veriyle güncellenir (applyEcoLive)
 const dfmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "Europe/Istanbul" }, o));
 const F_TIME = dfmt({ hour: "2-digit", minute: "2-digit", hour12: false });
 const F_DM = dfmt({ day: "numeric", month: "short" });
@@ -2102,7 +2103,7 @@ const EP: Episode[] = [
   ["capitol", "L", 55, "Who pays for the deficit?", "Politicians, bond investors and the arithmetic nobody wants to face", "Oct 2nd 2026", "39 min"],
 ];
 
-const BTC = 98440;
+let BTC = 98440; // canlı veriyle güncellenir
 type RangeKey = "1D" | "1W" | "1M" | "3M" | "1Y";
 const RANGES: Record<RangeKey, { n: number; step: number; chg: number; vol: number; sub: string; f: Intl.DateTimeFormat; xs: Intl.DateTimeFormat }> = {
   "1D": { n: 96, step: 900000, chg: 2.31, vol: 0.0011, sub: "Past 24 hours", f: F_FULL, xs: F_TIME },
@@ -2167,6 +2168,57 @@ const SEC: [string, number][] = [
   ["Utilities", -0.6],
 ];
 const HEAT_CLS = ["vx-h1", "", "", "vx-h4", "", "", "", ""];
+
+/* ------------------------------------------------------------------ */
+/* CANLI VERİ: sunucu (page.tsx) piyasa verilerini getirir, sayfa      */
+/* çizilmeden önce yukarıdaki sabit değerlerin yerine yazılır.          */
+/* ------------------------------------------------------------------ */
+const fmtBig = (n: number) =>
+  n >= 1e12 ? `$${(n / 1e12).toFixed(2)}T` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : `$${fmtNum(n, 0)}`;
+const fmtPrice = (n: number) => `$${n >= 100 ? fmtNum(n, n >= 1000 ? 0 : 2) : n >= 1 ? n.toFixed(2) : n.toFixed(3)}`;
+let ecoApplied = 0;
+
+function applyEcoLive(eco: EcoLive | undefined) {
+  if (!eco || ecoApplied === eco.now) return;
+  ecoApplied = eco.now;
+  NOW = eco.now;
+  for (const a of MK) {
+    const q = eco.quotes[a.id];
+    if (!q) continue;
+    a.v = q.v;
+    a.start = q.start;
+    if (a.bp != null) a.bp = Math.round((q.v - q.prev) * 100);
+    else a.d = Math.round(((q.v - q.prev) / q.prev) * 10000) / 100;
+  }
+  if (eco.btc) {
+    BTC = Math.round(eco.btc.price);
+    for (const k of RANGE_KEYS) if (eco.btc.chg[k] != null) RANGES[k].chg = Math.round(eco.btc.chg[k] * 10) / 10;
+    BTC_KV.splice(
+      0,
+      BTC_KV.length,
+      ["Market cap", fmtBig(eco.btc.cap)],
+      ["24h volume", fmtBig(eco.btc.vol)],
+      ...(eco.btc.dominance != null ? [["Bitcoin dominance", `${eco.btc.dominance.toFixed(1)}%`] as [string, string]] : []),
+      ["52-week high", fmtPrice(eco.btc.high52)],
+      ["52-week low", fmtPrice(eco.btc.low52)]
+    );
+  }
+  if (eco.crypto.length) {
+    CR.splice(
+      0,
+      CR.length,
+      ...eco.crypto.map((c, i) => [c.sym, c.name, fmtPrice(c.price), Math.round(c.d24 * 100) / 100, Math.round(c.d7 * 10) / 10, fmtBig(c.cap), 201 + i] as CryptoRow)
+    );
+  }
+  // Yılbaşından bu yana getiri
+  const ytdMap: Record<string, string> = { xau: "Gold", btc: "Bitcoin", ndx: "Nasdaq 100", spx: "S&P 500", copper: "Copper", dxy: "Dollar index", brent: "Brent crude" };
+  for (const [id, name] of Object.entries(ytdMap)) {
+    const q = eco.quotes[id];
+    const row = YTD.find((r) => r.name === name);
+    if (q?.ytd != null && row) row.v = Math.round(q.ytd * 10) / 10;
+  }
+  YTD.sort((a, b) => b.v - a.v);
+}
 
 /* Kayan ekonomi bandi: sayfadaki tum veriler (piyasalar, kripto, doviz, emtia, faiz, enflasyon, sektorler, YTD) */
 type Tick = { tag: string; name: string; val: string; chg?: string; up?: boolean };
@@ -2390,7 +2442,9 @@ function liveTuple(st: LiveStory) {
   return { img: st.image || LIVE_FALLBACK_IMG, tag: storyTag(st), title: st.title, dek: firstSentence(st.summary) };
 }
 
-export default function EconomyClient({ country, live = [] }: { country: string; live?: LiveStory[] }) {
+export default function EconomyClient({ country, live = [], eco }: { country: string; live?: LiveStory[]; eco?: EcoLive }) {
+  // Piyasa verileri: sabit örnek değerlerin yerine canlı veriler
+  applyEcoLive(eco);
   // Sırayla: manşet slider, yan sütun, haber listesi, konu blokları; haber biterse örnek içerik kalır
   let li = 0;
   const nextLive = () => (li < live.length ? liveTuple(live[li++]) : null);

@@ -67,3 +67,105 @@ export async function getHomeMarkets(): Promise<(MarketRow | null)[]> {
   const [c, eur, gold, brent] = await Promise.all([crypto(), yahoo('EURUSD=X', 4), yahoo('GC=F', 2), yahoo('BZ=F', 2)]);
   return [c.bitcoin || null, c.ethereum || null, eur, gold, brent];
 }
+
+// ---------------------------------------------------------------- Ekonomi sayfası
+// Her varlık: güncel değer, bir önceki günün kapanışı, 1 ay önceki değer ve yılbaşından bu yana değişim
+export type EcoQuote = { v: number; prev: number; start: number; ytd: number | null };
+export type EcoLive = {
+  now: number;
+  quotes: Record<string, EcoQuote>;
+  crypto: { sym: string; name: string; price: number; d24: number; d7: number; cap: number }[];
+  btc: { price: number; cap: number; vol: number; dominance: number | null; high52: number; low52: number; chg: Record<string, number> } | null;
+};
+
+const ECO_SYMBOLS: Record<string, string> = {
+  spx: '^GSPC', ndx: '^NDX', xau: 'GC=F', brent: 'BZ=F', eur: 'EURUSD=X', try: 'TRY=X', us10: '^TNX',
+  bist: 'XU100.IS', dxy: 'DX-Y.NYB', ftse: '^FTSE', gbp: 'GBPUSD=X', dax: '^GDAXI', cac: '^FCHI', nikkei: '^N225', jpy: 'JPY=X',
+  btc: 'BTC-USD', copper: 'HG=F',
+};
+
+async function yahooSeries(symbol: string, range: string, interval: string): Promise<{ price: number; closes: number[] } | null> {
+  try {
+    const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`, {
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; TheVexia/1.0)', accept: 'application/json' },
+      next: { revalidate: REVALIDATE },
+    });
+    if (!res.ok) return null;
+    const r = (await res.json())?.chart?.result?.[0];
+    const price: number | undefined = r?.meta?.regularMarketPrice;
+    const closes: number[] = (r?.indicators?.quote?.[0]?.close || []).filter((x: number | null) => x != null);
+    if (!price || closes.length < 2) return null;
+    return { price, closes };
+  } catch {
+    return null;
+  }
+}
+
+async function ecoQuote(symbol: string): Promise<EcoQuote | null> {
+  const [m, y] = await Promise.all([yahooSeries(symbol, '1mo', '1d'), yahooSeries(symbol, 'ytd', '1wk')]);
+  if (!m) return null;
+  const last = m.closes[m.closes.length - 1];
+  // Bugünün kapanışı listede varsa bir önceki gün, yoksa son kapanış
+  const prev = Math.abs(last - m.price) / m.price < 1e-6 ? m.closes[m.closes.length - 2] : last;
+  const ytd = y ? ((m.price - y.closes[0]) / y.closes[0]) * 100 : null;
+  return { v: m.price, prev, start: m.closes[0], ytd };
+}
+
+export async function getEconomyLive(): Promise<EcoLive> {
+  const ids = Object.keys(ECO_SYMBOLS);
+  const [quotesArr, crypto, btcChart, global] = await Promise.all([
+    Promise.all(ids.map((id) => ecoQuote(ECO_SYMBOLS[id]))),
+    fetch(
+      'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,ripple,binancecoin,dogecoin&price_change_percentage=24h,7d',
+      { headers: { accept: 'application/json' }, next: { revalidate: REVALIDATE } }
+    )
+      .then((r) => (r.ok ? r.json() : []))
+      .catch(() => []),
+    fetch('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=365&interval=daily', {
+      headers: { accept: 'application/json' },
+      next: { revalidate: 3600 },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+    fetch('https://api.coingecko.com/api/v3/global', { headers: { accept: 'application/json' }, next: { revalidate: 3600 } })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ]);
+  const quotes: Record<string, EcoQuote> = {};
+  ids.forEach((id, i) => {
+    if (quotesArr[i]) quotes[id] = quotesArr[i] as EcoQuote;
+  });
+
+  type Coin = { symbol: string; name: string; current_price: number; price_change_percentage_24h_in_currency?: number; price_change_percentage_7d_in_currency?: number; market_cap: number; total_volume: number };
+  const coins: Coin[] = Array.isArray(crypto) ? crypto : [];
+  const order = ['bitcoin', 'ethereum', 'solana', 'ripple', 'binancecoin', 'dogecoin'];
+  const cryptoRows = coins
+    .slice()
+    .sort((a, b) => order.indexOf(a.name.toLowerCase()) - order.indexOf(b.name.toLowerCase()))
+    .map((c) => ({
+      sym: c.symbol.toUpperCase(),
+      name: c.name,
+      price: c.current_price,
+      d24: c.price_change_percentage_24h_in_currency || 0,
+      d7: c.price_change_percentage_7d_in_currency || 0,
+      cap: c.market_cap,
+    }));
+
+  let btc: EcoLive['btc'] = null;
+  const b = coins.find((c) => c.symbol === 'btc');
+  const series: number[] = (btcChart?.prices || []).map((p: [number, number]) => p[1]);
+  if (b && series.length > 30) {
+    const at = (daysAgo: number) => series[Math.max(0, series.length - 1 - daysAgo)];
+    const pct = (old: number) => ((b.current_price - old) / old) * 100;
+    btc = {
+      price: b.current_price,
+      cap: b.market_cap,
+      vol: b.total_volume,
+      dominance: global?.data?.market_cap_percentage?.btc ?? null,
+      high52: Math.max(...series),
+      low52: Math.min(...series),
+      chg: { '1D': b.price_change_percentage_24h_in_currency || pct(at(1)), '1W': pct(at(7)), '1M': pct(at(30)), '3M': pct(at(90)), '1Y': pct(series[0]) },
+    };
+  }
+  return { now: Math.floor(Date.now() / 60000) * 60000, quotes, crypto: cryptoRows, btc };
+}

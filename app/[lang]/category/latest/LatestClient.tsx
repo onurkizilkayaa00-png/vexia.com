@@ -960,7 +960,6 @@ export default function LatestNewsPage({ live = [], shorts = [] }: { live?: Live
                   </svg>
                 )}
               </button>
-              <LanguageSwitcher darkMode={darkMode} className="md:hidden ml-2" align="left" />
 
               {!searchOpen && (
                 <Link
@@ -1045,7 +1044,7 @@ export default function LatestNewsPage({ live = [], shorts = [] }: { live?: Live
                 )}
               </button>
 
-              <LanguageSwitcher darkMode={darkMode} className="hidden md:block" />
+              <LanguageSwitcher darkMode={darkMode} />
             </div>
 
           </div>
@@ -1214,16 +1213,6 @@ export default function LatestNewsPage({ live = [], shorts = [] }: { live?: Live
               </ul>
             </div>
 
-            <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.follow}</h4>
-              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
-                {socialLinks.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">{s.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
             <div
               className={`col-span-2 md:col-span-4 lg:col-span-1 flex flex-col justify-between p-6 border space-y-4 ${
