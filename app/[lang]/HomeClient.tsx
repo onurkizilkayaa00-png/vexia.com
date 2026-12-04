@@ -1487,8 +1487,9 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                   <img 
                     src={video.img} 
                     alt={video.title} 
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 mix-blend-overlay contrast-125" 
+                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay" 
                   />
+                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
 
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 space-y-1.5 sm:space-y-2 text-white font-sans">
                     <div className="flex items-center space-x-2 text-xs font-medium text-white/90">
@@ -2033,8 +2034,9 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                           src={story.img}
                           alt={story.title}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 mix-blend-overlay contrast-125"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60 mix-blend-overlay"
                         />
+                  <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
                         <span className="absolute top-2 left-2 bg-yellow-400 text-black text-[9px] font-black px-1.5 py-0.5 rounded-xs uppercase">
                           {story.badge}
                         </span>
