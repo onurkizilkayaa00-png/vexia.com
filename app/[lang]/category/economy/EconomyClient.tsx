@@ -1,4 +1,7 @@
 "use client";
+import { firstSentence, LIVE_FALLBACK_IMG } from '@/app/_lib/liveFill';
+import { storyTag } from '@/app/_lib/categoryHref';
+import type { LiveStory } from '@/app/_lib/live';
 /* eslint-disable @next/next/no-img-element, @typescript-eslint/no-unused-vars */
 /* Economy kategori sayfası (özel tasarım). Header/footer ortak SiteShell bileşeninden gelir. */
 import T from '@/app/_components/T';
@@ -12,7 +15,9 @@ import { regionFor, type RegionKey } from "@/app/_components/regionData";
 // app/category/economy/EconomyClient.tsx  (sayfa: ./page.tsx ziyaretçinin ülkesini okur ve buraya iletir)
 // Header + footer: app/_components/SiteShell.tsx (tüm sitede ortak)
 // Haberler /article/<başlıktan-adres> sayfasına gider.
-const articleHref = (title: string) => `/article/${slugify(title)}`;
+// Robotun haberlerinde başlık -> haber adresi (örnek içerikte başlıktan üretilir)
+const LIVE_SLUGS = new Map<string, string>();
+const articleHref = (title: string) => `/article/${LIVE_SLUGS.get(title) || slugify(title)}`;
 // "More →" linkleri ilgili konuyu arama sayfasında açar (ör. /search?q=central%20banks)
 const searchHref = (q: string) => `${siteLinks.search}?q=${encodeURIComponent(q.replace(/&/g, "and").toLowerCase())}`;
 
@@ -1523,7 +1528,8 @@ const PHOTO_TAGS: Record<string, string> = {
 };
 
 function paintArt(cv: HTMLCanvasElement, kind: string, key: string, seed: number, w: number, h: number) {
-  const photo = PHOTOS[kind + "-" + seed] || PHOTOS[kind] || (PLACEHOLDER_PHOTOS && PHOTO_TAGS[kind] ? "https://loremflickr.com/" + w + "/" + h + "/" + encodeURIComponent(PHOTO_TAGS[kind]) + "?lock=" + seed : "");
+  // Robotun haberinde "kind" doğrudan fotoğraf adresidir
+  const photo = (/^https?:\/\//.test(kind) ? kind : "") || PHOTOS[kind + "-" + seed] || PHOTOS[kind] || (PLACEHOLDER_PHOTOS && PHOTO_TAGS[kind] ? "https://loremflickr.com/" + w + "/" + h + "/" + encodeURIComponent(PHOTO_TAGS[kind]) + "?lock=" + seed : "");
   if (!S[kind] && !photo) return;
   cv.width = w;
   cv.height = h;
@@ -2378,7 +2384,27 @@ const H_BTC = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 
 /* ------------------------------------------------------------------ */
 /* SAYFA                                                                */
 /* ------------------------------------------------------------------ */
-export default function EconomyClient({ country }: { country: string }) {
+// Robotun haberini sayfadaki kutu biçimine çevir: [görsel, sis, seed, kategori, başlık, ...]
+function liveTuple(st: LiveStory) {
+  LIVE_SLUGS.set(st.title, st.slug);
+  return { img: st.image || LIVE_FALLBACK_IMG, tag: storyTag(st), title: st.title, dek: firstSentence(st.summary) };
+}
+
+export default function EconomyClient({ country, live = [] }: { country: string; live?: LiveStory[] }) {
+  // Sırayla: manşet slider, yan sütun, haber listesi, konu blokları; haber biterse örnek içerik kalır
+  let li = 0;
+  const nextLive = () => (li < live.length ? liveTuple(live[li++]) : null);
+  const heroL: Hero[] = HERO.map((h) => { const n = nextLive(); return n ? [n.img, h[1], h[2], n.tag, n.title, n.dek, h[6], h[7]] : h; });
+  const railL: Story[] = RAIL.map((x) => { const n = nextLive(); return n ? [n.img, x[1], x[2], n.tag, n.title, x[5]] : x; });
+  const stL: Story[] = ST.map((x) => { const n = nextLive(); return n ? [n.img, x[1], x[2], n.tag, n.title, x[5]] : x; });
+  const themesL: Theme[] = THEMES.map((t) => {
+    const n = nextLive();
+    return {
+      ...t,
+      lead: n ? [n.img, t.lead[1], t.lead[2], n.tag, n.title, n.dek, t.lead[6]] : t.lead,
+      items: t.items.map((it) => { const m = nextLive(); return m ? [m.img, it[1], it[2], m.title, it[4]] : it; }),
+    };
+  });
   // Ziyaretçinin bölgesine göre veriler
   const region = regionFor(country);
   const R = REGION_ECO[region];
@@ -2386,7 +2412,7 @@ export default function EconomyClient({ country }: { country: string }) {
   const tabIds = [...GLOBAL_TABS, ...R.local];
   const bankRows = [R.bank, ...BASE_BANKS.filter((b) => b !== R.bank)].slice(0, 5).map((b) => BANKS[b]);
   const ytdRows = (R.ytd ? [...YTD, R.ytd] : YTD).slice().sort((x, y) => y.v - x.v);
-  const themes = R.theme ? [R.theme, ...THEMES.slice(0, 3)] : THEMES;
+  const themes = R.theme ? [R.theme, ...themesL.slice(0, 3)] : themesL;
   const ticker = buildTicker(stripAssets, bankRows, ytdRows, !!R.sectors);
 
   const [glance, setGlance] = useState("spx");
@@ -2416,7 +2442,7 @@ export default function EconomyClient({ country }: { country: string }) {
   const goHero = (i: number) => {
     const el = heroRef.current;
     if (!el) return;
-    const n = (i + HERO.length) % HERO.length;
+    const n = (i + heroL.length) % heroL.length;
     el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
   };
   useEffect(() => {
@@ -2425,7 +2451,7 @@ export default function EconomyClient({ country }: { country: string }) {
       const el = heroRef.current;
       if (heroPause.current || !el || !el.clientWidth) return;
       const cur = Math.round(el.scrollLeft / el.clientWidth);
-      const last = cur >= HERO.length - 1;
+      const last = cur >= heroL.length - 1;
       el.scrollTo({ left: last ? 0 : (cur + 1) * el.clientWidth, behavior: last ? "auto" : "smooth" });
     }, 5000);
     return () => window.clearInterval(id);
@@ -2447,8 +2473,8 @@ export default function EconomyClient({ country }: { country: string }) {
           <div className="vx-hero-left">
           <div className="vx-hs" role="region" aria-roledescription="carousel" aria-label="Top stories slider" onMouseEnter={() => { heroPause.current = true; }} onMouseLeave={() => { heroPause.current = false; }} onFocus={() => { heroPause.current = true; }} onBlur={() => { heroPause.current = false; }}>
             <div className="vx-hs-track" ref={heroRef} onScroll={onHeroScroll}>
-              {HERO.map((s, i) => (
-                <article className="vx-hs-card" key={s[4]} role="group" aria-roledescription="slide" aria-label={i + 1 + " of " + HERO.length}>
+              {heroL.map((s, i) => (
+                <article className="vx-hs-card" key={s[4]} role="group" aria-roledescription="slide" aria-label={i + 1 + " of " + heroL.length}>
                   <Link className="vx-hs-link" href={articleHref(s[4])}>
                     <div className="vx-hs-img">
                       <Art kind={s[0]} paint={s[1]} seed={s[2]} w={909} h={494} label={s[4]} />
@@ -2484,7 +2510,7 @@ export default function EconomyClient({ country }: { country: string }) {
                 </svg>
               </button>
               <div className="vx-hs-dots">
-              {HERO.map((s, i) => (
+              {heroL.map((s, i) => (
                 <button key={s[4]} type="button" aria-label={"Go to story " + (i + 1)} aria-current={i === slide} onClick={() => goHero(i)} />
               ))}
             </div>
@@ -2512,7 +2538,7 @@ export default function EconomyClient({ country }: { country: string }) {
           </div>
           </div>
           <aside className="vx-rail" aria-label="More top stories">
-            {RAIL.map((s) => (
+            {railL.map((s) => (
               <Link className="vx-rail-item" key={s[4]} href={articleHref(s[4])}>
                 <div>
                   <p className="vx-eyebrow">{s[3]}</p>
@@ -2565,7 +2591,7 @@ export default function EconomyClient({ country }: { country: string }) {
             </Link>
           </div>
           <div className="vx-stories">
-            {ST.map((s) => (
+            {stL.map((s) => (
               <article className="vx-story" key={s[4]}>
                 <Link href={articleHref(s[4])}>
                   <Thumb kind={s[0]} paint={s[1]} seed={s[2]} label={s[4]} />

@@ -1,4 +1,5 @@
 'use client';
+import LiveImg, { isLive } from '@/app/_components/LiveImg';
 
 import T from '@/app/_components/T';
 import React, { useRef, useState, useEffect } from 'react';
@@ -301,7 +302,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                 className={`transition-all duration-300 px-4 pointer-events-auto ${
                   darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-4 sm:h-6 opacity-100 block -mt-10 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <Link href="/" className="block h-full">
@@ -570,7 +571,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
           <div key={block.key} className={`grid grid-cols-2 lg:grid-cols-4 gap-6 font-serif pt-8 border-t ${border}`}>
             {block.big.map((item, idx) => (
               <Link key={item.articleId} href={articleHref(item.articleId)} className={`group block ${block.reverse ? (idx === 0 ? "lg:order-3" : "lg:order-4") : (idx === 0 ? "lg:order-1" : "lg:order-2")}`}>
-                <img src={item.img} alt={item.title} className={`w-full h-64 lg:h-[420px] object-cover object-top group-hover:opacity-90 transition-opacity ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`} />
+                <LiveImg src={item.img} alt={item.title} live={isLive(item)} className={`w-full h-64 lg:h-[420px] object-cover object-top group-hover:opacity-90 transition-opacity ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`} />
                 <Tag tag={item.tag} className="mt-3 font-mono text-[11px] font-bold uppercase tracking-widest text-red-600" />
                 <h3 className={`mt-2 text-[24px] font-normal leading-[1.25] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h3>
                 <NewsDate iso={item.date} darkMode={darkMode} className="mt-2" />

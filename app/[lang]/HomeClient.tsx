@@ -276,7 +276,7 @@ function CompactCard({ item, darkMode }: { item: CompactItem; darkMode: boolean 
         <img src={item.img} alt={item.alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
       </div>
       <div className="flex-1 flex flex-col justify-start space-y-1.5">
-        <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+        <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
           {item.title}
         </h4>
         <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
@@ -1260,7 +1260,7 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
                 className={`transition-all duration-300 px-4 pointer-events-auto ${
                   darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-4 sm:h-6 opacity-100 block -mt-10 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <Link href="/" className="block h-full">

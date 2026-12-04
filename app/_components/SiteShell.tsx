@@ -268,7 +268,7 @@ export default function SiteShell({
                 className={`transition-all duration-300 px-4 pointer-events-auto ${
                   darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
-                  scrollStage === 2 ? "h-6 opacity-100 block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-4 sm:h-6 opacity-100 block -mt-10 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <Link href="/" className="block h-full">

@@ -1284,7 +1284,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
 
               {/* ORTA KISIM: TEXT LOGO (ANASAYFAYA YÖNLENİR) */}
               <div
-                className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center px-4 pointer-events-auto h-6 opacity-100 z-10 ${
+                className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center px-2 sm:px-4 pointer-events-auto h-4 sm:h-6 opacity-100 z-10 ${
                   darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
                 }`}
               >
@@ -1693,7 +1693,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                   </div>
                   <div className="flex-1 flex flex-col justify-start space-y-1.5">
                     <h4
-                      className={`text-[18px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${
+                      className={`text-[18px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-4 ${
                         darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
                       }`}
                     >

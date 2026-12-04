@@ -124,6 +124,11 @@ async function storiesFor(lang: string, filter: string, hours: number, limit = 3
   return (rows || []).map((r) => toStory(r, lang)).filter((s): s is LiveStory => !!s);
 }
 
+// Bir dildeki tüm haberler (kategori sayfaları için)
+export function storiesInLang(lang: string, hours: number, limit: number) {
+  return storiesFor(lang, 'scope=in.(world,entertainment,local,human)', hours, limit);
+}
+
 // Yeterli haber yoksa zaman aralığını genişlet
 async function recent(lang: string, filter: string, need: number) {
   for (const hours of [24, 72, 24 * 14]) {

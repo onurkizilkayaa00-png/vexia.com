@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import EconomyClient from './EconomyClient';
+import { getCategoryLive } from '@/app/_lib/categoryLive';
 import { breadcrumbLd, ldJson } from '@/app/_components/seo';
 
 // app/category/economy/page.tsx
@@ -13,16 +14,19 @@ export const metadata: Metadata = {
   alternates: { canonical: '/category/economy' },
 };
 
-type Props = { searchParams: Promise<{ region?: string }> };
+type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ region?: string }> };
 
-export default async function EconomyPage({ searchParams }: Props) {
+export default async function EconomyPage({ params, searchParams }: Props) {
   const { region } = await searchParams;
+  const { lang } = await params;
+  // Robotun ekonomi haberleri (sayfanın dilinde)
+  const { stories } = await getCategoryLive('economy', lang);
   const h = await headers();
   const country = (region || h.get('x-vercel-ip-country') || '').toUpperCase();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Economy', path: '/category/economy' }])) }} />
-      <EconomyClient country={country} />
+      <EconomyClient country={country} live={stories} />
     </>
   );
 }
