@@ -221,8 +221,10 @@ export async function getHomeLive(lang: string, country?: string): Promise<HomeL
   world = world.filter((s) => !s.category.startsWith('fashion'));
   // Manşet: son 6 saatteki en güçlü haber; yoksa eldeki en iyisi
   const fresh = (l: LiveStory[]) => l.filter((s) => Date.now() - new Date(s.publishedAt).getTime() < 6 * 3600000);
+  // Yerel manşet: son 6 saatin en yeni yerel haberi (yeni haber gelince manşet hemen değişir)
+  const newest = (l: LiveStory[]) => [...l].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
   const hero =
-    withImage(fresh(local))[0] || withImage(fresh(world))[0] || withImage(local)[0] || local[0] || withImage(world)[0] || world[0] || null;
+    withImage(newest(fresh(local)))[0] || withImage(fresh(world))[0] || withImage(local)[0] || local[0] || withImage(world)[0] || world[0] || null;
   const used = new Set(hero ? [hero.id] : []);
   const usedImages = new Set(hero?.image ? [hero.image] : []);
   // Aynı haber ya da aynı görsel iki kez çıkmasın

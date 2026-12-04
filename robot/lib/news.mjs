@@ -261,10 +261,14 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   const flash = mode === 'flash';
   // Her yarım saatte bir tur: :17 tam tur, :47 flaş tur. İkisi de manşet bölgesini yeniler.
   // Yerel sürümler (8 ülke) her turda sırayla 2'şer döner -> her ülke ~2 saatte bir yeni manşet
+  // Türkiye her turda; diğer 7 ülke sırayla 2'şer (her biri ~2 saatte bir)
   const half = flash ? 1 : 0;
-  const localsPerRun = boost > 1 ? LOCAL_EDITIONS.length : LOCALS_PER_RUN;
-  const turn = (hour * 2 + half) * localsPerRun;
-  const locals = LOCAL_EDITIONS.map((_, i) => LOCAL_EDITIONS[(i + turn) % LOCAL_EDITIONS.length]).slice(0, localsPerRun);
+  const others = LOCAL_EDITIONS.filter((e) => e.country !== 'tr');
+  const turn = (hour * 2 + half) * LOCALS_PER_RUN;
+  const locals =
+    boost > 1
+      ? LOCAL_EDITIONS
+      : [LOCAL_EDITIONS.find((e) => e.country === 'tr'), ...others.map((_, i) => others[(i + turn) % others.length]).slice(0, LOCALS_PER_RUN)];
   const localGroups = locals.map((e) => ({ key: `local:${e.country}`, scope: 'local', lang: e.lang, country: e.country, langs: [e.lang], quota: QUOTA.local, defaultCategory: 'world' }));
   // Manşet bölgesi (her iki turda): 1 dünya, 1 magazin, 2 yerel
   const headGroups = [
@@ -296,6 +300,9 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
         : p.sources?.scope === group.scope &&
           (group.categories ? group.categories.includes(p.sources?.category) : !String(p.sources?.category || '').startsWith('fashion'))
     );
+    log.groups = log.groups || [];
+    const stat = { key: group.key, items: items.length, clusters: 0, merged: 0, written: 0 };
+    log.groups.push(stat);
     if (!items.length) continue;
     const recent = recentRaw
       .filter((r) => r.scope === group.scope && (group.scope !== 'local' || r.country === group.country))
@@ -305,6 +312,7 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
       });
 
     const clusters = clusterItems(items);
+    stat.clusters = clusters.length;
     let written = 0;
     for (const c of clusters) {
       if (written >= (group.limit ?? group.quota * boost)) break;
@@ -312,6 +320,7 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
       try {
         if (await attachToExisting(c, recent)) {
           log.merged++;
+          stat.merged++;
           continue;
         }
         await enrich(c);
@@ -325,6 +334,7 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
         log.written.push({ group: group.key, ...saved });
         recent.push({ id: saved.id, sources: [], tok: c.tok });
         written++;
+        stat.written++;
       } catch (e) {
         log.errors.push(`${group.key}: ${e.message}`);
         if (/zaman doldu|tüm modeller sınırda/.test(e.message)) return;

@@ -66,7 +66,7 @@ export const CHANNELS = [
   { handle: 'chefkoch', category: 'food', lang: 'de' },
   // Français
   { handle: 'franceinfo', category: 'news', lang: 'fr' },
-  { handle: 'HugoDecrypte', category: 'news', lang: 'fr' },
+  { handle: 'BFMTV', category: 'news', lang: 'fr' },
   { handle: 'lemondefr', category: 'news', lang: 'fr' },
   { handle: 'lequipe', category: 'sports', lang: 'fr' },
   { handle: 'Micode', category: 'tech', lang: 'fr' },
@@ -77,13 +77,13 @@ export const CHANNELS = [
   { handle: 'CuriosaMente', category: 'science', lang: 'es' },
   { handle: 'DotCSV', category: 'tech', lang: 'es' },
   // Português
-  { handle: 'g1', category: 'news', lang: 'pt' },
+  { handle: 'jovempannews', category: 'news', lang: 'pt' },
   { handle: 'CNNBrasil', category: 'news', lang: 'pt' },
-  { handle: 'ge', category: 'sports', lang: 'pt' },
+  { handle: 'geglobo', category: 'sports', lang: 'pt' },
   { handle: 'ManualdoMundo', category: 'science', lang: 'pt' },
   { handle: 'canaltech', category: 'tech', lang: 'pt' },
   // العربية
-  { handle: 'AljazeeraChannel', category: 'news', lang: 'ar' },
+  { handle: 'aljazeera', category: 'news', lang: 'ar' },
   { handle: 'AlArabiya', category: 'news', lang: 'ar' },
   { handle: 'skynewsarabia', category: 'news', lang: 'ar' },
   { handle: 'ajplusarabi', category: 'news', lang: 'ar' },

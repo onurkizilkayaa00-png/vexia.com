@@ -22,7 +22,7 @@ const minutes = Number(args.minutes || 6);
 const deadline = Date.now() + minutes * 60 * 1000;
 const only = args.only || 'all';
 // Saatin ikinci yarısındaki tetikleme (:47) yalnızca manşet haberlerini yeniler
-const mode = only === 'all' && Number(args.boost || 1) <= 1 && new Date().getUTCMinutes() >= 30 ? 'flash' : 'full';
+const mode = args.mode === 'full' || args.mode === 'flash' ? args.mode : only === 'all' && Number(args.boost || 1) <= 1 && new Date().getUTCMinutes() >= 30 ? 'flash' : 'full';
 const boost = Math.max(1, Math.min(10, Number(args.boost || 1)));
 
 const log = {
@@ -57,6 +57,7 @@ async function main() {
       console.log(`  mod: ${mode === 'flash' ? 'flaş (manşet)' : 'tam'}`);
       await writeStories(log, deadline, boost, mode);
       if (log.pending) console.log(`  bekleyen: ${log.pending.all} haber, ${log.pending.human} insan hikâyesi`);
+      for (const g of log.groups || []) console.log(`  · ${g.key}: ${g.items} haber, ${g.clusters} küme, ${g.merged} birleşti, ${g.written} yazıldı`);
       for (const w of log.written) console.log(`  ✓ [${w.group}] ${w.title} (${w.langs.join(',')}, ${w.sources} kaynak)`);
     }
 
