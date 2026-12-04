@@ -225,7 +225,7 @@ export default function TvSeriesPage() {
           <div className="flex items-center space-x-2">
             <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
             <h2 className={`text-2xl sm:text-3xl font-extrabold font-sans tracking-tight ${darkMode ? "text-white" : "text-gray-900"}`}>
-              <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors"><T k={"Shorts Video"} /></Link>
+              <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts</Link>
             </h2>
           </div>
 

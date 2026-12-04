@@ -185,7 +185,7 @@ export async function getHomeLive(lang: string): Promise<HomeLive> {
     recent(lang, 'scope=eq.world', 3),
     recent(lang, 'scope=eq.entertainment', 2),
     lang === 'en' ? Promise.resolve([] as LiveStory[]) : recent(lang, `scope=eq.local&country=eq.${lang}`, 1),
-    getShorts(),
+    getShorts(lang),
     getPool(lang),
   ]);
 
@@ -215,7 +215,7 @@ export async function getHomeLive(lang: string): Promise<HomeLive> {
 export type ArticleExtras = { popular: LiveStory[]; shorts: LiveShort[] };
 
 export async function getArticleExtras(lang: string, excludeId?: string): Promise<ArticleExtras> {
-  const [pool, shorts] = await Promise.all([getPool(lang), getShorts()]);
+  const [pool, shorts] = await Promise.all([getPool(lang), getShorts(lang)]);
   const others = pool.filter((s) => s.id !== excludeId);
   const popular = [...others.filter((s) => s.image), ...others.filter((s) => !s.image)].slice(0, 9);
   return { popular, shorts };
@@ -250,10 +250,14 @@ export const SHORTS_MIX: Record<string, number> = {
   fishing: 6, news: 4, sports: 5, finance: 4, crypto: 4, tech: 5, science: 4, nature: 5, food: 4, cars: 4, beauty: 5,
 };
 
-export async function getShorts(): Promise<LiveShort[]> {
-  const rows = await rest<{ video_id: string; title: string; channel_name: string; category: string; published_at: string | null; fetched_at: string }[]>(
-    `shorts?select=video_id,title,channel_name,category,published_at,fetched_at&order=published_at.desc.nullslast&limit=400`
-  );
+type ShortRow = { video_id: string; title: string; titles?: Record<string, string> | null; channel_name: string; category: string; published_at: string | null; fetched_at: string };
+
+export async function getShorts(lang = 'en'): Promise<LiveShort[]> {
+  const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&order=published_at.desc.nullslast&limit=400`);
+  // Çeviri sütunu henüz eklenmediyse eski haliyle oku
+  const rows =
+    (await q('video_id,title,titles,channel_name,category,published_at,fetched_at')) ||
+    (await q('video_id,title,channel_name,category,published_at,fetched_at'));
   if (!rows?.length) return [];
 
   const byCat = new Map<string, LiveShort[]>();
@@ -264,7 +268,7 @@ export async function getShorts(): Promise<LiveShort[]> {
     if (n >= 3) continue;
     perChannel.set(r.channel_name, n + 1);
     const list = byCat.get(r.category) || [];
-    list.push({ id: r.video_id, title: r.title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at });
+    list.push({ id: r.video_id, title: (lang !== 'en' && r.titles?.[lang]) || r.title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at });
     byCat.set(r.category, list);
   }
 

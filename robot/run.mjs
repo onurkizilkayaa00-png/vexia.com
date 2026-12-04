@@ -11,9 +11,9 @@
 //   --boost=5       ilk doldurma: her gruptan 5 kat haber yazar
 
 import { db, syncSources } from './lib/db.mjs';
-import { initModels, usage } from './lib/ai.mjs';
+import { initModels, usage, chatJSON } from './lib/ai.mjs';
 import { collect, writeStories } from './lib/news.mjs';
-import { collectShorts } from './lib/shorts.mjs';
+import { collectShorts, translateShorts } from './lib/shorts.mjs';
 import { SOURCES } from './sources.mjs';
 import { CHANNELS } from './channels.mjs';
 
@@ -53,6 +53,14 @@ async function main() {
       console.log(`▶ Haberler yazılıyor (modeller: ${models.join(', ')})...`);
       await writeStories(log, deadline, boost);
       for (const w of log.written) console.log(`  ✓ [${w.group}] ${w.title} (${w.langs.join(',')}, ${w.sources} kaynak)`);
+    }
+
+    // Kalan sürede Shorts başlıklarını çevir
+    if (only === 'all' || only === 'shorts') {
+      if (only === 'shorts') await initModels();
+      console.log('▶ Shorts başlıkları çevriliyor...');
+      await translateShorts(log, deadline, chatJSON, boost > 1 ? 300 : 60);
+      console.log(`  ${log.shorts.translated || 0} başlık çevrildi`);
     }
   } catch (e) {
     log.errors.push(`genel: ${e.message}`);

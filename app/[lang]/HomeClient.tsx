@@ -268,12 +268,12 @@ type CompactItem = { articleId: string; date: string; title: string; tag: string
 
 function CompactCard({ item, darkMode }: { item: CompactItem; darkMode: boolean }) {
   return (
-    <Link className="group flex gap-4 items-stretch min-h-[150px]" href={articleHref(item.articleId)}>
+    <Link className="group flex gap-4 items-stretch h-[160px]" href={articleHref(item.articleId)}>
       <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
         <img src={item.img} alt={item.alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
       </div>
       <div className="flex-1 flex flex-col justify-start space-y-1.5">
-        <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+        <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
           {item.title}
         </h4>
         <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
@@ -885,7 +885,7 @@ function LiveSideCard({ story, darkMode, last }: { story: LiveStory; darkMode: b
       {story.imageCredit && (
         <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{story.imageCredit}</p>
       )}
-      <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+      <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 line-clamp-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
         <Link href={articleHref(story.slug)} className="after:content-[''] after:absolute after:inset-0">
           {story.title}
         </Link>
@@ -1511,7 +1511,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.badge}</span>
-                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
                       <NewsDate iso={item.date} darkMode={darkMode} />
@@ -1566,7 +1566,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>
-                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-none ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                      <h3 className={`text-xs lg:text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                         {item.title}
                       </h3>
                       <NewsDate iso={item.date} darkMode={darkMode} />
@@ -1791,7 +1791,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex-1 space-y-1.5">
-                    <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                    <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
                     <span className="font-mono text-[10px] text-red-600 uppercase font-bold block">{item.tag}</span>
@@ -1808,7 +1808,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex-1 space-y-1.5">
-                    <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                    <h4 className={`text-[17px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                       {item.title}
                     </h4>
                     <span className="font-mono text-[10px] text-red-600 uppercase font-bold block">{item.tag}</span>
@@ -2020,7 +2020,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                         </span>
                       </div>
                       <div className="col-span-7 space-y-1">
-                        <h4 className={`text-lg font-normal font-serif group-hover:underline leading-snug ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+                        <h4 className={`text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                           {story.title}
                         </h4>
                         <p className="font-mono text-[10px] uppercase font-bold pt-1 text-red-600">{story.badge}</p>
@@ -2056,7 +2056,7 @@ export default function Home({ live }: { live?: HomeLive }) {
                     >
                       <span className="text-red-600 font-serif italic font-normal text-2xl">{news.id}</span>
                       <div>
-                        <h4 className={`text-base font-normal group-hover:underline leading-tight ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>{news.title}</h4>
+                        <h4 className={`text-base font-normal group-hover:underline leading-tight line-clamp-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>{news.title}</h4>
                         <p className={`font-mono text-[9px] font-bold uppercase mt-0.5 ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{news.tag}</p>
                         <NewsDate iso={news.date} darkMode={darkMode} className="mt-1" />
                       </div>

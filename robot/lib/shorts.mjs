@@ -80,3 +80,36 @@ export async function collectShorts(channels, log) {
   if (rows.length) await db.insert('shorts', rows, { upsertOn: 'video_id', returning: false });
   log.shorts.videos = rows.length;
 }
+
+// Shorts başlıklarını sitenin dillerine çevirir (henüz çevrilmemiş olanlar, en yeniler önce)
+const TARGETS = { tr: 'Turkish', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese (Brazilian)', ar: 'Arabic' };
+
+export async function translateShorts(log, deadline, chatJSON, limit = 100) {
+  const rows = await db.select(`shorts?select=video_id,title&titles=is.null&order=published_at.desc.nullslast&limit=${limit}`);
+  log.shorts.translated = 0;
+  for (let i = 0; i < rows.length; i += 20) {
+    if (Date.now() > deadline) break;
+    const batch = rows.slice(i, i + 20);
+    const list = batch.map((r) => `${r.video_id}: ${r.title}`).join('\n');
+    try {
+      const ai = await chatJSON({
+        system:
+          'You translate short YouTube video titles for a news site. Natural, catchy, short; keep names, brands, numbers and emojis; drop hashtags. Respond with one JSON object only.',
+        user: `Titles (id: title):\n${list}\n\nTranslate every title into: ${Object.entries(TARGETS).map(([k, v]) => `"${k}" (${v})`).join(', ')}.\nReturn: {"items": {"<id>": {"tr": "...", "de": "...", "fr": "...", "es": "...", "pt": "...", "ar": "..."}}}`,
+        maxTokens: 4000,
+        deadline,
+      });
+      for (const r of batch) {
+        const t = ai?.items?.[r.video_id];
+        if (!t || typeof t !== 'object') continue;
+        const titles = Object.fromEntries(Object.keys(TARGETS).filter((k) => typeof t[k] === 'string' && t[k].trim()).map((k) => [k, t[k].trim().slice(0, 300)]));
+        if (Object.keys(titles).length < 4) continue;
+        await db.update(`shorts?video_id=eq.${encodeURIComponent(r.video_id)}`, { titles });
+        log.shorts.translated++;
+      }
+    } catch (e) {
+      log.errors.push(`shorts çeviri: ${e.message}`);
+      if (/zaman doldu|tüm modeller sınırda/.test(e.message)) break;
+    }
+  }
+}

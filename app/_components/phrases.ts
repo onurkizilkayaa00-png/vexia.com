@@ -43,7 +43,7 @@ export const PHRASES: Record<string, Tr> = {
   'Open on YouTube': { tr: "YouTube'da aç", de: 'Auf YouTube öffnen', fr: 'Ouvrir sur YouTube', es: 'Abrir en YouTube', pt: 'Abrir no YouTube', ar: 'افتح على YouTube' },
   'Autoplay': { tr: 'Otomatik oynat', de: 'Autoplay', fr: 'Lecture auto', es: 'Reproducción automática', pt: 'Reprodução automática', ar: 'تشغيل تلقائي' },
   'No more videos or shorts in this category yet.': { tr: 'Bu kategoride henüz başka video yok.', de: 'In dieser Kategorie gibt es noch keine weiteren Videos.', fr: "Il n'y a pas encore d'autres vidéos dans cette catégorie.", es: 'Todavía no hay más vídeos en esta categoría.', pt: 'Ainda não há mais vídeos nesta categoria.', ar: 'لا توجد مقاطع أخرى في هذا القسم بعد.' },
-  'Shorts Video': { tr: 'Kısa Videolar', de: 'Kurzvideos', fr: 'Vidéos courtes', es: 'Vídeos cortos', pt: 'Vídeos curtos', ar: 'فيديوهات قصيرة' },
+  'Shorts Video': { tr: 'Shorts', de: 'Shorts', fr: 'Shorts', es: 'Shorts', pt: 'Shorts', ar: 'Shorts' },
   'Watch': { tr: 'İzle', de: 'Ansehen', fr: 'Regarder', es: 'Ver', pt: 'Assistir', ar: 'شاهد' },
   'All videos': { tr: 'Tüm videolar', de: 'Alle Videos', fr: 'Toutes les vidéos', es: 'Todos los vídeos', pt: 'Todos os vídeos', ar: 'كل الفيديوهات' },
 

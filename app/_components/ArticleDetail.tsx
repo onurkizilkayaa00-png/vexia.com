@@ -1659,7 +1659,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                       {card.tag}
                     </span>
                     <h3
-                      className={`text-lg font-normal font-serif group-hover:underline leading-snug ${
+                      className={`text-lg font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${
                         darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
                       }`}
                     >
@@ -1673,7 +1673,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
             {/* SAĞ BLOK: 6'LI IZGARA HABER LİSTESİ */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 gap-x-6 gap-y-5">
               {popRight.map((item) => (
-                <Link key={item.id} className="group flex gap-4 items-stretch min-h-[150px]" href={articleHref(item.id)}>
+                <Link key={item.id} className="group flex gap-4 items-stretch h-[160px]" href={articleHref(item.id)}>
                   <div
                     className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${
                       darkMode ? 'bg-neutral-900' : 'bg-gray-100'
@@ -1687,7 +1687,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                   </div>
                   <div className="flex-1 flex flex-col justify-start space-y-1.5">
                     <h4
-                      className={`text-[18px] font-normal font-serif group-hover:underline leading-snug ${
+                      className={`text-[18px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 ${
                         darkMode ? 'text-[#f3f1ee]' : 'text-gray-900'
                       }`}
                     >

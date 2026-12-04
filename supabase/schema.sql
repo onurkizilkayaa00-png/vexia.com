@@ -77,6 +77,8 @@ create table if not exists public.shorts (
   fetched_at   timestamptz not null default now()
 );
 create index if not exists shorts_recent_idx on public.shorts (category, published_at desc);
+-- Video başlıklarının çevirileri: { "tr": "...", "de": "..." }
+alter table public.shorts add column if not exists titles jsonb;
 
 -- 6) Robotun çalışma kaydı (hata ayıklama için)
 create table if not exists public.robot_runs (

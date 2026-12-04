@@ -2772,7 +2772,7 @@ export default function EconomyClient({ country }: { country: string }) {
             <div>
               <p className="vx-eyebrow vx-red"><T k={"Watch"} /></p>
               <h2 className="vx-sec-title">
-                <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors"><T k={"Shorts Video"} /></Link>
+                <Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">Shorts</Link>
               </h2>
             </div>
             <Link className="vx-more" href={siteLinks.shorts}>
