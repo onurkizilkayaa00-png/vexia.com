@@ -910,6 +910,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
     author: storyTag(st),
     title: st.title,
     img: st.image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80',
+    live: true,
   });
   const pop = extras?.popular || [];
   const popLeft = popularLeftCards.map((c, i) => (pop[i] ? { ...c, ...liveCard(pop[i]) } : c));
@@ -934,7 +935,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
 
   const baseArticle = liveArticle || bioArticle || resolveArticle(id).article;
   // Breadcrumb: Home / Bölüm / Haber türü
-  const livePage = live ? categoryHref(live.category) : '';
+  const livePage = live ? (live.scope === 'human' ? '/category/human-stories' : categoryHref(live.category)) : '';
   const section = live
     ? { label: categoryLabel(ui, livePage.split('/').pop()!.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())), href: livePage }
     : bio ? { label: 'Biographies', href: '/category/biographies' } : sectionFor(id);
@@ -1645,11 +1646,19 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                       darkMode ? 'border-neutral-800' : 'border-gray-200'
                     }`}
                   >
-                    <img
-                      src={card.img}
-                      alt={card.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                    {'live' in card ? (
+                      <div className="relative w-full h-full">
+                        <img src={card.img} alt="" aria-hidden="true" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-80" />
+                        <div className="absolute inset-0 bg-black/25" />
+                        <img src={card.img} alt={card.title} referrerPolicy="no-referrer" className="relative w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                      </div>
+                    ) : (
+                      <img
+                        src={card.img}
+                        alt={card.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
                   </div>
                   <div className="space-y-1.5">
                     <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">

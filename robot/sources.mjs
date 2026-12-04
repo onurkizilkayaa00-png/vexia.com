@@ -35,6 +35,14 @@ export const SOURCES = [
   { name: 'The Guardian Travel', site: 'https://www.theguardian.com/travel', feed: 'https://www.theguardian.com/travel/rss', lang: 'en', scope: 'world', category: 'travel' },
   { name: 'The Guardian Life & Style', site: 'https://www.theguardian.com/lifeandstyle', feed: 'https://www.theguardian.com/lifeandstyle/rss', lang: 'en', scope: 'world', category: 'lifestyle' },
 
+  // ---------------- İnsan hikâyeleri (günde toplam 5 tane yazılır) ----------------
+  { name: 'The Guardian Experience', site: 'https://www.theguardian.com/lifeandstyle/series/experience', feed: 'https://www.theguardian.com/lifeandstyle/series/experience/rss', lang: 'en', scope: 'human', category: 'lifestyle' },
+  { name: 'Good News Network', site: 'https://www.goodnewsnetwork.org', feed: 'https://www.goodnewsnetwork.org/feed/', lang: 'en', scope: 'human', category: 'lifestyle' },
+  { name: 'Positive News', site: 'https://www.positive.news', feed: 'https://www.positive.news/feed/', lang: 'en', scope: 'human', category: 'lifestyle' },
+  { name: 'BBC Stories', site: 'https://www.bbc.com/news/stories', feed: 'https://feeds.bbci.co.uk/news/stories/rss.xml', lang: 'en', scope: 'human', category: 'lifestyle' },
+  { name: 'NPR Storycorps', site: 'https://www.npr.org/series/4516989/storycorps', feed: 'https://feeds.npr.org/4516989/rss.xml', lang: 'en', scope: 'human', category: 'lifestyle' },
+  { name: 'Reasons to be Cheerful', site: 'https://reasonstobecheerful.world', feed: 'https://reasonstobecheerful.world/feed/', lang: 'en', scope: 'human', category: 'lifestyle' },
+
   // ---------------- Magazin / Eğlence (İngilizce) ----------------
   { name: 'BBC Entertainment', site: 'https://www.bbc.com/news/entertainment_and_arts', feed: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml', lang: 'en', scope: 'entertainment', category: 'entertainment' },
   { name: 'Variety', site: 'https://variety.com', feed: 'https://variety.com/feed/', lang: 'en', scope: 'entertainment', category: 'entertainment' },

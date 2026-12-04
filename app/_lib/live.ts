@@ -11,7 +11,7 @@ export type LiveSource = { name: string; url: string };
 
 export type LiveStory = {
   id: string;
-  scope: 'world' | 'local' | 'entertainment';
+  scope: 'world' | 'local' | 'entertainment' | 'human';
   country: string | null;
   category: string;
   importance: number;
@@ -152,16 +152,18 @@ export type HomeLive = {
 
 // Son 3 gündeki tüm haberler (bu dilde yazılmış olanlar; yerel haberler yalnızca kendi dilinde vardır)
 export async function getPool(lang: string): Promise<LiveStory[]> {
-  const list = await storiesFor(lang, 'scope=in.(world,entertainment,local)', 72, 150);
+  const list = await storiesFor(lang, 'scope=in.(world,entertainment,local,human)', 72, 150);
   return list.sort((a, b) => flashScore(b) - flashScore(a));
 }
 
+// İnsan hikâyeleri yalnızca kendi bölümünde görünür
 const SECTION_RULES: [keyof HomeSections, number, (s: LiveStory) => boolean][] = [
+  ['human', 5, (s) => s.scope === 'human'],
   ['entertainment', 9, (s) => s.scope === 'entertainment' || ['entertainment', 'movies', 'tv-series', 'music', 'celebrity'].includes(s.category)],
   ['economy', 6, (s) => ['economy', 'business'].includes(s.category)],
   ['feed', 9, (s) => ['tech', 'ai', 'science', 'culture', 'music', 'celebrity'].includes(s.category)],
   ['lifestyle', 8, (s) => ['lifestyle', 'travel', 'health', 'culture', 'environment', 'science', 'tech'].includes(s.category)],
-  ['human', 5, () => true],
+  ['human', 5, (s) => s.scope !== 'human'],
 ];
 
 // Bölümlere dağıt: her haber tek bir bölümde, görselli olanlar önce
@@ -170,6 +172,7 @@ function splitSections(pool: LiveStory[], used: Set<string>, usedImages = new Se
   const ordered = [...pool.filter((s) => s.image), ...pool.filter((s) => !s.image)];
   for (const [key, max, rule] of SECTION_RULES) {
     for (const s of ordered) {
+      if (s.scope === 'human' && key !== 'human') continue;
       if (out[key].length >= max) break;
       if (used.has(s.id) || !rule(s) || (s.image && usedImages.has(s.image))) continue;
       out[key].push(s);
@@ -208,9 +211,9 @@ export async function getHomeLive(lang: string): Promise<HomeLive> {
   };
   // Dünya haberi yetmezse sol sütun diğer güncel haberlerle (ekonomi, teknoloji...) tamamlanır
   const left = pick(world, 2);
-  if (left.length < 2) left.push(...pick(pool.filter((s) => s.scope !== 'entertainment'), 2 - left.length));
+  if (left.length < 2) left.push(...pick(pool.filter((s) => s.scope !== 'entertainment' && s.scope !== 'human'), 2 - left.length));
   const right = pick(ent, 2);
-  if (right.length < 2) right.push(...pick(pool, 2 - right.length));
+  if (right.length < 2) right.push(...pick(pool.filter((s) => s.scope !== 'human'), 2 - right.length));
   // Latest: en yeni 10 haber (manşettekiler hariç)
   const latest = [...pool]
     .filter((s) => !used.has(s.id))

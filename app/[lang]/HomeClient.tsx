@@ -967,7 +967,22 @@ const liveItem = (s: LiveStory) => ({
   badge: storyTag(s),
   alt: s.title,
   img: s.image || FALLBACK_IMG,
+  live: true,
 });
+
+// Dikey kutu: yatay haber fotoğrafı kesilmesin diye tamamı ortada, arkası aynı fotoğrafın bulanık hali
+function PosterImg({ src, alt, live }: { src: string; alt: string; live?: boolean }) {
+  if (!live) {
+    return <img src={src} alt={alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />;
+  }
+  return (
+    <div className="relative w-full h-full">
+      <img src={src} alt="" aria-hidden="true" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-80" />
+      <div className="absolute inset-0 bg-black/25" />
+      <img src={src} alt={alt} referrerPolicy="no-referrer" className="relative w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+    </div>
+  );
+}
 function fill<T extends object>(live: LiveStory[] | undefined, samples: T[]): T[] {
   const l = (live || []).slice(0, samples.length);
   return samples.map((sample, i) => (l[i] ? ({ ...sample, ...liveItem(l[i]) } as T) : sample));
@@ -1527,11 +1542,7 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
                 {entVerticals.map((item) => (
                   <Link key={item.id} href={articleHref(item.articleId)} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                      <img 
-                        src={item.img} 
-                        alt={item.title} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
+                      <PosterImg src={item.img} alt={item.title} live={'live' in item} />
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.badge}</span>
@@ -1582,11 +1593,7 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
                 {feedPosterList.map((item) => (
                   <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href={articleHref(item.articleId)}>
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                      <img
-                        src={item.img}
-                        alt={item.alt}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
+                      <PosterImg src={item.img} alt={item.alt} live={'live' in item} />
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">{item.tag}</span>

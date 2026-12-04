@@ -26,6 +26,7 @@ const CATEGORIES = [
 // Saatlik yazım kotası. Ücretsiz yapay zekâ sınırı içinde kalmak için yerel diller her saat 3'er 3'er döner.
 const QUOTA = { world: 2, entertainment: 2, economy: 1, tech: 1, lifestyle: 1, science: 1, local: 1 };
 const LOCALS_PER_RUN = 3;
+const HUMAN_PER_DAY = 5; // insan hikâyeleri: günde toplam 5
 
 // ---------------------------------------------------------------- 1) Toplama
 export async function collect(sources, sourceIds, log) {
@@ -108,7 +109,7 @@ Rules you must follow:
 - Neutral, precise language. No opinions.
 - Respond with a single JSON object only, no extra text.`;
 
-function buildPrompt(cluster, langs) {
+function buildPrompt(cluster, langs, group = {}) {
   const src = cluster.picked
     .map((it, i) => {
       const body = it.page?.text ? `\nText: ${it.page.text.slice(0, 1400)}` : '';
@@ -118,7 +119,9 @@ function buildPrompt(cluster, langs) {
   const langList = langs.map((l) => `"${l}" (${LANG_NAMES[l]})`).join(', ');
   return `${src}
 
-Write ONE news story about the event described by these sources.
+${group.scope === 'human'
+  ? 'Write ONE human-interest story about the real person or people described by these sources: warm, personal and moving, centred on their experience, still strictly factual.'
+  : 'Write ONE news story about the event described by these sources.'}
 Return JSON in exactly this shape:
 {
   "category": one of ${JSON.stringify(CATEGORIES)},
@@ -241,7 +244,7 @@ export async function writeStories(log, deadline, boost = 1) {
 
   // Son 36 saatte yazılan haberler (tekrar yazmamak için)
   const recentRaw = await db.select(
-    `stories?select=id,scope,country,sources,story_translations(lang,title)&published_at=gte.${new Date(Date.now() - 36 * 3600000).toISOString()}&limit=500`
+    `stories?select=id,scope,country,sources,published_at,story_translations(lang,title)&published_at=gte.${new Date(Date.now() - 36 * 3600000).toISOString()}&limit=500`
   );
 
   // Grupları sırala: dünya, magazin, sonra yerel diller (her saat farklı dil öne geçer)
@@ -255,6 +258,11 @@ export async function writeStories(log, deadline, boost = 1) {
     { key: 'tech', scope: 'world', categories: ['tech'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.tech, defaultCategory: 'tech' },
     { key: 'lifestyle', scope: 'world', categories: ['lifestyle', 'travel', 'health'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.lifestyle, defaultCategory: 'lifestyle' },
     { key: 'science', scope: 'world', categories: ['science'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.science, defaultCategory: 'science' },
+    {
+      key: 'human', scope: 'human', lang: 'en', langs: ALL_LANGS, defaultCategory: 'lifestyle',
+      // Son 24 saatte yazılanlar sayılır; saatte en fazla 1 (ilk doldurmada 5)
+      limit: Math.max(0, Math.min(boost > 1 ? HUMAN_PER_DAY : 1, HUMAN_PER_DAY - recentRaw.filter((r) => r.scope === 'human' && Date.now() - new Date(r.published_at).getTime() < 24 * 3600000).length)),
+    },
     ...locals.map((l) => ({ key: `local:${l}`, scope: 'local', lang: l, langs: [l], quota: QUOTA.local, defaultCategory: 'world' })),
   ];
 
@@ -275,7 +283,7 @@ export async function writeStories(log, deadline, boost = 1) {
     const clusters = clusterItems(items);
     let written = 0;
     for (const c of clusters) {
-      if (written >= group.quota * boost) break;
+      if (written >= (group.limit ?? group.quota * boost)) break;
       if (Date.now() > deadline) return;
       try {
         if (await attachToExisting(c, recent)) {
@@ -285,7 +293,7 @@ export async function writeStories(log, deadline, boost = 1) {
         await enrich(c);
         const ai = await chatJSON({
           system: SYSTEM,
-          user: buildPrompt(c, group.langs),
+          user: buildPrompt(c, group.langs, group),
           maxTokens: group.langs.length > 1 ? 3500 : 1200,
           deadline,
         });
