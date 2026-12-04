@@ -1116,7 +1116,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
 
         {/* HEADER (ANASAYFA İLE BİREBİR AYNI YAPI, DESKTOP & MOBILE AYNI) */}
         <header
-          className={`w-full transition-all duration-300 z-40 border-b sticky top-[3px] sm:shadow-xs pt-4 pb-4 sm:py-2 ${
+          className={`w-full transition-all duration-300 z-40 border-b sticky top-[3px] sm:shadow-xs pt-4 pb-[94px] sm:py-2 ${
             darkMode ? 'bg-[#0a0a0b] border-neutral-800' : 'bg-white border-gray-200'
           }`}
         >
@@ -1373,8 +1373,6 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
             </div>
           </div>
         </header>
-        {/* Mobilde büyük logonun taştığı alan */}
-        <div className="h-[50px] sm:hidden" />
 
         {/* HABER BAŞLIĞINDAN HABER SONUNA KADAR UZANAN ALAN */}
         <div ref={articleSectionRef} className="relative" style={{ overflowAnchor: 'none' }}>

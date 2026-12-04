@@ -148,7 +148,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
         } ${
           scrollStage === 2
             ? "fixed top-[3px] left-0 shadow-sm py-2"
-            : "relative max-sm:sticky max-sm:top-[3px] pt-4 pb-4 mt-[3px]"
+            : "relative max-sm:sticky max-sm:top-[3px] pt-4 pb-4 max-sm:pb-[94px] mt-[3px]"
         }`}
       >
         <div className="w-full px-4 sm:px-8 relative">
