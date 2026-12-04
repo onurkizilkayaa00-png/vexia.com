@@ -302,7 +302,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                 className={`transition-all duration-300 px-4 pointer-events-auto ${
                   darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
-                  scrollStage === 2 ? "h-4 sm:h-6 opacity-100 block -mt-10 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-6 opacity-100 hidden sm:block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <Link href="/" className="block h-full">
@@ -374,7 +374,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
       <main className="max-w-7xl mx-auto px-4 pt-[50px] sm:pt-20 pb-16 space-y-12">
 
         {/* SEO için sayfa başlığı (görünmez) */}
-        <h1 className="sr-only">{content.title}</h1>
+        <h1 className="sr-only">{categoryLabel(ui, content.title)}</h1>
 
         {/* TOP NEWS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

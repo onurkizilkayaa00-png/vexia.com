@@ -345,7 +345,7 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
 
             {/* ORTA KISIM: TEXT LOGO (ANASAYFAYA YÖNLENİR) */}
             <div
-              className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center px-2 sm:px-4 pointer-events-auto h-4 sm:h-6 opacity-100 z-10 ${
+              className={`absolute left-1/2 -translate-x-1/2 hidden sm:flex items-center justify-center px-4 pointer-events-auto h-6 opacity-100 z-10 ${
                 darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
               }`}
             >

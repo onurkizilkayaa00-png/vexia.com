@@ -1284,7 +1284,7 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
 
               {/* ORTA KISIM: TEXT LOGO (ANASAYFAYA YÖNLENİR) */}
               <div
-                className={`absolute left-1/2 -translate-x-1/2 flex items-center justify-center px-2 sm:px-4 pointer-events-auto h-4 sm:h-6 opacity-100 z-10 ${
+                className={`absolute left-1/2 -translate-x-1/2 hidden sm:flex items-center justify-center px-4 pointer-events-auto h-6 opacity-100 z-10 ${
                   darkMode ? 'bg-[#0a0a0b]' : 'bg-white'
                 }`}
               >
@@ -1646,19 +1646,12 @@ export default function ArticleDetail({ articleId, bioSlug, live, extras }: { ar
                       darkMode ? 'border-neutral-800' : 'border-gray-200'
                     }`}
                   >
-                    {'live' in card ? (
-                      <div className="relative w-full h-full">
-                        <img src={card.img} alt="" aria-hidden="true" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-80" />
-                        <div className="absolute inset-0 bg-black/25" />
-                        <img src={card.img} alt={card.title} referrerPolicy="no-referrer" className="relative w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
-                      </div>
-                    ) : (
-                      <img
-                        src={card.img}
-                        alt={card.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    )}
+                    <img
+                      src={card.img}
+                      alt={card.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
                   <div className="space-y-1.5">
                     <span className="text-[10px] font-mono font-bold text-red-600 uppercase tracking-widest block">

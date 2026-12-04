@@ -971,17 +971,9 @@ const liveItem = (s: LiveStory) => ({
 });
 
 // Dikey kutu: yatay haber fotoğrafı kesilmesin diye tamamı ortada, arkası aynı fotoğrafın bulanık hali
-function PosterImg({ src, alt, live }: { src: string; alt: string; live?: boolean }) {
-  if (!live) {
-    return <img src={src} alt={alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />;
-  }
-  return (
-    <div className="relative w-full h-full">
-      <img src={src} alt="" aria-hidden="true" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-80" />
-      <div className="absolute inset-0 bg-black/25" />
-      <img src={src} alt={alt} referrerPolicy="no-referrer" className="relative w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
-    </div>
-  );
+function PosterImg({ src, alt }: { src: string; alt: string; live?: boolean }) {
+  // Görsel kutuyu tam doldurur; yüzler genelde üstte olduğu için odak biraz yukarıda
+  return <img src={src} alt={alt} referrerPolicy="no-referrer" className="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500" />;
 }
 function fill<T extends object>(live: LiveStory[] | undefined, samples: T[]): T[] {
   const l = (live || []).slice(0, samples.length);
@@ -1260,7 +1252,7 @@ export default function Home({ live, markets }: { live?: HomeLive; markets?: (Ma
                 className={`transition-all duration-300 px-4 pointer-events-auto ${
                   darkMode ? "bg-[#0a0a0b]" : "bg-white"
                 } ${
-                  scrollStage === 2 ? "h-4 sm:h-6 opacity-100 block -mt-10 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
+                  scrollStage === 2 ? "h-6 opacity-100 hidden sm:block -mt-11 sm:-mt-15" : "h-0 opacity-0 overflow-hidden hidden"
                 }`}
               >
                 <Link href="/" className="block h-full">
