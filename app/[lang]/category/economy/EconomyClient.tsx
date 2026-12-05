@@ -2509,7 +2509,9 @@ export default function EconomyClient({ country, live = [], eco, shorts = [] }: 
     };
   };
   // Ziyaretçinin bölgesine göre veriler
-  const region = regionFor(country);
+  // Türkiye'ye özel bloklar yalnızca Türkçe sayfada
+  const region0 = regionFor(country);
+  const region = region0 === 'TR' && lang !== 'tr' ? 'GLOBAL' : region0;
   const R = REGION_ECO[region];
   const stripAssets = [...GLOBAL_STRIP, ...R.local].map(assetById);
   const tabIds = [...GLOBAL_TABS, ...R.local];

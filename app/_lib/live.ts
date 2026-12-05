@@ -360,7 +360,8 @@ export async function getCategoryShorts(lang: string, cats: string[], max = 50):
     (await q('video_id,title,channel_name,category,published_at,fetched_at'));
   if (!all?.length) return [];
   const mine = all.filter((r) => lang !== 'en' && r.lang === lang);
-  const world = all.filter((r) => !r.lang || r.lang === 'en');
+  // Sayfanın dilinde yeterince video varsa yalnızca onlar; yoksa dünya kanalları (başlıkları çevrilmiş) eklenir
+  const world = mine.length >= 6 ? [] : all.filter((r) => !r.lang || r.lang === 'en');
   const perChannel = new Map<string, number>();
   const out: LiveShort[] = [];
   for (const r of [...mine, ...world]) {
@@ -391,13 +392,15 @@ export async function getShorts(lang = 'en'): Promise<LiveShort[]> {
     const byChannel = new Map<string, LiveShort[]>();
     for (const r of localRows) {
       const l = byChannel.get(r.channel_name) || [];
-      if (l.length >= 4) continue;
+      if (l.length >= 8) continue;
       l.push({ id: r.video_id, title: r.title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at });
       byChannel.set(r.channel_name, l);
     }
     const qs = shuffle([...byChannel.values()], hourSeed);
-    while (local.length < 25 && qs.some((x) => x.length)) for (const x of qs) { const v = x.shift(); if (v) local.push(v); }
+    while (local.length < 40 && qs.some((x) => x.length)) for (const x of qs) { const v = x.shift(); if (v) local.push(v); }
   }
+  // Sayfanın dilinde yeterince video varsa yalnızca onlar gösterilir
+  if (local.length >= 10) return local;
 
   // Geri kalanı: dünya kanallarının kategori karışımı (başlıklar sayfanın diline çevrilmiş)
   const rows = all.filter((r) => !r.lang || r.lang === 'en');

@@ -29,6 +29,13 @@ function loadYouTubeApi(): Promise<any> {
   return ytApiPromise;
 }
 
+// Oynatıcı betiği sayfa açılınca önceden yüklenir: Shorts'a tıklanınca video hemen (ve sesli) başlayabilsin
+if (typeof window !== 'undefined') {
+  const pre = () => { loadYouTubeApi().catch(() => {}); };
+  if (document.readyState === 'complete') setTimeout(pre, 1500);
+  else window.addEventListener('load', () => setTimeout(pre, 1500), { once: true });
+}
+
 function getYouTubeId(url: string) {
   const m = url.match(/(?:embed\/|shorts\/|youtu\.be\/|[?&]v=)([\w-]{11})/);
   return m ? m[1] : '';
@@ -110,6 +117,7 @@ export default function ShortsModal({
   const dirRef = useRef<1 | -1>(1);
   const touchY = useRef<number | null>(null);
   const swipedRef = useRef(false);
+  const autoMutedRef = useRef(false); // tarayıcı sesli otomatik oynatmaya izin vermediyse
   const speedRef = useRef(1);
   const errTimer = useRef<any>(null);
   const toastTimer = useRef<any>(null);
@@ -161,6 +169,7 @@ export default function ShortsModal({
   };
 
   const toggleMute = () => {
+    autoMutedRef.current = false;
     const p = playerRef.current;
     if (!p) return;
     if (p.isMuted()) p.unMute();
@@ -341,8 +350,10 @@ export default function ShortsModal({
               if (!p || typeof p.getPlayerState !== 'function') return;
               const st = p.getPlayerState();
               if (st !== 1 && st !== 3) {
+                // Tarayıcı sesli başlatmaya izin vermedi: sessiz başlat, ilk dokunuşta ses açılır
                 p.mute();
                 setMuted(true);
+                autoMutedRef.current = true;
                 p.playVideo();
               }
             }, 1200);
@@ -412,7 +423,7 @@ export default function ShortsModal({
   return createPortal(
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[70] flex items-center justify-center overscroll-contain bg-black sm:bg-black/80"
+      className="fixed inset-0 z-[70] flex items-center justify-center overscroll-contain bg-black sm:bg-black/70 sm:backdrop-blur-md"
       style={{ touchAction: 'none', transform: 'translateZ(0)' }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
@@ -430,42 +441,44 @@ export default function ShortsModal({
         {/* VİDEO KARTI */}
         <div
           className="relative overflow-hidden bg-black w-full h-full sm:w-auto sm:h-[min(92vh,960px)] sm:aspect-[9/16] sm:rounded-[4px] sm:shadow-2xl"
+          // Kaydırma kartın her yerinde çalışır (alt kısımdaki başlık / kontrol alanı dahil)
+          onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
+          onTouchEnd={(e) => {
+            if (touchY.current === null) return;
+            const dy = touchY.current - e.changedTouches[0].clientY;
+            touchY.current = null;
+            if (Math.abs(dy) > 50) {
+              swipedRef.current = true;
+              setTimeout(() => { swipedRef.current = false; }, 400);
+              go(dy > 0 ? 1 : -1);
+            }
+          }}
         >
+          {/* Mobil: sağ ortada ince yukarı / aşağı düğmeleri */}
+          <div className="sm:hidden absolute right-2 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-2">
+            <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Önceki video" className="w-8 h-8 rounded-full bg-black/35 text-white flex items-center justify-center disabled:opacity-30">
+              <SvgIcon size={16}>{ICONS.up}</SvgIcon>
+            </button>
+            <button type="button" onClick={() => go(1)} disabled={index === videos.length - 1} aria-label="Sonraki video" className="w-8 h-8 rounded-full bg-black/35 text-white flex items-center justify-center disabled:opacity-30">
+              <SvgIcon size={16}>{ICONS.down}</SvgIcon>
+            </button>
+          </div>
           <div
             ref={hostRef}
             className="absolute top-0 left-1/2 h-full -translate-x-1/2 pointer-events-none [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
             style={{ aspectRatio: '9 / 16', minWidth: '100%' }}
           />
 
-          {/* Dokununca oynat/duraklat, kaydırınca video değiştir */}
+          {/* Dokununca oynat/duraklat (ilk dokunuş ses kapalıysa sesi açar) */}
           <div
             className="absolute inset-0 z-10 cursor-pointer"
             onClick={() => {
               if (swipedRef.current) { swipedRef.current = false; return; }
+              const p = playerRef.current;
+              if (autoMutedRef.current && p?.unMute) { autoMutedRef.current = false; p.unMute(); setMuted(false); return; }
               togglePlay();
             }}
-            onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
-            onTouchEnd={(e) => {
-              if (touchY.current === null) return;
-              const dy = touchY.current - e.changedTouches[0].clientY;
-              touchY.current = null;
-              if (Math.abs(dy) > 50) {
-                swipedRef.current = true;
-                setTimeout(() => { swipedRef.current = false; }, 400);
-                go(dy > 0 ? 1 : -1);
-              }
-            }}
           />
-
-          {/* Logo: videonun üstünde, sağ üstte (Euronews gibi beyaz kutu) */}
-          <div className="absolute z-20 top-14 sm:top-6 right-4 sm:right-6 bg-white rounded-[3px] shadow px-2 pt-1.5 pb-1 flex flex-col items-center gap-0.5 pointer-events-none">
-            <img
-              src={SHORTS_LOGO_FALLBACK}
-              alt="The Vexia"
-              className="h-6 sm:h-7 w-auto object-contain"
-            />
-            <img src="/logo-text.png" alt="" className="h-[5px] w-auto object-contain brightness-0" />
-          </div>
 
           {playerState === 2 && !error && (
             <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
@@ -524,6 +537,8 @@ export default function ShortsModal({
                 onPointerMove={onSeekMove}
                 onPointerUp={onSeekUp}
                 onPointerCancel={() => setScrubFrac(null)}
+                onTouchStart={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
               >
                 <div className="relative w-full h-[2px] group-hover/seek:h-1 bg-white/40 transition-all">
                   <div className="absolute inset-y-0 left-0 bg-white/40" style={{ width: `${buffered * 100}%` }} />

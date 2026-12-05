@@ -1,6 +1,7 @@
 'use client';
 
-import T from '@/app/_components/T';
+import T, { translatePhrase } from '@/app/_components/T';
+import { useLocale } from '@/app/_components/LocaleLink';
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from '@/app/_components/LocaleLink';
 import SiteShell from '@/app/_components/SiteShell';
@@ -230,8 +231,12 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
   const live = !!(crypto && crypto.length);
   const assets = useMemo(() => (live ? [...ASSETS.filter((a) => a.cat !== 'crypto'), ...crypto!] : ASSETS), [live, crypto]);
   const [darkMode, setDarkMode] = useState(false);
-  const region = regionFor(country);
-  const regionLabel = REGION_LABEL[region];
+  const locale = useLocale();
+  const tx = (t: string) => translatePhrase(t, locale);
+  // Türkiye'ye özel kutular yalnızca Türkçe sayfada
+  const region0 = regionFor(country);
+  const region = region0 === 'TR' && locale !== 'tr' ? 'GLOBAL' : region0;
+  const regionLabel = REGION_LABEL[region] ? tx(REGION_LABEL[region]) : '';
   const isLocal = (a: RawAsset) => !!a.regions?.includes(region);
 
   const [cat, setCat] = useState<(typeof CATS)[number]['key']>('crypto');
@@ -307,7 +312,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
   const SummaryCard = ({ title, list, href }: { title: string; list: RawAsset[]; href?: string }) => (
     <div className={`rounded-xl border p-4 ${card}`}>
       <div className="flex items-center justify-between mb-3">
-        <h2 className={`font-sans text-[13px] font-semibold ${strong}`}>{title}</h2>
+        <h2 className={`font-sans text-[13px] font-semibold ${strong}`}>{tx(title)}</h2>
         {href && <a href={href} className={`font-sans text-[11px] ${muted} hover:text-red-600`}><T k={"More"} /> ›</a>}
       </div>
       <ul className="space-y-3">
@@ -328,7 +333,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
   const SortTh = ({ k, label, className = '' }: { k: SortKey; label: string; className?: string }) => (
     <th className={`font-sans text-[11px] font-medium ${muted} py-3 px-2 whitespace-nowrap ${className}`}>
       <button type="button" onClick={() => toggleSort(k)} className="inline-flex items-center gap-1 cursor-pointer hover:text-red-600">
-        {label}
+        {tx(label)}
         <span className="text-[9px] leading-none">{sort?.key === k ? (sort.dir === -1 ? '▼' : '▲') : '⇅'}</span>
       </button>
     </th>
@@ -348,7 +353,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
             </nav>
             <h1 className={`mt-3 font-serif text-[36px] sm:text-[44px] leading-none ${strong}`}><T k={"Markets"} /></h1>
             <p className={`mt-2 font-sans text-sm ${muted}`}>
-              Stocks, commodities, currencies, crypto and bonds{regionLabel ? `, with ${regionLabel} markets first` : ''}.
+              {tx('Stocks, commodities, currencies, crypto and bonds')}{regionLabel ? ` · ${tx('Local markets first')}: ${regionLabel}` : ''}.
             </p>
           </div>
           <div className={`flex rounded-lg p-0.5 text-xs font-mono ${darkMode ? 'bg-neutral-800' : 'bg-gray-100'}`} role="tablist" aria-label="Change period">
@@ -361,7 +366,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                 onClick={() => setPeriod(p.key)}
                 className={`px-3 py-1.5 rounded-md font-bold cursor-pointer ${period === p.key ? 'bg-red-600 text-white' : muted}`}
               >
-                {p.label}
+                {tx(p.label)}
               </button>
             ))}
           </div>
@@ -388,7 +393,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                   onClick={() => { setCat(c.key); setSort(null); }}
                   className={`relative pb-3 whitespace-nowrap cursor-pointer transition-colors ${cat === c.key ? `${strong} font-semibold` : `${muted} hover:text-red-600`}`}
                 >
-                  {c.key === 'local' ? regionLabel : c.label}
+                  {c.key === 'local' ? regionLabel : tx(c.label)}
                   {cat === c.key && <span className="absolute left-1/2 -translate-x-1/2 bottom-0 w-5 h-[3px] rounded-full bg-red-600" />}
                 </button>
               ))}
@@ -401,7 +406,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search markets"
+                placeholder={tx("Search markets")}
                 aria-label="Search markets"
                 className={`flex-1 min-w-0 bg-transparent outline-none font-sans text-[13px] ${darkMode ? 'placeholder-neutral-500' : 'placeholder-gray-500'}`}
               />
@@ -447,7 +452,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                           <Icon a={a} />
                           <div className="font-sans leading-tight">
                             <span className={`font-semibold text-[14px] ${strong}`}>{a.sym}</span>{' '}
-                            <span className={`text-[12px] ${muted}`}>{a.name}</span>
+                            <span className={`text-[12px] ${muted}`}>{tx(a.name)}</span>
                             {isLocal(a) && regionLabel && (
                               <span className="ml-2 align-middle font-mono text-[9px] font-bold uppercase tracking-wider text-red-600 border border-red-600/40 rounded px-1 py-px"><T k={"Local"} /></span>
                             )}
@@ -505,7 +510,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
               const bg = v >= 0 ? `rgba(22,163,74,${alpha})` : `rgba(220,38,38,${alpha})`;
               return (
                 <div key={a.id} className="rounded-md p-3 min-h-[78px] flex flex-col justify-between font-sans" style={{ background: bg }}>
-                  <span className={`text-[12px] font-semibold ${alpha > 0.5 ? 'text-white' : strong}`}>{a.name}</span>
+                  <span className={`text-[12px] font-semibold ${alpha > 0.5 ? 'text-white' : strong}`}>{tx(a.name)}</span>
                   <span className={`font-mono text-[15px] font-bold tabular-nums ${alpha > 0.5 ? 'text-white' : strong}`}>{fmtChg(a, v)}</span>
                 </div>
               );

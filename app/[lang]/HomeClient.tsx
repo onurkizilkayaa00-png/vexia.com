@@ -278,8 +278,8 @@ function CompactCard({ item, darkMode }: { item: CompactItem; darkMode: boolean 
       <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
         <img src={item.img} alt={item.alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
       </div>
-      <div className="flex-1 flex flex-col justify-start space-y-1.5">
-        <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+      <div className="flex-1 min-w-0 flex flex-col justify-start space-y-1.5">
+        <h4 className={`text-[18px] font-normal font-serif group-hover:underline leading-snug line-clamp-3 lg:line-clamp-4 break-words hyphens-auto ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
           {item.title}
         </h4>
         <span className="font-mono text-[10px] text-red-600 uppercase font-bold">{item.tag}</span>
