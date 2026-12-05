@@ -94,7 +94,8 @@ function toStory(r: Row, lang?: string): LiveStory | null {
     importance: r.importance,
     image: r.image_url,
     focusX: r.image_focus_x ?? 0.5,
-    hasFocus: r.image_focus_x != null,
+    // 0.5 / 0.4 veritabanının varsayılanı: robot henüz odak bulmamış
+    hasFocus: r.image_focus_x != null && !(r.image_focus_x === 0.5 && Math.abs((r.image_focus_y ?? 0.4) - 0.4) < 0.001),
     focusY: r.image_focus_y ?? 0.4,
     imageCredit: r.image_credit,
     sources: (Array.isArray(r.sources) ? r.sources : []).filter((x, i, a) => x?.url && a.findIndex((y) => y.name === x.name) === i),

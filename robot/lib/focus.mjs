@@ -8,7 +8,7 @@ export async function focusImages(log, deadline, max = 25) {
   let rows = [];
   try {
     rows = await db.select(
-      `stories?select=id,image_url&image_url=not.is.null&image_focus_x=is.null&status=eq.published&published_at=gte.${since}&order=published_at.desc&limit=${max}`
+      `stories?select=id,image_url&image_url=not.is.null&image_focus_x=eq.0.5&image_focus_y=eq.0.4&status=eq.published&published_at=gte.${since}&order=published_at.desc&limit=${max}`
     );
   } catch (e) {
     log.errors.push(`focus: ${e.message.slice(0, 80)}`);
