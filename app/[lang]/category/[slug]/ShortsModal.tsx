@@ -401,6 +401,7 @@ export default function ShortsModal({
     return () => clearInterval(t);
   }, [ready]);
 
+  const vidKey = getYouTubeId(videos[index]?.embedUrl || '');
   useEffect(() => {
     clearTimeout(errTimer.current);
     setError(false);
@@ -409,9 +410,12 @@ export default function ShortsModal({
     setBuffered(0);
     const p = playerRef.current;
     if (p && typeof p.loadVideoById === 'function') {
-      p.loadVideoById(getYouTubeId(videos[index].embedUrl));
+      p.loadVideoById(vidKey);
     }
-  }, [index, videos]);
+    // Yalnızca video değişince yeniden yükle: sayfa her yenilendiğinde liste yeniden oluşsa bile (ör. ekonomi
+    // sayfasındaki otomatik kayan manşet) aynı video baştan başlamasın
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vidKey]);
 
   const isPlaying = playerState === 1 || playerState === 3;
   const frac = scrubFrac ?? (duration ? Math.min(1, time / duration) : 0);

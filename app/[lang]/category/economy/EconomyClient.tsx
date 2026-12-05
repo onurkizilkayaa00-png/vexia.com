@@ -8,7 +8,7 @@ import type { LiveStory } from '@/app/_lib/live';
 import T, { translatePhrase } from '@/app/_components/T';
 import { useLocale } from '@/app/_components/LocaleLink';
 import type { LiveShort } from '@/app/_lib/live';
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/app/_components/LocaleLink";
 import SiteShell from "@/app/_components/SiteShell";
 import ShortsModal from "../[slug]/ShortsModal";
@@ -2522,10 +2522,14 @@ export default function EconomyClient({ country, live = [], eco, shorts = [] }: 
   const themes = regionTheme ? [regionTheme, ...themesL.slice(0, 3)] : themesL;
   const ticker = buildTicker(stripAssets, bankRows, ytdRows, !!R.sectors);
   // Ekonomi Shorts'ları (yalnızca finans / kripto videoları, en fazla 50)
-  const SHORT_BG = ECO_SHORTS.map((v) => v.bg);
-  const ecoShorts = shorts.length
-    ? shorts.map((v, i) => ({ id: i + 1, date: v.date, title: v.title, img: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, bg: SHORT_BG[i % SHORT_BG.length], embedUrl: `https://www.youtube.com/shorts/${v.id}` }))
-    : ECO_SHORTS;
+  const ecoShorts = useMemo(
+    () =>
+      shorts.length
+        ? shorts.map((v, i) => ({ id: i + 1, date: v.date, title: v.title, img: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, bg: ECO_SHORTS[i % ECO_SHORTS.length].bg, embedUrl: `https://www.youtube.com/shorts/${v.id}` }))
+        : ECO_SHORTS,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [shorts]
+  );
 
   const [glance, setGlance] = useState("spx");
   const [activeShort, setActiveShort] = useState<number | null>(null);
