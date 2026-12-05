@@ -49,6 +49,22 @@ async function main() {
   const [run] = await db.insert('robot_runs', { started_at: new Date().toISOString() });
 
   try {
+    // Teşhis: son 7 günde hangi kategoride / ülkede kaç haber var
+    if (only === 'stats') {
+      const since = new Date(Date.now() - 7 * 24 * 3600000).toISOString();
+      const rows = await db.select(`stories?select=category,scope,country,published_at&status=eq.published&published_at=gte.${since}&limit=5000`);
+      const c = {};
+      for (const r of rows) {
+        const k = r.scope === 'local' ? `yerel:${r.country}` : `${r.scope}/${r.category}`;
+        c[k] = (c[k] || 0) + 1;
+      }
+      console.log('Son 7 gün:', rows.length, 'haber');
+      for (const [k, v] of Object.entries(c).sort((a, b) => b[1] - a[1])) console.log(`  ${k}: ${v}`);
+      const sh = await db.select('shorts?select=category,lang&limit=5000');
+      const d = {};
+      for (const r of sh) d[`${r.lang || 'en'}:${r.category}`] = (d[`${r.lang || 'en'}:${r.category}`] || 0) + 1;
+      console.log('Shorts:', Object.entries(d).sort().map(([k, v]) => `${k}=${v}`).join(' '));
+    }
     // Shorts yalnızca :17 turunda toplanır (:47 flaş turu sadece manşet)
     if (night) console.log(`☾ Türkiye'de gece (${trHour()}:00): yalnızca uyanık ülkelerin yerel manşetleri yazılır`);
     if ((only === 'all' && mode === 'full' && !night) || only === 'shorts') {
