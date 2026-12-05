@@ -281,7 +281,8 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   const every6 = (slot) => boost > 1 || hour % 6 === slot ? 1 : 0;
   // İnsan hikâyeleri: günde bir kez 5 tane birden (son 22 saatte hiç yazılmadıysa)
   const humanToday = recentRaw.filter((r) => r.scope === 'human' && Date.now() - new Date(r.published_at).getTime() < 22 * 3600000).length;
-  const flashGroups = [...headGroups, ...localGroups];
+  // Flaş tur (:47) kotayı korumak için yalnızca manşetleri yeniler: dünya + Türkiye
+  const flashGroups = [headGroups[0], ...localGroups.filter((g) => g.country === 'tr')];
   const fullGroups = [
     ...headGroups,
     { key: 'economy', scope: 'world', categories: ['economy'], lang: 'en', langs: ALL_LANGS, quota: QUOTA.economy, defaultCategory: 'economy' },
