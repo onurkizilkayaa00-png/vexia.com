@@ -20,6 +20,7 @@ export async function initModels() {
     const res = await fetch(`${BASE}/models`, { headers: { authorization: `Bearer ${KEY}` } });
     const data = await res.json();
     const available = new Set((data.data || []).map((m) => m.id));
+    if (process.env.LIST_MODELS || process.argv.includes('--only=focus')) console.log('  Groq modelleri:', [...available].join(', '));
     models = PREFERRED.filter((m) => available.has(m));
     if (!models.length) {
       // Tercih listesinden hiçbiri yoksa, sohbet için uygun ilk modelleri kullan
