@@ -19,6 +19,10 @@ on:
         description: 'Tur türü: boş = saate göre (:17 tam, :47 flaş), full ya da flash'
         required: false
         default: ''
+      editions:
+        description: 'Yalnızca bu ülkelerin manşeti (ör. de,fr). Boş = normal tur'
+        required: false
+        default: ''
 
 concurrency:
   group: news-robot
@@ -44,4 +48,4 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: node robot/run.mjs --only=${{ github.event.inputs.only || 'all' }} --boost=${{ github.event.inputs.boost || '1' }} --minutes=${{ (github.event.inputs.boost || '1') == '1' && '6' || '25' }} --mode=${{ github.event.inputs.mode || 'auto' }}
+        run: node robot/run.mjs --only=${{ github.event.inputs.only || 'all' }} --boost=${{ github.event.inputs.boost || '1' }} --minutes=${{ (github.event.inputs.boost || '1') == '1' && '6' || '25' }} --mode=${{ github.event.inputs.mode || 'auto' }} ${{ github.event.inputs.editions && format('--editions={0}', github.event.inputs.editions) || '' }}

@@ -266,7 +266,8 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   // Türkiye her turda; diğer 7 ülke sırayla 2'şer (her biri ~2 saatte bir)
   const half = flash ? 1 : 0;
   const others = LOCAL_EDITIONS.filter((e) => e.country !== 'tr');
-  const turn = (hour * 2 + half) * LOCALS_PER_RUN;
+  // Tam turlarda (saatte bir) sırayla 2 ülke: 7 ülke eşit dağılır, her biri ~3,5 saatte bir
+  const turn = hour * LOCALS_PER_RUN + half * 0;
   const locals =
     boost > 1
       ? LOCAL_EDITIONS
@@ -294,7 +295,11 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
     { key: 'human', scope: 'human', lang: 'en', langs: ALL_LANGS, defaultCategory: 'lifestyle', limit: humanToday === 0 ? HUMAN_PER_DAY : 0 },
     ...localGroups,
   ];
-  const groups = flash ? flashGroups : fullGroups;
+  // Elle çalıştırma: --editions=de,fr yalnızca bu ülkelerin manşetini yazar
+  const forced = (process.argv.find((x) => x.startsWith('--editions=')) || '').split('=')[1];
+  const groups = forced
+    ? LOCAL_EDITIONS.filter((e) => forced.split(',').includes(e.country)).map((e) => ({ key: `local:${e.country}`, scope: 'local', lang: e.lang, country: e.country, langs: [e.lang], quota: QUOTA.local, defaultCategory: 'world' }))
+    : flash ? flashGroups : fullGroups;
 
   for (const group of groups) {
     const items = pending.filter((p) =>
