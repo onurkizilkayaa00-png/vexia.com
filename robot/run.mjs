@@ -101,6 +101,7 @@ async function main() {
   if (log.feeds.failed.length) console.log('⚠ Okunamayan akışlar:\n  ' + log.feeds.failed.join('\n  '));
   if (log.shorts.failed.length) console.log('⚠ Bulunamayan kanallar:\n  ' + log.shorts.failed.join('\n  '));
   if (log.errors.length) console.log('⚠ Hatalar:\n  ' + log.errors.join('\n  '));
+  if (usage.errors.length) console.log('⚠ Model hataları:\n  ' + usage.errors.slice(0, 12).join('\n  '));
   console.log(`Yapay zekâ: ${usage.calls} çağrı, ${usage.tokens} token`, usage.byModel);
 }
 

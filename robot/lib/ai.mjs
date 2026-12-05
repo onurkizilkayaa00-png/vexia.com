@@ -49,7 +49,10 @@ async function visionModel() {
 // Döner: { x, y } (0-1 arası, sol-üstten) ya da null
 export async function imageFocus(url) {
   const model = await visionModel();
-  if (!model || !KEY) return null;
+  if (!model || !KEY) {
+    if (!usage.errors.includes('vision: model yok')) usage.errors.push('vision: model yok');
+    return null;
+  }
   const res = await fetch(`${BASE}/chat/completions`, {
     method: 'POST',
     headers: { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
@@ -73,7 +76,10 @@ export async function imageFocus(url) {
     }),
   });
   if (res.status === 429) return 'limit';
-  if (!res.ok) return null;
+  if (!res.ok) {
+    if (usage.errors.length < 30) usage.errors.push(`vision ${model}: ${res.status} ${(await res.text()).slice(0, 200)}`);
+    return null;
+  }
   const data = await res.json().catch(() => null);
   usage.tokens += data?.usage?.total_tokens || 0;
   try {
@@ -83,6 +89,7 @@ export async function imageFocus(url) {
   } catch {
     /* boş */
   }
+  if (usage.errors.length < 30) usage.errors.push(`vision ${model}: yanıt ${(data?.choices?.[0]?.message?.content || '').slice(0, 120)}`);
   return null;
 }
 

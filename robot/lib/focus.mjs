@@ -8,7 +8,7 @@ export async function focusImages(log, deadline, max = 25) {
   let rows = [];
   try {
     rows = await db.select(
-      `stories?select=id,image_url&image_url=not.is.null&image_focus_x=eq.0.5&image_focus_y=eq.0.4&status=eq.published&published_at=gte.${since}&order=published_at.desc&limit=${max}`
+      `stories?select=id,image_url&image_url=not.is.null&image_focus_x=eq.0.5&image_focus_y=in.(0.4,0.35)&status=eq.published&published_at=gte.${since}&order=published_at.desc&limit=${max}`
     );
   } catch (e) {
     log.errors.push(`focus: ${e.message.slice(0, 80)}`);
@@ -19,8 +19,13 @@ export async function focusImages(log, deadline, max = 25) {
     const f = await imageFocus(r.image_url).catch(() => null);
     if (f === 'limit') break;
     // Bulunamazsa ortaya yakın bir değer yazılır ki aynı görsel tekrar tekrar denenmesin
-    const v = f || { x: 0.5, y: 0.35 };
+    if (!f) {
+      log.focus.failed++;
+      if (log.focus.failed >= 3 && !log.focus.done) break; // model çalışmıyor: boşuna deneme
+      continue;
+    }
+    const v = f;
     await db.update(`stories?id=eq.${r.id}`, { image_focus_x: Math.round(v.x * 1000) / 1000, image_focus_y: Math.round(v.y * 1000) / 1000 });
-    f ? log.focus.done++ : log.focus.failed++;
+    log.focus.done++;
   }
 }
