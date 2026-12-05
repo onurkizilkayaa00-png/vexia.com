@@ -21,6 +21,7 @@ import { writeBodies } from './lib/bodies.mjs';
 import { pingIndexNow } from './lib/indexnow.mjs';
 import { SOURCES } from './sources.mjs';
 import { CHANNELS } from './channels.mjs';
+import { globalNight, trHour } from './lib/schedule.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
 const minutes = Number(args.minutes || 6);
@@ -29,6 +30,10 @@ const only = args.only || 'all';
 // Saatin ikinci yarısındaki tetikleme (:47) yalnızca manşet haberlerini yeniler
 const mode = args.mode === 'full' || args.mode === 'flash' ? args.mode : only === 'all' && Number(args.boost || 1) <= 1 && new Date().getUTCMinutes() >= 30 ? 'flash' : 'full';
 const boost = Math.max(1, Math.min(10, Number(args.boost || 1)));
+// Otomatik turlarda Türkiye saatiyle gece 01:00–07:00 arası 7 dilli içerik, Shorts, tam metin ve biyografi yok.
+// (Yerel manşetler her ülkenin kendi saatine göre news.mjs içinde ayrıca kontrol edilir.)
+const auto = only === 'all' && boost === 1 && !args.editions;
+const night = auto && globalNight();
 
 const log = {
   feeds: { ok: 0, failed: [] },
@@ -45,14 +50,15 @@ async function main() {
 
   try {
     // Shorts yalnızca :17 turunda toplanır (:47 flaş turu sadece manşet)
-    if ((only === 'all' && mode === 'full') || only === 'shorts') {
+    if (night) console.log(`☾ Türkiye'de gece (${trHour()}:00): yalnızca uyanık ülkelerin yerel manşetleri yazılır`);
+    if ((only === 'all' && mode === 'full' && !night) || only === 'shorts') {
       console.log('▶ YouTube Shorts toplanıyor...');
       await collectShorts(CHANNELS, log);
       console.log(`  ${log.shorts.channels} kanal, ${log.shorts.videos} video`);
     }
 
     // Görsellerin odak noktası (yüzler dikey kutularda kesilmesin)
-    if (only === 'all' || only === 'news' || only === 'focus') {
+    if (((only === 'all' || only === 'news') && !night) || only === 'focus') {
       if (only === 'focus') await initModels();
       console.log('▶ Görsel odakları bulunuyor...');
       await focusImages(log, deadline, only === 'focus' ? 200 : 15);
@@ -75,7 +81,7 @@ async function main() {
     }
 
     // Kalan sürede Shorts başlıklarını çevir
-    if ((only === 'all' && mode === 'full') || only === 'shorts') {
+    if ((only === 'all' && mode === 'full' && !night) || only === 'shorts') {
       if (only === 'shorts') await initModels();
       console.log('▶ Shorts başlıkları çevriliyor...');
       await translateShorts(log, deadline, chatJSON, boost > 1 ? 300 : 60);
@@ -88,15 +94,15 @@ async function main() {
       console.log(`▶ IndexNow: ${log.indexnow?.sent || 0} adres bildirildi`);
     }
 
-    // Önemli haberlerin tam metni (tam turlarda 1 haber; kota haberlere öncelik verir)
-    if ((only === 'all' && mode === 'full') || only === 'bodies') {
+    // Önemli haberlerin tam metni: iki saatte bir 1 haber (kota haberlere öncelik verir)
+    if ((only === 'all' && mode === 'full' && !night && trHour() % 2 === 0) || only === 'bodies') {
       console.log('▶ Tam metinler yazılıyor...');
       await writeBodies(log, deadline, only === 'bodies' ? Number(args.boost || 1) * 5 : 1);
       console.log(`  ${log.bodies?.written || 0} tam metin, ${log.bodies?.failed || 0} başarısız`);
     }
 
-    // Gündemdeki isimlerin biyografileri: dört saatte bir 1 kişi (kalan kotayı kullanır)
-    if ((only === 'all' && mode === 'full' && new Date().getUTCHours() % 4 === 0) || only === 'people') {
+    // Gündemdeki isimlerin biyografileri: dört saatte bir 1 kişi (Türkiye saatiyle 08, 12, 16, 20, 00)
+    if ((only === 'all' && mode === 'full' && !night && trHour() % 4 === 0) || only === 'people') {
       if (only === 'people') await initModels();
       console.log('▶ Biyografiler yazılıyor...');
       await writePeople(log, deadline, chatJSON, Number(args.people || (only === 'people' ? args.boost || 1 : 1)));
