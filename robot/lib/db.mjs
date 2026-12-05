@@ -47,6 +47,8 @@ export async function syncSources(sources) {
     category: s.category,
     active: true,
   }));
-  const saved = await db.insert('sources', rows, { upsertOn: 'feed_url' });
+  // Aynı akış adresi iki kez yazılmışsa tek kayıt gönder (aksi hâlde veritabanı tüm isteği reddeder)
+  const unique = [...new Map(rows.map((r) => [r.feed_url, r])).values()];
+  const saved = await db.insert('sources', unique, { upsertOn: 'feed_url' });
   return Object.fromEntries(saved.map((r) => [r.feed_url, r.id]));
 }
