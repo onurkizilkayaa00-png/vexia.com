@@ -137,6 +137,12 @@ export default function ShortsModal({
   const [error, setError] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
+  // Shorts açıkken arkadaki sayfa bulanıklaşır
+  useEffect(() => {
+    document.documentElement.classList.add('vx-shorts-open');
+    return () => document.documentElement.classList.remove('vx-shorts-open');
+  }, []);
+
   const current = videos[index];
   // Her video kendi adresinde: /shorts/<id> (Analytics sayfa görüntülemesi)
   useShortsUrl(current?.embedUrl, current?.title, onClose);
@@ -423,8 +429,10 @@ export default function ShortsModal({
   return createPortal(
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[70] flex items-center justify-center overscroll-contain bg-black sm:bg-black/70 sm:backdrop-blur-md animate-[vxShortsIn_.2s_ease-out]"
-      // Bulanıklık ilk karede parça parça çizilmesin (çizgi görünmesin) diye pencere kısa bir solmayla açılır
+      data-shorts-portal=""
+      className="fixed inset-0 z-[70] flex items-center justify-center overscroll-contain bg-black sm:bg-black/60 animate-[vxShortsIn_.2s_ease-out]"
+      // Arka plan bulanıklığı sayfanın kendisine uygulanır (globals.css: html.vx-shorts-open); backdrop-filter
+      // ilk karede parça parça çizilip çizgi bıraktığı için kullanılmıyor
       style={{ touchAction: 'none' }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >

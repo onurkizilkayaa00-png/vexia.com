@@ -39,3 +39,9 @@ h2, h3, h4 {
 img[src*="i.ytimg.com/vi/"][src*="hqdefault"] {
   transform: scale(1.18);
 }
+
+/* Shorts oynatıcısı açıkken arkadaki sayfa bulanık (yalnızca masaüstü; mobilde oynatıcı tam ekran) */
+@media (min-width: 640px) {
+  body > * { transition: filter 0.2s ease-out; }
+  html.vx-shorts-open body > *:not([data-shorts-portal]) { filter: blur(8px); }
+}
