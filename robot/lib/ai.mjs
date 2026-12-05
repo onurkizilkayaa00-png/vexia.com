@@ -113,7 +113,7 @@ export async function chatJSON({ system, user, maxTokens = 2500, deadline }) {
     if (!model) {
       // Hepsi beklemede: en kısa bekleme süresi kadar bekle (en fazla 30 sn)
       const wait = Math.min(...models.map((m) => (blockedUntil.get(m) || 0) - Date.now()));
-      if (wait > 30000) throw new Error('tüm modeller sınırda');
+      if (wait > 75000) throw new Error('tüm modeller sınırda');
       await sleep(Math.max(wait, 1000));
       continue;
     }
@@ -134,7 +134,11 @@ export async function chatJSON({ system, user, maxTokens = 2500, deadline }) {
       }),
     });
     if (res.status === 429 || res.status === 503) {
-      blockedUntil.set(model, Date.now() + parseRetry(res));
+      const wait = parseRetry(res);
+      blockedUntil.set(model, Date.now() + wait);
+      // Teşhis: dakikalık mı günlük sınır mı?
+      const body = (await res.text().catch(() => '')).slice(0, 220);
+      if (usage.errors.filter((e) => e.startsWith('429')).length < 6) usage.errors.push(`429 ${model} bekle ${Math.round(wait / 1000)}sn: ${body}`);
       continue;
     }
     const data = await res.json().catch(() => ({}));
