@@ -423,10 +423,12 @@ export default function ShortsModal({
   return createPortal(
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[70] flex items-center justify-center overscroll-contain bg-black sm:bg-black/70 sm:backdrop-blur-md"
-      style={{ touchAction: 'none', transform: 'translateZ(0)' }}
+      className="fixed inset-0 z-[70] flex items-center justify-center overscroll-contain bg-black sm:bg-black/70 sm:backdrop-blur-md animate-[vxShortsIn_.2s_ease-out]"
+      // Bulanıklık ilk karede parça parça çizilmesin (çizgi görünmesin) diye pencere kısa bir solmayla açılır
+      style={{ touchAction: 'none' }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
+      <style>{`@keyframes vxShortsIn { from { opacity: 0; } to { opacity: 1; } }`}</style>
       {/* Kapat */}
       <button
         type="button"
