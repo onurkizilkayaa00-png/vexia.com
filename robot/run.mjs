@@ -100,7 +100,7 @@ async function main() {
     if ((only === 'all' && mode === 'full' && !night) || only === 'shorts') {
       if (only === 'shorts') await initModels();
       console.log('▶ Shorts başlıkları çevriliyor...');
-      await translateShorts(log, deadline, chatJSON, boost > 1 ? 300 : 60);
+      await translateShorts(log, deadline, chatJSON, boost > 1 ? 300 : 12); // saatte 12 başlık (~2 bin token) — kota haberlere kalsın
       console.log(`  ${log.shorts.translated || 0} başlık çevrildi`);
     }
 
