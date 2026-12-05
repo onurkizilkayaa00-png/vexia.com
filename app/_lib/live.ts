@@ -19,6 +19,7 @@ export type LiveStory = {
   importance: number;
   image: string | null;
   focusX: number;
+  hasFocus: boolean;
   focusY: number;
   imageCredit: string | null;
   sources: LiveSource[];
@@ -93,6 +94,7 @@ function toStory(r: Row, lang?: string): LiveStory | null {
     importance: r.importance,
     image: r.image_url,
     focusX: r.image_focus_x ?? 0.5,
+    hasFocus: r.image_focus_x != null,
     focusY: r.image_focus_y ?? 0.4,
     imageCredit: r.image_credit,
     sources: (Array.isArray(r.sources) ? r.sources : []).filter((x, i, a) => x?.url && a.findIndex((y) => y.name === x.name) === i),
@@ -267,7 +269,8 @@ export async function getHomeLive(lang: string, country?: string): Promise<HomeL
 }
 
 // Haber sayfasının altı: en çok öne çıkan diğer haberler ve Shorts
-export type ArticleExtras = { popular: LiveStory[]; shorts: LiveShort[] };
+export type StoryLink = { slug: string; title: string; image: string | null };
+export type ArticleExtras = { popular: LiveStory[]; shorts: LiveShort[]; prev?: StoryLink | null; next?: StoryLink | null };
 
 export async function getArticleExtras(lang: string, excludeId?: string): Promise<ArticleExtras> {
   const [pool, shorts] = await Promise.all([getPool(lang), getShorts(lang)]);
@@ -276,7 +279,13 @@ export async function getArticleExtras(lang: string, excludeId?: string): Promis
   const popular = [...others.filter((s) => s.image), ...others.filter((s) => !s.image)]
     .filter((s) => !s.image || (!seen.has(s.image) && !!seen.add(s.image)))
     .slice(0, 9);
-  return { popular, shorts };
+  // Kaydırarak gezinme: haberler yeniden eskiye sabit sırada (geri kaydırınca aynı habere dönülür)
+  const seq = pool.filter((s) => s.image).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const at = excludeId ? seq.findIndex((s) => s.id === excludeId) : -1;
+  const link = (s?: LiveStory): StoryLink | null => (s ? { slug: s.slug, title: s.title, image: s.image } : null);
+  const next = link(at >= 0 ? seq[at + 1] || seq[0] : seq[0]);
+  const prev = link(at > 0 ? seq[at - 1] : undefined);
+  return { popular, shorts, prev, next };
 }
 
 // Haber sayfası: adres (slug) hangi dilde olursa olsun haberi bulur, istenen dildeki çeviriyi döner.

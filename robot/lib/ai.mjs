@@ -32,6 +32,60 @@ export async function initModels() {
   return models;
 }
 
+// Görseldeki yüzün / ana öğenin yerini bulan görme modeli (Groq'ta açık olan ilk uygun model)
+let visionModels = null;
+async function visionModel() {
+  if (visionModels) return visionModels[0] || null;
+  try {
+    const data = await fetch(`${BASE}/models`, { headers: { authorization: `Bearer ${KEY}` } }).then((r) => r.json());
+    const ids = (data.data || []).map((m) => m.id);
+    visionModels = ids.filter((id) => /llama-4|scout|maverick|vision|vl\b|-vl-/i.test(id)).sort((a, b) => (/scout/i.test(a) ? -1 : 0) - (/scout/i.test(b) ? -1 : 0));
+  } catch {
+    visionModels = [];
+  }
+  return visionModels[0] || null;
+}
+
+// Döner: { x, y } (0-1 arası, sol-üstten) ya da null
+export async function imageFocus(url) {
+  const model = await visionModel();
+  if (!model || !KEY) return null;
+  const res = await fetch(`${BASE}/chat/completions`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      model,
+      temperature: 0,
+      max_tokens: 60,
+      response_format: { type: 'json_object' },
+      messages: [
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'text',
+              text: 'This photo will be cropped to a tall, narrow box. Where is the most important point to keep visible? If there are people, use the center of the main person\'s face (or the middle point between faces if two people are equally important). Otherwise use the center of the main subject. Answer as JSON {"x": 0.0-1.0, "y": 0.0-1.0}, measured from the left and top edges.',
+            },
+            { type: 'image_url', image_url: { url } },
+          ],
+        },
+      ],
+    }),
+  });
+  if (res.status === 429) return 'limit';
+  if (!res.ok) return null;
+  const data = await res.json().catch(() => null);
+  usage.tokens += data?.usage?.total_tokens || 0;
+  try {
+    const o = JSON.parse((data?.choices?.[0]?.message?.content || '').match(/\{[\s\S]*\}/)?.[0] || '');
+    const x = Number(o.x), y = Number(o.y);
+    if (x >= 0 && x <= 1 && y >= 0 && y <= 1) return { x, y };
+  } catch {
+    /* boş */
+  }
+  return null;
+}
+
 function nextModel() {
   const now = Date.now();
   return models.find((m) => (blockedUntil.get(m) || 0) <= now) || null;

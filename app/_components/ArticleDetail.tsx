@@ -15,6 +15,8 @@ import { createPortal } from 'react-dom';
 //  - app/article/[id]/page.tsx    -> <ArticleDetail articleId={id} />
 //  - app/biography/[slug]/page.tsx -> <ArticleDetail bioSlug={slug} />
 import { getBiography, type PersonBiography } from '@/app/[lang]/category/[slug]/categoryData';
+import { focusPos, withFocus } from '@/app/_lib/focus';
+import StorySwiper from './StorySwiper';
 // Haber verileri ayrı dosyada (sunucu da Google başlıkları için kullanıyor)
 import { resolveArticle, sectionFor, type ArticleRecord } from './articleData';
 // Robotun yazdığı haberler (veritabanından gelir)
@@ -41,7 +43,7 @@ function liveToRecord(s: LiveStory): ArticleRecord {
     authorImg: '',
     date: formatLiveDate(s.publishedAt),
     source: s.imageCredit || (s.sources[0] ? `Photo: ${s.sources[0].name}` : ''),
-    img: s.image || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80',
+    img: s.image ? (s.hasFocus ? withFocus(s.image, s.focusX, s.focusY) : s.image) : 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80',
     content: s.body ? s.body.split(/\n+/).map((p) => p.trim()).filter(Boolean) : [],
   };
 }
@@ -1416,13 +1418,22 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
                 darkMode ? 'bg-neutral-900' : 'bg-gray-100'
               }`}
             >
-              <img
-                src={article.img}
-                alt={article.title}
-                width={993}
-                height={442}
-                className={`w-full h-full object-cover ${bio ? 'object-[center_25%]' : ''}`}
-              />
+              {bio ? (
+                // Biyografi: fotoğrafın tamamı görünür, iki yan aynı fotoğrafın bulanık hâliyle dolar
+                <div className="relative w-full h-full">
+                  <img src={article.img} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60" />
+                  <img src={article.img} alt={article.title} width={993} height={442} referrerPolicy="no-referrer" className="relative w-full h-full object-contain" />
+                </div>
+              ) : (
+                <img
+                  src={article.img}
+                  alt={article.title}
+                  width={993}
+                  height={442}
+                  style={focusPos(article.img)}
+                  className="w-full h-full object-cover"
+                />
+              )}
             </div>
             <p className={`text-[10px] font-sans tracking-wide mt-2 ${darkMode ? 'text-neutral-400' : 'text-gray-500'}`}>
               {article.source}
@@ -1936,6 +1947,8 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
         />
       )}
 
+      {/* Sonraki / önceki habere kaydırarak geçiş (video penceresi açıkken gizli) */}
+      {live && activeVideoIndex === null && <StorySwiper prev={extras?.prev} next={extras?.next} />}
     </div>
   );
 }

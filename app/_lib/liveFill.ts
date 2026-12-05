@@ -1,3 +1,4 @@
+import { withFocus } from './focus';
 // Robotun haberlerini sayfalardaki örnek kutuların yerine yerleştirir (sunucuda ve tarayıcıda çalışır).
 // Kutular sırayla dolar; haber biterse kalan kutularda örnek içerik kalır.
 
@@ -22,8 +23,8 @@ export function storyFields(s: LiveStory) {
     tag,
     badge: tag,
     category: tag,
-    img: s.image || LIVE_FALLBACK_IMG,
-    image: s.image || LIVE_FALLBACK_IMG,
+    img: s.image ? (s.hasFocus ? withFocus(s.image, s.focusX, s.focusY) : s.image) : LIVE_FALLBACK_IMG,
+    image: s.image ? (s.hasFocus ? withFocus(s.image, s.focusX, s.focusY) : s.image) : LIVE_FALLBACK_IMG,
     alt: s.title,
     subtitle: firstSentence(s.summary),
     summary: s.summary,

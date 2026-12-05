@@ -16,6 +16,7 @@ import { initModels, usage, chatJSON } from './lib/ai.mjs';
 import { collect, writeStories } from './lib/news.mjs';
 import { collectShorts, translateShorts } from './lib/shorts.mjs';
 import { writePeople } from './lib/people.mjs';
+import { focusImages } from './lib/focus.mjs';
 import { SOURCES } from './sources.mjs';
 import { CHANNELS } from './channels.mjs';
 
@@ -46,6 +47,14 @@ async function main() {
       console.log('▶ YouTube Shorts toplanıyor...');
       await collectShorts(CHANNELS, log);
       console.log(`  ${log.shorts.channels} kanal, ${log.shorts.videos} video`);
+    }
+
+    // Görsellerin odak noktası (yüzler dikey kutularda kesilmesin)
+    if (only === 'all' || only === 'news' || only === 'focus') {
+      if (only === 'focus') await initModels();
+      console.log('▶ Görsel odakları bulunuyor...');
+      await focusImages(log, deadline, only === 'focus' ? 200 : 15);
+      console.log(`  ${log.focus?.done || 0} görsel, ${log.focus?.failed || 0} bulunamadı`);
     }
 
     if (only === 'all' || only === 'news') {

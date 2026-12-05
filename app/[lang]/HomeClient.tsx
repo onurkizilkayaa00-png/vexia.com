@@ -20,6 +20,7 @@ import { categories, siteLinks, socialLinks } from './category/[slug]/categoryDa
 import { getPoem, poemHref, POETRY_HREF, POEMS_HREF, type Poem } from '@/app/_components/poetryData';
 import { HOME_POEMS_BY_LANG } from '@/app/_components/worldPoems';
 import { useLocale } from '@/app/_components/LocaleLink';
+import { focusPos } from '@/app/_lib/focus';
 
 // Video veritabanı (hepsi YouTube Shorts / dikey videolar)
 // Shorts kartlarının renkleri. Sırayla kullanılır, 6. renkten sonra başa döner.
@@ -272,7 +273,7 @@ type CompactItem = { articleId: string; date: string; title: string; tag: string
 
 function CompactCard({ item, darkMode }: { item: CompactItem; darkMode: boolean }) {
   return (
-    <Link className="group flex gap-4 items-stretch h-[160px]" href={articleHref(item.articleId)}>
+    <Link className="group flex gap-4 items-stretch h-[160px]" href={articleHref(item.articleId)} target="_blank" rel="noopener">
       <div className={`relative w-[42%] flex-shrink-0 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
         <img src={item.img} alt={item.alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
       </div>
@@ -875,7 +876,7 @@ function ShortsModal({
 
 // ---------------------------------------------------------------- Robotun yazdığı haberler
 // Görselin önemli noktası (odak) her kutu oranında ortada kalsın
-const focusStyle = (s: LiveStory): React.CSSProperties => ({ objectPosition: `${Math.round(s.focusX * 100)}% ${Math.round(s.focusY * 100)}%` });
+const focusStyle = (s: LiveStory): React.CSSProperties => ({ objectPosition: `${Math.round(s.focusX * 100)}% ${Math.round(Math.max(0, s.focusY - (s.hasFocus ? 0.08 : 0)) * 100)}%` });
 const firstSentence = (text: string) => {
   const m = text.match(/^.{40,220}?[.!?…؟。](?=\s|$)/);
   return m ? m[0] : text.length > 200 ? `${text.slice(0, 197).replace(/\s+\S*$/, '')}…` : text;
@@ -892,7 +893,7 @@ function LiveSideCard({ story, darkMode, last }: { story: LiveStory; darkMode: b
         <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>{story.imageCredit}</p>
       )}
       <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 line-clamp-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-        <Link href={articleHref(story.slug)} className="after:content-[''] after:absolute after:inset-0">
+        <Link href={articleHref(story.slug)} target="_blank" rel="noopener" className="after:content-[''] after:absolute after:inset-0">
           {story.title}
         </Link>
       </h2>
@@ -934,7 +935,7 @@ function LiveTopGrid({ live, darkMode }: { live: HomeLive; darkMode: boolean }) 
           )}
           <div className="text-center space-y-3 pt-2 px-2">
             <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-              <Link href={articleHref(hero.slug)} className="after:content-[''] after:absolute after:inset-0">
+              <Link href={articleHref(hero.slug)} target="_blank" rel="noopener" className="after:content-[''] after:absolute after:inset-0">
                 {hero.title}
               </Link>
             </h1>
@@ -976,7 +977,7 @@ const liveItem = (s: LiveStory) => ({
 // Dikey kutu: yatay haber fotoğrafı kesilmesin diye tamamı ortada, arkası aynı fotoğrafın bulanık hali
 function PosterImg({ src, alt }: { src: string; alt: string; live?: boolean }) {
   // Görsel kutuyu tam doldurur; yüzler genelde üstte olduğu için odak biraz yukarıda
-  return <img src={src} alt={alt} referrerPolicy="no-referrer" className="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500" />;
+  return <img src={src} alt={alt} referrerPolicy="no-referrer" style={focusPos(src)} className="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500" />;
 }
 function fill<T extends object>(live: LiveStory[] | undefined, samples: T[]): T[] {
   const l = (live || []).slice(0, samples.length);
@@ -1317,7 +1318,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
               </div>
               <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>Andrew Harnik / Getty</p>
               <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                <Link href={articleHref("siding-with-putin-is-a-huge-mistake")} className="after:content-[''] after:absolute after:inset-0">
+                <Link href={articleHref("siding-with-putin-is-a-huge-mistake")} target="_blank" rel="noopener" className="after:content-[''] after:absolute after:inset-0">
                   Siding With Putin Is a Huge Mistake
                 </Link>
               </h2>
@@ -1334,7 +1335,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                 <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Centrist" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
               </div>
               <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                <Link href={articleHref("mamdani-is-the-centrist-we-have-been-waiting-for")} className="after:content-[''] after:absolute after:inset-0">
+                <Link href={articleHref("mamdani-is-the-centrist-we-have-been-waiting-for")} target="_blank" rel="noopener" className="after:content-[''] after:absolute after:inset-0">
                   Mamdani Is the Centrist We Have Been Waiting For
                 </Link>
               </h2>
@@ -1365,7 +1366,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
               </p>
               <div className="text-center space-y-3 pt-2 px-2">
                 <h1 className={`text-[38px] font-normal leading-[1.12] group-hover:underline decoration-1 underline-offset-4 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                  <Link href={articleHref("america-is-now-an-ally-of-russia")} className="after:content-[''] after:absolute after:inset-0">
+                  <Link href={articleHref("america-is-now-an-ally-of-russia")} target="_blank" rel="noopener" className="after:content-[''] after:absolute after:inset-0">
                     America Is Now an Ally of Russia
                   </Link>
                 </h1>
@@ -1391,7 +1392,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
               </div>
               <p className={`text-[10px] font-sans tracking-wide ${darkMode ? "text-neutral-400" : "text-gray-500"}`}>The Vexia Staff</p>
               <h2 className={`text-[24px] font-normal leading-[1.18] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                <Link href={articleHref("like-yesteryear-but-better")} className="after:content-[''] after:absolute after:inset-0">
+                <Link href={articleHref("like-yesteryear-but-better")} target="_blank" rel="noopener" className="after:content-[''] after:absolute after:inset-0">
                   Like <span className="italic font-normal">Yesteryear</span>, but Better
                 </Link>
               </h2>
@@ -1408,7 +1409,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Philippe Lagasse" className="w-full h-44 object-cover group-hover:opacity-90 transition-opacity" />
               </div>
               <h2 className={`text-[24px] font-normal leading-[1.2] group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
-                <Link href={articleHref("decoupling-from-the-us-is-awkward")} className="after:content-[''] after:absolute after:inset-0">
+                <Link href={articleHref("decoupling-from-the-us-is-awkward")} target="_blank" rel="noopener" className="after:content-[''] after:absolute after:inset-0">
                   Decoupling From the US Is Awkward
                 </Link>
               </h2>
@@ -1516,7 +1517,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {entVerticals.map((item) => (
-                  <Link key={item.id} href={articleHref(item.articleId)} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
+                  <Link key={item.id} href={articleHref(item.articleId)} target="_blank" rel="noopener" className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block">
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <PosterImg src={item.img} alt={item.title} live={'live' in item} />
                     </div>
@@ -1567,7 +1568,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {feedPosterList.map((item) => (
-                  <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href={articleHref(item.articleId)}>
+                  <Link key={item.id} className="flex-none w-[150px] lg:w-auto space-y-3 group cursor-pointer block" href={articleHref(item.articleId)} target="_blank" rel="noopener">
                     <div className={`overflow-hidden rounded-lg bg-neutral-900 border h-[240px] lg:h-[380px] shadow-xs ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                       <PosterImg src={item.img} alt={item.alt} live={'live' in item} />
                     </div>
@@ -1757,7 +1758,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
             
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6">
               {fashionCards.map((card) => (
-                <Link key={card.label} href={articleHref(card.articleId)} className="space-y-2 sm:space-y-3 group cursor-pointer block">
+                <Link key={card.label} href={articleHref(card.articleId)} target="_blank" rel="noopener" className="space-y-2 sm:space-y-3 group cursor-pointer block">
                   <div className={`overflow-hidden rounded-xs border h-[280px] sm:h-[420px] ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img
                       src={card.img}
@@ -1779,7 +1780,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
 
             <div className={`lg:col-span-3 lg:border-l lg:border-r px-0 lg:px-4 flex flex-col justify-between divide-y ${darkMode ? "border-neutral-800 divide-neutral-800" : "border-gray-200 divide-gray-200"}`}>
               {lifeA.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.articleId)}>
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.articleId)} target="_blank" rel="noopener">
                   <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
@@ -1796,7 +1797,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
 
             <div className={`lg:col-span-3 flex flex-col justify-between divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
               {lifeB.map((item) => (
-                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.articleId)}>
+                <Link key={item.id} className="group flex-1 flex items-center gap-4 py-3 first:pt-0 last:pb-0" href={articleHref(item.articleId)} target="_blank" rel="noopener">
                   <div className={`w-[45%] flex-shrink-0 overflow-hidden rounded-xs border ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-gray-100 border-gray-200"}`}>
                     <img src={item.img} alt={item.alt} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
@@ -1999,7 +2000,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
 
               <div className={`space-y-5 divide-y ${darkMode ? "divide-neutral-800" : "divide-gray-200"}`}>
                 {humanList.map((story, idx) => (
-                  <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href={articleHref(story.articleId)}>
+                  <Link key={story.id} className={`block group ${idx === 0 ? "pt-0" : "pt-4"}`} href={articleHref(story.articleId)} target="_blank" rel="noopener">
                     <div className="grid grid-cols-12 gap-4 items-center">
                       <div className={`col-span-5 overflow-hidden rounded-lg aspect-[16/10] relative shadow-sm border ${darkMode ? "border-neutral-800" : "border-gray-200"} ${story.bg}`}>
                         <img
@@ -2045,7 +2046,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                   {latestList.map((news) => (
                     <Link
                       key={news.id}
-                      href={articleHref(news.articleId)}
+                      href={articleHref(news.articleId)} target="_blank" rel="noopener"
                       className={`group flex space-x-3 ${news.id === 1 ? "pt-0" : "pt-3"}`}
                     >
                       <span className="text-red-600 font-serif italic font-normal text-2xl">{news.id}</span>
