@@ -1,21 +1,21 @@
 'use client';
 
 // Haber detayında sonraki / önceki habere geçiş.
-// Mobil: altta kırmızı "kaydır" düğmesi; sola kaydırınca sonraki, sağa kaydırınca önceki haber.
+// Mobil: kaynakların altında kırmızı "kaydır" düğmesi (StorySwipeInline); sola kaydırınca sonraki, sağa kaydırınca önceki haber.
 // Masaüstü: sağ ve sol kenarda kırmızı düğmeler; dokunmatik yüzeyde yatay kaydırma ve ← → tuşları da çalışır.
 
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useLocaleRouter } from './LocaleLink';
 import type { StoryLink } from '@/app/_lib/live';
 
-const TEXT: Record<string, { next: string; prev: string; swipe: string }> = {
-  en: { next: 'Next story', prev: 'Previous', swipe: 'Swipe for next story' },
-  tr: { next: 'Sonraki haber', prev: 'Önceki', swipe: 'Sonraki haber için kaydır' },
-  de: { next: 'Nächste Story', prev: 'Zurück', swipe: 'Wischen für nächste Story' },
-  fr: { next: 'Article suivant', prev: 'Précédent', swipe: 'Glissez pour l’article suivant' },
-  es: { next: 'Siguiente noticia', prev: 'Anterior', swipe: 'Desliza para la siguiente' },
-  pt: { next: 'Próxima notícia', prev: 'Anterior', swipe: 'Deslize para a próxima' },
-  ar: { next: 'الخبر التالي', prev: 'السابق', swipe: 'اسحب للخبر التالي' },
+const TEXT: Record<string, { next: string; prev: string; prevFull: string; swipe: string }> = {
+  en: { next: 'Next story', prev: 'Previous', prevFull: 'Previous story', swipe: 'Swipe for next story' },
+  tr: { next: 'Sonraki haber', prev: 'Önceki', prevFull: 'Önceki haber', swipe: 'Sonraki haber için kaydır' },
+  de: { next: 'Nächste Story', prev: 'Zurück', prevFull: 'Vorherige Story', swipe: 'Wischen für nächste Story' },
+  fr: { next: 'Article suivant', prev: 'Précédent', prevFull: 'Article précédent', swipe: 'Glissez pour l’article suivant' },
+  es: { next: 'Siguiente noticia', prev: 'Anterior', prevFull: 'Noticia anterior', swipe: 'Desliza para la siguiente' },
+  pt: { next: 'Próxima notícia', prev: 'Anterior', prevFull: 'Notícia anterior', swipe: 'Deslize para a próxima' },
+  ar: { next: 'الخبر التالي', prev: 'السابق', prevFull: 'الخبر السابق', swipe: 'اسحب للخبر التالي' },
 };
 
 // Dokunulan yer kendi içinde yatay kayan bir alan mı? (video şeridi gibi) — orada sayfa değişmesin
@@ -122,7 +122,6 @@ export default function StorySwiper({ prev, next }: { prev?: StoryLink | null; n
 
   if (!next && !prev) return null;
   const pull = Math.max(-1, Math.min(1, drag / 120)); // -1..1
-  const nextSide = rtl ? 'left' : 'right';
 
   return (
     <>
@@ -142,52 +141,47 @@ export default function StorySwiper({ prev, next }: { prev?: StoryLink | null; n
       {/* Sayfa değişirken ince kırmızı çizgi */}
       {leaving && <div className="fixed top-0 left-0 z-[60] h-[3px] bg-red-600 animate-[swiperbar_1.2s_ease-out_forwards]" />}
 
-      {/* MOBİL: altta kırmızı kaydır düğmesi */}
-      <div className="sm:hidden fixed bottom-4 inset-x-0 z-40 flex justify-center pointer-events-none" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="pointer-events-auto flex items-center rounded-full bg-red-600 text-white shadow-[0_8px_24px_rgba(220,38,38,0.35)] overflow-hidden">
-          {prev && (
-            <button type="button" onClick={() => go('prev')} aria-label={t.prev} className="pl-3.5 pr-2 py-3 active:bg-red-700">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={rtl ? '' : 'rotate-180'}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </button>
-          )}
+      {/* MASAÜSTÜ: kenarlarda kırmızı düğmeler. Üzerine gelince yanında başlık paneli açılır;
+          düğmenin kendisi boyut değiştirmez (imleç kenardayken titreme olmaz). Panel okuma çubuğuna değmeyecek kadar dar. */}
+      {next && (
+        <div className={`hidden sm:block group fixed top-1/2 -translate-y-1/2 z-40 ${rtl ? 'left-0' : 'right-0'}`}>
+          <div
+            className={`pointer-events-none absolute top-0 h-full w-[180px] flex flex-col justify-center gap-1 px-4 bg-red-600 text-white opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:pointer-events-auto ${rtl ? 'left-full rounded-r-2xl -translate-x-2 group-hover:translate-x-0' : 'right-full rounded-l-2xl translate-x-2 group-hover:translate-x-0'}`}
+            onClick={() => go('next')}
+          >
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest opacity-80">{t.next}</span>
+            <span className="text-[13px] font-serif leading-snug line-clamp-3">{next.title}</span>
+          </div>
           <button
             type="button"
             onClick={() => go('next')}
-            disabled={!next}
-            className={`flex items-center gap-2 py-3 ${prev ? 'pl-1 border-l border-white/25' : 'pl-4'} pr-4 active:bg-red-700 disabled:opacity-60`}
+            aria-label={`${t.next}: ${next.title}`}
+            className={`relative w-[52px] h-[132px] flex flex-col items-center justify-center gap-3 bg-red-600 text-white shadow-[0_8px_24px_rgba(220,38,38,0.3)] cursor-pointer ${rtl ? 'rounded-r-2xl group-hover:rounded-r-none' : 'rounded-l-2xl group-hover:rounded-l-none'}`}
           >
-            <span className="text-[11px] font-mono font-bold uppercase tracking-widest whitespace-nowrap">{hint ? t.swipe : t.next}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`${rtl ? 'rotate-180' : ''} ${hint ? 'animate-[swipehint_1.6s_ease-in-out_infinite]' : ''}`}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`${rtl ? 'rotate-180' : ''} ${hint ? 'animate-[swipehint_1.6s_ease-in-out_infinite]' : ''}`}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">{t.next}</span>
           </button>
         </div>
-      </div>
-
-      {/* MASAÜSTÜ: kenarlarda düğmeler (üzerine gelince haber başlığı açılır) */}
-      {next && (
-        <button
-          type="button"
-          onClick={() => go('next')}
-          className={`hidden sm:flex group fixed top-1/2 -translate-y-1/2 z-40 ${nextSide}-0 items-center gap-3 bg-red-600 hover:bg-red-700 text-white shadow-[0_8px_24px_rgba(220,38,38,0.35)] transition-all ${rtl ? 'rounded-r-full pr-3 pl-4 flex-row-reverse' : 'rounded-l-full pl-3 pr-4'} py-3`}
-          style={{ transform: `translateY(-50%) translateX(${(rtl ? 1 : -1) * Math.max(0, -pull) * 8}px)` }}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${rtl ? 'rotate-180' : ''} ${hint ? 'animate-[swipehint_1.6s_ease-in-out_infinite]' : ''}`}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          <span className="flex flex-col items-start text-left max-w-0 group-hover:max-w-[240px] overflow-hidden transition-[max-width] duration-300">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap">{t.next}</span>
-            <span className="text-[13px] font-serif leading-snug line-clamp-2 w-[240px]">{next.title}</span>
-          </span>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest [writing-mode:vertical-rl] rotate-180 group-hover:hidden">{t.next}</span>
-        </button>
       )}
       {prev && (
-        <button
-          type="button"
-          onClick={() => go('prev')}
-          aria-label={`${t.prev}: ${prev.title}`}
-          className={`hidden sm:flex group fixed top-1/2 -translate-y-1/2 z-40 ${rtl ? 'right-0 rounded-l-full pl-3 pr-3' : 'left-0 rounded-r-full pr-3 pl-3'} items-center gap-2 py-3 bg-white/90 hover:bg-red-600 text-red-600 hover:text-white border border-red-600 ${rtl ? 'border-r-0' : 'border-l-0'} shadow-sm transition-colors`}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={rtl ? '' : 'rotate-180'}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          <span className="max-w-0 group-hover:max-w-[200px] overflow-hidden transition-[max-width] duration-300 text-[13px] font-serif whitespace-nowrap text-ellipsis">{prev.title}</span>
-        </button>
+        <div className={`hidden sm:block group fixed top-1/2 -translate-y-1/2 z-40 ${rtl ? 'right-0' : 'left-0'}`}>
+          <div
+            className={`pointer-events-none absolute top-0 h-full w-[180px] flex flex-col justify-center gap-1 px-4 bg-red-600 text-white opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:pointer-events-auto ${rtl ? 'right-full rounded-l-2xl translate-x-2 group-hover:translate-x-0' : 'left-full rounded-r-2xl -translate-x-2 group-hover:translate-x-0'}`}
+            onClick={() => go('prev')}
+          >
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest opacity-80">{t.prevFull}</span>
+            <span className="text-[13px] font-serif leading-snug line-clamp-3">{prev.title}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => go('prev')}
+            aria-label={`${t.prevFull}: ${prev.title}`}
+            className={`relative w-[52px] h-[132px] flex flex-col items-center justify-center gap-3 bg-red-600 text-white shadow-[0_8px_24px_rgba(220,38,38,0.3)] cursor-pointer ${rtl ? 'rounded-l-2xl group-hover:rounded-l-none' : 'rounded-r-2xl group-hover:rounded-r-none'}`}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={rtl ? '' : 'rotate-180'}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">{t.prevFull}</span>
+          </button>
+        </div>
       )}
 
       <style>{`
@@ -195,5 +189,36 @@ export default function StorySwiper({ prev, next }: { prev?: StoryLink | null; n
         @keyframes swiperbar { from { width: 0; } to { width: 85%; } }
       `}</style>
     </>
+  );
+}
+
+// MOBİL: haberin içinde (kaynakların hemen altında) duran, sayfayla birlikte kayan kırmızı düğme
+export function StorySwipeInline({ prev, next }: { prev?: StoryLink | null; next?: StoryLink | null }) {
+  const lang = useLocale();
+  const t = TEXT[lang] || TEXT.en;
+  const rtl = lang === 'ar';
+  const router = useLocaleRouter();
+  if (!next && !prev) return null;
+  const open = (s?: StoryLink | null) => s && router.push(`/article/${encodeURIComponent(s.slug)}`);
+  return (
+    <div className="sm:hidden mt-6 flex items-stretch rounded-2xl bg-red-600 text-white overflow-hidden shadow-[0_8px_24px_rgba(220,38,38,0.25)]">
+      {prev && (
+        <button type="button" onClick={() => open(prev)} aria-label={`${t.prevFull}: ${prev.title}`} className="px-4 flex items-center border-r border-white/25 active:bg-black/10">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={rtl ? '' : 'rotate-180'}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+      )}
+      {next && (
+        <button type="button" onClick={() => open(next)} className="flex-1 flex items-center gap-3 px-4 py-3.5 text-left active:bg-black/10">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[10px] font-mono font-bold uppercase tracking-widest opacity-85">{t.swipe}</span>
+            <span className="block text-[14px] font-serif leading-snug line-clamp-2 mt-0.5">{next.title}</span>
+          </span>
+          <span className="shrink-0 flex items-center animate-[swipehint_1.6s_ease-in-out_infinite]" aria-hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={rtl ? 'rotate-180' : ''}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </button>
+      )}
+      <style>{`@keyframes swipehint { 0%,100% { transform: translateX(0); } 50% { transform: translateX(${rtl ? -6 : 6}px); } }`}</style>
+    </div>
   );
 }

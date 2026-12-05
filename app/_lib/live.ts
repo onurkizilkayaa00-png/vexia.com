@@ -350,6 +350,30 @@ function shuffle<T>(list: T[], seed: number): T[] {
   return a;
 }
 
+// Bir kategori sayfasının Shorts'ları: yalnızca o konunun videoları (en fazla 50).
+// Sayfanın dilindeki kanallar önce; diğerlerinin başlıkları sayfanın diline çevrilmiş.
+export async function getCategoryShorts(lang: string, cats: string[], max = 50): Promise<LiveShort[]> {
+  if (!cats.length) return [];
+  const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&category=in.(${cats.join(',')})&order=published_at.desc.nullslast&limit=400`);
+  const all =
+    (await q('video_id,title,titles,lang,channel_name,category,published_at,fetched_at')) ||
+    (await q('video_id,title,channel_name,category,published_at,fetched_at'));
+  if (!all?.length) return [];
+  const mine = all.filter((r) => lang !== 'en' && r.lang === lang);
+  const world = all.filter((r) => !r.lang || r.lang === 'en');
+  const perChannel = new Map<string, number>();
+  const out: LiveShort[] = [];
+  for (const r of [...mine, ...world]) {
+    if (out.length >= max) break;
+    const n = perChannel.get(r.channel_name) || 0;
+    if (n >= 15) continue; // tek kanal listeyi doldurmasın
+    perChannel.set(r.channel_name, n + 1);
+    const title = r.lang === lang ? r.title : (lang !== 'en' && r.titles?.[lang]) || r.title;
+    out.push({ id: r.video_id, title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at });
+  }
+  return out;
+}
+
 export async function getShorts(lang = 'en'): Promise<LiveShort[]> {
   const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&order=published_at.desc.nullslast&limit=800`);
   // Dil / çeviri sütunları henüz eklenmediyse eski haliyle oku

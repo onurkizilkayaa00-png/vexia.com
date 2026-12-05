@@ -2,7 +2,6 @@ import { permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { getArticleExtras, getStoryById, getStoryBySlug, getStorySlugs, type ArticleExtras, type LiveStory } from '@/app/_lib/live';
 import { ensureTranslation } from '@/app/_lib/translateStory';
-import { storyBodyWithin } from '@/app/_lib/storyBody';
 import { categoryHref } from '@/app/_lib/categoryHref';
 import type { Metadata } from 'next';
 import { localizeHref, INDEXED_LOCALES, LOCALES } from '@/app/_components/i18n';
@@ -37,11 +36,7 @@ const findLive = cache(async (lang: string, id: string): Promise<LiveStory | nul
   if (s && s.lang !== lang && (await ensureTranslation(s.id, lang))) {
     s = (await getStoryById(s.id, lang, 0)) || s;
   }
-  // Tam metin sayfanın içinde olsun (Google bütün haberi görsün; "Read full story" anında açılsın)
-  if (s && !s.body) {
-    const body = await storyBodyWithin(s.id, s.lang, 25000);
-    if (body) s = { ...s, body };
-  }
+  // Tam metin varsa sayfanın içinde gelir (robot önemli haberlerin metnini önceden yazar; diğerleri ilk tıklamada yazılır)
   return s;
 });
 

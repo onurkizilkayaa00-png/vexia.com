@@ -400,47 +400,48 @@ export default function ShortsModal({
   const frac = scrubFrac ?? (duration ? Math.min(1, time / duration) : 0);
   const shownTime = scrubFrac !== null ? scrubFrac * duration : time;
 
-  const arrowBtn = 'w-10 h-10 rounded-full bg-black/50 sm:bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer';
   const ctrlBtn = 'w-9 h-9 rounded-full text-white hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer';
+  const navBtn = 'w-9 h-9 rounded-full bg-white text-gray-900 shadow flex items-center justify-center hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer';
+  const mmss = (v: number) => {
+    const t = Math.max(0, Math.floor(v || 0));
+    return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  };
 
+  // Euronews tarzı oynatıcı. Masaüstü: sayfanın üstünde ortada dikey video kartı, sağ üstte kapat, sağ altta yukarı/aşağı.
+  // Mobil: YouTube Shorts gibi tam ekran; yukarı/aşağı kaydırarak video değişir, sağ üstte kapat.
   return createPortal(
     <div
       ref={rootRef}
-      className={`fixed inset-0 z-50 flex items-center justify-center overscroll-contain ${isFs ? 'bg-black' : 'bg-black/90'}`}
+      className="fixed inset-0 z-[70] flex items-center justify-center overscroll-contain bg-black sm:bg-black/80"
       style={{ touchAction: 'none', transform: 'translateZ(0)' }}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div
-        className="relative bg-black rounded-2xl shadow-2xl border border-gray-800 flex flex-col"
-        style={{
-          ['--h' as any]: isFs ? '100vh' : 'min(92vh, 860px)',
-          height: 'var(--h)',
-          width: `calc((var(--h) - ${HEADER_H + FOOTER_H}px) * 9 / 16 * ${WIDTH_FACTOR})`,
-          minWidth: 280,
-        }}
+      {/* Kapat */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Kapat"
+        className="fixed top-3 right-3 sm:top-4 sm:right-4 z-[80] w-10 h-10 rounded-full bg-black/45 sm:bg-white text-white sm:text-gray-900 flex items-center justify-center shadow-lg hover:sm:bg-gray-100 cursor-pointer"
       >
-        <div className="flex-none flex items-center justify-center bg-black rounded-t-2xl" style={{ height: HEADER_H }}>
-          <img
-            src={SHORTS_LOGO}
-            alt="The Vexia"
-            className="h-11 w-auto object-contain"
-            onError={(e) => {
-              const t = e.currentTarget;
-              if (!t.dataset.fb) { t.dataset.fb = '1'; t.src = SHORTS_LOGO_FALLBACK; }
-            }}
-          />
-        </div>
+        <SvgIcon size={22}>{ICONS.close}</SvgIcon>
+      </button>
 
-        <div className="relative flex-1 min-h-0 bg-black overflow-hidden">
+      <div className="relative flex items-end gap-4 w-full h-full sm:w-auto sm:h-auto">
+        {/* VİDEO KARTI */}
+        <div
+          className="relative overflow-hidden bg-black w-full h-full sm:w-auto sm:h-[min(92vh,960px)] sm:aspect-[9/16] sm:rounded-[4px] sm:shadow-2xl"
+        >
           <div
             ref={hostRef}
-            className="absolute left-0 top-1/2 w-full -translate-y-1/2 pointer-events-none [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
-            style={{ aspectRatio: '9 / 16' }}
+            className="absolute top-0 left-1/2 h-full -translate-x-1/2 pointer-events-none [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0"
+            style={{ aspectRatio: '9 / 16', minWidth: '100%' }}
           />
+
+          {/* Dokununca oynat/duraklat, kaydırınca video değiştir */}
           <div
             className="absolute inset-0 z-10 cursor-pointer"
             onClick={() => {
               if (swipedRef.current) { swipedRef.current = false; return; }
-              if (menuOpen) { setMenuOpen(false); return; }
               togglePlay();
             }}
             onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
@@ -456,6 +457,16 @@ export default function ShortsModal({
             }}
           />
 
+          {/* Logo: videonun üstünde, sağ üstte (Euronews gibi beyaz kutu) */}
+          <div className="absolute z-20 top-14 sm:top-6 right-4 sm:right-6 bg-white rounded-[3px] shadow px-2 pt-1.5 pb-1 flex flex-col items-center gap-0.5 pointer-events-none">
+            <img
+              src={SHORTS_LOGO_FALLBACK}
+              alt="The Vexia"
+              className="h-6 sm:h-7 w-auto object-contain"
+            />
+            <img src="/logo-text.png" alt="" className="h-[5px] w-auto object-contain brightness-0" />
+          </div>
+
           {playerState === 2 && !error && (
             <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
               <div className="w-16 h-16 rounded-full bg-black/55 text-white flex items-center justify-center">
@@ -463,129 +474,76 @@ export default function ShortsModal({
               </div>
             </div>
           )}
-
           {playerState === 3 && !error && (
             <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
               <div className="w-10 h-10 rounded-full border-4 border-white/25 border-t-white animate-spin" />
             </div>
           )}
-
           {error && (
             <div className="absolute inset-0 z-20 bg-black/90 flex flex-col items-center justify-center text-center px-6 text-white font-sans gap-3">
               <p className="text-sm font-semibold"><T k={"Bu video şu anda oynatılamıyor"} /></p>
-              <a
-                href={`https://www.youtube.com/shorts/${currentId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
-              >
+              <a href={`https://www.youtube.com/shorts/${currentId}`} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold bg-white text-black rounded-full px-4 py-2 hover:bg-gray-200 transition-colors">
                 <T k={"YouTube'da aç"} />
               </a>
             </div>
           )}
-
           {toast && (
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-white/90 text-black text-xs font-sans font-medium px-3 py-1.5 rounded-full shadow">
-              {toast}
-            </div>
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-white/90 text-black text-xs font-sans font-medium px-3 py-1.5 rounded-full shadow">{toast}</div>
           )}
-        </div>
 
-        <div
-          className="relative flex-none bg-black rounded-b-2xl px-3 pt-2 pb-2 flex flex-col justify-between text-white font-sans select-none"
-          style={{ height: FOOTER_H }}
-        >
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-semibold truncate">{current.title}</p>
-            <span className="text-[11px] text-white/70 tabular-nums flex-none">
-              {formatTime(shownTime)} / {formatTime(duration)}
-            </span>
-          </div>
-
-          <div
-            ref={seekRef}
-            role="slider"
-            aria-label="Video ilerleme"
-            aria-valuemin={0}
-            aria-valuemax={Math.round(duration)}
-            aria-valuenow={Math.round(shownTime)}
-            className="relative h-6 flex items-center cursor-pointer group/seek"
-            style={{ touchAction: 'none' }}
-            onPointerDown={onSeekDown}
-            onPointerMove={onSeekMove}
-            onPointerUp={onSeekUp}
-            onPointerCancel={() => setScrubFrac(null)}
-          >
-            <div className="relative w-full h-1 group-hover/seek:h-1.5 rounded-full bg-white/25 transition-all">
-              <div className="absolute inset-y-0 left-0 rounded-full bg-white/30" style={{ width: `${buffered * 100}%` }} />
-              <div className="absolute inset-y-0 left-0 rounded-full bg-red-600" style={{ width: `${frac * 100}%` }} />
-              <div
-                className="absolute top-1/2 w-3 h-3 -translate-y-1/2 -translate-x-1/2 rounded-full bg-red-600 shadow"
-                style={{ left: `${frac * 100}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1">
-              <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Duraklat' : 'Oynat'} className={ctrlBtn}>
-                <SvgIcon>{isPlaying ? ICONS.pause : ICONS.play}</SvgIcon>
-              </button>
-              <button type="button" onClick={toggleMute} aria-label={muted ? 'Sesi aç' : 'Sesi kapat'} className={ctrlBtn}>
-                <SvgIcon>{muted ? ICONS.mute : ICONS.volume}</SvgIcon>
-              </button>
-            </div>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => setMenuOpen((v) => !v)}
-                aria-label="Ayarlar"
-                aria-expanded={menuOpen}
-                className={`${ctrlBtn} ${menuOpen ? 'bg-white/20' : ''}`}
-              >
-                <SvgIcon>{ICONS.settings}</SvgIcon>
-              </button>
-              <button type="button" onClick={share} aria-label="Paylaş" className={ctrlBtn}>
-                <SvgIcon>{ICONS.share}</SvgIcon>
-              </button>
-              <button type="button" onClick={toggleFullscreen} aria-label="Tam ekran" className={ctrlBtn}>
-                <SvgIcon>{isFs ? ICONS.fsExit : ICONS.fsEnter}</SvgIcon>
-              </button>
-            </div>
-          </div>
-
-          {menuOpen && (
-            <div className="absolute right-3 bottom-full mb-1 z-30 w-40 rounded-lg bg-neutral-900/95 border border-white/10 py-1 shadow-xl">
-              <p className="px-3 py-1 text-[11px] text-white/50 uppercase tracking-wide"><T k={"Oynatma hızı"} /></p>
-              {SPEEDS.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => changeSpeed(r)}
-                  className="w-full flex items-center justify-between px-3 py-1.5 text-sm text-white hover:bg-white/10 cursor-pointer"
-                >
-                  <span>{r === 1 ? 'Normal' : `${r}x`}</span>
-                  {speed === r && <span className="text-red-500">✓</span>}
+          {/* ALT KATMAN: başlık, paylaş/ses, oynat + ilerleme + süre */}
+          <div className="absolute inset-x-0 bottom-0 z-20 pt-24 pb-[max(12px,env(safe-area-inset-bottom))] px-4 bg-gradient-to-t from-black/85 via-black/45 to-transparent text-white font-sans select-none">
+            <div className="flex items-end gap-3">
+              <div className="flex-1 min-w-0">
+                <p className="text-[16px] sm:text-[17px] font-semibold leading-snug line-clamp-2">{current.title}</p>
+                <p className="text-[13px] text-white/80 mt-1.5 truncate">The Vexia Shorts · {index + 1}/{videos.length}</p>
+              </div>
+              <div className="flex flex-col items-center gap-2 flex-none">
+                <button type="button" onClick={share} aria-label="Paylaş" className={ctrlBtn}>
+                  <SvgIcon size={22}>{ICONS.share}</SvgIcon>
                 </button>
-              ))}
+                <button type="button" onClick={toggleMute} aria-label={muted ? 'Sesi aç' : 'Sesi kapat'} className={ctrlBtn}>
+                  <SvgIcon size={22}>{muted ? ICONS.mute : ICONS.volume}</SvgIcon>
+                </button>
+              </div>
             </div>
-          )}
+            <div className="mt-3 flex items-center gap-3">
+              <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Duraklat' : 'Oynat'} className="w-7 h-7 flex items-center justify-center cursor-pointer">
+                <SvgIcon size={18}>{isPlaying ? ICONS.pause : ICONS.play}</SvgIcon>
+              </button>
+              <div
+                ref={seekRef}
+                role="slider"
+                aria-label="Video ilerleme"
+                aria-valuemin={0}
+                aria-valuemax={Math.round(duration)}
+                aria-valuenow={Math.round(shownTime)}
+                className="relative flex-1 h-6 flex items-center cursor-pointer group/seek"
+                style={{ touchAction: 'none' }}
+                onPointerDown={onSeekDown}
+                onPointerMove={onSeekMove}
+                onPointerUp={onSeekUp}
+                onPointerCancel={() => setScrubFrac(null)}
+              >
+                <div className="relative w-full h-[2px] group-hover/seek:h-1 bg-white/40 transition-all">
+                  <div className="absolute inset-y-0 left-0 bg-white/40" style={{ width: `${buffered * 100}%` }} />
+                  <div className="absolute inset-y-0 left-0 bg-white" style={{ width: `${frac * 100}%` }} />
+                  <div className="absolute top-1/2 w-3 h-3 -translate-y-1/2 -translate-x-1/2 rounded-full bg-white shadow" style={{ left: `${frac * 100}%` }} />
+                </div>
+              </div>
+              <span className="text-[13px] tabular-nums flex-none">{mmss(shownTime)} / {mmss(duration)}</span>
+            </div>
+          </div>
         </div>
 
-        <div className="absolute z-20 top-0 h-full flex flex-col items-center justify-between py-1 right-2 sm:right-auto sm:left-full sm:ml-3 pointer-events-none">
-          <button type="button" onClick={onClose} aria-label="Kapat" className={`${arrowBtn} pointer-events-auto`}>
-            <SvgIcon>{ICONS.close}</SvgIcon>
+        {/* Masaüstü: kartın sağında, altta yukarı / aşağı */}
+        <div className="hidden sm:flex flex-col gap-3 pb-2">
+          <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Önceki video" className={navBtn}>
+            <SvgIcon size={18}>{ICONS.up}</SvgIcon>
           </button>
-          <div className="flex flex-col items-center gap-3 pointer-events-auto">
-            <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Önceki video" className={arrowBtn}>
-              <SvgIcon>{ICONS.up}</SvgIcon>
-            </button>
-            <span className="text-white/70 text-xs font-sans tabular-nums">{index + 1}/{videos.length}</span>
-            <button type="button" onClick={() => go(1)} disabled={index === videos.length - 1} aria-label="Sonraki video" className={arrowBtn}>
-              <SvgIcon>{ICONS.down}</SvgIcon>
-            </button>
-          </div>
-          <div className="h-10" />
+          <button type="button" onClick={() => go(1)} disabled={index === videos.length - 1} aria-label="Sonraki video" className={navBtn}>
+            <SvgIcon size={18}>{ICONS.down}</SvgIcon>
+          </button>
         </div>
       </div>
     </div>,

@@ -1,4 +1,5 @@
 'use client';
+import SharedShortsModal from '@/app/[lang]/category/[slug]/ShortsModal';
 import { useShortsUrl } from '@/app/_components/useShortsUrl';
 
 import T from '@/app/_components/T';
@@ -16,7 +17,7 @@ import { createPortal } from 'react-dom';
 //  - app/biography/[slug]/page.tsx -> <ArticleDetail bioSlug={slug} />
 import { getBiography, type PersonBiography } from '@/app/[lang]/category/[slug]/categoryData';
 import { focusPos, withFocus } from '@/app/_lib/focus';
-import StorySwiper from './StorySwiper';
+import StorySwiper, { StorySwipeInline } from './StorySwiper';
 // Haber verileri ayrı dosyada (sunucu da Google başlıkları için kullanıyor)
 import { resolveArticle, sectionFor, type ArticleRecord } from './articleData';
 // Robotun yazdığı haberler (veritabanından gelir)
@@ -982,8 +983,8 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
 
   // Haberin devamını aç. Sayfa olduğu yerde (özette) kalsın, devam alttan açılsın.
   const scrollYBeforeExpandRef = useRef(0);
-  // Canlı haberin tam metni yoksa sayfa açılır açılmaz arka planda yazdırılır;
-  // okuyucu "Read full story"ye bastığında çoğu zaman hazır olur.
+  // Canlı haberin tam metni yoksa okuyucu düğmeye yaklaşınca arka planda yazdırılır;
+  // "Read full story"ye bastığında çoğu zaman hazır olur.
   const bodyJobRef = useRef<Promise<string[] | null> | null>(null);
   const needsBody = !!live && !live.body;
   const loadBody = () => {
@@ -1011,8 +1012,16 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
   useEffect(() => {
     if (!needsBody) return;
     if (typeof navigator !== 'undefined' && (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))) return;
-    const t = setTimeout(() => void loadBody(), 300);
-    return () => clearTimeout(t);
+    // Kota idareli kullanılsın: yalnızca okuyucu "Read full story" düğmesine kadar inince yazdır
+    const el = previewBlockRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver(([e]) => {
+      clearTimeout(t);
+      if (e.isIntersecting) t = setTimeout(() => { void loadBody(); io.disconnect(); }, 600);
+    });
+    io.observe(el);
+    return () => { clearTimeout(t); io.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [needsBody, live?.id]);
 
@@ -1579,6 +1588,9 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
               </div>
             )}
 
+            {/* Mobil: sonraki habere geçiş düğmesi (sayfayla birlikte kayar) */}
+            {live && <StorySwipeInline prev={extras?.prev} next={extras?.next} />}
+
             {/* HABER SONU REFERANSI */}
             <div ref={articleEndRef} className="my-12" />
           </main>
@@ -1780,7 +1792,7 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
           <div className="max-w-7xl mx-auto px-4 space-y-10">
 
             <div
-              className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${
+              className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${
                 darkMode ? 'border-neutral-800' : 'border-neutral-300'
               }`}
             >
@@ -1807,15 +1819,15 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.watchListen}</h4>
-                <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center md:text-left">{ui.watchListen}</h4>
+                <ul className={`space-y-2.5 text-center md:text-left text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
                   <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">{ui.shortsVideo}</Link></li>
                 </ul>
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.aboutHeading}</h4>
-                <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+                <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center md:text-left">{ui.aboutHeading}</h4>
+                <ul className={`space-y-2.5 text-center md:text-left text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
                   <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">{ui.aboutUs}</Link></li>
                   <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">{ui.editorialStandards}</Link></li>
                   <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">{ui.contactUs}</Link></li>
@@ -1940,7 +1952,7 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
 
       {/* YOUTUBE SHORTS MODAL PLAYER */}
       {activeVideoIndex !== null && (
-        <ShortsModal
+        <SharedShortsModal
           videos={videoList}
           startIndex={activeVideoIndex}
           onClose={() => setActiveVideoIndex(null)}

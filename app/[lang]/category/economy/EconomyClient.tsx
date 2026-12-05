@@ -5,7 +5,9 @@ import { storyTag } from '@/app/_lib/categoryHref';
 import type { LiveStory } from '@/app/_lib/live';
 /* eslint-disable @next/next/no-img-element, @typescript-eslint/no-unused-vars */
 /* Economy kategori sayfası (özel tasarım). Header/footer ortak SiteShell bileşeninden gelir. */
-import T from '@/app/_components/T';
+import T, { translatePhrase } from '@/app/_components/T';
+import { useLocale } from '@/app/_components/LocaleLink';
+import type { LiveShort } from '@/app/_lib/live';
 import { useEffect, useRef, useState } from "react";
 import Link from "@/app/_components/LocaleLink";
 import SiteShell from "@/app/_components/SiteShell";
@@ -2226,12 +2228,12 @@ const pctTxt = (v: number, d = 2) => (v >= 0 ? "▲ " : "▼ ") + Math.abs(v).to
 const MK_TAG: Record<string, string> = { btc: "Crypto", spx: "Equities", ndx: "Equities", bist: "Equities", ftse: "Equities", dax: "Equities", cac: "Equities", nikkei: "Equities", xau: "Commodities", brent: "Commodities", eur: "Currencies", try: "Currencies", gbp: "Currencies", jpy: "Currencies", dxy: "Currencies", us10: "Rates" };
 function buildTicker(strip: Asset[], banks: [string, string, number, number, string][], ytd: BarRow[], sectors: boolean): Tick[] {
   return [
-    ...strip.map((a) => ({ tag: MK_TAG[a.id] || "Markets", name: a.name, val: valText(a), chg: chgText(a), up: dir(a) })),
-    ...CR.filter((r) => r[0] !== "BTC").map((r) => ({ tag: "Crypto", name: r[1], val: r[2], chg: pctTxt(r[3]), up: r[3] >= 0 })),
-    ...banks.map((r) => ({ tag: "Policy rate", name: r[1], val: r[2].toFixed(2) + "%" })),
-    ...banks.map((r) => ({ tag: "Inflation", name: r[0], val: r[3].toFixed(1) + "%" })),
-    ...(sectors ? SEC.map((r) => ({ tag: "US sector", name: r[0], val: "", chg: pctTxt(r[1], 1), up: r[1] >= 0 })) : []),
-    ...ytd.map((r) => ({ tag: "Year to date", name: r.name, val: "", chg: pctTxt(r.v, 1), up: r.v >= 0 })),
+    ...strip.map((a) => ({ tag: tx(MK_TAG[a.id] || "Markets"), name: a.name, val: valText(a), chg: chgText(a), up: dir(a) })),
+    ...CR.filter((r) => r[0] !== "BTC").map((r) => ({ tag: tx("Crypto"), name: r[1], val: r[2], chg: pctTxt(r[3]), up: r[3] >= 0 })),
+    ...banks.map((r) => ({ tag: tx("Policy rate"), name: r[1], val: r[2].toFixed(2) + "%" })),
+    ...banks.map((r) => ({ tag: tx("Inflation"), name: r[0], val: r[3].toFixed(1) + "%" })),
+    ...(sectors ? SEC.map((r) => ({ tag: tx("US sector"), name: r[0], val: "", chg: pctTxt(r[1], 1), up: r[1] >= 0 })) : []),
+    ...ytd.map((r) => ({ tag: tx("Year to date"), name: r.name, val: "", chg: pctTxt(r.v, 1), up: r.v >= 0 })),
   ];
 }
 
@@ -2437,28 +2439,75 @@ const H_BTC = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 
 /* SAYFA                                                                */
 /* ------------------------------------------------------------------ */
 // Robotun haberini sayfadaki kutu biçimine çevir: [görsel, sis, seed, kategori, başlık, ...]
+/* ---------- Dil: piyasa etiketleri sayfanın diline çevrilir (phrases.ts) ---------- */
+let LANG = "en";
+const tx = (t: string) => (LANG === "en" ? t : translatePhrase(t, LANG));
+const ORIG = {
+  mk: MK.map((m) => [m.name, m.sub]),
+  label: { ...LABEL },
+  banks: Object.fromEntries(Object.entries(BANKS).map(([k, v]) => [k, v[0]])),
+  ytd: YTD.map((r) => r.name),
+  sec: SEC.map((r) => r[0]),
+  kv: BTC_KV.map((r) => r[0]),
+  cr: CR.map((r) => r[1]),
+};
+let langApplied = "";
+function applyLang(lang: string) {
+  if (langApplied === lang) return;
+  langApplied = lang;
+  LANG = lang;
+  MK.forEach((m, i) => { m.name = tx(ORIG.mk[i][0]); m.sub = tx(ORIG.mk[i][1]); });
+  for (const k of Object.keys(LABEL)) LABEL[k] = tx(ORIG.label[k]);
+  for (const k of Object.keys(BANKS)) BANKS[k][0] = tx(ORIG.banks[k]);
+  YTD.forEach((r, i) => { r.name = tx(ORIG.ytd[i]); });
+  SEC.forEach((r, i) => { r[0] = tx(ORIG.sec[i]); });
+  BTC_KV.forEach((r, i) => { r[0] = tx(ORIG.kv[i]); });
+  CR.forEach((r, i) => { r[1] = tx(ORIG.cr[i]); });
+}
+const readTime = (st: LiveStory) => `${Math.max(2, Math.round(((st.body || st.summary || "").split(/\s+/).length || 300) / 200) + 2)} ${tx("min read")}`;
+const pubDate = (st: LiveStory) => new Intl.DateTimeFormat(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short", year: "numeric" }).format(new Date(st.publishedAt));
+
 function liveTuple(st: LiveStory) {
   LIVE_SLUGS.set(st.title, st.slug);
-  return { img: st.image || LIVE_FALLBACK_IMG, tag: storyTag(st), title: st.title, dek: firstSentence(st.summary) };
+  return { img: st.image || LIVE_FALLBACK_IMG, tag: storyTag(st), title: st.title, dek: firstSentence(st.summary), read: readTime(st), date: pubDate(st) };
 }
 
-export default function EconomyClient({ country, live = [], eco }: { country: string; live?: LiveStory[]; eco?: EcoLive }) {
+export default function EconomyClient({ country, live = [], eco, shorts = [] }: { country: string; live?: LiveStory[]; eco?: EcoLive; shorts?: LiveShort[] }) {
+  const lang = useLocale();
+  applyLang(lang);
+  // İngilizce dışındaki dillerde örnek (İngilizce) haber kutuları gösterilmez; yalnızca canlı haberler
+  const keepSamples = lang === "en";
   // Piyasa verileri: sabit örnek değerlerin yerine canlı veriler
   applyEcoLive(eco);
   // Sırayla: manşet slider, yan sütun, haber listesi, konu blokları; haber biterse örnek içerik kalır
   let li = 0;
   const nextLive = () => (li < live.length ? liveTuple(live[li++]) : null);
-  const heroL: Hero[] = HERO.map((h) => { const n = nextLive(); return n ? [n.img, h[1], h[2], n.tag, n.title, n.dek, h[6], h[7]] : h; });
-  const railL: Story[] = RAIL.map((x) => { const n = nextLive(); return n ? [n.img, x[1], x[2], n.tag, n.title, x[5]] : x; });
-  const stL: Story[] = ST.map((x) => { const n = nextLive(); return n ? [n.img, x[1], x[2], n.tag, n.title, x[5]] : x; });
-  const themesL: Theme[] = THEMES.map((t) => {
+  const LIVE = Symbol.for("vx-live");
+  const mark = <X extends object>(x: X) => Object.assign(x, { [LIVE]: true });
+  const isLive = (x: object) => (x as Record<symbol, boolean>)[LIVE] === true;
+  const heroAll: Hero[] = HERO.map((h) => { const n = nextLive(); return n ? mark([n.img, h[1], h[2], n.tag, n.title, n.dek, n.read, n.date] as Hero) : h; });
+  const heroLive = heroAll.filter(isLive);
+  const heroL: Hero[] = keepSamples || !heroLive.length ? heroAll : heroLive;
+  // Manşetin altındaki iki geniş kutu
+  const stripL = [0, 1].map((i) => { const n = nextLive(); return n ? n : keepSamples ? [
+    { img: "", tag: "Banking & finance", title: "Lenders weigh thinner margins as credit conditions tighten", art: ["bankfront", "BL", 120] as const },
+    { img: "", tag: "Technology", title: "Chipmakers ride the AI boom as export curbs loom", art: ["chip", "LT", 121] as const },
+  ][i] : null; }).filter(Boolean) as { img: string; tag: string; title: string; art?: readonly [string, string, number] }[];
+  const railAll: Story[] = RAIL.map((x) => { const n = nextLive(); return n ? mark([n.img, x[1], x[2], n.tag, n.title, n.read] as Story) : x; });
+  const railL: Story[] = keepSamples ? railAll : railAll.filter(isLive);
+  const stAll: Story[] = ST.map((x) => { const n = nextLive(); return n ? mark([n.img, x[1], x[2], n.tag, n.title, n.read] as Story) : x; });
+  const stL: Story[] = keepSamples ? stAll : stAll.filter(isLive);
+  const fillTheme = (t: Theme): Theme | null => {
     const n = nextLive();
+    const items = t.items.map((it) => { const m = nextLive(); return m ? mark([m.img, it[1], it[2], m.title, m.read] as Theme["items"][number]) : it; });
+    if (!keepSamples && !n) return null;
     return {
       ...t,
-      lead: n ? [n.img, t.lead[1], t.lead[2], n.tag, n.title, n.dek, t.lead[6]] : t.lead,
-      items: t.items.map((it) => { const m = nextLive(); return m ? [m.img, it[1], it[2], m.title, it[4]] : it; }),
+      title: tx(t.title),
+      lead: n ? [n.img, t.lead[1], t.lead[2], n.tag, n.title, n.dek, n.read] : t.lead,
+      items: keepSamples ? items : items.filter(isLive),
     };
-  });
+  };
   // Ziyaretçinin bölgesine göre veriler
   const region = regionFor(country);
   const R = REGION_ECO[region];
@@ -2466,8 +2515,15 @@ export default function EconomyClient({ country, live = [], eco }: { country: st
   const tabIds = [...GLOBAL_TABS, ...R.local];
   const bankRows = [R.bank, ...BASE_BANKS.filter((b) => b !== R.bank)].slice(0, 5).map((b) => BANKS[b]);
   const ytdRows = (R.ytd ? [...YTD, R.ytd] : YTD).slice().sort((x, y) => y.v - x.v);
-  const themes = R.theme ? [R.theme, ...themesL.slice(0, 3)] : themesL;
+  const regionTheme = R.theme ? fillTheme(R.theme) : null;
+  const themesL = THEMES.map(fillTheme).filter(Boolean) as Theme[];
+  const themes = regionTheme ? [regionTheme, ...themesL.slice(0, 3)] : themesL;
   const ticker = buildTicker(stripAssets, bankRows, ytdRows, !!R.sectors);
+  // Ekonomi Shorts'ları (yalnızca finans / kripto videoları, en fazla 50)
+  const SHORT_BG = ECO_SHORTS.map((v) => v.bg);
+  const ecoShorts = shorts.length
+    ? shorts.map((v, i) => ({ id: i + 1, date: v.date, title: v.title, img: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, bg: SHORT_BG[i % SHORT_BG.length], embedUrl: `https://www.youtube.com/shorts/${v.id}` }))
+    : ECO_SHORTS;
 
   const [glance, setGlance] = useState("spx");
   const [activeShort, setActiveShort] = useState<number | null>(null);
@@ -2570,26 +2626,25 @@ export default function EconomyClient({ country, live = [], eco }: { country: st
             </div>
             </div>
           </div>
+          {stripL.length > 0 && (
           <div className="vx-hs-strip">
-            <div className="vx-hs-strip-item">
-              <Art kind="bankfront" paint="BL" seed={120} w={454} h={170} label="Banking and finance" />
-              <Link className="vx-hs-strip-link" href={articleHref("Lenders weigh thinner margins as credit conditions tighten")}>
-                <div className="vx-hs-strip-copy">
-                  <p className="vx-eyebrow">Banking &amp; finance</p>
-                  <h3>Lenders weigh thinner margins as credit conditions tighten</h3>
-                </div>
-              </Link>
-            </div>
-            <div className="vx-hs-strip-item">
-              <Art kind="chip" paint="LT" seed={121} w={454} h={170} label="Technology" />
-              <Link className="vx-hs-strip-link" href={articleHref("Chipmakers ride the AI boom as export curbs loom")}>
-                <div className="vx-hs-strip-copy">
-                  <p className="vx-eyebrow">Technology</p>
-                  <h3>Chipmakers ride the AI boom as export curbs loom</h3>
-                </div>
-              </Link>
-            </div>
+            {stripL.map((x) => (
+              <div className="vx-hs-strip-item" key={x.title}>
+                {x.art ? (
+                  <Art kind={x.art[0]} paint={x.art[1]} seed={x.art[2]} w={454} h={170} label={x.tag} />
+                ) : (
+                  <img src={x.img} alt="" referrerPolicy="no-referrer" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                )}
+                <Link className="vx-hs-strip-link" href={articleHref(x.title)}>
+                  <div className="vx-hs-strip-copy">
+                    <p className="vx-eyebrow">{x.art ? tx(x.tag) : x.tag}</p>
+                    <h3>{x.title}</h3>
+                  </div>
+                </Link>
+              </div>
+            ))}
           </div>
+          )}
           </div>
           <aside className="vx-rail" aria-label="More top stories">
             {railL.map((s) => (
@@ -2613,7 +2668,7 @@ export default function EconomyClient({ country, live = [], eco }: { country: st
         <section className="vx-wrap vx-strip-wrap" id="vx-markets">
           <div className="vx-strip-head">
             <span className="vx-eyebrow"><T k={"Markets"} /></span>
-            <span className="vx-note">Illustrative data · 6 Nov 2026, 22:45 (UTC+3)</span>
+            <span className="vx-note">{tx(eco ? "Live data" : "Illustrative data")} · {new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }).format(new Date(NOW))} (UTC+3)</span>
             <Link className="vx-more" href="/markets">
               <T k={"View all markets"} /> →
             </Link>
@@ -2871,7 +2926,7 @@ export default function EconomyClient({ country, live = [], eco }: { country: st
               </svg>
             </button>
             <div ref={shortsRef} className="flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth pb-2" style={{ scrollbarWidth: "none" }}>
-              {ECO_SHORTS.map((v, i) => (
+              {ecoShorts.map((v, i) => (
                 <div
                   key={v.id}
                   role="button"
@@ -2917,7 +2972,7 @@ export default function EconomyClient({ country, live = [], eco }: { country: st
 
       {/* YOUTUBE SHORTS OYNATICI (ana sayfadakiyle aynı) */}
       {activeShort !== null && (
-        <ShortsModal videos={ECO_SHORTS} startIndex={activeShort} onClose={() => setActiveShort(null)} />
+        <ShortsModal videos={ecoShorts} startIndex={activeShort} onClose={() => setActiveShort(null)} />
       )}
     </SiteShell>
   );

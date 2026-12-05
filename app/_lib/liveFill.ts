@@ -73,9 +73,9 @@ function pickFields<T extends object>(sample: T, s: LiveStory) {
 
 export function fillVideos<T extends { title: string; img: string; embedUrl: string; date?: string; badge?: string }>(samples: T[], shorts: LiveShort[]): T[] {
   if (!shorts.length) return samples;
-  return samples.map((x, i) => {
-    const v = shorts[i];
-    if (!v) return x;
+  // Canlı videolar örneklerin yerine geçer; sayı örnek sayısıyla sınırlı değil (kategori sayfalarında 50'ye kadar)
+  return shorts.map((v, i) => {
+    const x = { ...samples[i % samples.length], id: i + 1 } as T;
     return {
       ...x,
       title: v.title,

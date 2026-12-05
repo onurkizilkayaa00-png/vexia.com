@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: 'Ne çalışsın? all | news | shorts | people | focus'
+        description: 'Ne çalışsın? all | news | shorts | people | focus | bodies | indexnow'
         required: false
         default: 'all'
       boost:

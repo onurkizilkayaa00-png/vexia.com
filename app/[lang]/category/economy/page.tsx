@@ -31,13 +31,13 @@ export default async function EconomyPage({ params, searchParams }: Props) {
   const { region } = await searchParams;
   const { lang } = await params;
   // Robotun ekonomi haberleri (sayfanın dilinde)
-  const [{ stories }, eco] = await Promise.all([getCategoryLive('economy', lang), getEconomyLive()]);
+  const [{ stories, shorts }, eco] = await Promise.all([getCategoryLive('economy', lang), getEconomyLive()]);
   const h = await headers();
   const country = (region || h.get('x-vercel-ip-country') || '').toUpperCase();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Economy', path: '/category/economy' }])) }} />
-      <EconomyClient country={country} live={stories} eco={eco} />
+      <EconomyClient country={country} live={stories} eco={eco} shorts={shorts} />
     </>
   );
 }

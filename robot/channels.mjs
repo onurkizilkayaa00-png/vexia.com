@@ -4,6 +4,28 @@
 // Ana sayfada her kategoriden en yeni videolar karışık sırayla gösterilir.
 
 export const CHANNELS = [
+  // Sinema (fragmanlar, film haberleri)
+  { handle: 'RottenTomatoesTRAILERS', category: 'movies' },
+  { handle: 'Fandango', category: 'movies' },
+  { handle: 'ScreenRant', category: 'movies' },
+
+  // Dizi / TV
+  { handle: 'Netflix', category: 'tv' },
+  { handle: 'hbomax', category: 'tv' },
+  { handle: 'PrimeVideo', category: 'tv' },
+
+  // Magazin / eğlence
+  { handle: 'Variety', category: 'entertainment' },
+  { handle: 'enews', category: 'entertainment' },
+
+  // Seyahat
+  { handle: 'BeautifulDestinations', category: 'travel' },
+  { handle: 'LostLeBlanc', category: 'travel' },
+
+  // Sanat ve kültür
+  { handle: 'GreatArtExplained', category: 'culture' },
+  { handle: 'TEDEd', category: 'culture' },
+
   // Balık avı: büyük, gerçek balıklar (ana sayfada en az 5 video)
   { handle: 'BlacktipH', category: 'fishing' },
   { handle: 'AddictiveFishing', category: 'fishing' },

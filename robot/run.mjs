@@ -17,6 +17,8 @@ import { collect, writeStories } from './lib/news.mjs';
 import { collectShorts, translateShorts } from './lib/shorts.mjs';
 import { writePeople } from './lib/people.mjs';
 import { focusImages } from './lib/focus.mjs';
+import { writeBodies } from './lib/bodies.mjs';
+import { pingIndexNow } from './lib/indexnow.mjs';
 import { SOURCES } from './sources.mjs';
 import { CHANNELS } from './channels.mjs';
 
@@ -80,8 +82,21 @@ async function main() {
       console.log(`  ${log.shorts.translated || 0} başlık çevrildi`);
     }
 
-    // Gündemdeki isimlerin biyografileri: iki saatte bir 1 kişi (kalan kotayı kullanır)
-    if ((only === 'all' && mode === 'full' && new Date().getUTCHours() % 2 === 0) || only === 'people') {
+    // Yeni haber adreslerini Bing / Yandex'e bildir (IndexNow)
+    if (only === 'all' || only === 'news' || only === 'indexnow') {
+      await pingIndexNow(log, only === 'indexnow' ? 60 * 24 * 3 : 45);
+      console.log(`▶ IndexNow: ${log.indexnow?.sent || 0} adres bildirildi`);
+    }
+
+    // Önemli haberlerin tam metni (tam turlarda 1 haber; kota haberlere öncelik verir)
+    if ((only === 'all' && mode === 'full') || only === 'bodies') {
+      console.log('▶ Tam metinler yazılıyor...');
+      await writeBodies(log, deadline, only === 'bodies' ? Number(args.boost || 1) * 5 : 1);
+      console.log(`  ${log.bodies?.written || 0} tam metin, ${log.bodies?.failed || 0} başarısız`);
+    }
+
+    // Gündemdeki isimlerin biyografileri: dört saatte bir 1 kişi (kalan kotayı kullanır)
+    if ((only === 'all' && mode === 'full' && new Date().getUTCHours() % 4 === 0) || only === 'people') {
       if (only === 'people') await initModels();
       console.log('▶ Biyografiler yazılıyor...');
       await writePeople(log, deadline, chatJSON, Number(args.people || (only === 'people' ? args.boost || 1 : 1)));

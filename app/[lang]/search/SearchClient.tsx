@@ -541,7 +541,7 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
         <div className="max-w-7xl mx-auto px-4 space-y-10">
 
           <div
-            className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${
+            className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pb-10 border-b ${
               darkMode ? 'border-neutral-800' : 'border-neutral-300'
             }`}
           >
@@ -568,15 +568,15 @@ export default function SearchClient({ items }: { items: SearchItem[] }) {
             </div>
 
             <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.watchListen}</h4>
-              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center md:text-left">{ui.watchListen}</h4>
+              <ul className={`space-y-2.5 text-center md:text-left text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
                 <li><Link href={siteLinks.shorts} className="hover:text-red-600 transition-colors">{ui.shortsVideo}</Link></li>
               </ul>
             </div>
 
             <div className="space-y-4">
-              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600">{ui.aboutHeading}</h4>
-              <ul className={`space-y-2.5 text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
+              <h4 className="text-sm font-mono font-bold uppercase tracking-widest text-red-600 text-center md:text-left">{ui.aboutHeading}</h4>
+              <ul className={`space-y-2.5 text-center md:text-left text-sm font-serif ${darkMode ? 'text-neutral-300' : 'text-neutral-800'}`}>
                 <li><Link href={siteLinks.about} className="hover:text-red-600 transition-colors">{ui.aboutUs}</Link></li>
                 <li><Link href={siteLinks.editorial} className="hover:text-red-600 transition-colors">{ui.editorialStandards}</Link></li>
                 <li><Link href={siteLinks.contact} className="hover:text-red-600 transition-colors">{ui.contactUs}</Link></li>
