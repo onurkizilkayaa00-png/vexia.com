@@ -22,7 +22,7 @@ const LANG_NAMES = { en: 'English', tr: 'Turkish', de: 'German', fr: 'French', e
 
 const CATEGORIES = [
   'world', 'politics', 'economy', 'business', 'tech', 'ai', 'science', 'health', 'environment',
-  'entertainment', 'movies', 'tv-series', 'music', 'celebrity', 'culture', 'lifestyle', 'travel', 'sports',
+  'entertainment', 'movies', 'tv-series', 'music', 'celebrity', 'culture', 'lifestyle', 'travel', 'sports', 'food',
 ];
 
 // Her çalıştırmada en fazla kaç yeni haber yazılacağı
@@ -265,7 +265,8 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   // ---------- Yayın planı (Senaryo 2) ----------
   // Her yarım saat (:17 ve :47): dünya manşeti + Türkiye manşeti
   // Saatte bir (:17): eğlence + diğer 7 ülkenin manşeti (her ülke kendi yerel saatine göre)
-  // 4 saatte bir (Türkiye saatiyle 07, 11, 15, 19, 23): ekonomi, teknoloji, yaşam, bilim, kadın ve erkek modası
+  // 4 saatte bir (TR 07, 11, 15, 19, 23): ekonomi, teknoloji, seyahat, kültür-sanat, yemek
+  // 8 saatte bir (TR 07, 15, 23): yaşam, bilim, kadın ve erkek modası
   // Günde bir kez: 5 insan hikâyesi
   // Gece 01:00–07:00: o ülke için hiçbir şey yazılmaz (7 dilli içerik Türkiye saatine göre durur)
   const manual = boost > 1; // elle "ilk doldurma" turu saat kuralına bakmaz
@@ -276,8 +277,10 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   const localGroups = (flash ? [trEdition] : LOCAL_EDITIONS).filter(editionAwake).map(toGroup);
   const world = { key: 'world', scope: 'world', lang: 'en', langs: ALL_LANGS, quota: QUOTA.world, defaultCategory: 'world' };
   const entertainment = { key: 'entertainment', scope: 'entertainment', lang: 'en', langs: ALL_LANGS, quota: QUOTA.entertainment, defaultCategory: 'entertainment' };
+  // Bölümler: A grubu 4 saatte bir (TR 07, 11, 15, 19, 23), B grubu 8 saatte bir (TR 07, 15, 23) — kota dengesi
   const sectionsNow = manual || trHour() % 4 === 3;
-  const sec = (key, categories, extra = {}) => ({ key, scope: 'world', categories, lang: 'en', langs: ALL_LANGS, quota: sectionsNow ? 1 : 0, defaultCategory: categories[0], ...extra });
+  const sectionsB = manual || trHour() % 8 === 7;
+  const sec = (key, categories, extra = {}, every8 = false) => ({ key, scope: 'world', categories, lang: 'en', langs: ALL_LANGS, quota: (every8 ? sectionsB : sectionsNow) ? 1 : 0, defaultCategory: categories[0], ...extra });
   // İnsan hikâyeleri: günde bir kez 5 tane birden (son 22 saatte hiç yazılmadıysa)
   const humanToday = recentRaw.filter((r) => r.scope === 'human' && Date.now() - new Date(r.published_at).getTime() < 22 * 3600000).length;
   const flashGroups = [...(night ? [] : [world]), ...localGroups];
@@ -289,10 +292,13 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
           entertainment,
           sec('economy', ['economy']),
           sec('tech', ['tech']),
-          sec('lifestyle', ['lifestyle', 'travel', 'health']),
-          sec('science', ['science']),
-          sec('fashion-women', ['fashion-women'], { forceCategory: 'fashion-women', defaultCategory: 'lifestyle' }),
-          sec('fashion-men', ['fashion-men'], { forceCategory: 'fashion-men', defaultCategory: 'lifestyle' }),
+          sec('lifestyle', ['lifestyle', 'health'], {}, true),
+          sec('travel', ['travel'], { forceCategory: 'travel' }),
+          sec('culture', ['culture'], { forceCategory: 'culture' }),
+          sec('food', ['food'], { forceCategory: 'food' }),
+          sec('science', ['science'], {}, true),
+          sec('fashion-women', ['fashion-women'], { forceCategory: 'fashion-women', defaultCategory: 'lifestyle' }, true),
+          sec('fashion-men', ['fashion-men'], { forceCategory: 'fashion-men', defaultCategory: 'lifestyle' }, true),
           { key: 'human', scope: 'human', lang: 'en', langs: ALL_LANGS, defaultCategory: 'lifestyle', limit: humanToday === 0 ? HUMAN_PER_DAY : 0 },
         ]),
     ...localGroups,

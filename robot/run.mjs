@@ -110,8 +110,8 @@ async function main() {
       console.log(`▶ IndexNow: ${log.indexnow?.sent || 0} adres bildirildi`);
     }
 
-    // Önemli haberlerin tam metni: iki saatte bir 1 haber (kota haberlere öncelik verir)
-    if ((only === 'all' && mode === 'full' && !night && trHour() % 2 === 0) || only === 'bodies') {
+    // Önemli haberlerin tam metni: dört saatte bir 1 haber (kota haberlere öncelik verir)
+    if ((only === 'all' && mode === 'full' && !night && trHour() % 4 === 2) || only === 'bodies') {
       console.log('▶ Tam metinler yazılıyor...');
       await writeBodies(log, deadline, only === 'bodies' ? Number(args.boost || 1) * 5 : 1);
       console.log(`  ${log.bodies?.written || 0} tam metin, ${log.bodies?.failed || 0} başarısız`);

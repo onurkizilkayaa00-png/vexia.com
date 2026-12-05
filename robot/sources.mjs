@@ -32,6 +32,18 @@ export const SOURCES = [
   { name: 'CoinDesk', site: 'https://www.coindesk.com', feed: 'https://www.coindesk.com/arc/outboundfeeds/rss/', lang: 'en', scope: 'world', category: 'economy' },
   { name: 'BBC Science', site: 'https://www.bbc.com/news/science_and_environment', feed: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', lang: 'en', scope: 'world', category: 'science' },
   { name: 'BBC Health', site: 'https://www.bbc.com/news/health', feed: 'https://feeds.bbci.co.uk/news/health/rss.xml', lang: 'en', scope: 'world', category: 'health' },
+  // Kültür-sanat, seyahat, yemek ve bilim bölümleri (4 saatte bir)
+  { name: 'The Guardian Culture', site: 'https://www.theguardian.com/culture', feed: 'https://www.theguardian.com/uk/culture/rss', lang: 'en', scope: 'world', category: 'culture' },
+  { name: 'BBC Entertainment & Arts', site: 'https://www.bbc.com/news/entertainment_and_arts', feed: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml', lang: 'en', scope: 'world', category: 'culture' },
+  { name: 'Smithsonian Arts & Culture', site: 'https://www.smithsonianmag.com/arts-culture/', feed: 'https://www.smithsonianmag.com/rss/arts-culture/', lang: 'en', scope: 'world', category: 'culture' },
+  { name: 'Artnet News', site: 'https://news.artnet.com', feed: 'https://news.artnet.com/feed', lang: 'en', scope: 'world', category: 'culture' },
+  { name: 'Condé Nast Traveler', site: 'https://www.cntraveler.com', feed: 'https://www.cntraveler.com/feed/rss', lang: 'en', scope: 'world', category: 'travel' },
+  { name: 'BBC Travel', site: 'https://www.bbc.com/travel', feed: 'https://www.bbc.com/travel/feed.rss', lang: 'en', scope: 'world', category: 'travel' },
+  { name: 'The Guardian Food', site: 'https://www.theguardian.com/food', feed: 'https://www.theguardian.com/food/rss', lang: 'en', scope: 'world', category: 'food' },
+  { name: 'Eater', site: 'https://www.eater.com', feed: 'https://www.eater.com/rss/index.xml', lang: 'en', scope: 'world', category: 'food' },
+  { name: 'Bon Appétit', site: 'https://www.bonappetit.com', feed: 'https://www.bonappetit.com/feed/rss', lang: 'en', scope: 'world', category: 'food' },
+  { name: 'The Guardian Science', site: 'https://www.theguardian.com/science', feed: 'https://www.theguardian.com/science/rss', lang: 'en', scope: 'world', category: 'science' },
+  { name: 'ScienceDaily', site: 'https://www.sciencedaily.com', feed: 'https://www.sciencedaily.com/rss/top/science.xml', lang: 'en', scope: 'world', category: 'science' },
   { name: 'The Guardian Travel', site: 'https://www.theguardian.com/travel', feed: 'https://www.theguardian.com/travel/rss', lang: 'en', scope: 'world', category: 'travel' },
   { name: 'The Guardian Life & Style', site: 'https://www.theguardian.com/lifeandstyle', feed: 'https://www.theguardian.com/lifeandstyle/rss', lang: 'en', scope: 'world', category: 'lifestyle' },
 
