@@ -57,10 +57,18 @@ async function channelShorts(channelId) {
 
 export async function collectShorts(channels, log) {
   const rows = [];
-  for (const ch of channels) {
+  // Kanallar 8'erli paralel taranır (300+ kanal birkaç dakikada biter)
+  let next = 0;
+  const worker = async () => {
+    while (next < channels.length) {
+      const ch = channels[next++];
+      await one(ch);
+    }
+  };
+  const one = async (ch) => {
     try {
       const { id, name } = await resolveChannelId(ch.handle);
-      const vids = (await channelShorts(id)).slice(0, 10);
+      const vids = (await channelShorts(id)).slice(0, 5); // her kanaldan en yeni 5 Shorts
       rows.push(
         ...vids.map((v) => ({
           video_id: v.video_id,
@@ -77,7 +85,8 @@ export async function collectShorts(channels, log) {
     } catch (e) {
       log.shorts.failed.push(`${ch.handle}: ${e.message}`);
     }
-  }
+  };
+  await Promise.all(Array.from({ length: 8 }, worker));
   if (rows.length) {
     try {
       await db.insert('shorts', rows, { upsertOn: 'video_id', returning: false });

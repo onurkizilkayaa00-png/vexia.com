@@ -354,21 +354,29 @@ function shuffle<T>(list: T[], seed: number): T[] {
 // Sayfanın dilindeki kanallar önce; diğerlerinin başlıkları sayfanın diline çevrilmiş.
 export async function getCategoryShorts(lang: string, cats: string[], max = 50): Promise<LiveShort[]> {
   if (!cats.length) return [];
-  const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&category=in.(${cats.join(',')})&order=published_at.desc.nullslast&limit=400`);
+  const q = (cols: string) => rest<ShortRow[]>(`shorts?select=${cols}&category=in.(${cats.join(',')})&order=published_at.desc.nullslast&limit=1000`);
   const all =
     (await q('video_id,title,titles,lang,channel_name,category,published_at,fetched_at')) ||
     (await q('video_id,title,channel_name,category,published_at,fetched_at'));
   if (!all?.length) return [];
-  const mine = all.filter((r) => lang !== 'en' && r.lang === lang);
+  // Kanallar sırayla karıştırılır: her kanaldan en fazla 5 video (ör. 10 kanal x 5 = 50), tek kanal listeyi doldurmaz
+  const roundRobin = (rows: ShortRow[]) => {
+    const by = new Map<string, ShortRow[]>();
+    for (const r of rows) {
+      const l = by.get(r.channel_name) || [];
+      if (l.length < 5) by.set(r.channel_name, [...l, r]);
+    }
+    const qs = [...by.values()];
+    const res: ShortRow[] = [];
+    while (qs.some((x) => x.length)) for (const x of qs) { const v = x.shift(); if (v) res.push(v); }
+    return res;
+  };
+  const mine = lang === 'en' ? [] : roundRobin(all.filter((r) => r.lang === lang));
   // Sayfanın dilinde yeterince video varsa yalnızca onlar; yoksa dünya kanalları (başlıkları çevrilmiş) eklenir
-  const world = mine.length >= 6 ? [] : all.filter((r) => !r.lang || r.lang === 'en');
-  const perChannel = new Map<string, number>();
+  const world = mine.length >= 20 ? [] : roundRobin(all.filter((r) => !r.lang || r.lang === 'en'));
   const out: LiveShort[] = [];
   for (const r of [...mine, ...world]) {
     if (out.length >= max) break;
-    const n = perChannel.get(r.channel_name) || 0;
-    if (n >= 15) continue; // tek kanal listeyi doldurmasın
-    perChannel.set(r.channel_name, n + 1);
     const title = r.lang === lang ? r.title : (lang !== 'en' && r.titles?.[lang]) || r.title;
     out.push({ id: r.video_id, title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at });
   }
