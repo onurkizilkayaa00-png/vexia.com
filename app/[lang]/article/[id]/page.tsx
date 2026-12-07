@@ -143,7 +143,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
-      <ArticleDetail articleId={id} extras={extras} />
+      <ArticleDetail key={id} articleId={id} extras={extras} />
     </>
   );
 }
@@ -176,7 +176,8 @@ function LiveArticlePage({ lang, story, extras }: { lang: string; story: LiveSto
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
-      <ArticleDetail articleId={story.slug} live={story} extras={extras} />
+      {/* key: habere geçişte (kaydırma, bağlantı) sayfanın durumu sıfırlansın; önceki haberin metni taşınmasın */}
+      <ArticleDetail key={`${story.id}:${story.lang}`} articleId={story.slug} live={story} extras={extras} />
     </>
   );
 }

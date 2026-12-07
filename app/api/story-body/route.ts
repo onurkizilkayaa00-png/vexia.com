@@ -23,28 +23,3 @@ export async function POST(req: Request) {
   }
 }
 
-// Geçici teşhis: Groq akışlı yanıtı her model için dener (GET /api/story-body?probe=1)
-export async function GET(req: Request) {
-  if (!new URL(req.url).searchParams.get('probe')) return new Response('ok');
-  const out: Record<string, string> = {};
-  for (const model of ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b']) {
-    const t0 = Date.now();
-    try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'content-type': 'application/json' },
-        body: JSON.stringify({
-          model, stream: true, max_tokens: 200,
-          ...(model.includes('gpt-oss') ? { reasoning_effort: 'low' } : { reasoning_effort: 'none' }),
-          messages: [{ role: 'user', content: 'Write two short sentences about the sea.' }],
-        }),
-      });
-      const raw = await res.text();
-      const content = raw.split('\n').map((l) => { try { return JSON.parse(l.replace(/^data: /, ''))?.choices?.[0]?.delta?.content || ''; } catch { return ''; } }).join('');
-      out[model] = `${res.status} ${Date.now() - t0}ms content="${content.slice(0, 80)}" raw="${raw.slice(0, 160).replace(/\n/g, ' ')}"`;
-    } catch (e) {
-      out[model] = `error ${String(e).slice(0, 100)}`;
-    }
-  }
-  return Response.json(out);
-}

@@ -996,10 +996,14 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
       firstChunkRef.current = new Promise((r) => { resolveFirst = r; });
       const toParas = (t: string) => t.split(/\n+/).map((p) => p.trim()).filter(Boolean);
       bodyJobRef.current = (async () => {
+        // 20 sn içinde ilk satır gelmezse vazgeç (kaynağa bağlantı gösterilir, tekrar tıklanabilir)
+        const ctrl = new AbortController();
+        const giveUp = setTimeout(() => ctrl.abort(), 20000);
         const res = await fetch('/api/story-body', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ id: live.id, lang: live.lang, stream: true }),
+          signal: ctrl.signal,
         });
         if (!res.ok || !res.body) throw new Error('no body');
         const reader = res.body.getReader();
@@ -1012,8 +1016,9 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
           text += dec.decode(value, { stream: true });
           const paras = toParas(text);
           setLiveBody(paras);
-          if (!shownFirst && (paras.length > 1 || text.length > 220)) { shownFirst = true; resolveFirst(paras); }
+          if (!shownFirst && (paras.length > 1 || text.length > 220)) { shownFirst = true; clearTimeout(giveUp); resolveFirst(paras); }
         }
+        clearTimeout(giveUp);
         const paras = toParas(text);
         if (text.trim().length < 200) throw new Error('short');
         setLiveBody(paras);
