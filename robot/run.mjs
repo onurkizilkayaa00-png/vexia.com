@@ -55,7 +55,7 @@ async function main() {
       const site = 'https://www.thevexia.com';
       const p = await fetch(`${site}/api/story-body?probe=1`).then(async (r) => `${r.status} ${await r.text()}`).catch((e) => String(e));
       console.log('PROBE', p.slice(0, 1500));
-      const row = (await db.select('story_translations?select=story_id,lang&body=is.null&lang=eq.en&order=updated_at.desc&limit=1'))[0];
+      const row = (await db.select(`story_translations?select=story_id,lang&body=is.null&lang=eq.${args.lang || 'tr'}&order=updated_at.desc&limit=1`))[0];
       if (row) {
         const t0 = Date.now();
         const r = await fetch(`${site}/api/story-body`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: row.story_id, lang: row.lang, stream: true }) });
