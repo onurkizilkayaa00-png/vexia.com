@@ -995,6 +995,7 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
       let resolveFirst: (v: string[] | null) => void = () => {};
       firstChunkRef.current = new Promise((r) => { resolveFirst = r; });
       const toParas = (t: string) => t.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+      setBodyState('loading');
       bodyJobRef.current = (async () => {
         // 20 sn içinde ilk satır gelmezse vazgeç (kaynağa bağlantı gösterilir, tekrar tıklanabilir)
         const ctrl = new AbortController();
@@ -1022,11 +1023,13 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
         const paras = toParas(text);
         if (text.trim().length < 200) throw new Error('short');
         setLiveBody(paras);
+        setBodyState('idle');
         resolveFirst(paras);
         return paras;
       })().catch(() => {
         bodyJobRef.current = null; // tıklanınca yeniden denensin
         setLiveBody(null);
+        setBodyState('error');
         resolveFirst(null);
         return null;
       });
@@ -1058,21 +1061,10 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [needsBody, live?.id]);
 
-  const expandStory = async () => {
+  // "Read full story": haber hemen açılır, sayfa yerinden oynamaz; metin yazıldıkça aşağıya eklenir
+  const expandStory = () => {
     scrollYBeforeExpandRef.current = window.scrollY;
-    if (needsBody && !liveBody) {
-      if (bodyState === 'loading') return;
-      setBodyState('loading');
-      const job = loadBody();
-      // İlk paragraf gelir gelmez aç; gerisi akarak eklenir
-      const paras = await (firstChunkRef.current || job);
-      if (!paras) {
-        setBodyState('error');
-        return;
-      }
-      setBodyState('idle');
-      scrollYBeforeExpandRef.current = window.scrollY;
-    }
+    if (needsBody && !liveBody && !bodyJobRef.current) void loadBody();
     setIsExpanded(true);
   };
   useEffect(() => {
@@ -1083,6 +1075,13 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
     const raf = requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
     return () => cancelAnimationFrame(raf);
   }, [isExpanded]);
+
+  useEffect(() => {
+    const el = document.documentElement;
+    const prev = el.style.overflowAnchor;
+    el.style.overflowAnchor = 'none';
+    return () => { el.style.overflowAnchor = prev; };
+  }, []);
 
   // Kırmızı okuma çubuğu: haberin NERESİNDE olduğumuzu gösterir (tam haberin uzunluğuna göre).
   //  - Başlık + görsel + özet, tam haberin belli bir yüzdesidir (örn. %30).
@@ -1554,13 +1553,8 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
                     onClick={() => expandStory()}
                     className="bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-widest py-2.5 px-5 rounded-xs transition-colors cursor-pointer"
                   >
-                    {bodyState === 'loading' ? <span className="inline-flex items-center gap-2"><span className="w-3 h-3 border-2 border-white/40 border-t-white rounded-full animate-spin" /><T k={"Read full story"} /></span> : <T k={"Read full story"} />}
+                    <T k={"Read full story"} />
                   </button>
-                  {bodyState === 'error' && live?.sources[0] && (
-                    <a href={live.sources[0].url} target="_blank" rel="noopener nofollow" className={`font-sans text-xs font-semibold underline ${darkMode ? 'text-neutral-300' : 'text-gray-700'}`}>
-                      {live.sources[0].name} ↗
-                    </a>
-                  )}
                 </div>
               </div>
             )}
@@ -1601,6 +1595,18 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
                 );
               })}
             </div>
+            {isExpanded && live && bodyState === 'loading' && (
+              <div className="mt-6 flex items-center gap-1.5" aria-label="…">
+                <span className="w-2 h-2 rounded-full bg-red-600 animate-bounce [animation-delay:-0.3s]" />
+                <span className="w-2 h-2 rounded-full bg-red-600 animate-bounce [animation-delay:-0.15s]" />
+                <span className="w-2 h-2 rounded-full bg-red-600 animate-bounce" />
+              </div>
+            )}
+            {isExpanded && live && bodyState === 'error' && live.sources[0] && (
+              <a href={live.sources[0].url} target="_blank" rel="noopener nofollow" className={`mt-6 inline-block font-sans text-xs font-semibold underline ${darkMode ? 'text-neutral-300' : 'text-gray-700'}`}>
+                {live.sources[0].name} ↗
+              </a>
+            )}
 
             {/* KAYNAKLAR (canlı haberler) */}
             {live && live.sources.length > 0 && (
