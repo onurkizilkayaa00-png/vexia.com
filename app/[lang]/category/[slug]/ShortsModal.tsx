@@ -422,7 +422,7 @@ export default function ShortsModal({
   const shownTime = scrubFrac !== null ? scrubFrac * duration : time;
 
   const ctrlBtn = 'w-9 h-9 rounded-full text-white hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer';
-  const navBtn = 'w-9 h-9 rounded-full bg-white text-gray-900 shadow flex items-center justify-center hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer';
+  const navBtn = 'w-12 h-12 rounded-full bg-white/20 text-white backdrop-blur shadow-lg flex items-center justify-center hover:bg-white/35 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer';
   const mmss = (v: number) => {
     const t = Math.max(0, Math.floor(v || 0));
     return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
@@ -451,10 +451,10 @@ export default function ShortsModal({
         <SvgIcon size={22}>{ICONS.close}</SvgIcon>
       </button>
 
-      <div className="relative flex items-end gap-4 w-full h-full sm:w-auto sm:h-auto">
+      <div className="relative flex items-center gap-5 w-full h-full sm:w-auto sm:h-auto">
         {/* VİDEO KARTI */}
         <div
-          className="relative overflow-hidden bg-black w-full h-full sm:w-auto sm:h-[min(92vh,960px)] sm:aspect-[9/16] sm:rounded-[4px] sm:shadow-2xl"
+          className="relative overflow-hidden bg-black w-full h-full sm:w-auto sm:h-[min(92vh,960px)] sm:aspect-[9/16] sm:rounded-2xl sm:shadow-2xl"
           // Kaydırma kartın her yerinde çalışır (alt kısımdaki başlık / kontrol alanı dahil)
           onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
           onTouchEnd={(e) => {
@@ -566,7 +566,7 @@ export default function ShortsModal({
         </div>
 
         {/* Masaüstü: kartın sağında, altta yukarı / aşağı */}
-        <div className="hidden sm:flex flex-col gap-3 pb-2">
+        <div className="hidden sm:flex flex-col gap-3">
           <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Önceki video" className={navBtn}>
             <SvgIcon size={18}>{ICONS.up}</SvgIcon>
           </button>
