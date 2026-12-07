@@ -50,6 +50,29 @@ async function main() {
   const [run] = await db.insert('robot_runs', { started_at: new Date().toISOString() });
 
   try {
+    // Teşhis: tam metin akışını sitenin üzerinden dene
+    if (only === 'probe') {
+      const site = 'https://www.thevexia.com';
+      const p = await fetch(`${site}/api/story-body?probe=1`).then(async (r) => `${r.status} ${await r.text()}`).catch((e) => String(e));
+      console.log('PROBE', p.slice(0, 1500));
+      const row = (await db.select('story_translations?select=story_id,lang&body=is.null&lang=eq.en&order=updated_at.desc&limit=1'))[0];
+      if (row) {
+        const t0 = Date.now();
+        const r = await fetch(`${site}/api/story-body`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: row.story_id, lang: row.lang, stream: true }) });
+        console.log('STREAM status', r.status, r.headers.get('content-type'));
+        const reader = r.body.getReader();
+        const dec = new TextDecoder();
+        let text = '', first = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (!first) first = Date.now() - t0;
+          text += dec.decode(value, { stream: true });
+        }
+        console.log('STREAM first chunk ms', first, 'total ms', Date.now() - t0, 'chars', text.length);
+        console.log('STREAM text', text.slice(0, 400));
+      }
+    }
     // Teşhis: son 7 günde hangi kategoride / ülkede kaç haber var
     if (only === 'stats') {
       const since = new Date(Date.now() - 7 * 24 * 3600000).toISOString();
