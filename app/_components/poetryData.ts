@@ -363,3 +363,14 @@ export function poetsFor(lang: string): PoetEntry[] {
   }
   return [...entries, ...POETS_DIRECTORY.filter((d) => !seen.has(d.poetName))];
 }
+
+
+// Şiirin / şairin asıl dili: Google'a yalnızca bu dildeki adres açılır (diğer dillerdeki kopyalar noindex)
+const NATIVE: Record<string, string> = Object.fromEntries(
+  Object.entries(HOME_POEMS_BY_LANG).flatMap(([lang, slugs]) => slugs.map((sl) => [sl, lang]))
+);
+export const poemLang = (slug: string) => NATIVE[slug] || 'en';
+export const poetLang = (poetSlug: string) => {
+  const first = poemsByPoet(poetSlug)[0];
+  return first ? poemLang(first.slug) : 'en';
+};

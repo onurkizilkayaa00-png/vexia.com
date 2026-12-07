@@ -268,7 +268,8 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   // 4 saatte bir (TR 07, 11, 15, 19, 23): ekonomi, teknoloji, seyahat, kültür-sanat, yemek
   // 8 saatte bir (TR 07, 15, 23): yaşam, bilim, kadın ve erkek modası
   // Günde bir kez: 5 insan hikâyesi
-  // Gece 01:00–07:00: o ülke için hiçbir şey yazılmaz (7 dilli içerik Türkiye saatine göre durur)
+  // Gece 01:00–07:00: o ülke için hiçbir şey yazılmaz (7 dilli içerik Türkiye saatine göre durur);
+  // istisna: Türkiye gecesinde saat başı dünya + Türkiye manşeti
   const manual = boost > 1; // elle "ilk doldurma" turu saat kuralına bakmaz
   const night = !manual && globalNight();
   const editionAwake = (e) => manual || !isNight(TZ[e.country] || TZ.tr);
@@ -283,10 +284,12 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
   const sec = (key, categories, extra = {}, every8 = false) => ({ key, scope: 'world', categories, lang: 'en', langs: ALL_LANGS, quota: (every8 ? sectionsB : sectionsNow) ? 1 : 0, defaultCategory: categories[0], ...extra });
   // İnsan hikâyeleri: günde bir kez 5 tane birden (son 22 saatte hiç yazılmadıysa)
   const humanToday = recentRaw.filter((r) => r.scope === 'human' && Date.now() - new Date(r.published_at).getTime() < 22 * 3600000).length;
+  // Türkiye'de gece (01:00–07:00): yalnızca saat başı (:17) dünya + Türkiye manşeti
+  const nightHeadlines = [world, toGroup(trEdition)];
   const flashGroups = [...(night ? [] : [world]), ...localGroups];
   const fullGroups = [
     ...(night
-      ? []
+      ? nightHeadlines
       : [
           world,
           entertainment,

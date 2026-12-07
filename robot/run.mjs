@@ -19,6 +19,7 @@ import { writePeople } from './lib/people.mjs';
 import { focusImages } from './lib/focus.mjs';
 import { writeBodies } from './lib/bodies.mjs';
 import { pingIndexNow } from './lib/indexnow.mjs';
+import { writeDailyPoems } from './lib/poems.mjs';
 import { SOURCES } from './sources.mjs';
 import { CHANNELS } from './channels.mjs';
 import { globalNight, trHour } from './lib/schedule.mjs';
@@ -110,11 +111,19 @@ async function main() {
       console.log(`▶ IndexNow: ${log.indexnow?.sent || 0} adres bildirildi`);
     }
 
-    // Önemli haberlerin tam metni: dört saatte bir 1 haber (kota haberlere öncelik verir)
-    if ((only === 'all' && mode === 'full' && !night && trHour() % 4 === 2) || only === 'bodies') {
+    // Tam metinler artık önceden yazılmıyor: okuyucu "Read full story"ye basınca yazılır (elle: --only=bodies)
+    if (only === 'bodies') {
       console.log('▶ Tam metinler yazılıyor...');
       await writeBodies(log, deadline, only === 'bodies' ? Number(args.boost || 1) * 5 : 1);
       console.log(`  ${log.bodies?.written || 0} tam metin, ${log.bodies?.failed || 0} başarısız`);
+    }
+
+    // Günün şiirleri: her dilde 3 şiir, sabah 07:17 (TR) turunda (eksik kalırsa sonraki tam turlarda tamamlanır)
+    if ((only === 'all' && mode === 'full' && !night && trHour() >= 7 && trHour() <= 12) || only === 'poems') {
+      if (only === 'poems') await initModels();
+      console.log('▶ Günün şiirleri...');
+      await writeDailyPoems(log, deadline, chatJSON);
+      console.log(`  ${JSON.stringify(log.poems?.written || {})}${log.poems?.failed.length ? ' · başarısız: ' + log.poems.failed.slice(0, 5).join('; ') : ''}`);
     }
 
     // Gündemdeki isimlerin biyografileri: dört saatte bir 1 kişi (Türkiye saatiyle 08, 12, 16, 20, 00)

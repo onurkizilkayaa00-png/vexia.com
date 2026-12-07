@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from './_components/seo';
 import { categoryContent, allBiographySlugs } from '@/app/[lang]/category/[slug]/categoryData';
-import { ALL_POEMS, ALL_POETS } from './_components/poetryData';
+import { ALL_POEMS, ALL_POETS, poemLang, poetLang } from './_components/poetryData';
 import { articlesData, ARTICLE_META } from './_components/articleData';
 import { INDEXED_LOCALES, localizeHref } from './_components/i18n';
 import { getSitemapStories } from './_lib/live';
@@ -75,8 +75,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   allBiographySlugs().forEach((slug) => add(`/biography/${slug}`, 0.5, 'monthly'));
-  ALL_POEMS.forEach((p) => add(`/poem/${p.slug}`, 0.4, 'yearly'));
-  ALL_POETS.forEach((p) => add(`/poet/${p.slug}`, 0.4, 'monthly'));
+  // Şiir ve şair sayfaları yalnızca asıl dillerindeki adresle
+  ALL_POEMS.forEach((p) => add(localizeHref(`/poem/${p.slug}`, poemLang(p.slug)), 0.4, 'yearly'));
+  ALL_POETS.forEach((p) => add(localizeHref(`/poet/${p.slug}`, poetLang(p.slug)), 0.4, 'monthly'));
 
   return out;
 }

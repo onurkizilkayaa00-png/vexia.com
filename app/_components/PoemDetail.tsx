@@ -11,6 +11,7 @@ import {
   POETRY_HREF,
   getPoem,
   getPoet,
+  type Poem,
   poemHref,
   poemsByPoet,
   poetHref,
@@ -19,11 +20,11 @@ import {
 // Şiir detay sayfası tasarımı (/poem/[slug]). Fotoğraf yok; şiirin kendisi öne çıkar.
 // Bu dosya: app/_components/PoemDetail.tsx
 
-export default function PoemDetail({ slug }: { slug: string }) {
+export default function PoemDetail({ slug, data }: { slug: string; data?: Poem & { intro?: string; sourceUrl?: string } }) {
   const [darkMode, setDarkMode] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  const poem = getPoem(slug);
+  const poem = getPoem(slug) || data || null;
   if (!poem) return null;
 
   const poet = getPoet(poem.poetSlug);
@@ -91,9 +92,13 @@ export default function PoemDetail({ slug }: { slug: string }) {
 
           <p className={`mt-4 text-[20px] sm:text-[23px] leading-snug ${darkMode ? 'text-neutral-300' : 'text-gray-800'}`}>
             A poem by{' '}
-            <Link href={poetHref(poem.poetSlug)} className="text-red-600 hover:underline decoration-1 underline-offset-4">
-              {poem.poet}
-            </Link>
+            {poet ? (
+              <Link href={poetHref(poem.poetSlug)} className="text-red-600 hover:underline decoration-1 underline-offset-4">
+                {poem.poet}
+              </Link>
+            ) : (
+              <span className="text-red-600">{poem.poet}</span>
+            )}
           </p>
 
           {/* Bilgi + paylaş çubuğu */}
@@ -121,6 +126,11 @@ export default function PoemDetail({ slug }: { slug: string }) {
             )}
           </div>
 
+          {/* Günün şiiri: kısa tanıtım (yapay zekâ yazar; şiir metni Vikikaynak'tan) */}
+          {data?.intro && (
+            <p className={`mt-8 font-serif text-[17px] leading-relaxed ${darkMode ? 'text-neutral-300' : 'text-gray-700'}`}>{data.intro}</p>
+          )}
+
           {/* Şiir metni */}
           <div className="relative mt-12">
             <span aria-hidden="true" className="absolute -top-14 -left-3 sm:-left-8 text-[140px] leading-none font-serif text-red-600/15 select-none">
@@ -134,6 +144,11 @@ export default function PoemDetail({ slug }: { slug: string }) {
             <p className={`mt-8 text-right font-sans text-xs font-bold uppercase tracking-[0.25em] ${muted}`}>
               — {poem.poet}
             </p>
+            {data?.sourceUrl && (
+              <p className={`mt-3 text-right font-sans text-[11px] ${muted}`}>
+                <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-red-600">Wikisource</a>
+              </p>
+            )}
             {!isFull && (
               <p className={`mt-6 font-sans text-xs ${muted}`}>
                 <T k={"This page features an excerpt from the poem."} />

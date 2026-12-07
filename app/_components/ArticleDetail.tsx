@@ -987,28 +987,56 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
   // "Read full story"ye bastığında çoğu zaman hazır olur.
   const bodyJobRef = useRef<Promise<string[] | null> | null>(null);
   const needsBody = !!live && !live.body;
+  // Metin akışla gelir: ilk paragraf hazır olunca sayfa açılabilir, kalan paragraflar yazıldıkça eklenir.
+  const firstChunkRef = useRef<Promise<string[] | null> | null>(null);
   const loadBody = () => {
     if (!live) return Promise.resolve(null);
     if (!bodyJobRef.current) {
-      bodyJobRef.current = fetch('/api/story-body', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ id: live.id, lang: live.lang }),
-      })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data?.body) throw new Error('no body');
-          const paras = String(data.body).split(/\n+/).map((p: string) => p.trim()).filter(Boolean);
-          setLiveBody(paras);
-          return paras;
-        })
-        .catch(() => {
-          bodyJobRef.current = null; // tıklanınca yeniden denensin
-          return null;
+      let resolveFirst: (v: string[] | null) => void = () => {};
+      firstChunkRef.current = new Promise((r) => { resolveFirst = r; });
+      const toParas = (t: string) => t.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+      bodyJobRef.current = (async () => {
+        const res = await fetch('/api/story-body', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id: live.id, lang: live.lang, stream: true }),
         });
+        if (!res.ok || !res.body) throw new Error('no body');
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let text = '';
+        let shownFirst = false;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          text += dec.decode(value, { stream: true });
+          const paras = toParas(text);
+          setLiveBody(paras);
+          if (!shownFirst && (paras.length > 1 || text.length > 220)) { shownFirst = true; resolveFirst(paras); }
+        }
+        const paras = toParas(text);
+        if (text.trim().length < 200) throw new Error('short');
+        setLiveBody(paras);
+        resolveFirst(paras);
+        return paras;
+      })().catch(() => {
+        bodyJobRef.current = null; // tıklanınca yeniden denensin
+        setLiveBody(null);
+        resolveFirst(null);
+        return null;
+      });
     }
     return bodyJobRef.current;
   };
+  // Okuyucu sayfayı kaydırmaya başlayınca yazdırmayı başlat (düğmeye basıldığında çoğu zaman hazırdır)
+  useEffect(() => {
+    if (!needsBody) return;
+    if (typeof navigator !== 'undefined' && (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))) return;
+    const start = () => { if (window.scrollY > 120) { void loadBody(); window.removeEventListener('scroll', start); } };
+    window.addEventListener('scroll', start, { passive: true });
+    return () => window.removeEventListener('scroll', start);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [needsBody, live?.id]);
   useEffect(() => {
     if (!needsBody) return;
     if (typeof navigator !== 'undefined' && (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent))) return;
@@ -1030,7 +1058,9 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
     if (needsBody && !liveBody) {
       if (bodyState === 'loading') return;
       setBodyState('loading');
-      const paras = await loadBody();
+      const job = loadBody();
+      // İlk paragraf gelir gelmez aç; gerisi akarak eklenir
+      const paras = await (firstChunkRef.current || job);
       if (!paras) {
         setBodyState('error');
         return;

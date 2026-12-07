@@ -992,7 +992,7 @@ function mkt(row: MarketRow | null | undefined, price: string, change: string, p
   return { price: row.price, up, change: `${up ? '+' : ''}${row.change.toFixed(2)}%`, path: row.path || path };
 }
 
-export default function Home({ live, markets, poems }: { live?: HomeLive; markets?: (MarketRow | null)[]; poems?: string[] }) {
+export default function Home({ live, markets, poems }: { live?: HomeLive; markets?: (MarketRow | null)[]; poems?: (string | Poem)[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
   const feedScrollRef = useRef<HTMLDivElement>(null);
@@ -1027,7 +1027,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
   // Her gün değişen 3 şiir (sunucu seçer); yoksa sabit seçki
   const chosen = poems?.length ? poems : HOME_POEMS_BY_LANG[pageLang];
   const poemsForLang = chosen
-    ? homePoems.map((h, i) => ({ label: h.label, poem: (getPoem(chosen[i]) as Poem) || h.poem }))
+    ? homePoems.map((h, i) => { const c = chosen[i]; return { label: h.label, poem: (typeof c === 'string' ? (getPoem(c) as Poem) : c) || h.poem }; })
     : homePoems;
   const latestList = fill(live?.latest, latestMostRead).map((n, i) => ({ ...n, id: i + 1 }));
   // Alt bölümler: büyük kartlar önce dolar

@@ -139,3 +139,24 @@ drop policy if exists "people are public" on public.people;
 create policy "people are public" on public.people for select using (true);
 grant select on public.people to anon, authenticated;
 grant all on public.people to service_role;
+
+-- Günün şiirleri (robot Vikikaynak'tan alır; yalnızca telifsiz şairler)
+create table if not exists public.daily_poems (
+  slug        text primary key,
+  lang        text not null,
+  title       text not null,
+  poet        text not null,
+  poet_slug   text not null,
+  text        text not null,
+  intro       text,
+  theme       text,
+  source_url  text unique not null,
+  shown_on    date not null,
+  created_at  timestamptz not null default now()
+);
+create index if not exists daily_poems_lang_idx on public.daily_poems (lang, shown_on desc);
+alter table public.daily_poems enable row level security;
+drop policy if exists "daily poems are public" on public.daily_poems;
+create policy "daily poems are public" on public.daily_poems for select using (true);
+grant select on public.daily_poems to anon, authenticated;
+grant all on public.daily_poems to service_role;

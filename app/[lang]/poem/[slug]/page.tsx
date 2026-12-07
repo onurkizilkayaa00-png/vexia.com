@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PoemDetail from '@/app/_components/PoemDetail';
-import { ALL_POEMS, POETRY_HREF, getPoem } from '@/app/_components/poetryData';
+import { ALL_POEMS, POETRY_HREF, getPoem , poemLang } from '@/app/_components/poetryData';
+import { localizeHref } from '@/app/_components/i18n';
 import { breadcrumbLd, ldJson } from '@/app/_components/seo';
+import { getDailyPoem } from '@/app/_lib/dailyPoems';
 
 // app/poem/[slug]/page.tsx  ->  /poem/the-raven
 // Tasarım: app/_components/PoemDetail.tsx · Veri: app/_components/poetryData.ts
@@ -11,8 +13,9 @@ type Props = { params: Promise<{ lang: string; slug: string }> };
 
 const SITE_URL = 'https://www.thevexia.com';
 
-// Sadece poetryData.ts içindeki şiirlerin sayfaları oluşturulur; diğer adresler 404 verir.
-export const dynamicParams = false;
+// poetryData.ts'deki şiirler önceden oluşturulur; günün şiirleri (daily_poems) ilk istekte açılır.
+export const dynamicParams = true;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return ALL_POEMS.map((p) => ({ slug: p.slug }));
@@ -26,18 +29,22 @@ function shorten(text: string, max = 155) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const poem = getPoem(slug);
+  const { slug, lang } = await params;
+  const daily = getPoem(slug) ? null : await getDailyPoem(slug);
+  const poem = getPoem(slug) || daily;
   if (!poem) return {};
+  // Asıl dil dışındaki kopyalar Google'a kapalı; standart adres asıl dildeki sayfa
+  const native = daily ? daily.lang : poemLang(slug);
 
   const title = `${poem.title} by ${poem.poet} | Poetry | The Vexia`;
   const description = shorten(`“${poem.title}” by ${poem.poet}. ${poem.lines}`);
-  const url = `/poem/${slug}`;
+  const url = localizeHref(`/poem/${slug}`, native);
 
   return {
     title,
     description,
     alternates: { canonical: url },
+    ...(lang !== native ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title, description, url, type: 'article' },
     twitter: { card: 'summary', title, description },
   };
@@ -45,7 +52,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PoemPage({ params }: Props) {
   const { slug } = await params;
-  const poem = getPoem(slug);
+  const daily = getPoem(slug) ? null : await getDailyPoem(slug);
+  const poem = getPoem(slug) || daily;
   if (!poem) notFound();
 
   const jsonLd = {
@@ -65,7 +73,7 @@ export default async function PoemPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: ldJson([jsonLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Poetry', path: POETRY_HREF }, { name: poem.title, path: `/poem/${slug}` }])]) }}
       />
-      <PoemDetail slug={slug} />
+      <PoemDetail slug={slug} data={daily || undefined} />
     </>
   );
 }

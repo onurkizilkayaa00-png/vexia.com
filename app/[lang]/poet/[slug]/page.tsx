@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PoetProfile from '@/app/_components/PoetProfile';
-import { ALL_POETS, POETS_HREF, getPoet, poemsByPoet } from '@/app/_components/poetryData';
+import { ALL_POETS, POETS_HREF, getPoet, poemsByPoet , poetLang } from '@/app/_components/poetryData';
+import { localizeHref } from '@/app/_components/i18n';
 import { breadcrumbLd, ldJson } from '@/app/_components/seo';
 
 // app/poet/[slug]/page.tsx  ->  /poet/edgar-allan-poe
@@ -19,20 +20,23 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, lang } = await params;
   const poet = getPoet(slug);
   if (!poet) return {};
+  // Asıl dil dışındaki kopyalar Google'a kapalı; standart adres asıl dildeki sayfa
+  const native = poetLang(slug);
 
   const poems = poemsByPoet(slug);
   const title = `${poet.name}: Poems & Profile | The Vexia`;
   const facts = [poet.role, poet.country, poet.born && `born ${poet.born}`].filter(Boolean).join(', ');
   const description = `${poet.name} (${facts}). Read ${poems.length > 1 ? `${poems.length} poems` : 'poetry'} by ${poet.name} on The Vexia${poems[0] ? `, including “${poems[0].title}”` : ''}.`;
-  const url = `/poet/${slug}`;
+  const url = localizeHref(`/poet/${slug}`, native);
 
   return {
     title,
     description,
     alternates: { canonical: url },
+    ...(lang !== native ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title, description, url, type: 'profile' },
     twitter: { card: 'summary', title, description },
   };

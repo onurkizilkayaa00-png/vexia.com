@@ -89,7 +89,9 @@ async function groq(system: string, user: string): Promise<string> {
   throw new Error('ai');
 }
 
-async function writeBody(id: string, lang: string): Promise<string> {
+type Prep = { done: string } | { system: string; user: string };
+
+async function prepare(id: string, lang: string, plain = false): Promise<Prep> {
   const res = await db(
     `stories?select=id,sources,story_translations(lang,title,summary,body)&id=eq.${id}&status=eq.published&limit=1`
   );
@@ -97,7 +99,7 @@ async function writeBody(id: string, lang: string): Promise<string> {
   if (!story) throw new Error('not found');
   const tr = story.story_translations.find((t: { lang: string }) => t.lang === lang);
   if (!tr) throw new Error('not found');
-  if (tr.body) return tr.body;
+  if (tr.body) return { done: tr.body };
 
   const raws = await db(`raw_items?select=title,description,url&story_id=eq.${id}&limit=6`).then((r) => r.json()).catch(() => []);
   const urls: string[] = [...new Set<string>([...(story.sources || []).map((s: { url: string }) => s.url), ...raws.map((r: { url: string }) => r.url)])].slice(0, 3);
@@ -120,15 +122,91 @@ ${material.slice(0, 9000)}
 
 Write the full story in ${LANG_NAMES[lang]} (native, natural ${LANG_NAMES[lang]}), 5 to 7 short paragraphs, 280-450 words.
 Start with what happened, then context and background, reactions, and what happens next — only as far as the material supports. Do not repeat the brief word for word. No headline, no list, no markdown.
-Return: {"body": "paragraph 1\\n\\nparagraph 2\\n\\n..."}`;
+${plain ? 'Return only the story text: paragraphs separated by one blank line, nothing before or after.' : 'Return: {"body": "paragraph 1\\n\\nparagraph 2\\n\\n..."}'}`;
+  return { system: plain ? system.replace(' Respond with one JSON object only.', ' Respond with the story text only.') : system, user };
+}
 
-  const body = await groq(system, user);
+async function save(id: string, lang: string, body: string) {
   await db(`story_translations?story_id=eq.${id}&lang=eq.${lang}&body=is.null`, {
     method: 'PATCH',
     headers: { prefer: 'return=minimal' },
     body: JSON.stringify({ body, updated_at: new Date().toISOString() }),
   });
+}
+
+async function writeBody(id: string, lang: string): Promise<string> {
+  const prep = await prepare(id, lang);
+  if ('done' in prep) return prep.done;
+  const body = await groq(prep.system, prep.user);
+  await save(id, lang, body);
   return body;
+}
+
+// Akışlı yazım: metin model yazdıkça okuyucuya gönderilir (ilk satır ~1 sn içinde görünür), bitince kaydedilir.
+// Aynı model ve aynı kurallar; yalnızca JSON yerine düz metin istenir.
+export async function streamBody(id: string, lang: string): Promise<ReadableStream<Uint8Array>> {
+  const enc = new TextEncoder();
+  const prep = await prepare(id, lang, true);
+  if ('done' in prep) {
+    const text = prep.done;
+    return new ReadableStream({ start(c) { c.enqueue(enc.encode(text)); c.close(); } });
+  }
+  let upstream: Response | null = null;
+  for (const model of MODELS) {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${GROQ_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        max_tokens: 2200,
+        stream: true,
+        ...(model.includes('gpt-oss') ? { reasoning_effort: 'low' } : model.includes('qwen') ? { reasoning_effort: 'none' } : {}),
+        messages: [
+          { role: 'system', content: prep.system },
+          { role: 'user', content: prep.user },
+        ],
+      }),
+    });
+    if (res.ok && res.body) { upstream = res; break; } // sınıra takıldıysa sıradaki model
+  }
+  if (!upstream?.body) throw new Error('ai');
+  const reader = upstream.body.getReader();
+  const dec = new TextDecoder();
+  let buf = '';
+  let full = '';
+  return new ReadableStream<Uint8Array>({
+    async pull(ctrl) {
+      const { done, value } = await reader.read();
+      if (done) {
+        const body = full.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        if (body.length > 300) await save(id, lang, body).catch(() => {});
+        ctrl.close();
+        return;
+      }
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop() || '';
+      let out = '';
+      for (const line of lines) {
+        const m = line.match(/^data: (.*)$/);
+        if (!m || m[1] === '[DONE]') continue;
+        try {
+          const delta = JSON.parse(m[1])?.choices?.[0]?.delta?.content;
+          if (delta) out += delta;
+        } catch {
+          /* yarım satır */
+        }
+      }
+      if (out) {
+        full += out;
+        ctrl.enqueue(enc.encode(out));
+      }
+    },
+    cancel() {
+      reader.cancel().catch(() => {});
+    },
+  });
 }
 
 
