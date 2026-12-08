@@ -1,4 +1,5 @@
 'use client';
+import type { SportsWidget } from '@/app/_lib/sportsWidget';
 import SharedShortsModal from '@/app/[lang]/category/[slug]/ShortsModal';
 import { useShortsUrl } from '@/app/_components/useShortsUrl';
 
@@ -159,8 +160,8 @@ const lifestyleColB = [
   { id: "high-4", articleId: "electric-luxury-vehicles-redefining-roads", date: "2026-11-16T19:20", title: "Electric Luxury Vehicles Redefining Roads", tag: "AUTOMOTIVE", alt: "Automotive Culture", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=400&q=80" }
 ];
 
-// Ana sayfadaki SPORTS bölümü geçici olarak kapalı. Geri açmak için true yap.
-const SHOW_SPORTS = false;
+// Ana sayfadaki SPORTS bölümü: haberler, skorlar ve puan durumu vexiasports.com'dan gelir, bağlantılar oraya gider.
+const SHOW_SPORTS = true;
 
 // Sports haberleri
 const sportsNews = [
@@ -992,7 +993,12 @@ function mkt(row: MarketRow | null | undefined, price: string, change: string, p
   return { price: row.price, up, change: `${up ? '+' : ''}${row.change.toFixed(2)}%`, path: row.path || path };
 }
 
-export default function Home({ live, markets, poems }: { live?: HomeLive; markets?: (MarketRow | null)[]; poems?: (string | Poem)[] }) {
+export default function Home({ live, markets, poems, sports }: { live?: HomeLive; markets?: (MarketRow | null)[]; poems?: (string | Poem)[]; sports?: SportsWidget }) {
+  // spor bölümü: vexiasports.com verisi (yoksa eski örnek içerik)
+  const SP_BASE = sports?.base || 'https://www.vexiasports.com';
+  const spNews = sports?.news?.length ? sports.news : sportsNews.map((n) => ({ ...n, url: SP_BASE }));
+  const spLive = sports?.live?.length ? sports.live : liveMatches;
+  const spTable = sports?.table?.rows?.length ? sports.table : { name: 'Premier League', logo: 'https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg', href: SP_BASE, rows: standings };
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
   const feedScrollRef = useRef<HTMLDivElement>(null);
@@ -1594,11 +1600,11 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
           <div className="flex justify-between items-center mb-5">
             <div className="flex items-center space-x-2">
               <span className="w-[4.5px] h-5 bg-red-600 inline-block flex-shrink-0 -skew-x-12"></span>
-              <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-2xl font-bold tracking-tight uppercase font-serif hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
+              <a href={SP_BASE} target="_blank" rel="noopener noreferrer" className={`text-2xl font-bold tracking-tight uppercase font-serif hover:text-red-600 ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>
                 SPORTS
               </a>
             </div>
-            <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-xs font-mono font-bold uppercase tracking-widest hover:underline flex items-center space-x-1 ${darkMode ? "text-neutral-300" : "text-gray-900"}`}>
+            <a href={SP_BASE} target="_blank" rel="noopener noreferrer" className={`text-xs font-mono font-bold uppercase tracking-widest hover:underline flex items-center space-x-1 ${darkMode ? "text-neutral-300" : "text-gray-900"}`}>
               <span>ALL SPORTS</span>
               <span>&rarr;</span>
             </a>
@@ -1632,15 +1638,15 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                     <span className="w-2 h-2 bg-red-500 rounded-full inline-block animate-pulse"></span>
                     <span className={`text-[11px] font-bold uppercase tracking-wider font-mono ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>LIVE SCORES</span>
                   </div>
-                  <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>All Matches &rarr;</a>
+                  <a href={`${SP_BASE}/live`} target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>All Matches &rarr;</a>
                 </div>
 
                 <div className="live-marquee-wrap overflow-hidden pb-1">
                   <div className="live-marquee-track">
-                    {[...liveMatches, ...liveMatches].map((match, idx) => (
+                    {[...spLive, ...spLive].map((match, idx) => (
                       <div
                         key={`${match.id}-${idx}`}
-                        aria-hidden={idx >= liveMatches.length}
+                        aria-hidden={idx >= spLive.length}
                         className={`flex-none w-44 mr-3 border p-2 text-center rounded-xs ${darkMode ? "border-neutral-800 bg-neutral-950/50" : "border-gray-200 bg-gray-50/50"}`}
                       >
                         <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-1">{match.league}</p>
@@ -1674,10 +1680,10 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
               <div className={`p-4 rounded-none border shadow-2xs flex-1 flex flex-col ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-gray-300"}`}>
                 <div className={`flex items-center justify-between border-b pb-2 mb-2 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
                   <div className="flex items-center space-x-2">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg" alt="Premier League" className="w-6 h-6 object-contain" />
-                    <h3 className={`text-lg font-bold font-serif ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>Premier League</h3>
+                    <img src={spTable.logo} alt={spTable.name} className="w-6 h-6 object-contain" />
+                    <h3 className={`text-lg font-bold font-serif ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>{spTable.name}</h3>
                   </div>
-                  <a href="https://vexiasports.com" target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold uppercase ${darkMode ? "text-neutral-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>FULL TABLE &rarr;</a>
+                  <a href={spTable.href} target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold uppercase ${darkMode ? "text-neutral-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>FULL TABLE &rarr;</a>
                 </div>
 
                 <div className={`grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 py-1 border-b text-[10px] uppercase font-mono ${darkMode ? "border-neutral-800 text-neutral-400" : "border-gray-300 text-gray-400"}`}>
@@ -1689,7 +1695,7 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
                 </div>
 
                 <div className={`flex-1 flex flex-col divide-y font-sans ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
-                  {standings.map((team) => (
+                  {spTable.rows.map((team) => (
                     <div
                       key={team.pos}
                       className={`flex-1 min-h-[38px] grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 ${darkMode ? "hover:bg-neutral-800/50" : "hover:bg-gray-50"}`}
@@ -1715,13 +1721,13 @@ export default function Home({ live, markets, poems }: { live?: HomeLive; market
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 font-sans content-between">
-              {sportsNews.map((item) => (
-                <a key={item.id} className="group block" href="https://vexiasports.com" target="_blank" rel="noopener noreferrer">
+              {spNews.map((item) => (
+                <a key={item.id} className="group block" href={item.url} target="_blank" rel="noopener">
                   <div className="space-y-2.5">
                     <div className={`overflow-hidden rounded-none aspect-[16/9] ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                       <img
                         src={item.img}
-                        alt={item.alt}
+                        alt={item.title}
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
