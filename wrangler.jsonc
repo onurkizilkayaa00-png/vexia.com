@@ -6,5 +6,5 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "vars": { "SUPABASE_URL": "https://ovhibevitcjkmpfneeqy.supabase.co", "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_jlD-Zcpfj0B-hIh4D8dSiQ_sfH92CPb" },
-  "observability": { "enabled": false }
+  "observability": { "enabled": true }
 }
