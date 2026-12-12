@@ -143,9 +143,7 @@ async function writeBody(id: string, lang: string): Promise<string> {
 // Aynı model ve aynı kurallar; yalnızca JSON yerine düz metin istenir.
 export async function streamBody(id: string, lang: string): Promise<ReadableStream<Uint8Array>> {
   const enc = new TextEncoder();
-  console.log('SB start', id, lang);
   const prep = await prepare(id, lang, true);
-  console.log('SB prepared', 'done' in prep);
   if ('done' in prep) {
     const text = prep.done;
     return new ReadableStream({ start(c) { c.enqueue(enc.encode(text)); c.close(); } });
@@ -167,7 +165,6 @@ export async function streamBody(id: string, lang: string): Promise<ReadableStre
         ],
       }),
     });
-    console.log('SB groq', model, res.status);
     if (res.ok && res.body) { upstream = res; break; } // sınıra takıldıysa sıradaki model
   }
   if (!upstream?.body) throw new Error('ai');
@@ -177,30 +174,35 @@ export async function streamBody(id: string, lang: string): Promise<ReadableStre
   let full = '';
   return new ReadableStream<Uint8Array>({
     async pull(ctrl) {
-      const { done, value } = await reader.read();
-      if (done) {
-        const body = full.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-        if (body.length > 300) await save(id, lang, body).catch(() => {});
-        ctrl.close();
-        return;
-      }
-      buf += dec.decode(value, { stream: true });
-      const lines = buf.split('\n');
-      buf = lines.pop() || '';
-      let out = '';
-      for (const line of lines) {
-        const m = line.match(/^data: (.*)$/);
-        if (!m || m[1] === '[DONE]') continue;
-        try {
-          const delta = JSON.parse(m[1])?.choices?.[0]?.delta?.content;
-          if (delta) out += delta;
-        } catch {
-          /* yarım satır */
+      // Gelen parçada yazı yoksa (ör. modelin düşünme parçası) göndermeden durma: yazı gelene ya da akış bitene kadar oku.
+      // (Workers'ta boş dönen pull bir daha çağrılmaz ve istek takılır.)
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) {
+          const body = full.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+          if (body.length > 300) await save(id, lang, body).catch(() => {});
+          ctrl.close();
+          return;
         }
-      }
-      if (out) {
-        full += out;
-        ctrl.enqueue(enc.encode(out));
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split('\n');
+        buf = lines.pop() || '';
+        let out = '';
+        for (const line of lines) {
+          const m = line.match(/^data: (.*)$/);
+          if (!m || m[1] === '[DONE]') continue;
+          try {
+            const delta = JSON.parse(m[1])?.choices?.[0]?.delta?.content;
+            if (delta) out += delta;
+          } catch {
+            /* yarım satır */
+          }
+        }
+        if (out) {
+          full += out;
+          ctrl.enqueue(enc.encode(out));
+          return;
+        }
       }
     },
     cancel() {
