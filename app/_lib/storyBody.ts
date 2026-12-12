@@ -143,7 +143,9 @@ async function writeBody(id: string, lang: string): Promise<string> {
 // Aynı model ve aynı kurallar; yalnızca JSON yerine düz metin istenir.
 export async function streamBody(id: string, lang: string): Promise<ReadableStream<Uint8Array>> {
   const enc = new TextEncoder();
+  console.log('SB start', id, lang);
   const prep = await prepare(id, lang, true);
+  console.log('SB prepared', 'done' in prep);
   if ('done' in prep) {
     const text = prep.done;
     return new ReadableStream({ start(c) { c.enqueue(enc.encode(text)); c.close(); } });
@@ -165,6 +167,7 @@ export async function streamBody(id: string, lang: string): Promise<ReadableStre
         ],
       }),
     });
+    console.log('SB groq', model, res.status);
     if (res.ok && res.body) { upstream = res; break; } // sınıra takıldıysa sıradaki model
   }
   if (!upstream?.body) throw new Error('ai');

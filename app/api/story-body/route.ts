@@ -18,6 +18,7 @@ export async function POST(req: Request) {
     }
     return Response.json({ body: await storyBody(id, lang) });
   } catch (e) {
+    console.error('SB error', e instanceof Error ? e.message : String(e));
     const msg = e instanceof Error ? e.message : 'error';
     return Response.json({ error: msg }, { status: msg === 'not found' ? 404 : 502 });
   }
