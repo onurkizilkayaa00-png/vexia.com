@@ -31,7 +31,7 @@ export function proxy(request: NextRequest) {
     const ua = request.headers.get('user-agent') || '';
     if (!BOT_UA.test(ua)) {
       const chosen = request.cookies.get(LOCALE_COOKIE)?.value;
-      const country = (request.headers.get('x-vercel-ip-country') || '').toUpperCase();
+      const country = (request.headers.get('cf-ipcountry') || request.headers.get('x-vercel-ip-country') || '').toUpperCase();
       const target = isLocale(chosen) ? chosen : COUNTRY_TO_LOCALE[country];
       if (target && target !== DEFAULT_LOCALE) {
         const url = request.nextUrl.clone();
@@ -45,7 +45,7 @@ export function proxy(request: NextRequest) {
 
   // İngilizce ana sayfa: İngiltere ve ABD'den gelenler kendi ülke manşetini görür (adres yine "/")
   if (pathname === '/') {
-    const country = (request.headers.get('x-vercel-ip-country') || '').toUpperCase();
+    const country = (request.headers.get('cf-ipcountry') || request.headers.get('x-vercel-ip-country') || '').toUpperCase();
     const edition = country === 'GB' ? 'gb' : country === 'US' ? 'us' : '';
     if (edition) {
       const url = request.nextUrl.clone();

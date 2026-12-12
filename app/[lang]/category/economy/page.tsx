@@ -33,7 +33,7 @@ export default async function EconomyPage({ params, searchParams }: Props) {
   // Robotun ekonomi haberleri (sayfanın dilinde)
   const [{ stories, shorts }, eco] = await Promise.all([getCategoryLive('economy', lang), getEconomyLive()]);
   const h = await headers();
-  const country = (region || h.get('x-vercel-ip-country') || '').toUpperCase();
+  const country = (region || (h.get('cf-ipcountry') || h.get('x-vercel-ip-country')) || '').toUpperCase();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Economy', path: '/category/economy' }])) }} />

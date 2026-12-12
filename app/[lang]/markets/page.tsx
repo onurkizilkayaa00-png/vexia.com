@@ -102,7 +102,7 @@ type Props = { searchParams: Promise<{ region?: string }> };
 export default async function MarketsPage({ searchParams }: Props) {
   const { region } = await searchParams;
   const h = await headers();
-  const country = (region || h.get('x-vercel-ip-country') || '').toUpperCase();
+  const country = (region || (h.get('cf-ipcountry') || h.get('x-vercel-ip-country')) || '').toUpperCase();
   const crypto = await getTopCrypto();
   return (
     <>
