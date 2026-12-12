@@ -458,3 +458,21 @@ export async function getShortById(id: string, lang: string): Promise<LiveShort 
   if (!r) return null;
   return { id: r.video_id, title: (lang !== 'en' && r.titles?.[lang]) || r.title, channel: r.channel_name, category: r.category, date: r.published_at || r.fetched_at };
 }
+
+/* Arama: yazılan kelimeyi (en uzun kelime) yayındaki haberlerin başlık ve özetinde arar, en yeniler önde.
+   Türkçede ğ ü ş ı ö ç harfleri yazılmasa da bulunur (ilike'ın tek karakter joker'i "_" kullanılır). */
+export async function searchStories(lang: string, q: string, limit = 80): Promise<LiveStory[]> {
+  const tokens = q.toLowerCase().split(/[\s,.;:!?"'()]+/).filter((t) => t.length >= 2);
+  if (!tokens.length) return [];
+  const t = [...tokens].sort((a, b) => b.length - a.length)[0].replace(/[*%\\]/g, '');
+  const pat = (lang === 'tr' ? t.replace(/[gğuüsşıioöcç]/g, '_') : t) || t;
+  const e = encodeURIComponent(pat);
+  const rows = await rest<Row[]>(
+    `stories?select=${STORY_COLS},story_translations!inner(${TR_COLS})` +
+      `&story_translations.lang=eq.${lang}&status=eq.published` +
+      `&story_translations.or=(title.ilike.*${e}*,summary.ilike.*${e}*)` +
+      `&order=published_at.desc&limit=${limit}`,
+    120
+  );
+  return (rows || []).map((r) => toStory(r, lang)).filter((s): s is LiveStory => !!s);
+}
