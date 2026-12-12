@@ -34,9 +34,6 @@ function db(path: string, init: RequestInit = {}) {
   });
 }
 
-// Aynı haber için aynı anda gelen istekler tek çeviriye bağlansın
-const pending = new Map<string, Promise<boolean>>();
-
 export function translateEnabled() {
   return Boolean(DB && DB_KEY && GROQ_KEY);
 }
@@ -104,11 +101,6 @@ Return: {"title": "...", "summary": "...", "tag": "1-3 word uppercase section la
 // true: çeviri artık var (yeni yazıldı ya da zaten vardı)
 export function ensureTranslation(id: string, lang: string): Promise<boolean> {
   if (!translateEnabled() || !LANG_NAMES[lang]) return Promise.resolve(false);
-  const key = `${id}:${lang}`;
-  let job = pending.get(key);
-  if (!job) {
-    job = run(id, lang).catch(() => false).finally(() => pending.delete(key));
-    pending.set(key, job);
-  }
-  return job;
+  // Workers'ta bir isteğin işi başka istekte beklenemez; ortak bekleme (Map) kullanılmaz.
+  return run(id, lang).catch(() => false);
 }

@@ -14,9 +14,6 @@ const LANG_NAMES: Record<string, string> = {
 
 export const bodyConfigured = () => !!(DB && DB_KEY && GROQ_KEY);
 
-// Aynı haber için aynı anda gelen istekler tek yazıma bağlansın
-const pending = new Map<string, Promise<string>>();
-
 function db(path: string, init: RequestInit = {}) {
   return fetch(`${DB}/rest/v1/${path}`, {
     ...init,
@@ -210,14 +207,11 @@ export async function streamBody(id: string, lang: string): Promise<ReadableStre
 }
 
 
+// Cloudflare Workers'ta bir isteğin başlattığı iş başka bir istek tarafından beklenemez (takılır).
+// Bu yüzden aynı haber için ortak bekleme (Map) kullanılmaz; her istek kendi işini yapar.
+// Çifte yazım zararsız: kayıt yalnızca body boşsa yazılır (bkz. save).
 export function storyBody(id: string, lang: string): Promise<string> {
-  const key = `${id}:${lang}`;
-  let job = pending.get(key);
-  if (!job) {
-    job = writeBody(id, lang).finally(() => pending.delete(key));
-    pending.set(key, job);
-  }
-  return job;
+  return writeBody(id, lang);
 }
 
 // Sayfa için: en fazla `ms` bekler; yetişmezse yazım arka planda sürer ve sonraki yenilemede görünür
