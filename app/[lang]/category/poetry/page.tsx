@@ -38,7 +38,7 @@ export default function PoetryPage() {
 
         {/* --- HALKA 1 --- */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {[COLLECTION[0], COLLECTION[1]].map((poem) => (
+          {[COLLECTION[0], COLLECTION[1]].filter(Boolean).map((poem) => (
             <FeaturedPoemCard key={poem.id} poem={poem} darkMode={darkMode} />
           ))}
         </section>
@@ -51,7 +51,7 @@ export default function PoetryPage() {
 
         {/* --- HALKA 2 --- */}
         <section className={`grid grid-cols-1 lg:grid-cols-2 gap-6 pt-6 border-t border-dashed ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
-          {[COLLECTION[8], COLLECTION[9]].map((poem) => (
+          {[COLLECTION[8], COLLECTION[9]].filter(Boolean).map((poem) => (
             <FeaturedPoemCard key={poem.id} poem={poem} darkMode={darkMode} />
           ))}
         </section>
@@ -64,7 +64,7 @@ export default function PoetryPage() {
 
         {/* --- HALKA 3 --- */}
         <section className={`grid grid-cols-1 lg:grid-cols-2 gap-6 pt-6 border-t border-dashed ${darkMode ? "border-neutral-800" : "border-gray-300"}`}>
-          {[COLLECTION[16], COLLECTION[17]].map((poem) => (
+          {[COLLECTION[16], COLLECTION[17]].filter(Boolean).map((poem) => (
             <FeaturedPoemCard key={poem.id} poem={poem} darkMode={darkMode} />
           ))}
         </section>

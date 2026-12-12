@@ -1462,11 +1462,8 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
               }`}
             >
               {bio ? (
-                // Biyografi: fotoğrafın tamamı görünür, iki yan aynı fotoğrafın bulanık hâliyle dolar
-                <div className="relative w-full h-full">
-                  <img src={article.img} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60" />
-                  <img src={article.img} alt={article.title} width={993} height={442} referrerPolicy="no-referrer" className="relative w-full h-full object-contain" />
-                </div>
+                // Biyografi: yatay kutuyu tam doldurur (yüz görünsün diye odak üst tarafta), yan şerit yok
+                <img src={article.img} alt={article.title} width={993} height={442} referrerPolicy="no-referrer" className="w-full h-full object-cover object-[center_22%]" />
               ) : (
                 <img
                   src={article.img}

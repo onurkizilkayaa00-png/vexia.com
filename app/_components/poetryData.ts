@@ -336,7 +336,8 @@ function ownPoems(lang: string): CollectionPoem[] {
 
 export function collectionFor(lang: string): CollectionPoem[] {
   const own = ownPoems(lang);
-  return own.length ? [...own, ...POETRY_COLLECTION] : POETRY_COLLECTION;
+  // Her dil yalnızca kendi şiirlerini gösterir (Türkçede yalnızca Türkçe şiirler vb.)
+  return own.length ? own : POETRY_COLLECTION;
 }
 
 export function poetsFor(lang: string): PoetEntry[] {
@@ -361,7 +362,7 @@ export function poetsFor(lang: string): PoetEntry[] {
       slug: p.slug,
     });
   }
-  return [...entries, ...POETS_DIRECTORY.filter((d) => !seen.has(d.poetName))];
+  return entries;
 }
 
 

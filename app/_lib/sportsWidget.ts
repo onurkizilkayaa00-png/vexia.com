@@ -8,10 +8,10 @@ export const SPORTS_SITE = 'https://www.vexiasports.com';
 export type SportsWidget = {
   base: string; // vexiasports.com (Türkçe için /tr)
   news: { id: string; tag: string; title: string; img: string; date: string; url: string }[];
-  live: { id: string; league: string; score: string; home: { name: string; logo: string }; away: { name: string; logo: string } }[];
-  table: { name: string; logo: string; href: string; rows: { pos: number; name: string; logo: string; p: number; gd: string; pts: number }[] };
+  table: { name: string; logo: string; dark: boolean; href: string; cols: string[]; rows: { pos: number; name: string; logo: string; vals: string[] }[] };
 };
 
+const NEWS_COLS = 'id,lang,slug,title,image,lg,league,published_at,hero_ok';
 const POPULAR = ['pl', 'ucl', 'uel', 'uecl', 'la', 'sa', 'bl', 'l1', 'sl', 'football', 'nba', 'el', 'basketball', 'f1', 'atp', 'nfl'];
 
 async function json(url: string, revalidate: number, headers?: Record<string, string>) {
@@ -23,17 +23,30 @@ async function json(url: string, revalidate: number, headers?: Record<string, st
   }
 }
 
-export async function getSportsWidget(lang: string): Promise<SportsWidget> {
+// Ziyaretçinin ülkesine göre puan durumu: dil (ve İngilizcede ABD / İngiltere) hangi ligi gösterir
+type League = { path: string; name: string; logo: string; dark?: boolean; href: string; kind: 'football' | 'nba' };
+const LEAGUES: Record<string, League> = {
+  tr: { path: 'soccer/tur.1', name: 'Süper Lig', logo: '/superlig.png', dark: true, href: '/turkish-super-league', kind: 'football' },
+  gb: { path: 'soccer/eng.1', name: 'Premier League', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/23.png', href: '/premier-league', kind: 'football' },
+  us: { path: 'basketball/nba', name: 'NBA', logo: 'https://a.espncdn.com/i/teamlogos/leagues/500/nba.png', href: '/nba', kind: 'nba' },
+  de: { path: 'soccer/ger.1', name: 'Bundesliga', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/10.png', href: '/bundesliga', kind: 'football' },
+  fr: { path: 'soccer/fra.1', name: 'Ligue 1', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/9.png', href: '/ligue1', kind: 'football' },
+  es: { path: 'soccer/esp.1', name: 'LaLiga', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/15.png', href: '/la-liga', kind: 'football' },
+  pt: { path: 'soccer/bra.1', name: 'Brasileirão Série A', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/85.png', href: '/football', kind: 'football' },
+  ar: { path: 'soccer/ksa.1', name: 'Saudi Pro League', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2488.png', href: '/football', kind: 'football' },
+};
+
+export async function getSportsWidget(lang: string, country?: string): Promise<SportsWidget> {
   const sl = lang === 'tr' ? 'tr' : 'en';
   const base = SPORTS_SITE + (sl === 'tr' ? '/tr' : '');
-  const [rows, boards, st] = await Promise.all([
-    URL_BASE && KEY ? json(`${URL_BASE}/rest/v1/sport_news?select=*&lang=eq.${sl}&order=published_at.desc&limit=40`, 120, { apikey: KEY }) : null,
-    Promise.all(
-      [['soccer/uefa.champions', 'Champions League'], ['soccer/eng.1', 'Premier League'], ['soccer/esp.1', 'LaLiga'], ['soccer/ita.1', 'Serie A'], ['soccer/ger.1', 'Bundesliga'], ['soccer/fra.1', 'Ligue 1'], ['soccer/tur.1', 'Süper Lig'], ['soccer/uefa.europa', 'Europa League'], ['basketball/nba', 'NBA']].map(
-        async ([p, n]) => ({ n, d: await json(`${ESPN}/site/v2/sports/${p}/scoreboard`, 60) })
-      )
-    ),
-    json(`${ESPN}/v2/sports/soccer/${sl === 'tr' ? 'tur.1' : 'eng.1'}/standings`, 900),
+  const lg = LEAGUES[lang === 'en' ? (country === 'us' ? 'us' : 'gb') : lang] || LEAGUES.gb;
+  const [rows, st] = await Promise.all([
+    URL_BASE && KEY
+      ? (async () =>
+          (await json(`${URL_BASE}/rest/v1/sport_news?select=${NEWS_COLS}&lang=eq.${sl}&order=published_at.desc&limit=40`, 120, { apikey: KEY })) ||
+          (await json(`${URL_BASE}/rest/v1/sport_news?select=${NEWS_COLS.replace(',hero_ok', '')}&lang=eq.${sl}&order=published_at.desc&limit=40`, 120, { apikey: KEY })))()
+      : null,
+    json(`${ESPN}/v2/sports/${lg.path}/standings`, 900),
   ]);
 
   const news = ((rows as any[]) || [])
@@ -41,40 +54,23 @@ export async function getSportsWidget(lang: string): Promise<SportsWidget> {
     .slice(0, 4)
     .map((r) => ({ id: String(r.id), tag: String(r.league || 'Sports').toUpperCase(), title: r.title, img: r.image, date: r.published_at, url: `${base}/news/${r.slug}` }));
 
-  const order = { in: 0, post: 1, pre: 2 } as Record<string, number>;
-  const live = boards
-    .flatMap(({ n, d }) =>
-      ((d?.events as any[]) || []).map((e) => {
-        const c = e.competitions?.[0];
-        const st = e.status?.type?.state || 'pre';
-        const teams = [...(c?.competitors || [])].sort((a: any) => (a.homeAway === 'home' ? -1 : 1));
-        if (teams.length !== 2) return null;
-        const t = (x: any) => ({ name: x.team?.abbreviation || x.team?.shortDisplayName || '', logo: x.team?.logo || '' });
-        const time = new Date(e.date).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
-        return { id: String(e.id), st, date: e.date, league: n.toUpperCase(), score: st === 'pre' ? time : `${teams[0].score ?? 0} - ${teams[1].score ?? 0}`, home: t(teams[0]), away: t(teams[1]) };
-      })
-    )
-    .filter(Boolean)
-    .sort((a: any, b: any) => order[a.st] - order[b.st] || a.date.localeCompare(b.date))
-    .slice(0, 12)
-    .map(({ st, date, ...m }: any) => m);
-
   const entries: any[] = ((st?.children || []) as any[]).flatMap((g) => g.standings?.entries || []);
   const stat = (e: any, n: string) => e.stats?.find((s: any) => s.name === n);
+  const val = (e: any, n: string) => String(stat(e, n)?.displayValue ?? stat(e, n)?.value ?? '0');
+  const nba = lg.kind === 'nba';
+  const cols = nba ? ['W', 'L', 'PCT'] : ['P', 'GD', 'PTS'];
   const rowsT = entries
-    .map((e) => ({
-      pos: Number(stat(e, 'rank')?.value || 0),
+    .map((e, i) => ({
+      pos: Number(stat(e, 'rank')?.value || stat(e, 'playoffSeed')?.value || 0),
       name: e.team?.shortDisplayName || e.team?.displayName || '',
       logo: e.team?.logos?.[0]?.href || '',
-      p: Number(stat(e, 'gamesPlayed')?.value || 0),
-      gd: stat(e, 'pointDifferential')?.displayValue || '0',
-      pts: Number(stat(e, 'points')?.value || 0),
+      vals: nba ? [val(e, 'wins'), val(e, 'losses'), val(e, 'winPercent')] : [val(e, 'gamesPlayed'), val(e, 'pointDifferential'), val(e, 'points')],
+      _i: i,
     }))
-    .sort((a, b) => a.pos - b.pos)
-    .slice(0, 10);
-  const table =
-    sl === 'tr'
-      ? { name: 'Süper Lig', logo: `${SPORTS_SITE}/logos/superlig.png`, href: `${base}/turkish-super-league`, rows: rowsT }
-      : { name: 'Premier League', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/23.png', href: `${base}/premier-league`, rows: rowsT };
-  return { base, news, live, table };
+    .sort((a, b) => (a.pos || 999) - (b.pos || 999) || a._i - b._i)
+    // NBA'de iki konferans ayrı sıralanır: tek listede kazanma oranına göre diz
+    .sort((a, b) => (nba ? Number(b.vals[2]) - Number(a.vals[2]) : 0))
+    .map(({ _i, ...r }, i) => ({ ...r, pos: nba ? i + 1 : r.pos || i + 1 }));
+  const table = { name: lg.name, logo: lg.logo, dark: !!lg.dark, href: `${base}${lg.href}`, cols, rows: rowsT };
+  return { base, news, table };
 }

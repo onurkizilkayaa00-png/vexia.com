@@ -993,12 +993,42 @@ function mkt(row: MarketRow | null | undefined, price: string, change: string, p
   return { price: row.price, up, change: `${up ? '+' : ''}${row.change.toFixed(2)}%`, path: row.path || path };
 }
 
+
+// Spor puan durumu kutusu (vexiasports.com'daki tasarım)
+const SBX_CSS = `
+.sbx2{border:1px solid #e8eaee;border-radius:16px;padding:16px 16px 10px;background:#fff;font-family:var(--font-sans),Inter,system-ui,sans-serif;color:#111}
+.sbx2 .sbh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
+.sbx2 .sbt{display:flex;align-items:center;gap:10px;min-width:0}
+.sbx2 h3{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;margin:0}
+.sbx2 h3::before{content:"";width:8px;height:14px;background:#e5182a;transform:skewX(-20deg)}
+.sbx2 .sbh a{font-family:ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;color:inherit;white-space:nowrap}
+.sbx2 .sbh a:hover{color:#e5182a}
+.sbx2 .lgb{background:#000;border-radius:8px;padding:3px 6px;display:inline-flex;align-items:center}
+.sbx2 .lgb img{height:26px;width:auto;display:block}
+.sbx2 .lgi{height:28px;width:28px;object-fit:contain}
+.sbx2 table{width:100%;border-collapse:collapse;font-size:13px}
+.sbx2 th{font-size:10.5px;color:#6b7280;font-weight:700;text-transform:uppercase;padding:7px 4px;text-align:center;border-bottom:1px solid #e8eaee}
+.sbx2 td{padding:8px 4px;text-align:center;border-bottom:1px solid #f1f2f4;white-space:nowrap}
+.sbx2 .p{color:#6b7280;font-weight:700;width:24px}
+.sbx2 th.n,.sbx2 td.n{text-align:left;width:100%;max-width:0}
+.sbx2 td.n .nw{display:flex;align-items:center;gap:8px;font-weight:700;min-width:0}
+.sbx2 td.n img,.sbx2 td.n .nl{width:20px;height:20px;object-fit:contain;flex:none}
+.sbx2 td.n .nw>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbx2 td.b{font-weight:800}
+.sbx2 tr:nth-child(-n+4) td.p{color:#0a8f3c}
+.sbx2 .tsc{max-height:760px;overflow-y:auto;scrollbar-width:thin}
+.sbx2 .tsc th{position:sticky;top:0;background:#fff;z-index:1}
+@media(max-width:700px){.sbx2 .tsc{max-height:340px}}
+.sbx2.dk{background:#14161b;border-color:#262a33;color:#e5e7eb}
+.sbx2.dk th,.sbx2.dk .tsc th{background:#14161b;border-color:#262a33}
+.sbx2.dk td{border-color:#1f232b}
+`;
+
 export default function Home({ live, markets, poems, sports }: { live?: HomeLive; markets?: (MarketRow | null)[]; poems?: (string | Poem)[]; sports?: SportsWidget }) {
   // spor bölümü: vexiasports.com verisi (yoksa eski örnek içerik)
   const SP_BASE = sports?.base || 'https://www.vexiasports.com';
   const spNews = sports?.news?.length ? sports.news : sportsNews.map((n) => ({ ...n, url: SP_BASE }));
-  const spLive = sports?.live?.length ? sports.live : liveMatches;
-  const spTable = sports?.table?.rows?.length ? sports.table : { name: 'Premier League', logo: 'https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg', href: SP_BASE, rows: standings };
+  const spTable = sports?.table?.rows?.length ? sports.table : { name: 'Premier League', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/23.png', dark: false, href: SP_BASE, cols: ['P', 'GD', 'PTS'], rows: standings.map((s) => ({ pos: s.pos, name: s.name, logo: s.logo, vals: [String(s.p), String(s.gd), String(s.pts)] })) };
   const scrollRef = useRef<HTMLDivElement>(null);
   const entScrollRef = useRef<HTMLDivElement>(null);
   const feedScrollRef = useRef<HTMLDivElement>(null);
@@ -1614,110 +1644,30 @@ export default function Home({ live, markets, poems, sports }: { live?: HomeLive
             
             <div className="flex flex-col space-y-4">
               
-              <div className={`border rounded-none p-3 shadow-2xs ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-gray-300"}`}>
-                <style>{`
-                  @keyframes liveMarquee {
-                    0% { transform: translateX(0); }
-                    100% { transform: translateX(-50%); }
-                  }
-                  .live-marquee-track {
-                    display: flex;
-                    width: max-content;
-                    animation: liveMarquee 30s linear infinite;
-                  }
-                  .live-marquee-wrap:hover .live-marquee-track {
-                    animation-play-state: paused;
-                  }
-                  @media (prefers-reduced-motion: reduce) {
-                    .live-marquee-track { animation: none; }
-                  }
-                `}</style>
-
-                <div className={`flex items-center justify-between border-b pb-2 mb-3 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                  <div className="flex items-center space-x-2">
-                    <span className="w-2 h-2 bg-red-500 rounded-full inline-block animate-pulse"></span>
-                    <span className={`text-[11px] font-bold uppercase tracking-wider font-mono ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>LIVE SCORES</span>
+              <div className={`sbx2 ${darkMode ? "dk" : ""}`}>
+                <style>{SBX_CSS}</style>
+                <div className="sbh">
+                  <div className="sbt">
+                    {spTable.dark ? <span className="lgb"><img src={spTable.logo} alt={spTable.name} /></span> : <img className="lgi" src={spTable.logo} alt={spTable.name} onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
+                    <h3>{spTable.name}</h3>
                   </div>
-                  <a href={`${SP_BASE}/live`} target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold ${darkMode ? "text-neutral-400 hover:text-white" : "text-gray-600 hover:text-black"}`}>All Matches &rarr;</a>
+                  <a href={spTable.href} target="_blank" rel="noopener noreferrer">FULL TABLE &rarr;</a>
                 </div>
-
-                <div className="live-marquee-wrap overflow-hidden pb-1">
-                  <div className="live-marquee-track">
-                    {[...spLive, ...spLive].map((match, idx) => (
-                      <div
-                        key={`${match.id}-${idx}`}
-                        aria-hidden={idx >= spLive.length}
-                        className={`flex-none w-44 mr-3 border p-2 text-center rounded-xs ${darkMode ? "border-neutral-800 bg-neutral-950/50" : "border-gray-200 bg-gray-50/50"}`}
-                      >
-                        <p className="text-[8px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-1">{match.league}</p>
-                        <div className="flex items-center justify-between px-1">
-                          <div className="flex flex-col items-center space-y-1">
-                            <img
-                              src={match.home.logo}
-                              alt={match.home.name}
-                              className="w-5 h-5 object-contain"
-                              onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
-                            />
-                            <span className={`font-bold text-[8px] ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>{match.home.name}</span>
-                          </div>
-                          <span className={`px-2 py-0.5 border font-mono text-xs font-bold ${darkMode ? "bg-neutral-900 border-neutral-700 text-white" : "bg-white border-gray-300 text-gray-900"}`}>{match.score}</span>
-                          <div className="flex flex-col items-center space-y-1">
-                            <img
-                              src={match.away.logo}
-                              alt={match.away.name}
-                              className="w-5 h-5 object-contain"
-                              onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
-                            />
-                            <span className={`font-bold text-[8px] ${darkMode ? "text-neutral-200" : "text-gray-900"}`}>{match.away.name}</span>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                <div className="tsc">
+                  <table>
+                    <thead><tr><th>#</th><th className="n">TEAM</th>{spTable.cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+                    <tbody>
+                      {spTable.rows.map((r, i) => (
+                        <tr key={i}>
+                          <td className="p">{r.pos}</td>
+                          <td className="n"><span className="nw">{r.logo ? <img src={r.logo} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} /> : <span className="nl" />}<span>{r.name}</span></span></td>
+                          {r.vals.map((v, j) => <td key={j} className={j === r.vals.length - 1 ? 'b' : ''}>{v}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
-
-              <div className={`p-4 rounded-none border shadow-2xs flex-1 flex flex-col ${darkMode ? "bg-neutral-900 border-neutral-800" : "bg-white border-gray-300"}`}>
-                <div className={`flex items-center justify-between border-b pb-2 mb-2 ${darkMode ? "border-neutral-800" : "border-gray-200"}`}>
-                  <div className="flex items-center space-x-2">
-                    <img src={spTable.logo} alt={spTable.name} className="w-6 h-6 object-contain" />
-                    <h3 className={`text-lg font-bold font-serif ${darkMode ? "text-[#f3f1ee]" : "text-gray-900"}`}>{spTable.name}</h3>
-                  </div>
-                  <a href={spTable.href} target="_blank" rel="noopener noreferrer" className={`text-[10px] font-mono font-bold uppercase ${darkMode ? "text-neutral-300 hover:text-white" : "text-gray-800 hover:text-black"}`}>FULL TABLE &rarr;</a>
-                </div>
-
-                <div className={`grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 py-1 border-b text-[10px] uppercase font-mono ${darkMode ? "border-neutral-800 text-neutral-400" : "border-gray-300 text-gray-400"}`}>
-                  <span>#</span>
-                  <span>TEAM</span>
-                  <span className="text-center">P</span>
-                  <span className="text-center">GD</span>
-                  <span className="text-right">PTS</span>
-                </div>
-
-                <div className={`flex-1 flex flex-col divide-y font-sans ${darkMode ? "divide-neutral-800" : "divide-gray-100"}`}>
-                  {spTable.rows.map((team) => (
-                    <div
-                      key={team.pos}
-                      className={`flex-1 min-h-[38px] grid grid-cols-[28px_1fr_36px_48px_44px] items-center px-1 ${darkMode ? "hover:bg-neutral-800/50" : "hover:bg-gray-50"}`}
-                    >
-                      <span className={`font-mono text-sm ${team.pos === 1 ? (darkMode ? "font-bold text-white" : "font-bold text-gray-900") : (darkMode ? "text-neutral-300" : "text-gray-900")}`}>{team.pos}</span>
-                      <div className="flex items-center space-x-2.5 min-w-0">
-                        <img
-                          src={team.logo}
-                          alt={team.name}
-                          className="w-6 h-6 object-contain flex-shrink-0"
-                          onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
-                        />
-                        <span className={`text-[15px] truncate ${team.pos === 1 ? (darkMode ? "font-bold text-white" : "font-bold text-gray-900") : (darkMode ? "text-neutral-200" : "text-gray-800")}`}>{team.name}</span>
-                      </div>
-                      <span className={`text-center font-mono text-sm ${darkMode ? "text-neutral-400" : "text-gray-700"}`}>{team.p}</span>
-                      <span className={`text-center font-mono text-sm ${darkMode ? "text-neutral-400" : "text-gray-700"}`}>{team.gd}</span>
-                      <span className={`text-right font-mono text-sm font-black ${darkMode ? "text-white" : "text-gray-900"}`}>{team.pts}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 font-sans content-between">

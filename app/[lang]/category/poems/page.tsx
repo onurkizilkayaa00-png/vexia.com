@@ -27,7 +27,7 @@ export default function PoemsPage() {
         </div>
 
         {/* Sayfalama (Pagination) */}
-        <div className="flex items-center justify-center gap-2 pt-16">
+        <div className={`flex items-center justify-center gap-2 pt-16 ${COLLECTION.length <= 12 ? "hidden" : ""}`}>
           <button aria-label="Previous Page" className={`w-9 h-9 rounded-lg border flex items-center justify-center text-xs transition-colors cursor-pointer ${darkMode ? "border-neutral-800 hover:bg-neutral-800" : "border-gray-200 hover:bg-gray-100"}`}>&lt;</button>
           <button className="w-9 h-9 rounded-lg bg-red-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-sm">1</button>
           <button className={`w-9 h-9 rounded-lg border font-mono text-xs flex items-center justify-center transition-colors cursor-pointer ${darkMode ? "border-neutral-800 hover:bg-neutral-800" : "border-gray-200 hover:bg-gray-100"}`}>2</button>

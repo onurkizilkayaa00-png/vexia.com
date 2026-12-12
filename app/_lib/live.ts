@@ -230,7 +230,9 @@ export async function getHomeLive(lang: string, country?: string): Promise<HomeL
   const newest = (l: LiveStory[]) => [...l].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
   // Manşet görseli net olmalı: en az 900 px genişlikte ve bulanık olmayan (dosyası yeterince büyük) ilk aday
   // Sıra: ülkenin son 6 saatteki haberleri, sonra ülkenin son 24 saati (anlık olmasa da net görselli ülke haberi), sonra dünya
-  const candidates = [...withImage(newest(fresh(local))), ...withImage(newest(local)), ...withImage(fresh(world)), ...withImage(world)]
+  // Manşet "flaş haber"dir: spor, magazin ve moda manşete çıkmaz (spor ve magazinin kendi bölümleri var)
+  const flashOk = (l: LiveStory[]) => l.filter((s) => !/^(sports|entertainment|movies|tv-series|music|celebrity|fashion|lifestyle|food|travel)/.test(s.category));
+  const candidates = [...withImage(newest(flashOk(fresh(local)))), ...withImage(newest(flashOk(local))), ...withImage(flashOk(fresh(world))), ...withImage(flashOk(world)), ...withImage(newest(fresh(local))), ...withImage(world)]
     .filter((s, i, a) => a.findIndex((x) => x.id === s.id) === i)
     .slice(0, 10);
   let hero: LiveStory | null = null;

@@ -81,3 +81,16 @@ export async function getRecentPeople(lang: string, n = 24): Promise<PersonBiogr
   const rows = await rest<Row[]>(`people?select=${COLS}&order=created_at.desc&limit=${n}`);
   return (rows || []).map((r) => toBiography(r, lang));
 }
+
+// Biyografiler sayfasının listesi: yalnızca metni yazılmış kişiler, isme göre alfabetik
+export async function getBiographyList(lang: string) {
+  const rows = await rest<Row[]>(`people?select=${COLS}&order=name.asc&limit=1000`);
+  return (rows || [])
+    .filter((r) => r.image_url && (r.bios?.[lang]?.body || r.bios?.en?.body))
+    .map((r) => {
+      const p = toPerson(r, lang);
+      return { slug: r.slug, name: p.name, profession: p.role || '', birthYear: r.born || '', country: r.country || '', img: p.img };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, lang))
+    .map((x, i) => ({ id: i + 1, ...x }));
+}
