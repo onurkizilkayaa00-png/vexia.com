@@ -36,6 +36,7 @@ export function toPerson(r: Row, lang: string): Person {
     role: b.role || '',
     bio: b.summary || '',
     slug: r.slug,
+    wiki: r.wiki_url || undefined,
   };
 }
 

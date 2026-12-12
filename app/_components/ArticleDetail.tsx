@@ -16,6 +16,7 @@ import { createPortal } from 'react-dom';
 //  - app/article/[id]/page.tsx    -> <ArticleDetail articleId={id} />
 //  - app/biography/[slug]/page.tsx -> <ArticleDetail bioSlug={slug} />
 import { getBiography, type PersonBiography } from '@/app/[lang]/category/[slug]/categoryData';
+import BioHero from './BioHero';
 import { focusPos, withFocus } from '@/app/_lib/focus';
 import StorySwiper, { StorySwipeInline } from './StorySwiper';
 // Haber verileri ayrı dosyada (sunucu da Google başlıkları için kullanıyor)
@@ -1463,7 +1464,7 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
             >
               {bio ? (
                 // Biyografi: yatay kutuyu tam doldurur (yüz görünsün diye odak üst tarafta), yan şerit yok
-                <img src={article.img} alt={article.title} width={993} height={442} referrerPolicy="no-referrer" className="w-full h-full object-cover object-[center_22%]" />
+                <BioHero src={article.img} alt={article.title} name={bio.person.name} wiki={bio.person.wiki} />
               ) : (
                 <img
                   src={article.img}

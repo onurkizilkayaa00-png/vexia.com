@@ -34,6 +34,7 @@ export type Person = {
   bio: string;
   slug?: string;         // isteğe bağlı: biyografi adresi (/biography/[slug]); boşsa isimden oluşur
   biography?: string[];  // isteğe bağlı: biyografi paragrafları (personBiographies'te yoksa bu kullanılır)
+  wiki?: string;         // Wikipedia adresi (yatay detay fotoğrafı aramak için)
 };
 
 export type CategoryContent = {

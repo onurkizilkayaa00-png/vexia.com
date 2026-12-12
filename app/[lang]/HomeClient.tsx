@@ -1003,8 +1003,8 @@ const SBX_CSS = `
 .sbx2 h3::before{content:"";width:8px;height:14px;background:#e5182a;transform:skewX(-20deg)}
 .sbx2 .sbh a{font-family:ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;color:inherit;white-space:nowrap}
 .sbx2 .sbh a:hover{color:#e5182a}
-.sbx2 .lgb{background:#000;border-radius:8px;padding:3px 6px;display:inline-flex;align-items:center}
-.sbx2 .lgb img{height:26px;width:auto;display:block}
+.sbx2 .lgb{background:#000;border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center}
+.sbx2 .lgb img{height:34px;width:auto;display:block}
 .sbx2 .lgi{height:28px;width:28px;object-fit:contain}
 .sbx2 table{width:100%;border-collapse:collapse;font-size:13px}
 .sbx2 th{font-size:10.5px;color:#6b7280;font-weight:700;text-transform:uppercase;padding:7px 4px;text-align:center;border-bottom:1px solid #e8eaee}
@@ -1670,9 +1670,9 @@ export default function Home({ live, markets, poems, sports }: { live?: HomeLive
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 font-sans content-between">
-              {spNews.map((item) => (
-                <a key={item.id} className="group block" href={item.url} target="_blank" rel="noopener">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 font-sans content-start">
+              {spNews.map((item, i) => (
+                <a key={item.id} className={`group block ${i >= 2 ? `sm:border-t-2 sm:pt-6 ${darkMode ? "sm:border-neutral-600" : "sm:border-black"}` : ""}`} href={item.url} target="_blank" rel="noopener">
                   <div className="space-y-2.5">
                     <div className={`overflow-hidden rounded-none aspect-[16/9] ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
                       <img

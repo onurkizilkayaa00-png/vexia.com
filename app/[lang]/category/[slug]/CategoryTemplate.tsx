@@ -1,4 +1,5 @@
 'use client';
+import FallbackImg from '@/app/_components/FallbackImg';
 import LiveImg, { isLive } from '@/app/_components/LiveImg';
 
 import T from '@/app/_components/T';
@@ -122,7 +123,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
     <Link key={item.articleId} className="block group" href={articleHref(item.articleId)}>
       <article className={`space-y-2 cursor-pointer pb-6 ${first ? `border-b ${border}` : ""}`}>
         <div className={`mb-2.5 overflow-hidden rounded-xs ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-          <img src={item.img} alt={item.alt || item.title} className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
+          <FallbackImg src={item.img} alt={item.alt || item.title} className="w-full h-44 object-cover object-top group-hover:opacity-90 transition-opacity" />
         </div>
         <h2 className={`text-[24px] font-normal ${first ? "leading-[1.18]" : "leading-[1.2]"} group-hover:underline decoration-1 underline-offset-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
           {item.title}
@@ -363,7 +364,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
             <Link className="block group" href={articleHref(top.hero.articleId)}>
               <article className="space-y-3 cursor-pointer">
                 <div className={`overflow-hidden rounded-xs relative ${darkMode ? "bg-neutral-900" : "bg-gray-100"}`}>
-                  <img
+                  <FallbackImg
                     src={top.hero.img}
                     alt={top.hero.alt || top.hero.title}
                     className="w-full h-[340px] sm:h-[400px] object-cover object-top group-hover:opacity-95 transition-opacity"
@@ -478,7 +479,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
           <div className={`lg:col-span-4 p-6 rounded-2xl border flex flex-col justify-between ${darkMode ? "bg-neutral-900/60 border-neutral-800" : "bg-white border-gray-200 shadow-xs"}`}>
             <div className="flex flex-col flex-1">
               <Link href={articleHref(spotlight.articleId)} className="group cursor-pointer flex flex-col flex-1 gap-3">
-                <img src={spotlight.img} alt={spotlight.title} className="w-full h-[235px] object-cover object-top group-hover:opacity-90 transition-opacity" />
+                <FallbackImg src={spotlight.img} alt={spotlight.title} className="w-full h-[235px] object-cover object-top group-hover:opacity-90 transition-opacity" />
                 <h3 className={`text-[24px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>{spotlight.title}</h3>
                 <Tag tag={spotlight.tag} className="text-xs font-mono font-bold text-red-600 uppercase tracking-wider" />
                 <NewsDate iso={spotlight.date} darkMode={darkMode} />
@@ -491,7 +492,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
             <div className="flex flex-col justify-between h-full space-y-4">
               {trending.map((item) => (
                 <Link key={item.articleId} href={articleHref(item.articleId)} className="group cursor-pointer flex gap-4 items-center">
-                  <img src={item.img} alt={item.title} className="w-32 sm:w-44 h-24 sm:h-28 object-cover object-top flex-shrink-0 shadow-sm" />
+                  <FallbackImg src={item.img} alt={item.title} className="w-32 sm:w-44 h-24 sm:h-28 object-cover object-top flex-shrink-0 shadow-sm" />
                   <div className="space-y-1.5">
                     <h4 className={`text-[20px] font-normal leading-[1.2] group-hover:underline ${darkMode ? "text-white" : "text-gray-900"}`}>
                       {item.title}
@@ -517,7 +518,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
                   ★ {person.label}
                 </span>
                 <div className="overflow-hidden">
-                  <img
+                  <FallbackImg
                     src={person.img}
                     alt={person.alt}
                     className="w-full h-[190px] object-cover object-[center_35%] group-hover:opacity-90 transition-opacity"
@@ -557,7 +558,7 @@ export default function CategoryTemplate({ content }: { content: CategoryContent
               <div key={cIdx} className={`col-span-2 lg:col-span-1 ${block.reverse ? `lg:border-r lg:pr-6 ${cIdx === 0 ? "lg:order-1" : "lg:order-2"}` : `lg:border-l lg:pl-6 ${cIdx === 0 ? "lg:order-3" : "lg:order-4"}`} ${border}`}>
                 {col.map((item, idx) => (
                   <Link key={item.articleId} href={articleHref(item.articleId)} className={`group flex gap-4 items-center py-4 first:pt-0 last:pb-0 ${idx < col.length - 1 ? `border-b ${border}` : ""}`}>
-                    <img src={item.img} alt={item.title} className="w-28 h-28 object-cover object-top flex-shrink-0" />
+                    <FallbackImg src={item.img} alt={item.title} className="w-28 h-28 object-cover object-top flex-shrink-0" />
                     <div className="space-y-1.5">
                       <h4 className={`text-[18px] font-normal leading-[1.3] group-hover:underline line-clamp-4 ${darkMode ? "text-white" : "text-gray-900"}`}>{item.title}</h4>
                       <Tag tag={item.tag} className="font-mono text-[10px] font-bold uppercase tracking-wider text-red-600" />
