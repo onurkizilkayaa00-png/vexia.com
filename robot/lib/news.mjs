@@ -20,7 +20,10 @@ function isBlocked(url = '') {
 
 const LANG_NAMES = { en: 'English', tr: 'Turkish', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese (Brazilian)', ar: 'Arabic' };
 
-const SPORTS_ON = false; // spor haberleri şimdilik pasif: spor çıkan haberler gizli kaydedilir (geri açmak için true yap)
+const SPORTS_ON = false; // spor haberleri şimdilik pasif: spor haberi hiç yazılmaz (yapay zekâya gitmez); yine de yazılan olursa gizli kaydedilir (geri açmak için true yap)
+// Başlığında / açıklamasında spor geçen haber adayları yazılmadan atlanır (Groq hakkı harcanmaz). Kalıp tabanlı: %100 değildir.
+const SPORTS_RE = /(?<!\p{L})(football|soccer|nba|nfl|mlb|nhl|ufc|formula ?1|grand prix|premier league|champions league|europa league|la ?liga|bundesliga|serie a|ligue 1|world cup|olympics?|olympic games|tennis|wimbledon|grand slam|cricket|rugby|golf|boxing|basketball|baseball|super bowl|fifa|uefa|futbol|süper lig|basketbol|fußball|fútbol|futebol|calcio|كرة القدم|مباراة)(?!\p{L})/iu;
+const isSportsCluster = (c) => (c.items || []).some((it) => SPORTS_RE.test(`${it.title || ''} ${it.description || ''}`));
 const CATEGORIES = [
   'world', 'politics', 'economy', 'business', 'tech', 'ai', 'science', 'health', 'environment',
   'entertainment', 'movies', 'tv-series', 'music', 'celebrity', 'culture', 'lifestyle', 'travel', 'sports', 'food',
@@ -339,6 +342,10 @@ export async function writeStories(log, deadline, boost = 1, mode = 'full') {
       if (written >= (group.limit ?? group.quota * boost)) break;
       if (Date.now() > deadline) return;
       try {
+        if (!SPORTS_ON && isSportsCluster(c)) {
+          stat.skippedSports = (stat.skippedSports || 0) + 1;
+          continue;
+        }
         if (await attachToExisting(c, recent)) {
           log.merged++;
           stat.merged++;
