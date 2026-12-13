@@ -20,6 +20,7 @@ function isBlocked(url = '') {
 
 const LANG_NAMES = { en: 'English', tr: 'Turkish', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese (Brazilian)', ar: 'Arabic' };
 
+const SPORTS_ON = false; // spor haberleri şimdilik pasif: spor çıkan haberler gizli kaydedilir (geri açmak için true yap)
 const CATEGORIES = [
   'world', 'politics', 'economy', 'business', 'tech', 'ai', 'science', 'health', 'environment',
   'entertainment', 'movies', 'tv-series', 'music', 'celebrity', 'culture', 'lifestyle', 'travel', 'sports', 'food',
@@ -189,7 +190,7 @@ async function saveStory(cluster, group, ai, langs) {
     sources: sources.filter((s, i, a) => a.findIndex((x) => x.name === s.name) === i).slice(0, 8),
     source_count: cluster.sourceCount,
     indexable: true,
-    status: 'published',
+    status: !SPORTS_ON && category === 'sports' ? 'hidden' : 'published',
     published_at: new Date().toISOString(),
   });
 

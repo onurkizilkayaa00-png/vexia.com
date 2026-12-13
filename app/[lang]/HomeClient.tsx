@@ -161,7 +161,7 @@ const lifestyleColB = [
 ];
 
 // Ana sayfadaki SPORTS bölümü: haberler, skorlar ve puan durumu vexiasports.com'dan gelir, bağlantılar oraya gider.
-const SHOW_SPORTS = true;
+const SHOW_SPORTS = false; // spor bölümü şimdilik pasif (geri açmak için true yap; app/[lang]/homeProps.ts ve robot/lib/news.mjs'deki SPORTS_ON da true olmalı)
 
 // Sports haberleri
 const sportsNews = [
