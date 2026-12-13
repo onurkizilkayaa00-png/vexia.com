@@ -136,9 +136,13 @@ export function storiesInLang(lang: string, hours: number, limit: number) {
 }
 
 // Yeterli haber yoksa zaman aralığını genişlet
+// Spor haberleri şimdilik ana sayfada ve listelerde görünmez (geri açmak için SPORTS_ON = true)
+const SPORTS_ON = false;
+const noSports = (l: LiveStory[]) => (SPORTS_ON ? l : l.filter((s) => s.category !== 'sports'));
+
 async function recent(lang: string, filter: string, need: number) {
   for (const hours of [24, 72, 24 * 14]) {
-    const list = await storiesFor(lang, filter, hours);
+    const list = noSports(await storiesFor(lang, filter, hours));
     if (list.length >= need || hours === 24 * 14) return list.sort((a, b) => flashScore(b) - flashScore(a));
   }
   return [];
@@ -165,7 +169,7 @@ export type HomeLive = {
 
 // Son 3 gündeki tüm haberler (bu dilde yazılmış olanlar; yerel haberler yalnızca kendi dilinde vardır)
 export async function getPool(lang: string): Promise<LiveStory[]> {
-  const list = await storiesFor(lang, 'scope=in.(world,entertainment,local,human)', 72, 150);
+  const list = noSports(await storiesFor(lang, 'scope=in.(world,entertainment,local,human)', 72, 150));
   return list.sort((a, b) => flashScore(b) - flashScore(a));
 }
 
