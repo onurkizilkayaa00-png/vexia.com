@@ -64,8 +64,9 @@ async function yahoo(symbol: string, dec: number, prefix = ''): Promise<MarketRo
 
 // Sıra ana sayfadaki satırlarla aynı: BTC, ETH, EUR/USD, Altın, Brent
 export async function getHomeMarkets(): Promise<(MarketRow | null)[]> {
-  const [c, eur, gold, brent] = await Promise.all([crypto(), yahoo('EURUSD=X', 4), yahoo('GC=F', 2), yahoo('BZ=F', 2)]);
-  return [c.bitcoin || null, c.ethereum || null, eur, gold, brent];
+  const [c, eur, gold, brent, btcY, ethY] = await Promise.all([crypto(), yahoo('EURUSD=X', 4), yahoo('GC=F', 2), yahoo('BZ=F', 2), yahoo('BTC-USD', 2, '$'), yahoo('ETH-USD', 2, '$')]);
+  // CoinGecko sunucudan yanıt vermezse (sınır / engel) kripto fiyatı Yahoo'dan alınır; sayfada örnek rakam kalmasın
+  return [c.bitcoin || btcY, c.ethereum || ethY, eur, gold, brent];
 }
 
 // ---------------------------------------------------------------- Ekonomi sayfası
