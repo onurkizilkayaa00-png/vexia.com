@@ -117,6 +117,17 @@ Rules you must follow:
 - Neutral, precise language. No opinions.
 - Respond with a single JSON object only, no extra text.`;
 
+// Türkçe başlık ve özet kuralları (yalnızca Türkçe istenen haberlerde prompt'a eklenir)
+const TR_RULES = `
+
+Extra rules for the Turkish ("tr") title and summary:
+- Write the headline in normal Turkish sentence case: capitalise only the first word and proper names. NEVER Title Case (wrong: "Macron Yapay Zekâ Konusunda Uyardı", right: "Macron yapay zekâ konusunda uyardı").
+- Never write "AI", "A.I." or "AI'nın". Always write "yapay zekâ" (with its Turkish suffixes: yapay zekânın, yapay zekâya).
+- Write like a Turkish news editor, not a translator: natural word order, active voice, everyday Turkish verbs. Do not copy English sentence structure or idioms.
+- Use the Turkish names of places as Turkish media write them (Londra, Brüksel, Moskova, Pekin, Kudüs, Vatikan...). Keep people's names as in the original.
+- Do not put quote marks around a title of a film, show or book unless the headline would be unclear without them.
+- Keep the headline under 75 characters, so it is not cut off on the page. Apostrophes and suffixes must follow Turkish vowel harmony.`;
+
 function buildPrompt(cluster, langs, group = {}) {
   const src = cluster.picked
     .map((it, i) => {
@@ -138,7 +149,7 @@ Return JSON in exactly this shape:
     "<lang>": { "title": "headline, max 90 characters", "summary": "3 or 4 sentences, 60-90 words, the key facts first", "tag": "1-3 word section label written in THAT language, uppercase (e.g. en: TECH, tr: TEKNOLOJİ, de: TECHNIK); never leave it in English for other languages" }
   }
 }
-Provide "translations" for these languages: ${langList}. Each language must be written natively in that language, not word-for-word.`;
+Provide "translations" for these languages: ${langList}. Each language must be written natively in that language, not word-for-word.${langs.includes('tr') ? TR_RULES : ''}`;
 }
 
 async function enrich(cluster) {
