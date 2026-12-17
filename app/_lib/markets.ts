@@ -170,3 +170,69 @@ export async function getEconomyLive(): Promise<EcoLive> {
   }
   return { now: Math.floor(Date.now() / 60000) * 60000, quotes, crypto: cryptoRows, btc };
 }
+
+// ---------------------------------------------------------------- Piyasalar sayfası (/markets)
+// Her varlık Yahoo Finance'ten: son fiyat, 1 gün / 7 gün / 30 gün değişimi, gün içi aralık, grafik.
+// Verisi gelmeyen satır sayfada GÖSTERİLMEZ (örnek rakam yok). Tahvillerde değişim baz puandır.
+export type PageQuote = { price: number; d1: number; d7: number; d30: number; spark: number[]; high?: number; low?: number };
+
+// anahtar: MarketsClient ASSETS id'si → [Yahoo sembolü, bölen, tahvil mi]
+const PAGE_SYMBOLS: Record<string, [string, number?, boolean?]> = {
+  spx: ['^GSPC'], ndx: ['^NDX'], dji: ['^DJI'], rut: ['^RUT'], ftse: ['^FTSE'], dax: ['^GDAXI'], cac: ['^FCHI'], sx5e: ['^STOXX50E'],
+  nikkei: ['^N225'], hsi: ['^HSI'], shcomp: ['000001.SS'], bist: ['XU100.IS'], sensex: ['^BSESN'],
+  xau: ['GC=F'], xag: ['SI=F'], brent: ['BZ=F'], wti: ['CL=F'], ng: ['NG=F'], hg: ['HG=F'], xpt: ['PL=F'], zw: ['ZW=F', 100],
+  dxy: ['DX-Y.NYB'], eurusd: ['EURUSD=X'], gbpusd: ['GBPUSD=X'], usdjpy: ['JPY=X'], usdtry: ['TRY=X'], eurtry: ['EURTRY=X'],
+  usdchf: ['CHF=X'], audusd: ['AUDUSD=X'], usdcny: ['CNY=X'],
+  us2: ['2YY=F', 1, true], us10: ['^TNX', 1, true], us30: ['^TYX', 1, true],
+};
+// CoinGecko yanıt vermezse kripto bu sembollerden alınır
+const COIN_SYMBOLS: Record<string, [string]> = {
+  btc: ['BTC-USD'], eth: ['ETH-USD'], usdt: ['USDT-USD'], bnb: ['BNB-USD'], sol: ['SOL-USD'], xrp: ['XRP-USD'],
+  usdc: ['USDC-USD'], doge: ['DOGE-USD'], ada: ['ADA-USD'], trx: ['TRX-USD'],
+};
+
+async function pageQuote(symbol: string, div = 1, bond = false): Promise<PageQuote | null> {
+  try {
+    const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d`, {
+      headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', accept: 'application/json' },
+      next: { revalidate: REVALIDATE },
+    });
+    if (!res.ok) return null;
+    const r = (await res.json())?.chart?.result?.[0];
+    const meta = r?.meta;
+    const price = meta?.regularMarketPrice / div;
+    const times: number[] = r?.timestamp || [];
+    const raw: (number | null)[] = r?.indicators?.quote?.[0]?.close || [];
+    const pts = times.map((t, i) => ({ t, c: raw[i] })).filter((p): p is { t: number; c: number } => p.c != null).map((p) => ({ t: p.t, c: p.c / div }));
+    if (!Number.isFinite(price) || pts.length < 2) return null;
+    const now: number = meta.regularMarketTime || pts[pts.length - 1].t;
+    const day = (t: number) => Math.floor((t + (meta.gmtoffset || 0)) / 86400);
+    // bir önceki işlem gününün kapanışı ve N gün öncesinin kapanışı
+    const prev = [...pts].reverse().find((p) => day(p.t) < day(now))?.c ?? pts[0].c;
+    const ago = (days: number) => [...pts].reverse().find((p) => p.t <= now - days * 86400)?.c ?? pts[0].c;
+    const chg = (old: number) => (bond ? Math.round((price - old) * 100) : Math.round(((price - old) / old) * 10000) / 100);
+    const high = meta.regularMarketDayHigh / div;
+    const low = meta.regularMarketDayLow / div;
+    return {
+      price, d1: chg(prev), d7: chg(ago(7)), d30: chg(ago(30)),
+      spark: [...pts.slice(-7).map((p) => p.c), price],
+      ...(high > low ? { high, low } : {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function pageQuotes(map: Record<string, [string, number?, boolean?]>): Promise<Record<string, PageQuote>> {
+  const out: Record<string, PageQuote> = {};
+  await Promise.all(
+    Object.entries(map).map(async ([id, [symbol, div, bond]]) => {
+      const q = await pageQuote(symbol, div, bond);
+      if (q) out[id] = q;
+    })
+  );
+  return out;
+}
+
+export const getMarketQuotes = () => pageQuotes(PAGE_SYMBOLS);
+export const getCoinQuotes = () => pageQuotes(COIN_SYMBOLS);

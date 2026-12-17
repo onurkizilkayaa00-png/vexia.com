@@ -226,10 +226,14 @@ function dayRange(a: RawAsset) {
 
 const isStable = (a: RawAsset) => a.cat === 'crypto' && a.price > 0.97 && a.price < 1.03 && Math.abs(a.d7) < 1;
 
-export default function MarketsClient({ country, crypto }: { country: string; crypto?: LiveCoin[] | null }) {
-  // Kripto: CoinGecko'dan ilk 200 coin geldiyse onlar, gelmediyse yedek liste kullanılır
+export default function MarketsClient({ country, crypto, quotes = {} }: { country: string; crypto?: LiveCoin[] | null; quotes?: Record<string, Partial<RawAsset>> }) {
+  // Yalnızca gerçek verisi gelen satırlar gösterilir; ASSETS içindeki rakamlar hiç kullanılmaz
+  // Kripto: CoinGecko'dan ilk 200 coin geldiyse onlar, gelmediyse Yahoo'dan gelenler
   const live = !!(crypto && crypto.length);
-  const assets = useMemo(() => (live ? [...ASSETS.filter((a) => a.cat !== 'crypto'), ...crypto!] : ASSETS), [live, crypto]);
+  const assets = useMemo(() => {
+    const real = ASSETS.filter((a) => quotes[a.id] && !(live && a.cat === 'crypto')).map((a) => ({ ...a, vol: undefined, cap: undefined, ...quotes[a.id] }) as RawAsset);
+    return live ? [...real, ...crypto!] : real;
+  }, [live, crypto, quotes]);
   const [darkMode, setDarkMode] = useState(false);
   const locale = useLocale();
   const tx = (t: string) => translatePhrase(t, locale);
@@ -294,13 +298,13 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
   // Üst özet kartları
   // Kazanan / kaybedenler: tahviller, sabit coinler ve ilk 100 dışındaki küçük coinler hariç
   const tradable = assets.filter((a) => a.cat !== 'bonds' && !isStable(a) && (a.rank ?? 0) <= 100);
-  const btc = assets.find((a) => a.cat === 'crypto' && a.sym === 'BTC')!;
-  const topList = regionLabel ? [...assets.filter(isLocal).slice(0, 2), btc] : [assets.find((a) => a.id === 'spx')!, assets.find((a) => a.id === 'xau')!, btc];
+  const btc = assets.find((a) => a.cat === 'crypto' && a.sym === 'BTC');
+  const topList = (regionLabel ? [...assets.filter(isLocal).slice(0, 2), btc] : [assets.find((a) => a.id === 'spx'), assets.find((a) => a.id === 'xau'), btc]).filter((a): a is RawAsset => !!a);
   const gainers = [...tradable].sort((a, b) => chgPct(b) - chgPct(a)).slice(0, 3);
   const losers = [...tradable].sort((a, b) => chgPct(a) - chgPct(b)).slice(0, 3);
   const active = [...assets].filter((a) => a.vol).sort((a, b) => (b.vol || 0) - (a.vol || 0)).slice(0, 3);
 
-  const indicesHeat = ASSETS.filter((a) => a.cat === 'indices');
+  const indicesHeat = assets.filter((a) => a.cat === 'indices');
 
   const line = darkMode ? 'border-neutral-800' : 'border-gray-200';
   const muted = darkMode ? 'text-neutral-400' : 'text-gray-500';
@@ -464,7 +468,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
                       <td className="hidden lg:table-cell py-3 px-2">
                         <div className="w-28">
                           <div className={`relative h-1 rounded-full ${darkMode ? 'bg-neutral-700' : 'bg-gray-200'}`}>
-                            <span className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-red-600" style={{ left: `calc(${rg.pos * 100}% - 4px)` }} />
+                            {a.high && a.low && <span className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-red-600" style={{ left: `calc(${rg.pos * 100}% - 4px)` }} />}
                           </div>
                         </div>
                       </td>
@@ -488,7 +492,7 @@ export default function MarketsClient({ country, crypto }: { country: string; cr
             )}
             {rows.length === 0 && (
               <p className={`py-14 text-center font-sans text-sm ${muted}`}>
-                {cat === 'favorites' ? 'Tap the ☆ next to a market to add it to your favorites.' : `No markets match “${query}”.`}
+                {cat === 'favorites' ? 'Tap the ☆ next to a market to add it to your favorites.' : query ? `No markets match “${query}”.` : 'Market data is temporarily unavailable.'}
               </p>
             )}
           </div>

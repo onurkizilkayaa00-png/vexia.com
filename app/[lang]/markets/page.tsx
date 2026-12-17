@@ -3,6 +3,7 @@ import { langAlternates, localizeHref } from '@/app/_components/i18n';
 import type { Metadata } from 'next';
 import MarketsClient, { type LiveCoin } from './MarketsClient';
 import { breadcrumbLd, ldJson } from '@/app/_components/seo';
+import { getCoinQuotes, getMarketQuotes } from '@/app/_lib/markets';
 
 // app/markets/page.tsx  ->  /markets
 // 1) Ziyaretçinin ülkesini okur, ilgili yerel piyasaları öne çıkarır.
@@ -103,14 +104,16 @@ export default async function MarketsPage({ searchParams }: Props) {
   const { region } = await searchParams;
   const h = await headers();
   const country = (region || (h.get('cf-ipcountry') || h.get('x-vercel-ip-country')) || '').toUpperCase();
-  const crypto = await getTopCrypto();
+  const [crypto, quotes] = await Promise.all([getTopCrypto(), getMarketQuotes()]);
+  // CoinGecko yanıt vermezse kripto Yahoo'dan
+  const coinQuotes = crypto?.length ? {} : await getCoinQuotes();
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Economy', path: '/category/economy' }, { name: 'Markets', path: '/markets' }])) }}
       />
-      <MarketsClient country={country} crypto={crypto} />
+      <MarketsClient country={country} crypto={crypto} quotes={{ ...quotes, ...coinQuotes }} />
     </>
   );
 }
