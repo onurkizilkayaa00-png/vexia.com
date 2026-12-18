@@ -1,0 +1,19 @@
+# Robotun haber çektiği saatlerden (her saat :17) sonra, günde 12 kere (her 2 saatte bir, :27'de) siteyi bir kere açar.
+# Sayfalar hazır ve verileri sıcak kalsın diye. Turda 4 istek, günde toplam 48 istek.
+name: Warm daily
+on:
+  schedule:
+    - cron: '27 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Siteyi ısıt
+        run: |
+          for U in "https://www.thevexia.com/" "https://www.thevexia.com/tr" "https://www.thevexia.com/category/world" "https://www.thevexia.com/markets"; do
+            curl -s -L -o /dev/null -w "%{http_code} %{time_total}s $U\n" --max-time 60 -A 'Mozilla/5.0 (compatible; VexiaWarm/1.0)' "$U" || true
+          done
