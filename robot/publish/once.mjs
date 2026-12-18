@@ -7,7 +7,12 @@ const IMAGE = 'https://www.thevexia.com/news/ai-jobs-who-will-buy.jpg';
 const a = JSON.parse(readFileSync(new URL('./ai-jobs-who-will-buy.json', import.meta.url), 'utf8'));
 
 const exists = await db.select(`story_translations?select=story_id&lang=eq.en&slug=eq.${SLUG}`);
-if (exists.length) { console.log('Zaten yayında:', `https://www.thevexia.com/article/${SLUG}`); process.exit(0); }
+if (exists.length) {
+  // Haber zaten var: metni dosyadakiyle eşitle (özetsiz, tam metin)
+  await db.update(`story_translations?story_id=eq.${exists[0].story_id}&lang=eq.en`, { title: a.title, summary: a.summary, body: a.body, updated_at: new Date().toISOString() });
+  console.log('GÜNCELLENDİ:', `https://www.thevexia.com/article/${SLUG}`);
+  process.exit(0);
+}
 
 // Görsel sitede yayına girene kadar bekle (en çok 12 dk)
 let ok = false;

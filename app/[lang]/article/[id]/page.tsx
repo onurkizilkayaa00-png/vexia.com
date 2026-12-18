@@ -42,7 +42,7 @@ const findLive = cache(async (lang: string, id: string): Promise<LiveStory | nul
 
 async function liveMetadata(lang: string, story: LiveStory): Promise<Metadata> {
   const title = `${story.title} | ${SITE_NAME}`;
-  const description = shorten(story.summary);
+  const description = shorten(story.summary || (story.body || '').split(/\n+/)[0] || story.title);
   const url = localizeHref(`/article/${story.slug}`, lang);
   const slugs = await getStorySlugs(story.id);
   const languages = Object.fromEntries(
@@ -157,7 +157,7 @@ function LiveArticlePage({ lang, story, extras }: { lang: string; story: LiveSto
       '@context': 'https://schema.org',
       '@type': 'NewsArticle',
       headline: story.title,
-      description: shorten(story.summary),
+      description: shorten(story.summary || (story.body || '').split(/\n+/)[0] || story.title),
       inLanguage: story.lang,
       ...(story.image ? { image: [story.image] } : {}),
       datePublished: story.publishedAt,

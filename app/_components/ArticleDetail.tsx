@@ -941,6 +941,8 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
   if (liveArticle && liveBody) liveArticle.content = liveBody;
 
   const baseArticle = liveArticle || bioArticle || resolveArticle(id).article;
+  // Özeti olmayan canlı haber (tam metin yayını): özet kutusu ve "Read full story" yok, yazının tamamı açık gelir
+  const noBrief = !!live && !live.summary.trim() && !!live.body;
   // Breadcrumb: Home / Bölüm / Haber türü
   const livePage = live ? (live.scope === 'human' ? '/category/human-stories' : categoryHref(live.category)) : '';
   const section = live
@@ -1503,7 +1505,7 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
 
           {/* ARTICLE BODY: KIRMIZI ÖZET BAŞLIĞI + TIRNAKLI 450-550 KARAKTER ÖZET + READ FULL STORY */}
           <main className="max-w-3xl mx-auto px-4 pb-12">
-            <div ref={summaryBlockRef} className="mb-8">
+            {!noBrief && <div ref={summaryBlockRef} className="mb-8">
               <div className="mb-2">
                 <span className="text-[18px] sm:text-[20px] font-sans font-bold tracking-[0.25em] text-red-600 uppercase">
                   <T k={"THE BRIEF"} />
@@ -1516,9 +1518,9 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
               >
                 &ldquo;{article.summary}&rdquo;
               </blockquote>
-            </div>
+            </div>}
 
-            {!isExpanded && (
+            {!isExpanded && !noBrief && (
               <div ref={previewBlockRef} className="space-y-4">
                 <div
                   onClick={() => expandStory()}
@@ -1561,11 +1563,11 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
             <div
               ref={fullStoryRef}
               className={
-                isExpanded
+                isExpanded || noBrief
                   ? 'space-y-6 text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif'
                   : 'h-0 overflow-hidden opacity-0 pointer-events-none select-none space-y-6 text-[19px] sm:text-[21px] leading-[32px] sm:leading-[34px] font-serif'
               }
-              aria-hidden={!isExpanded}
+              aria-hidden={!isExpanded && !noBrief}
             >
               {article.content.map((paragraph, index) => {
                 if (index === 0) {
