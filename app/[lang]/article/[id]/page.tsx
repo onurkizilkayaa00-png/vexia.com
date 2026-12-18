@@ -1,6 +1,6 @@
 import { permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
-import { getArticleExtras, getStoryById, getStoryBySlug, getStorySlugs, type ArticleExtras, type LiveStory } from '@/app/_lib/live';
+import { getArticleExtras, getPool, getShorts, getStoryById, getStoryBySlug, getStorySlugs, type ArticleExtras, type LiveStory } from '@/app/_lib/live';
 import { ensureTranslation } from '@/app/_lib/translateStory';
 import { categoryHref } from '@/app/_lib/categoryHref';
 import type { Metadata } from 'next';
@@ -107,13 +107,16 @@ export default async function ArticlePage({ params }: Props) {
   // Eski biyografi adresleri (/article/bio-adam-driver) yeni adrese kalıcı yönlenir (/biography/adam-driver)
   if (id.startsWith('bio-')) permanentRedirect(localizeHref(`/biography/${id.slice(4)}`, lang));
 
+  // benzer haberler ve videolar, haberin bulunmasını beklemeden aynı anda başlar
+  const pre = Promise.all([getPool(lang), getShorts(lang)]);
+  pre.catch(() => {});
   const story = await findLive(lang, id);
   if (story) {
     // Başka dildeki adresle gelindiyse bu dildeki adrese geç
     if (story.slug !== safeDecode(id)) redirect(localizeHref(`/article/${encodeURIComponent(story.slug)}`, lang));
-    return <LiveArticlePage lang={lang} story={story} extras={await getArticleExtras(lang, story.id)} />;
+    return <LiveArticlePage lang={lang} story={story} extras={await getArticleExtras(lang, story.id, pre)} />;
   }
-  const extras = await getArticleExtras(lang);
+  const extras = await getArticleExtras(lang, undefined, pre);
 
   const { article } = resolveArticle(id);
   const section = sectionFor(id);

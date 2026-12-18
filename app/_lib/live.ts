@@ -279,8 +279,9 @@ export async function getHomeLive(lang: string, country?: string): Promise<HomeL
 export type StoryLink = { slug: string; title: string; image: string | null };
 export type ArticleExtras = { popular: LiveStory[]; shorts: LiveShort[]; prev?: StoryLink | null; next?: StoryLink | null };
 
-export async function getArticleExtras(lang: string, excludeId?: string): Promise<ArticleExtras> {
-  const [pool, shorts] = await Promise.all([getPool(lang), getShorts(lang)]);
+export async function getArticleExtras(lang: string, excludeId?: string, pre?: Promise<[LiveStory[], LiveShort[]]>): Promise<ArticleExtras> {
+  // pre: sayfa, haberi bulmayı beklemeden bu iki veriyi önceden başlatmış olabilir (aynı anda çalışırlar)
+  const [pool, shorts] = await (pre ?? Promise.all([getPool(lang), getShorts(lang)]));
   const others = pool.filter((s) => s.id !== excludeId);
   const seen = new Set<string>();
   const popular = [...others.filter((s) => s.image), ...others.filter((s) => !s.image)]
