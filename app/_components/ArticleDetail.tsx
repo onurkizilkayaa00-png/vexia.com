@@ -1588,6 +1588,17 @@ export default function ArticleDetail({ articleId, bioSlug, bioData, live, extra
                   );
                 }
 
+                // "THEVEXIA:" kırmızı kalın, "EXPERT ANALYSIS:" kalın
+                const lead = paragraph.match(/^(THEVEXIA|EXPERT ANALYSIS):\s*/);
+                if (lead) {
+                  return (
+                    <p key={index}>
+                      <strong className={lead[1] === 'THEVEXIA' ? 'font-bold text-red-600' : 'font-bold'}>{lead[1]}:</strong>{' '}
+                      {paragraph.slice(lead[0].length)}
+                    </p>
+                  );
+                }
+
                 return (
                   <p key={index}>
                     {paragraph}
